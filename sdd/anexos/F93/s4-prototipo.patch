@@ -286,7 +286,7 @@ index ddae804..aa31e1d 100644
  ## O que este domínio NÃO cobre
  
 diff --git a/sdd/kb/nbc-grupos-e-investimentos/log.md b/sdd/kb/nbc-grupos-e-investimentos/log.md
-index ef0b663..c3275fe 100644
+index ef0b663..5edeefe 100644
 --- a/sdd/kb/nbc-grupos-e-investimentos/log.md
 +++ b/sdd/kb/nbc-grupos-e-investimentos/log.md
 @@ -9,3 +9,13 @@
@@ -299,7 +299,7 @@ index ef0b663..c3275fe 100644
 +- pesquisa de 2026-12-28, com o sim de Roberto Dias Duarte: normas e orientação oficial do CFC no Diário Oficial, desde 17/12/2026, e as NBC TG 12, 36 e 40; não procurados: soluções de consulta, decisões judiciais e decisões administrativas
 +- arquivos: fontes/CATALOGO.md, index.md, rules/TG36-31-ENTIDADE-DE-INVESTIMENTO.md, rules/TG36-4-DISPENSA.md
 +- mudança `NBCTG36R3`: antes: NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33, origem https://web.archive.org/web/20250620054406/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG36(R3).pdf, lida em 2026-12-17, SHA-256 64367e603fbf90ac94c5e52f9f1080e5bd6933691264e81806134220772cfd37; depois: NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33, origem https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG36(R3).pdf, lida em 2026-12-29, SHA-256 fea88706e977b9330a84b22bc9ac44aeb524a63ba4c83ef56caf090a5121729e; fonte: servidor de documentos do CFC; data: 2026-12-28; por: Roberto Dias Duarte; motivo: a cópia antiga não tinha a Revisão NBC 33, e o robô mensal repetia o aviso
-+- mudança `TG36-4-DISPENSA`: antes: faltavam a permissão legal, a condição do registro em regulador e a controladora acima que mede as controladas ao valor justo, e os sócios eram "avisados"; depois: traz as três, e os sócios são "consultados"; fonte: NBCTG36R3, itens 4(a), 4C e 4D; data: 2026-12-29; por: Roberto Dias Duarte; motivo: empresa em registro para oferta pública pareceria dispensada, e quem tem acima uma entidade de investimento pareceria obrigado a consolidar
++- mudança `TG36-4-DISPENSA`: antes: faltavam a exceção da entidade de investimento, a permissão legal, a condição do registro em regulador e a controladora acima que mede as controladas ao valor justo, e os sócios eram "avisados"; depois: traz as quatro, e os sócios são "consultados"; fonte: NBCTG36R3, itens 4(a) e 4B a 4D; data: 2026-12-29; por: Roberto Dias Duarte; motivo: empresa em registro para oferta pública pareceria dispensada, e quem tem acima uma entidade de investimento pareceria obrigado a consolidar
 +- mudança `TG36-31-ENTIDADE-DE-INVESTIMENTO`: antes: a exceção valia para toda controlada prestadora de serviços; depois: só para a que não é entidade de investimento; fonte: NBCTG36R3, itens 32 e B85E; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a redação seguia o texto de 2014, já alterado
 +- conflitos abertos: nenhum novo
 +- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
@@ -326,7 +326,7 @@ index 4e3ab7f..c562ddb 100644
  ## Como esta base aplica
  
 diff --git a/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-4-DISPENSA.md b/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-4-DISPENSA.md
-index 32b0c58..8ec975d 100644
+index 32b0c58..eb0a0e3 100644
 --- a/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-4-DISPENSA.md
 +++ b/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-4-DISPENSA.md
 @@ -19,8 +19,8 @@ codigo: null
@@ -334,7 +334,7 @@ index 32b0c58..8ec975d 100644
  ## O que a regra diz
  
 -Toda controladora apresenta demonstrações consolidadas. A dispensa existe para a controladora que é, ela própria, controlada, se todas as condições forem atendidas: sócios avisados e sem objeção, sem títulos em mercado público, e controladora acima que publique demonstrações consolidadas no Brasil.
-+Toda controladora apresenta demonstrações consolidadas. A dispensa existe para a controladora que é, ela própria, controlada, se a lei permitir e todas as condições forem atendidas: sócios consultados e sem objeção, sem títulos em mercado público, sem demonstrações arquivadas, ou em arquivamento, na Comissão de Valores Mobiliários ou em outro regulador para oferta pública, e uma controladora acima que publique no Brasil demonstrações, pelas normas do CFC, em que as controladas são consolidadas ou medidas ao valor justo por meio do resultado. Consolidadas em IFRS também servem.
++Toda controladora apresenta demonstrações consolidadas, salvo a entidade de investimento que mede todas as controladas ao valor justo por meio do resultado: ela não consolida (item 4B; veja `TG36-31-ENTIDADE-DE-INVESTIMENTO`). A dispensa existe para a controladora que é, ela própria, controlada, se a lei permitir e todas as condições forem atendidas: sócios consultados e sem objeção, sem títulos em mercado público, sem demonstrações arquivadas, ou em arquivamento, na Comissão de Valores Mobiliários ou em outro regulador para oferta pública, e uma controladora acima que publique no Brasil demonstrações, pelas normas do CFC, em que as controladas são consolidadas ou medidas ao valor justo por meio do resultado. Consolidadas em IFRS também servem.
  
  ## Como esta base aplica
  
@@ -711,7 +711,7 @@ index 688b772..f36d954 100644
  | OCPC 06 (R1) | informações pro forma | 07/12/2026 | [192](https://www.cpc.org.br/CPC/Audiencias-e-Consultas/CPC/Audiencia?Id=192) |
 diff --git a/sdd/kb/nbc-quadro-geral/rules/TG52-20-AO-OPTAR.md b/sdd/kb/nbc-quadro-geral/rules/TG52-20-AO-OPTAR.md
 new file mode 100644
-index 0000000..ba3c356
+index 0000000..1379ade
 --- /dev/null
 +++ b/sdd/kb/nbc-quadro-geral/rules/TG52-20-AO-OPTAR.md
 @@ -0,0 +1,26 @@
@@ -736,11 +736,11 @@ index 0000000..ba3c356
 +
 +## O que a regra diz
 +
-+A entidade segue as outras normas do CFC, menos as divulgações, que passam a ser as da NBC TG 52. Declara em nota, de forma explícita e sem ressalvas, que cumpre as normas do CFC e que aplicou a NBC TG 52. Se não a aplicou no período anterior, traz o comparativo de todos os valores informados, salvo permissão ou exigência em contrário. Quem adota a NBC TG 22, 41 ou 50 cumpre todas as divulgações delas. Divulgação que não seja material pode ficar fora; se o exigido não bastar para entender o balanço, avalie divulgar mais. A opção não dispensa as divulgações exigidas por lei ou por órgão regulador, nem as normas do CFC sem correspondência nas IFRS.
++A entidade segue as outras normas do CFC, menos as divulgações, que passam a ser as da NBC TG 52. Declara em nota, de forma explícita e sem ressalvas, que cumpre as normas do CFC e que aplicou a NBC TG 52. Se não a aplicou no período anterior, traz o comparativo de todos os valores informados, salvo permissão ou exigência em contrário, e o das explicações em texto quando for necessário para entender o período atual. Quem adota a NBC TG 22, 41 ou 50 cumpre todas as divulgações delas. Divulgação que não seja material pode ficar fora; se o exigido não bastar para entender o balanço, avalie divulgar mais. A opção não dispensa as divulgações exigidas por lei ou por órgão regulador, nem as normas do CFC sem correspondência nas IFRS.
 +
 +## Como esta base aplica
 +
-+A opção pode ser revogada e retomada em outro período; quem deixa a norma também traz o comparativo. Esta base não traz a lista das divulgações que a NBC TG 52 exige, assunto por assunto: leia a norma antes de cortar uma nota. Quem pode optar está em `TG52-7-QUEM-PODE-OPTAR`.
++A opção pode ser revogada e retomada em outro período; quem deixa a norma também traz o comparativo, de valores e de texto. Esta base não traz a lista das divulgações que a NBC TG 52 exige, assunto por assunto: leia a norma antes de cortar uma nota. Quem pode optar está em `TG52-7-QUEM-PODE-OPTAR`.
 diff --git a/sdd/kb/nbc-quadro-geral/rules/TG52-7-QUEM-PODE-OPTAR.md b/sdd/kb/nbc-quadro-geral/rules/TG52-7-QUEM-PODE-OPTAR.md
 new file mode 100644
 index 0000000..07c88ac
@@ -1315,10 +1315,10 @@ index 81c9b91..c6a3468 100644
 +Efeito a partir de 01/01/2027. Os dois prazos de 2026 já passaram: servem para conferir o que o cliente fez. O manual é anterior ao adiamento da incidência e da cobrança para 01/03/2027 (comunicado de 23/12/2026) e não diz o que acontece com a opção já feita. O ato do CGSN que fixa os prazos não foi lido.
 diff --git a/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-21-regras.json b/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-21-regras.json
 new file mode 100644
-index 0000000..13047e9
+index 0000000..f28b022
 --- /dev/null
 +++ b/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-21-regras.json
-@@ -0,0 +1,327 @@
+@@ -0,0 +1,328 @@
 +{
 +  "regras": [
 +    {
@@ -1470,12 +1470,13 @@ index 0000000..13047e9
 +        "4D",
 +        "31",
 +        "32",
-+        "33"
++        "33",
++        "B85E"
 +      ],
-+      "mudou": "não",
++      "mudou": "Item 31, fora do localizador: a remissão passou da NBC TG 38 para a NBC TG 48. Os itens 4 a 4D não mudaram.",
 +      "resultado": "confere",
-+      "nota": "Todas as condições do item 4(a) estão na regra, com apoio no texto. Ressalva principal: \"Toda controladora apresenta demonstrações consolidadas\" diz mais do que a norma, porque pelo item 4B a controladora que é entidade de investimento não consolida se medir todas as controladas ao valor justo por meio do resultado; a resposta certa está na TG36-31, e falta a remissão. Ressalvas menores: o item 4C fala em IFRS \"como editadas pelo IASB\"; \"confirme com quem assina\" é orientação da base, não da norma. O alerta sobre o item 4D está correto.",
-+      "texto_sha": "2ec7202976eaf5d3",
++      "nota": "Texto conferido por inteiro, já com a exceção do item 4B. Ressalvas de precisão: a regra diz entidade de investimento \"que mede\" todas as controladas ao valor justo, e o item 4B diz \"se estiver obrigada, de acordo com o item 31\", isto é, não é opção da entidade; \"toda controladora\" não menciona que a norma não se aplica a planos de benefícios pós-emprego (4A); o item 4C fala em IFRS \"como editadas pelo IASB\"; \"confirme com quem assina\" é orientação da base, não da norma.",
++      "texto_sha": "f0f91bb28301a75a",
 +      "conferida_em": "2026-12-29"
 +    },
 +    {
@@ -1648,7 +1649,7 @@ index 0000000..13047e9
 +}
 diff --git a/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-8-regras.json b/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-8-regras.json
 new file mode 100644
-index 0000000..0ccacb0
+index 0000000..641b7fc
 --- /dev/null
 +++ b/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-8-regras.json
 @@ -0,0 +1,154 @@
@@ -1777,7 +1778,7 @@ index 0000000..0ccacb0
 +    {
 +      "regra": "TG52-20-AO-OPTAR",
 +      "itens": [
-+        "NBC TG 52, itens 1 a 6A, 13 a 20 e 276; Vigência"
++        "NBC TG 52, itens 2 a 6A, 13 a 16, 20 e 276; Vigência"
 +      ],
 +      "resultado": "confere",
 +      "trechos": [
@@ -1785,8 +1786,8 @@ index 0000000..0ccacb0
 +        "deve fazer uma declaração explícita e sem ressalvas desse cumprimento nas notas explicativas.",
 +        "ela deve aplicar todos os requisitos de divulgação dessas Normas Técnicas."
 +      ],
-+      "nota": "2ª leitura. Os itens 4(b) e 6 entraram certos e o localizador os cobre. Resta uma ressalva menor: o comparativo alcança também informação narrativa e descritiva quando necessário para o entendimento (itens 14 e 15).",
-+      "texto_sha": "17ed7bbae785e203",
++      "nota": "Regra relida inteira contra a norma: todas as afirmações têm apoio e nenhuma condição ausente muda a resposta ao contador. Ressalvas: (1) na saída da norma, 'de texto' ficou sem a condição do item 15, 'se isso for necessário para o entendimento das demonstrações contábeis do período corrente'; também não aparecem ali a exceção de outras normas do CFC, a condição de continuar nelas e o aviso de que a falta de exigência na NBC TG 52 'não é uma razão para omitir' o comparativo. (2) A declaração do item 20 só cabe a quem cumpre a NBC TG 52 e todos os requisitos aplicáveis das outras normas. (3) 'Entender o balanço' é mais estreito que o item 6, que fala de posição e de desempenho financeiros. (4) O corpo não diz que a opção vale para períodos iniciados em ou após 01/01/2027; a data está no campo vigencia. Nenhuma exige mudança.",
++      "texto_sha": "7aab4f5ad1a98bfe",
 +      "conferida_em": "2026-12-29"
 +    },
 +    {
@@ -1821,7 +1822,7 @@ index 4c9fd9d..66bff7b 100644
          self.assertEqual(estranhos, [])
 diff --git a/tests/test_f93_bases_s4.py b/tests/test_f93_bases_s4.py
 new file mode 100644
-index 0000000..f02310b
+index 0000000..6435ee0
 --- /dev/null
 +++ b/tests/test_f93_bases_s4.py
 @@ -0,0 +1,742 @@
@@ -1893,13 +1894,13 @@ index 0000000..f02310b
 +                               ("controlada", "prestação pública de contas", "disponíveis para uso público", "mercado público",
 +                                "fiduciária", "grande grupo", "uma de suas atividades principais")),
 +    "TG52-20-AO-OPTAR": (QG, "NBCTG52", ("itens 2, 4 a 6A, 13 a 15 e 20",), [], "confirmado", "2027-01-01",
-+                         ("sem ressalvas", "nota", "período anterior", "exigidas por lei", "não traz a lista",
++                         ("sem ressalvas", "nota", "período anterior", "explicações em texto", "exigidas por lei", "não traz a lista",
 +                          "NBC TG 22, 41 ou 50")),
 +    "TG40-30A-ENERGIA-DA-NATUREZA": (IF, "NBCTG40R3", ("5B a 5D", "30A a 30C", "44OO"), ["NBCTG48"], "confirmado", "2026-01-01",
 +                                     ("condições naturais", "uso próprio", "variabilidade", "compromissos não reconhecidos",
 +                                      "oneroso", "desempenho", "única nota")),
 +    "TG36-4-DISPENSA": (GI, "NBCTG36R3", ("itens 4 a 4D",), [], "confirmado", "2016-01-01",
-+                        ("a lei permitir", "sócios consultados", "Comissão de Valores Mobiliários", "oferta pública",
++                        ("salvo a entidade de investimento", "a lei permitir", "sócios consultados", "Comissão de Valores Mobiliários", "oferta pública",
 +                         "valor justo por meio do resultado")),
 +    "TG36-31-ENTIDADE-DE-INVESTIMENTO": (GI, "NBCTG36R3", ("itens 27 a 33", "B85E"), [], "confirmado", "2016-01-01",
 +                                         ("não é, ela mesma, entidade de investimento", "atividade principal")),

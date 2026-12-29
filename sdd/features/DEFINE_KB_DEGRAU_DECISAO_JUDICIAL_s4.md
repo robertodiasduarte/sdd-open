@@ -74,7 +74,7 @@ Decisões de Roberto Dias Duarte em 2026-12-28, uma por linha; R9 a R11 e o text
 | R6 | nbc-quadro-geral | `TG52-7-QUEM-PODE-OPTAR` (nova) | — | confirmado; fonte `NBCTG52`, itens 2, 7 e 9 a 12; vale de 2027-01-01 |
 | R7 | nbc-quadro-geral | `TG52-20-AO-OPTAR` (nova) | — | confirmado; fonte `NBCTG52`, itens 2, 4 a 6A, 13 a 15 e 20; vale de 2027-01-01; avisa que a lista de notas exigidas não está na base |
 | R8 | nbc-instrumentos-financeiros | `TG40-30A-ENERGIA-DA-NATUREZA` (nova) | — | confirmado; fonte `NBCTG40R3`, itens 5B a 5D, 30A a 30C e 44OO; apoio `NBCTG48`; vale de 2026-01-01 |
-| R9 | nbc-grupos-e-investimentos | `TG36-4-DISPENSA` | faltam a permissão legal, a condição do registro em regulador e a controladora acima que mede as controladas ao valor justo; os sócios são "avisados" | mesma fonte e status; o texto ganha as três, com o alerta do item 4D, e os sócios são "consultados" (itens 4(a), 4C e 4D) |
+| R9 | nbc-grupos-e-investimentos | `TG36-4-DISPENSA` | faltam a exceção da entidade de investimento, a permissão legal, a condição do registro em regulador e a controladora acima que mede as controladas ao valor justo; os sócios são "avisados" | mesma fonte e status; o texto ganha as quatro, com o alerta do item 4D, e os sócios são "consultados" (itens 4(a) e 4B a 4D) |
 | R10 | nbc-grupos-e-investimentos | `TG36-31-ENTIDADE-DE-INVESTIMENTO` | a exceção segue a redação de 2014 | mesma fonte e status; a exceção vale só para a controlada que não é, ela mesma, entidade de investimento (itens 32 e B85E) |
 | R11 | nbc-instrumentos-financeiros | `TG40-25-VALOR-JUSTO` | só cita uma das dispensas | mesma fonte e status; entram as dispensas do item 29(c) e (d), como o passivo de arrendamento |
 
@@ -185,6 +185,8 @@ base da v2.75.0, trouxe 11 itens em 8 ordens: 88 decisões, 0 reprovações, 0 r
   controladas ao valor justo → Roberto Dias Duarte mandou corrigir as duas
 - [x] (dados) Decidido pelo agente: a R9 também diz que consolidadas em IFRS servem (item 4C) e que o item 4D só fala em
   consolidadas. Desfazer: retirar as duas frases e refazer a conferência da regra
+- [x] (dados) A 3ª rodada da revisão externa achou que a R7 omitia o comparativo das explicações em texto (itens 14 e 15) e que a
+  R9 não citava a exceção da entidade de investimento (item 4B) → Roberto Dias Duarte mandou corrigir as duas e liberou a 4ª rodada
 - [x] (dados) Decidido pelo agente: apoio e localizador de R2, R6, R7 e R8 completados conforme a conferência. Desfazer: tirar os
   itens acrescentados
 
@@ -345,7 +347,7 @@ None - ready for Design.
 | 1.0 | 2026-12-28 | define-agent | Initial version (fatia s4 da F93), com as decisões de conteúdo de Roberto Dias Duarte |
 | 1.1 | 2026-12-29 | define-agent | Governança: G04 no AT-012 e G08 no AT-013, com a exceção no AT-003; vigência, status e fonte de R6 a R8 cobrados; 21ª regra no AT-006; NBC e RTC dispensadas por Roberto Dias Duarte, com o AT-014 no lugar. Clarity 14/15 antes e depois |
 | 1.2 | 2026-12-29 | design-agent | Conferência contra o texto oficial: R9 a R11 novas e alcance da R4, por decisão de Roberto Dias Duarte; localizadores e apoios de R2, R6, R7 e R8; `NFSE-PAG-DOCATUAL` relida |
-| 1.3 | 2026-12-29 | build-agent | R9 completada depois da avaliação, por decisão de Roberto Dias Duarte |
+| 1.3 | 2026-12-29 | build-agent | R9 completada depois da avaliação, e R7 e R9 depois da revisão externa, por decisão de Roberto Dias Duarte |
 
 ---
 

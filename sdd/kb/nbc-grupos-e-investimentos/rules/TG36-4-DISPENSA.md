@@ -19,7 +19,7 @@ codigo: null
 
 ## O que a regra diz
 
-Toda controladora apresenta demonstrações consolidadas. A dispensa existe para a controladora que é, ela própria, controlada, se a lei permitir e todas as condições forem atendidas: sócios consultados e sem objeção, sem títulos em mercado público, sem demonstrações arquivadas, ou em arquivamento, na Comissão de Valores Mobiliários ou em outro regulador para oferta pública, e uma controladora acima que publique no Brasil demonstrações, pelas normas do CFC, em que as controladas são consolidadas ou medidas ao valor justo por meio do resultado. Consolidadas em IFRS também servem.
+Toda controladora apresenta demonstrações consolidadas, salvo a entidade de investimento que mede todas as controladas ao valor justo por meio do resultado: ela não consolida (item 4B; veja `TG36-31-ENTIDADE-DE-INVESTIMENTO`). A dispensa existe para a controladora que é, ela própria, controlada, se a lei permitir e todas as condições forem atendidas: sócios consultados e sem objeção, sem títulos em mercado público, sem demonstrações arquivadas, ou em arquivamento, na Comissão de Valores Mobiliários ou em outro regulador para oferta pública, e uma controladora acima que publique no Brasil demonstrações, pelas normas do CFC, em que as controladas são consolidadas ou medidas ao valor justo por meio do resultado. Consolidadas em IFRS também servem.
 
 ## Como esta base aplica
 

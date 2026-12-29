@@ -73,6 +73,9 @@ o comando `semente` as gera depois das bases.
 
 **Consequences:**
 - mudar uma regra depois da conferência reprova o AT-006 ou o AT-014, e a regra é conferida de novo.
+- as duas sementes são geradas e gravadas no Build (tarefas 12 e 13), mas ficam fora do material da revisão externa, porque são cópia
+  das bases em JSON, com cerca de 900 KB de diff: quem prova que são iguais é `semente . --conferir`, no Verify Gate, no AT-011 e em
+  `sementes-conferidas.log`.
 
 ---
 

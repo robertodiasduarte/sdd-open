@@ -123,7 +123,7 @@
     {
       "regra": "TG52-20-AO-OPTAR",
       "itens": [
-        "NBC TG 52, itens 1 a 6A, 13 a 20 e 276; Vigência"
+        "NBC TG 52, itens 2 a 6A, 13 a 16, 20 e 276; Vigência"
       ],
       "resultado": "confere",
       "trechos": [
@@ -131,8 +131,8 @@
         "deve fazer uma declaração explícita e sem ressalvas desse cumprimento nas notas explicativas.",
         "ela deve aplicar todos os requisitos de divulgação dessas Normas Técnicas."
       ],
-      "nota": "2ª leitura. Os itens 4(b) e 6 entraram certos e o localizador os cobre. Resta uma ressalva menor: o comparativo alcança também informação narrativa e descritiva quando necessário para o entendimento (itens 14 e 15).",
-      "texto_sha": "17ed7bbae785e203",
+      "nota": "Regra relida inteira contra a norma: todas as afirmações têm apoio e nenhuma condição ausente muda a resposta ao contador. Ressalvas: (1) na saída da norma, 'de texto' ficou sem a condição do item 15, 'se isso for necessário para o entendimento das demonstrações contábeis do período corrente'; também não aparecem ali a exceção de outras normas do CFC, a condição de continuar nelas e o aviso de que a falta de exigência na NBC TG 52 'não é uma razão para omitir' o comparativo. (2) A declaração do item 20 só cabe a quem cumpre a NBC TG 52 e todos os requisitos aplicáveis das outras normas. (3) 'Entender o balanço' é mais estreito que o item 6, que fala de posição e de desempenho financeiros. (4) O corpo não diz que a opção vale para períodos iniciados em ou após 01/01/2027; a data está no campo vigencia. Nenhuma exige mudança.",
+      "texto_sha": "7aab4f5ad1a98bfe",
       "conferida_em": "2026-12-29"
     },
     {

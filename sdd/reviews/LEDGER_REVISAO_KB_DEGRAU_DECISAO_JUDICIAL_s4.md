@@ -19,3 +19,15 @@ Rodada 2 sobre o conserto da rodada 1, com os mesmos modelos e desempate do `cla
 |---|---|---|---|---|---|---|---|
 | R1 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | as duas sementes foram geradas e estão nos commits 9d345de6 e 968cc46f, fora do material desta rodada; `semente . --conferir` diz SEMENTE IGUAL À BASE MÃE nas duas, e o AT-011 passa | nao | EXTERNAL_REVIEW_20261229-100259 | — |
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 65 arquivos (limiar 8))
+
+Rodada 3, depois da correção da R9, com os mesmos modelos e desempate do `claude`. O auditor discordou do R1, concordou com o R2 e
+trouxe um. Custo: US$ 1,4541.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | mesmo ponto do R1 da rodada 2: as sementes estão no repositório, fora do material; `sementes-conferidas.log` e o AT-011 mostram que são iguais às bases | nao | EXTERNAL_REVIEW_20261229-102531 | — |
+| R2 | MED | APLICADA | rodada=3 | teste: `test_f93s4_at005_regras_da_nbc_tg_52`, vermelho antes · a regra pede também o comparativo das explicações em texto; relida contra os itens 14 e 15 | sim | EXTERNAL_REVIEW_20261229-102531 | — |
+| N1 | MED | APLICADA | rodada=3 | teste: `test_f93s4_at006_as_tres_regras_corrigidas`, vermelho antes · a regra cita a exceção do item 4B e aponta a `TG36-31-ENTIDADE-DE-INVESTIMENTO` | sim | EXTERNAL_REVIEW_20261229-102531 | — |
+revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 66 arquivos (limiar 8))
+
+Limite de 3 rodadas atingido. Roberto Dias Duarte liberou a 4ª em 2026-12-29.

@@ -149,12 +149,13 @@
         "4D",
         "31",
         "32",
-        "33"
+        "33",
+        "B85E"
       ],
-      "mudou": "não",
+      "mudou": "Item 31, fora do localizador: a remissão passou da NBC TG 38 para a NBC TG 48. Os itens 4 a 4D não mudaram.",
       "resultado": "confere",
-      "nota": "Todas as condições do item 4(a) estão na regra, com apoio no texto. Ressalva principal: \"Toda controladora apresenta demonstrações consolidadas\" diz mais do que a norma, porque pelo item 4B a controladora que é entidade de investimento não consolida se medir todas as controladas ao valor justo por meio do resultado; a resposta certa está na TG36-31, e falta a remissão. Ressalvas menores: o item 4C fala em IFRS \"como editadas pelo IASB\"; \"confirme com quem assina\" é orientação da base, não da norma. O alerta sobre o item 4D está correto.",
-      "texto_sha": "2ec7202976eaf5d3",
+      "nota": "Texto conferido por inteiro, já com a exceção do item 4B. Ressalvas de precisão: a regra diz entidade de investimento \"que mede\" todas as controladas ao valor justo, e o item 4B diz \"se estiver obrigada, de acordo com o item 31\", isto é, não é opção da entidade; \"toda controladora\" não menciona que a norma não se aplica a planos de benefícios pós-emprego (4A); o item 4C fala em IFRS \"como editadas pelo IASB\"; \"confirme com quem assina\" é orientação da base, não da norma.",
+      "texto_sha": "f0f91bb28301a75a",
       "conferida_em": "2026-12-29"
     },
     {
