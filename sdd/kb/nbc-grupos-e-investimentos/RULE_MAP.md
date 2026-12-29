@@ -53,18 +53,18 @@
 | TG19-20-CONTABILIZAR | 2016-01-01 → sem termo final | NBC TG 19 (R2) — Negócios em Conjunto · itens 20 a 26 · ato-normativo | confirmado | — | — | — | — | — |
 | TG19-7-CONTROLE-CONJUNTO | 2016-01-01 → sem termo final | NBC TG 19 (R2) — Negócios em Conjunto · itens 7 a 13 · ato-normativo | confirmado | — | — | — | — | — |
 | TG35-10-SEPARADAS | 2014-12-31 → sem termo final | NBC TG 35 (R2) — Demonstrações Separadas · itens 4 a 12 · ato-normativo | confirmado | — | — | — | — | — |
-| TG36-19-POLITICAS | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33 · itens 19 e B87 · ato-normativo | confirmado | — | — | — | — | — |
-| TG36-20-PERIODO | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33 · itens 20 e B88 · ato-normativo | confirmado | — | — | — | — | — |
-| TG36-22-NAO-CONTROLADORES | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33 · itens 22 e B94 · ato-normativo | confirmado | — | — | — | — | — |
-| TG36-23-COMPRA-DE-MINORITARIO | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33 · itens 23 e B96 · ato-normativo | confirmado | — | — | — | — | — |
-| TG36-25-PERDA-DE-CONTROLE | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33 · itens 25 e B97 a B99 · ato-normativo | confirmado | — | — | — | — | — |
-| TG36-31-ENTIDADE-DE-INVESTIMENTO | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33 · itens 27 a 33 · ato-normativo | confirmado | — | — | — | — | — |
-| TG36-4-DISPENSA | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33 · itens 4 a 4D · ato-normativo | confirmado | — | — | — | — | — |
-| TG36-7-CONTROLE | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33 · itens 5 a 18 · ato-normativo | confirmado | — | — | — | — | — |
-| TG36-B35-MAIORIA | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33 · itens B34 a B50 · ato-normativo | confirmado | — | — | — | — | — |
+| TG36-19-POLITICAS | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 19 e B87 · ato-normativo | confirmado | — | — | — | — | — |
+| TG36-20-PERIODO | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 20 e B88 · ato-normativo | confirmado | — | — | — | — | — |
+| TG36-22-NAO-CONTROLADORES | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 22 e B94 · ato-normativo | confirmado | — | — | — | — | — |
+| TG36-23-COMPRA-DE-MINORITARIO | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 23 e B96 · ato-normativo | confirmado | — | — | — | — | — |
+| TG36-25-PERDA-DE-CONTROLE | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 25 e B97 a B99 · ato-normativo | confirmado | — | — | — | — | — |
+| TG36-31-ENTIDADE-DE-INVESTIMENTO | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 27 a 33 e B85E · ato-normativo | confirmado | — | — | — | — | — |
+| TG36-4-DISPENSA | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 4 a 4D · ato-normativo | confirmado | — | — | — | — | — |
+| TG36-7-CONTROLE | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 5 a 18 · ato-normativo | confirmado | — | — | — | — | — |
+| TG36-B35-MAIORIA | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens B34 a B50 · ato-normativo | confirmado | — | — | — | — | — |
 | TG36-B74-AGENTE-DE-FATO | 2026-01-01 → sem termo final | Revisão NBC 33 (Revisão CPC 29) · alteração do item B74 da NBC TG 36 · ato-normativo | confirmado | — | — | — | — | — |
-| TG36-B86-PROCEDIMENTOS | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33 · item B86 · ato-normativo | confirmado | — | — | — | — | — |
-| TG36-B93-DATA | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33 · itens B92 e B93 · ato-normativo | confirmado | TG18-34-DATA-DO-BALANCO | — | — | — | — |
+| TG36-B86-PROCEDIMENTOS | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · item B86 · ato-normativo | confirmado | — | — | — | — | — |
+| TG36-B93-DATA | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens B92 e B93 · ato-normativo | confirmado | TG18-34-DATA-DO-BALANCO | — | — | — | — |
 | TG45-10-CONTROLADAS | 2018-01-01 → sem termo final | NBC TG 45 (R3) — Divulgação de Participações em Outras Entidades · itens 10 a 19 · ato-normativo | confirmado | — | — | — | — | — |
 | TG45-21-COLIGADAS | 2018-01-01 → sem termo final | NBC TG 45 (R3) — Divulgação de Participações em Outras Entidades · itens 20 a 23 · ato-normativo | confirmado | — | — | — | — | — |
 | TG45-7-JULGAMENTOS | 2018-01-01 → sem termo final | NBC TG 45 (R3) — Divulgação de Participações em Outras Entidades · itens 7 a 9 · ato-normativo | confirmado | — | — | — | — | — |

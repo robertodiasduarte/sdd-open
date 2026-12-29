@@ -19,7 +19,7 @@ codigo: null
 
 ## O que a regra diz
 
-Toda controladora apresenta demonstrações consolidadas. A dispensa existe para a controladora que é, ela própria, controlada, se todas as condições forem atendidas: sócios avisados e sem objeção, sem títulos em mercado público, e controladora acima que publique demonstrações consolidadas no Brasil.
+Toda controladora apresenta demonstrações consolidadas. A dispensa existe para a controladora que é, ela própria, controlada, se a lei permitir e todas as condições forem atendidas: sócios avisados e sem objeção, sem títulos em mercado público, sem demonstrações arquivadas, ou em arquivamento, na Comissão de Valores Mobiliários ou em outro regulador para oferta pública, e controladora acima que publique demonstrações consolidadas no Brasil.
 
 ## Como esta base aplica
 

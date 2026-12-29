@@ -6,7 +6,7 @@ vigencia:
   ate: null
 fonte:
   id: NBCTG36R3
-  localizador: "itens 27 a 33"
+  localizador: "itens 27 a 33 e B85E"
 status: confirmado
 conflito_com: []
 implementacao: null
@@ -19,7 +19,7 @@ codigo: null
 
 ## O que a regra diz
 
-A entidade que capta de investidores, investe só por valorização e renda, e avalia o desempenho a valor justo não consolida as controladas. Ela as mede a valor justo pelo resultado. A exceção são controladas que prestam serviços ligados ao investimento.
+A entidade que capta de investidores, investe só por valorização e renda, e avalia o desempenho a valor justo não consolida as controladas. Ela as mede a valor justo pelo resultado. A exceção, que se consolida, é a controlada que não é, ela mesma, entidade de investimento e tem como atividade principal prestar serviços ligados ao investimento.
 
 ## Como esta base aplica
 
