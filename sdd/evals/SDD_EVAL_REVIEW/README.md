@@ -70,7 +70,8 @@ casos não montam.
 
 - **Caso**: edite a linha do `cases.jsonl` (e o patch, no plantado), rode `casos --gravar-sha` e depois `casos --provar`. A mudança entra por
   commit revisado e vale como um conjunto novo: uma medida começada com o anterior não continua.
-- **Preço**: ponha na linha do modelo o valor mais alto entre os provedores que a fonte lista, e a data. Modelo pago fora da tabela não roda.
+- **Preço**: ponha na linha do modelo o valor mais alto entre os provedores que a fonte lista, e a data. Na entrada, use o da
+  gravação de cache (`input_cache_write`) quando for maior. Modelo pago fora da tabela não roda.
 - Só entra código público deste repositório. Nada de projeto privado.
 
 O programa mede; quem troca o revisor é você, pela skill `sdd-configurar-revisores`.
