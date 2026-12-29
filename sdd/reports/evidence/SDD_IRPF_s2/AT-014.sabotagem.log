@@ -1,0 +1,59 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at014
+# sabotagem: scripts/motor_revisao.py: «and r["completo"] and not agora - Counter(r["mascaras"]):» → «:» (cópia de HEAD 7c6d4af1)
+# sem a sabotagem: exit 0
+.FFFF.....
+======================================================================
+FAIL: test_at014_linha_sem_quem_quando_ou_motivo_nao_vale (test_f103_irpf_review.RegistroDoCpf.test_at014_linha_sem_quem_quando_ou_motivo_nao_vale) [quem]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.bZ1z1d/copia/tests/test_f103_irpf_review.py", line 1126, in test_at014_linha_sem_quem_quando_ou_motivo_nao_vale
+    self.reprova(d, self.dividendos(extra=self.LINHA), f"não vale: falta {campo}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.bZ1z1d/copia/tests/test_f103_irpf_review.py", line 200, in reprova
+    self.assertIn(t, out)
+    ~~~~~~~~~~~~~^^^^^^^^
+AssertionError: 'não vale: falta quem' not found in "  → linha CPF mantido: esperado, uma vez só, '**CPF mantido:** 1 · — · 2026-12-29T14:05Z · massa de teste fictícia' (quem a escreve é o `fronteira --comparar`)\nRESULTADO: REPROVADO — 1 problema(s) (fase revisor)\n"
+
+======================================================================
+FAIL: test_at014_linha_sem_quem_quando_ou_motivo_nao_vale (test_f103_irpf_review.RegistroDoCpf.test_at014_linha_sem_quem_quando_ou_motivo_nao_vale) [quando]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.bZ1z1d/copia/tests/test_f103_irpf_review.py", line 1126, in test_at014_linha_sem_quem_quando_ou_motivo_nao_vale
+    self.reprova(d, self.dividendos(extra=self.LINHA), f"não vale: falta {campo}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.bZ1z1d/copia/tests/test_f103_irpf_review.py", line 200, in reprova
+    self.assertIn(t, out)
+    ~~~~~~~~~~~~~^^^^^^^^
+AssertionError: 'não vale: falta quando' not found in "  → linha CPF mantido: esperado, uma vez só, '**CPF mantido:** 1 · Contadora Exemplo · — · massa de teste fictícia' (quem a escreve é o `fronteira --comparar`)\nRESULTADO: REPROVADO — 1 problema(s) (fase revisor)\n"
+
+======================================================================
+FAIL: test_at014_linha_sem_quem_quando_ou_motivo_nao_vale (test_f103_irpf_review.RegistroDoCpf.test_at014_linha_sem_quem_quando_ou_motivo_nao_vale) [motivo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.bZ1z1d/copia/tests/test_f103_irpf_review.py", line 1126, in test_at014_linha_sem_quem_quando_ou_motivo_nao_vale
+    self.reprova(d, self.dividendos(extra=self.LINHA), f"não vale: falta {campo}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.bZ1z1d/copia/tests/test_f103_irpf_review.py", line 200, in reprova
+    self.assertIn(t, out)
+    ~~~~~~~~~~~~~^^^^^^^^
+AssertionError: 'não vale: falta motivo' not found in "  → linha CPF mantido: esperado, uma vez só, '**CPF mantido:** 1 · Contadora Exemplo · 2026-12-29T14:05Z · —' (quem a escreve é o `fronteira --comparar`)\nRESULTADO: REPROVADO — 1 problema(s) (fase revisor)\n"
+
+======================================================================
+FAIL: test_at014_o_registro_de_um_cpf_nao_vale_para_outro (test_f103_irpf_review.RegistroDoCpf.test_at014_o_registro_de_um_cpf_nao_vale_para_outro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.bZ1z1d/copia/tests/test_f103_irpf_review.py", line 1133, in test_at014_o_registro_de_um_cpf_nao_vale_para_outro
+    self.reprova(d, self.dividendos(extra=self.LINHA), mascara(N2))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.bZ1z1d/copia/tests/test_f103_irpf_review.py", line 197, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado REVISADO · 1 achado(s) · 1 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.077s
+
+FAILED (failures=4)
+[exit=1]

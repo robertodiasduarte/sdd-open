@@ -1,0 +1,51 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at008
+# sabotagem: scripts/motor_revisao.py: «and all(t in T.exc_comuns for t in termos)» → «and True» (cópia de HEAD 7c6d4af1)
+# sem a sabotagem: exit 0
+.FFF..
+======================================================================
+FAIL: test_at008_imposto_da_empresa_e_a_unica_excecao (test_f103_irpf_review.Alarme.test_at008_imposto_da_empresa_e_a_unica_excecao) [com dividendos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.8beYd6/copia/tests/test_f103_irpf_review.py", line 687, in test_at008_imposto_da_empresa_e_a_unica_excecao
+    self.reprova(d, self.na(motivo), "N.A. recusado")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.8beYd6/copia/tests/test_f103_irpf_review.py", line 197, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado NAO_SE_APLICA · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at008_imposto_da_empresa_e_a_unica_excecao (test_f103_irpf_review.Alarme.test_at008_imposto_da_empresa_e_a_unica_excecao) [com folha]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.8beYd6/copia/tests/test_f103_irpf_review.py", line 687, in test_at008_imposto_da_empresa_e_a_unica_excecao
+    self.reprova(d, self.na(motivo), "N.A. recusado")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.8beYd6/copia/tests/test_f103_irpf_review.py", line 197, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado NAO_SE_APLICA · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at008_imposto_da_empresa_e_a_unica_excecao (test_f103_irpf_review.Alarme.test_at008_imposto_da_empresa_e_a_unica_excecao) [com IRPF]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.8beYd6/copia/tests/test_f103_irpf_review.py", line 687, in test_at008_imposto_da_empresa_e_a_unica_excecao
+    self.reprova(d, self.na(motivo), "N.A. recusado")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.8beYd6/copia/tests/test_f103_irpf_review.py", line 197, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado NAO_SE_APLICA · 0 achado(s) · 0 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 6.084s
+
+FAILED (failures=3)
+[exit=1]

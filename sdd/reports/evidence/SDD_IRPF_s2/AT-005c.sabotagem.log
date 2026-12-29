@@ -1,0 +1,124 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at005
+# sabotagem: scripts/motor_revisao.py: «for a in args if cpfs(a)]» → «for a in args if False]» (cópia de HEAD 7c6d4af1)
+# sem a sabotagem: exit 0
+..FFFFFFFFF.F...
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [quem]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.OBqOlb/copia/tests/test_f103_irpf_review.py", line 505, in test_at005_nenhum_comando_aceita_cpf
+    self.assertIn("CPF NO COMANDO", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CPF NO COMANDO' not found in '  → nenhum CPF válido no DEFINE: não há o que manter\n  → nada foi gravado\nRESULTADO: SEM CPF\n'
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [motivo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.OBqOlb/copia/tests/test_f103_irpf_review.py", line 504, in test_at005_nenhum_comando_aceita_cpf
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → a decisão ficou em sdd/reviews/IRPF_REVIEW_X.md
+RESULTADO: DECISÃO GRAVADA — A1 · recusar
+
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [nome do DEFINE]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.OBqOlb/copia/tests/test_f103_irpf_review.py", line 504, in test_at005_nenhum_comando_aceita_cpf
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 1 : uso: não consegui ler o DEFINE <tmp>/sdd-open-fjoguw63/aluno/sdd/features/DEFINE_***.***.***-25.md: [Errno 2] No such file or directory: '<tmp>/sdd-open-fjoguw63/aluno/sdd/features/DEFINE_***.***.***-25.md'
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [pasta]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.OBqOlb/copia/tests/test_f103_irpf_review.py", line 504, in test_at005_nenhum_comando_aceita_cpf
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 3 != 1 :   → sdd/IRPF_ESCOPO.md não existe
+  → faça as 3 perguntas (anos-calendário, que é o ano em que a pessoa recebeu, e não o ano da entrega; residência; rendimentos), grave sdd/IRPF_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [pasta do ano]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.OBqOlb/copia/tests/test_f103_irpf_review.py", line 504, in test_at005_nenhum_comando_aceita_cpf
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 3 != 1 :   → sdd/IRPF_ESCOPO.md não existe
+  → faça as 3 perguntas (anos-calendário, que é o ano em que a pessoa recebeu, e não o ano da entrega; residência; rendimentos), grave sdd/IRPF_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [ano dentro da pasta]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.OBqOlb/copia/tests/test_f103_irpf_review.py", line 504, in test_at005_nenhum_comando_aceita_cpf
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 3 != 1 :   → sdd/IRPF_ESCOPO.md não existe
+  → faça as 3 perguntas (anos-calendário, que é o ano em que a pessoa recebeu, e não o ano da entrega; residência; rendimentos), grave sdd/IRPF_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [item]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.OBqOlb/copia/tests/test_f103_irpf_review.py", line 505, in test_at005_nenhum_comando_aceita_cpf
+    self.assertIn("CPF NO COMANDO", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CPF NO COMANDO' not found in '  → ***.***.***-25 não está na lista das novidades desta semente\n  → → rode irpf_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [verbo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.OBqOlb/copia/tests/test_f103_irpf_review.py", line 504, in test_at005_nenhum_comando_aceita_cpf
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 1 : uso: verbo desconhecido: ***.***.***-25 (use instalar · funil · alarme · cpf · manter-cpf · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.OBqOlb/copia/tests/test_f103_irpf_review.py", line 508, in test_at005_nenhum_comando_aceita_cpf
+    self.assertEqual(arvore(self.p), antes)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'sdd[45345 chars]d': 'ede53994904c6ae53e83dd87986223a77e03f5b2d[20 chars]638'} != {'sdd[45345 chars]d': '233b7deb995abbafe7fd5b4b63b125970f2358340[20 chars]782'}
+Diff is 46634 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_at005_pasta_com_cpf_por_tras_de_link_recusa_a_foto (test_f103_irpf_review.CpfNoDefine.test_at005_pasta_com_cpf_por_tras_de_link_recusa_a_foto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.OBqOlb/copia/tests/test_f103_irpf_review.py", line 518, in test_at005_pasta_com_cpf_por_tras_de_link_recusa_a_foto
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → 459 arquivo(s) no estado
+  → pastas de skill vigiadas fora do projeto: <tmp>/sdd-sabotagem.OBqOlb/copia/.agents/skills/sdd-irpf-review, <tmp>/sdd-sabotagem.OBqOlb/copia/.agents/skills/sdd-kb
+  → selo: aa4ddd5fc7dd6b1c1bd3cdfe8719f1db7d747914771d5f27e4280d31ed124b42
+  → skill: 19b71157bab2f61ac903ea99c6c8de9a4896863be76ab121e401dd387ec264f3
+  → confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar
+  → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor
+RESULTADO: SNAPSHOT GRAVADO
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.483s
+
+FAILED (failures=10)
+[exit=1]
