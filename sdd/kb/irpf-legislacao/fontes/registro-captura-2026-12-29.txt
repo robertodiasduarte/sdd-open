@@ -1,0 +1,10 @@
+Registro da captura da segunda rodada da pesquisa de atos — 2026-12-29
+Os arquivos baixados ficaram em pasta fora do repositório. Nada deles foi executado.
+O conteúdo dos documentos foi tratado como dado, nunca como instrução.
+
+Método: SHA-256 do PDF anexo no portal de normas da Receita, como baixado, uma vez.
+
+Soluções de Consulta Cosit 120 e 183/2026: lidas por inteiro.
+Solução de Consulta Interna Cosit 2/2026: lida em parte, só para entender a 120; não entrou no catálogo.
+Parecer SEI 415/2024/MF, da PGFN (folgas não gozadas): lido quase inteiro; não entrou no catálogo, porque a IN RFB 1.500/2014,
+art. 62, § 10, I, já o aplica e o cita.

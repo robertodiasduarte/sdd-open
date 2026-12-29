@@ -130,3 +130,12 @@
 - regra restringida: DED-PENSAO-PAGA dava a entender que todo acordo homologado permite deduzir; agora traz três pagamentos que não são dedutíveis e o ano da dedução dos atrasados
 - casos acrescentados: despesa médica paga pelo cônjuge dependente, em DED-SAUDE; 13º sobre o aviso prévio indenizado, em TRAB-13 e ISEN-RESCISAO
 - status: as quatro regras continuam `confirmado`, com a mesma `fonte`; os atos entram em `apoio`
+
+## [2026-12-29] ingerir | Duas soluções da Cosit: multa da fonte que recolhe com atraso e imóvel rural como capital de empresa
+
+- arquivos: fontes/CATALOGO.md, fontes/registro-captura-2026-12-29.txt, duas fichas em fontes/fichas/, rules/PAG-NAO-RETIDO.md, rules/GCAP-RURAL-TERRA-NUA.md, rules/GCAP-FATO.md, index.md e RULE_MAP.md
+- fonte: segunda rodada da pesquisa de atos, curta, de 2026-12-29, com a escolha de Roberto Dias Duarte
+- fichas, as duas "ato novo" → `administracao`, `vigente`, `interpreta`: SC-COSIT-120-2026 e SC-COSIT-183-2026; motivo: solução da Cosit obriga a Receita (IN RFB 2.058/2021, art. 33, I)
+- casos acrescentados: recolhimento atrasado, mas inteiro, em PAG-NAO-RETIDO; imóvel rural entregue como capital, em GCAP-RURAL-TERRA-NUA; entrega de bens como capital, em GCAP-FATO, pela Lei 9.249/1995 e pela pergunta 604
+- lido e não incluído: Parecer SEI 415/2024/MF, que a IN RFB 1.500/2014 já aplica
+- status: as três regras continuam `confirmado`, com a mesma `fonte`
