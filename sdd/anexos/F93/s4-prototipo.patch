@@ -557,7 +557,7 @@ index 1cfb030..02e2a44 100644
 +
 +- pesquisa de 2026-12-28, com o sim de Roberto Dias Duarte: normas e orientação oficial do CFC no Diário Oficial, desde 17/12/2026, e as NBC TG 12, 36 e 40; não procurados: soluções de consulta, decisões judiciais e decisões administrativas
 +- arquivos: fontes/CATALOGO.md, index.md
-+- mudança `OTCFC1`: antes: tipo ato-tecnico; depois: tipo orientacao-oficial; fonte: OTCFC1; data: 2026-12-28; por: Roberto Dias Duarte; motivo: o próprio CFC diz que ela não é vinculante; as regras que ela sustenta já são premissa
++- mudança `OTCFC1`: antes: tipo ato-tecnico; depois: tipo orientacao-oficial; fonte: OTCFC1; data: 2026-12-28; por: Roberto Dias Duarte; motivo: o próprio CFC diz que ela não é vinculante; nenhuma regra desta base se apoia nela
 +- conflitos abertos: nenhum novo
 +- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
 diff --git a/sdd/kb/nbc-quadro-geral/RULE_MAP.md b/sdd/kb/nbc-quadro-geral/RULE_MAP.md
