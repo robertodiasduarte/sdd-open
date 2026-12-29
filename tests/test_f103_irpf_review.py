@@ -125,6 +125,21 @@ def leituras_da_liminar(aviso: str = "a liminar aceita aprovação até 31/01/20
     return list(zip(LIMINAR, ("a lei exige aprovação até 31/12/2025", "o manual exige pagamento até 2028", aviso)))
 
 
+# roda a entrada como se o caminho do 1º argumento estivesse noutra unidade do Windows (D:, com o projeto em C:): lá o
+# os.path.relpath levanta ValueError, e é só isso que muda
+OUTRA_UNIDADE = """import os, runpy, sys
+fora, sys.argv = os.path.realpath(sys.argv[1]), sys.argv[2:]
+sys.path[0] = os.path.dirname(sys.argv[0])
+de_verdade = os.path.relpath
+def relpath(p, start=os.curdir):
+    if os.path.realpath(p).startswith(fora):
+        raise ValueError("path is on mount 'D:', start on mount 'C:'")
+    return de_verdade(p, start)
+os.path.relpath = relpath
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+
+
 class Irpf(Sandbox):
     def irpf(self, *args, script: Path = IRPF) -> tuple:
         rc, out, err = self.roda([PYTHON, "-B", script, *args], cwd=self.tmp)
@@ -266,6 +281,30 @@ class MotorComum(Irpf):
                     esperado |= funil_esperado(p / "sdd" / "kb" / base, de, ate,
                                                {"regimes": regimes, "documentos": documentos})
                 self.assertEqual(set(re.findall(r"(?m)^  → ([A-Z][A-Z0-9.-]+) · ", out)), esperado)
+
+    def test_at001_nbc_e_rtc_conferem_o_define_de_outra_unidade_do_windows(self):
+        """Achado da revisão do código: o caminho do DEFINE só interessa ao tema com CPF; calculá-lo na NBC e na RTC
+        derrubava o `conferir` no Windows quando o DEFINE estava noutra unidade."""
+        for sigla in ("nbc", "rtc"):
+            with self.subTest(skill=sigla):
+                skill = SKILLS / f"sdd-{sigla}-review"
+                script, caso = skill / "scripts" / f"{sigla}_review.py", "sintetico-imobilizado"
+                p, outra = self.tmp / sigla, self.tmp / f"D-{sigla}"
+                (p / "sdd" / "reviews").mkdir(parents=True)
+                outra.mkdir()
+                self.assertEqual(self.irpf("instalar", p, script=script)[0], 0)
+                escopo = f"{sigla.upper()}_ESCOPO.md"
+                shutil.copy2(skill / "evals" / "casos" / caso / escopo, p / "sdd" / escopo)
+                define = outra / "DEFINE_X.md"
+                shutil.copy2(skill / "evals" / "casos" / caso / "DEFINE.md", define)
+                rel = p / "sdd" / "reviews" / f"{sigla.upper()}_REVIEW_X.md"
+                shutil.copy2(skill / "evals" / "relatorios" / f"{caso}.md", rel)
+                args = ("conferir", rel, define, "--fase", "revisor")
+                rc, antes = self.irpf(*args, script=script)
+                self.assertIn("RESULTADO: ", antes)
+                self.assertNotIn("ERRO DE USO", antes)
+                rc2, out, err = self.roda([PYTHON, "-B", "-c", OUTRA_UNIDADE, outra, script, *args], cwd=self.tmp)
+                self.assertEqual((rc2, out + err), (rc, antes))
 
     def test_at001_nbc_e_rtc_nao_ganham_os_verbos_do_cpf(self):
         for s, e in (("sdd-nbc-review", "nbc_review.py"), ("sdd-rtc-review", "rtc_review.py")):
@@ -978,9 +1017,52 @@ class Fronteira(Irpf):
         self.assertEqual(rc, 1, out)
         self.assertIn("alterado: atalho.txt", out)
 
+    def test_at012_estado_dentro_do_projeto_e_recusado(self):
+        """O estado leva o sal e o código de cada nome com CPF: publicado com o projeto, o número sai por tentativa."""
+        self.projeto()
+        d = self.define()
+        (self.p / "clientes").mkdir()
+        antes = arvore(self.p)
+        alvos = [self.p / "estado.json", self.p / "clientes" / "estado.json"]
+        if not SEM_SYMLINK:
+            (self.tmp / "atalho").symlink_to(self.p / "clientes", target_is_directory=True)
+            alvos.append(self.tmp / "atalho" / "estado.json")
+        for estado in alvos:
+            with self.subTest(estado=estado.name):
+                rc, out = self.irpf("fronteira", "--snapshot", self.p, estado, self.rel, "--define", d)
+                self.assertEqual(rc, 64, out)
+                self.assertIn("fora do projeto", out)
+                self.assertEqual(arvore(self.p), antes)
+
+    def test_at012_define_de_outra_unidade_do_windows_e_explicado(self):
+        self.projeto()
+        self.grava(self.dividendos())
+        outra = self.tmp / "D"
+        outra.mkdir()
+        define = outra / "DEFINE_X.md"
+        shutil.copy2(self.define(), define)
+        for args in (("cpf", define, "--raiz", self.p), ("conferir", self.rel, define, "--raiz", self.p, "--hoje", HOJE)):
+            with self.subTest(verbo=args[0]):
+                define.write_text(define.read_text(encoding="utf-8") + f"\n{N1}\n", encoding="utf-8")
+                rc, out, err = self.roda([PYTHON, "-B", "-c", OUTRA_UNIDADE, outra, IRPF, *args], cwd=self.tmp)
+                self.assertNotIn("Traceback", out + err)
+                self.assertEqual(rc, 64, out + err)
+                self.assertIn("outro disco", out + err)
+
+    def test_at012_status_com_as_10_etapas_em_todos_os_textos(self):
+        for nome in ("SKILL.md", "references/procedimento.md", "references/como-falar.md"):
+            linhas = [x for x in (SKILL / nome).read_text(encoding="utf-8").splitlines() if "Revisão IRPF: " in x
+                      and " 1 Base" in x]
+            self.assertTrue(linhas, nome)
+            for x in linhas:
+                self.assertEqual(re.findall(r"(?:✅|▶️|⬜|⏸️|➖) (\d+) ", x), [str(n) for n in range(1, 11)], f"{nome}: {x}")
+
     def test_at012_o_procedimento_traz_o_teto_de_revisores(self):
         texto = (SKILL / "references" / "procedimento.md").read_text(encoding="utf-8")
         self.assertRegex(texto, r"1 revisor[^.\n]*mais 1")
+        # a repetição é uma só, somados o passo 6 (sem relatório) e o passo 7 (relatório reprovado)
+        self.assertRegex(texto, r"Teto: 1 revisor, mais 1 se o passo 6 ou o 7 mandar despachar de novo")
+        self.assertEqual(len(re.findall(r"se\s+(?:ainda\s+não|já)\s+houve\s+repetição", texto)), 4)
         for verbo in ("instalar", "funil", "alarme", "cpf", "manter-cpf", "conferir", "fronteira", "registrar", "aplicar",
                       "novidades", "decidir"):
             self.assertRegex(texto, rf"irpf_review\.py {verbo}\b", verbo)

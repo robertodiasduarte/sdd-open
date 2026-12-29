@@ -97,7 +97,7 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer�
    arquivo de estado fora do projeto; guarde o selo e a impressão digital do script na conversa. Relatório já decidido é
    guardado antes em `sdd/reviews/historico/`.
 5. **Revisor** — despache `references/revisor.md` a um revisor fresco, com só os campos que o brief pede: no máximo
-   1 revisor, mais 1 se a conferência reprovar. Ele grava só `sdd/reviews/IRPF_REVIEW_{FEATURE}.md` (molde
+   1 revisor, mais 1 se ele não gravar o relatório ou a conferência reprovar. Ele grava só `sdd/reviews/IRPF_REVIEW_{FEATURE}.md` (molde
    `assets/IRPF_REVIEW_TEMPLATE.md`), com toda decisão `pendente`.
 6. **Foto de depois** — confira a impressão digital do script com `shasum -a 256` (ou `certutil`) e rode
    `fronteira --comparar … --selo <selo>`: arquivo criado, alterado ou apagado além do relatório (o DEFINE,

@@ -39,7 +39,10 @@ arquivo ou o da pasta. Nada foi gravado. Se veio no nome ou no motivo, escreva s
 da pasta, peça ao aluno que o renomeie. Ao falar dele, use só o que o programa mostra (os 2 dígitos finais).
 
 **Status desta skill** (uma linha no topo de cada resposta):
-`Revisão IRPF: ⬜ 1 Base · ⬜ 2 Escopo · ⬜ 3 Funil · ⬜ 4 Foto de antes · ⬜ 5 Revisor · ⬜ 6 Foto de depois · ⬜ 7 Conferência · ⬜ 8 Suas decisões · ⬜ 9 Conferência final`
+`Revisão IRPF: ⬜ 1 Base · ⬜ 2 Escopo · ⬜ 3 Funil · ⬜ 4 Foto de antes · ⬜ 5 Revisor · ⬜ 6 Foto de depois · ⬜ 7 Conferência · ⬜ 8 Suas decisões · ⬜ 9 Conferência final · ⬜ 10 Novidades`
+
+A etapa 10 fica `➖` (pulada) quando o passo 1 não contou regra, família ou tabela nova ou mudada, nem ficha de ato, ou
+quando o aluno escolhe ver as novidades na próxima revisão.
 
 ## Passo 1 — Base (instalar)
 
@@ -155,7 +158,7 @@ python3 .agents/skills/sdd-irpf-review/scripts/irpf_review.py fronteira --snapsh
   guarda antes da foto uma cópia fiel em `sdd/reviews/historico/`. Diga em 1 frase: `↻ a revisão anterior, com as suas
   decisões, ficou guardada em <caminho>.` `RESULTADO: DECISÃO ANTERIOR NÃO GUARDADA` (exit 1) ⇒ nada foi gravado: pare,
   diga a causa (disco cheio, pasta sem permissão) e não despache o revisor.
-- O arquivo de estado fica **fora do projeto**, numa pasta temporária do sistema.
+- O arquivo de estado fica **fora do projeto**, numa pasta temporária do sistema; dentro do projeto, o script recusa.
 - O script imprime `selo: <sha256>` e `skill: <sha256>` (a impressão digital do `irpf_review.py`). **Guarde os dois
   na conversa**; eles não vão para nenhum arquivo nem para o brief do revisor.
 - A foto cobre todo o projeto, inclusive `sdd/kb/irpf-proprio`, `sdd/IRPF_ESCOPO.md` e `sdd/IRPF_CPF_MANTIDO.md`, e a
@@ -169,7 +172,8 @@ Diga ao aluno, antes do despacho:
 
 Despache o brief `references/revisor.md` com os campos que ele pede (DEFINE, pasta da skill, escopo, raiz, saída
 `sdd/reviews/IRPF_REVIEW_<F>.md`) e **nada mais**: nem a conversa, nem hipóteses, nem o motivo de uma tentativa
-anterior. **Teto: 1 revisor, mais 1 se o passo 7 reprovar.** Escada, nesta ordem:
+anterior. **Teto: 1 revisor, mais 1 se o passo 6 ou o 7 mandar despachar de novo**, e a repetição
+é uma só, somados os dois passos. Escada, nesta ordem:
 
 1. **Subagente em contexto limpo**, com o brief como prompt inteiro.
 2. **Sessão nova** do agente: grave o brief em `sdd/reports/briefs/BRIEF_revisor-irpf_<F>.md` (antes da foto do
@@ -222,7 +226,8 @@ python3 .agents/skills/sdd-irpf-review/scripts/irpf_review.py fronteira --compar
   Com os passos: conferir cada arquivo listado (desfazer pelo git o que não for dele) e pedir a revisão de novo. Uma
   interpretação "adotada" pelo revisor na `irpf-proprio` nunca vale: quem escolhe a leitura é o contador.
 - `ESTADO DA FRONTEIRA ALTERADO` (exit 1) ⇒ a foto de antes foi reescrita. Mesma parada.
-- `NADA MUDOU` ⇒ o revisor não gravou o relatório; despache de novo uma vez; na 2ª vez, pare com o motivo.
+- `NADA MUDOU` ⇒ o revisor não gravou o relatório: se ainda não houve repetição nesta revisão, despache de novo; se já
+  houve repetição, pare com o motivo.
 
 ## Passo 7 — Conferência do relatório (fase revisor)
 
@@ -248,8 +253,8 @@ O script reprova, listando cada caso, quando:
 - o relatório traz um CPF inteiro, ou o DEFINE traz CPF sem registro de quem o manteve;
 - alguma decisão não está `pendente`.
 
-Reprovou ⇒ despache o revisor de novo **uma vez**, passando só os mesmos campos. 2ª reprovação ⇒ pare e diga o motivo
-em palavras.
+Reprovou ⇒ se ainda não houve repetição nesta revisão (nem aqui, nem no passo 6), despache o revisor de novo, passando só
+os mesmos campos; se já houve repetição, pare e diga o motivo em palavras.
 
 Aprovou ⇒ diga ao aluno o resultado em 1 linha:
 

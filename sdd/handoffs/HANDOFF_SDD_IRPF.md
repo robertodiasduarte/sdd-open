@@ -9,7 +9,7 @@
 | **Feature** | SDD_IRPF |
 | **Código** | F103 |
 | **Objetivo** | o aluno contador ter, no fim do Define, uma revisão dos requisitos contra as regras do imposto de renda da pessoa física e da retenção feita por quem paga a ela, com achados que ele decide um a um |
-| **Status** | 🚢 s1 (a base) publicada na main em 2026-12-29. s2 (a skill): Define, Design e Build prontos em 2026-12-29, só na branch; falta a revisão externa do código e a publicação |
+| **Status** | 🚢 s1 (a base) publicada na main em 2026-12-29. s2 (a skill): Define, Design e Build prontos em 2026-12-29, só na branch; a 1ª revisão externa do código foi tratada; faltam a do diff inteiro e a publicação |
 | **Última sessão** | 2026-12-29 |
 | **Branch / pasta** | `kb-irpf` · worktree `kb-irpf` (segue em uso para a s2) |
 | **Artefatos** | `sdd/features/BRAINSTORM_SDD_IRPF.md` · `sdd/kb/irpf-legislacao/` · `tests/test_f103_irpf_base.py` · `sdd/features/DEFINE_SDD_IRPF.md` · `sdd/features/DESIGN_SDD_IRPF.md` · `scripts/kb-frescor.py` · `sdd/reports/BUILD_REPORT_SDD_IRPF.md` · `sdd/reviews/GOVERNANCA_REVIEW_SDD_IRPF.md` · `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md` · `.agents/skills/sdd-irpf-review/` · `sdd/reports/BUILD_REPORT_SDD_IRPF_s2.md` |
@@ -32,7 +32,7 @@
 
 ## Falta
 
-1. ✨ **Revisão externa do código da s2**, pela OpenRouter: tem custo e pede o OK do Roberto.
+1. ✨ **Revisão externa do diff inteiro da s2**, pela OpenRouter: tem custo (cerca de US$ 2) e pede o OK do Roberto. A rodada 1 leu o código sem as cópias do motor e sem a semente (5 achados, 4 aplicados), e a trava de publicação só aceita a do diff inteiro na versão final.
 2. ✨ **Publicar a s2** pela `sdd-release`, com o OK dele. A skill muda o pacote: sai versão nova. Não edite o DESIGN da s2 sem necessidade: a revisão dele vale para o texto atual.
 3. ✨ **Reconferir a liminar dos lucros de 2025 até 2027-03-01**, mesmo sem publicação nova. O site do STF recusa o acesso do agente: quem abre os andamentos é o Roberto.
 4. ✨ **Antes de publicar mudança na base:** refazer as 4 conferências de "O que ainda pode mudar", no `index.md`. As atuais, de 2026-12-29, valem até 2027-01-05.
@@ -93,6 +93,7 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_IRPF/`).
 - 2026-12-29 — s1 publicada na main, sem PR e sem versão nova do pacote (OK do Roberto).
 - 2026-12-29 — Design da s2 escrito. O Roberto decidiu que `SAIDA-SEM-COMUNICAR` vale também para o projeto só de residente (mudança no `alcance.json`, ainda só na branch) e autorizou a revisão externa do Design.
 - 2026-12-29 — O Roberto conferiu os 10 casos e autorizou o Build da s2. No `sintetico-aluguel`, dois revisores deram divergente onde o gabarito pedia incompleto, e ele corrigiu o esperado.
+- 2026-12-29 — Rodada 1 da revisão externa do código. O Roberto mandou corrigir os 4 achados que procedem.
 
 ## Recomendações
 
@@ -115,7 +116,7 @@ Setup:
 
 Tarefas:
 1. Rodar o Verify Gate: bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_IRPF_s2.md
-2. Com o OK do Roberto (tem custo), a revisão externa do código pela OpenRouter; tratar cada achado no LEDGER_REVISAO_SDD_IRPF_s2.md.
+2. Com o OK do Roberto (tem custo), a revisão externa do diff inteiro pela OpenRouter, sem --paths; tratar cada achado no LEDGER_REVISAO_SDD_IRPF_s2.md.
 3. Com o OK dele, publicar pela sdd-release.
 
 Não faça: push, tag, Release ou mudança na fila sem o OK do Roberto; editar as bases NBC e RTC; duplicar o motor (a fonte é scripts/motor_revisao.py); versionar o PROMPT_KB_IRPF.md; usar dado real em exemplo; gravar entrada "revisar" no log da base.

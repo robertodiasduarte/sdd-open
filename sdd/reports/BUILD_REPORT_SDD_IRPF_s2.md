@@ -144,6 +144,9 @@ mordeu_antes: —
 | 6 | `tests/test_f103_irpf_review.py` | lia a data-base de `sdd/kb/`, que não vai na cópia da sabotagem nem no pacote | defeito do teste | lê da semente |
 | 7 | `scripts/motor_revisao.py`, comentário | os exemplos de CPF com zeros reprovavam o `publish-gate` e o `sdd-starter` | defeito do Build | exemplos com letras |
 | 8 | `tests/test_f103_irpf_review.py` | perguntava o sistema por `os.name`, trazia um CNPJ fictício por extenso e faltava no `MANIFEST.txt` | defeito do Build | constante do `apoio.py`, número montado na hora e linha no manifesto |
+| 9 | `scripts/motor_revisao.py`, `fronteira --snapshot` | o DESIGN confiava no procedimento para manter o estado fora do projeto | achado da revisão externa do código | no tema com CPF, o programa recusa o estado dentro do projeto |
+| 10 | `references/procedimento.md`, passos 5 a 7 | as repetições por relatório ausente e por reprovação podiam somar 3 revisores | achado da revisão externa do código | uma repetição só, somados os dois passos (como na NBC) |
+| 11 | `scripts/motor_revisao.py`, `contexto_de` | no Windows, com o DEFINE noutra unidade, o `conferir` caía, também na NBC e na RTC | defeito do Build, achado da revisão externa do código | só o tema com CPF calcula o caminho, e ele explica o problema; provado por simulação, não num Windows |
 
 A premissa da Decision 9 (os 10 casos conferidos antes do Build) foi atendida pelo Roberto em 2026-12-29.
 
@@ -212,7 +215,7 @@ Tipos, landmines, drift e smoke também estão sem comando configurado neste rep
 
 ### Testes
 
-- Verify Gate sobre o código final: exit 0, 781 testes, 10 de 10 casos no gabarito e `publish-gate` verde sobre o pacote (`evidence/SDD_IRPF_s2/GATE.log`).
+- Verify Gate sobre o código final: exit 0, 785 testes, com as correções da revisão externa, 10 de 10 casos no gabarito e `publish-gate` verde sobre o pacote (`evidence/SDD_IRPF_s2/GATE.log`).
 - Suíte inteira: 5519 testes, com 9 das 1352 unidades vermelhas (`evidence/SDD_IRPF_s2/SUITE.log`). Rodou durante o Build, antes dos últimos consertos, e não foi repetida inteira. Das 9, 7 foram consertadas (o `sintetico-aluguel` e os itens 3, 4, 7 e 8 do drift) e passaram ao repetir. O `test_f55_assinatura_instalacao` passou do teto de 120 s com a máquina carregada e passou depois, sem mudança de código ligada a ele. O `test_python_resolver.Limpeza` reprova só na sessão do agente, pela proteção contra apagar arquivos, e não foi repetido.
 - NBC e RTC: 62 comandos com o motor da main e com o novo, com a mesma saída, o mesmo código e os mesmos arquivos (`evidence/SDD_IRPF_s2/caracterizacao.txt`). O número da versão, que aparece só na tela de novidades, foi igualado dos dois lados.
 - 12 sabotagens em 9 critérios, todas acusadas (`evidence/SDD_IRPF_s2/AT-nnn.sabotagem.log`). Os AT-002, AT-003, AT-009, AT-010 e AT-011 não têm sabotagem.
@@ -227,6 +230,7 @@ Tipos, landmines, drift e smoke também estão sem comando configurado neste rep
 | um revisor notou que a instrução não diz como preencher a linha Cobertura quando nada se aplica | candidata: os dois relatórios sem achado passaram na conferência |
 | disparo automático no fim da `sdd-define` | fatia s3 |
 | regras da declaração do exercício 2027 | fatia s4 |
+| a `sdd-rtc-review` tem os mesmos dois defeitos de texto: o limite de revisores sem somar as repetições e o Status sem a etapa 10 | já existiam antes desta fatia; correção à parte |
 
 ---
 
@@ -304,10 +308,11 @@ O `Antes` roda os testes contra o motor da main. O AT-001 já estava verde nele:
 - [x] Verify Gate verde
 - [x] Todo `true` com evidência lida
 - [x] Avaliador de contexto fresco: N.A. (1 camada)
-- [ ] Revisão externa do código: antes da publicação, com o OK do Roberto
+- [x] Revisão externa do código, rodada 1: 5 achados, 4 aplicados e 1 rebatido (`reviews/LEDGER_REVISAO_SDD_IRPF_s2.md`)
+- [ ] Revisão externa do diff inteiro, na versão final: antes da publicação, com o OK do Roberto
 
 ---
 
 ## Next Step
 
-Revisão externa do código e, depois, `sdd-release`: publicar a `sdd-irpf-review` 1.0.0, com a `sdd-nbc-review` e a `sdd-rtc-review` 1.4.1.
+Revisão externa do diff inteiro e, depois, `sdd-release`: publicar a `sdd-irpf-review` 1.0.0, com a `sdd-nbc-review` e a `sdd-rtc-review` 1.4.1.

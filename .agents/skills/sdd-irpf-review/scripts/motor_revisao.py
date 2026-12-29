@@ -1622,12 +1622,15 @@ def hoje_utc():
 
 def caminho_no_projeto(caminho, raiz):
     """O caminho relativo à raiz, com '/' e os links resolvidos."""
-    return os.path.relpath(canon(caminho), canon(raiz)).replace(os.sep, "/")
+    try:
+        return os.path.relpath(canon(caminho), canon(raiz)).replace(os.sep, "/")
+    except ValueError:   # Windows: não há caminho relativo entre duas unidades (C: e D:)
+        uso(f"{caminho} está em outro disco, fora do projeto ({raiz}): copie o arquivo para o projeto e rode de novo")
 
 
 def contexto_de(raiz, bases, hoje, relatorio=None, define=None):
     ctx = {"hoje": hoje, "raiz_kb": raiz}
-    if define:
+    if define and T.cpf:   # só o registro do CPF mantido usa o caminho; o tema sem ele aceita o DEFINE de outro disco
         ctx["define"] = caminho_no_projeto(define, raiz)
     if T.data_base:
         ctx["datas"] = {b: data_base_de(raiz, b) for b in bases}
@@ -2091,6 +2094,8 @@ def cmd_fronteira(args):
         r = canon(raiz)
         if alvo and not dentro(alvo, r):
             uso(f"o relatório fica fora da raiz: {alvo}")
+        if T.cpf and dentro(estado, r):   # ele leva o sal e o código de cada nome com CPF: não pode ir ao git do projeto
+            uso(f"o arquivo de estado fica fora do projeto, numa pasta temporária do sistema: {estado}")
         if T.cpf and not define:
             uso(f"{T.script} fronteira --snapshot <raiz> <arquivo-estado> [<relatorio>] --define <define>")
         define_rel = exigir_cpf_decidido(r, define, alvo) if T.cpf else None
