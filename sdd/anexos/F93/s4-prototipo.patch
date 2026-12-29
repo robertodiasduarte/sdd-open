@@ -286,7 +286,7 @@ index ddae804..aa31e1d 100644
  ## O que este domínio NÃO cobre
  
 diff --git a/sdd/kb/nbc-grupos-e-investimentos/log.md b/sdd/kb/nbc-grupos-e-investimentos/log.md
-index ef0b663..c692ddf 100644
+index ef0b663..c3275fe 100644
 --- a/sdd/kb/nbc-grupos-e-investimentos/log.md
 +++ b/sdd/kb/nbc-grupos-e-investimentos/log.md
 @@ -9,3 +9,13 @@
@@ -299,7 +299,7 @@ index ef0b663..c692ddf 100644
 +- pesquisa de 2026-12-28, com o sim de Roberto Dias Duarte: normas e orientação oficial do CFC no Diário Oficial, desde 17/12/2026, e as NBC TG 12, 36 e 40; não procurados: soluções de consulta, decisões judiciais e decisões administrativas
 +- arquivos: fontes/CATALOGO.md, index.md, rules/TG36-31-ENTIDADE-DE-INVESTIMENTO.md, rules/TG36-4-DISPENSA.md
 +- mudança `NBCTG36R3`: antes: NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33, origem https://web.archive.org/web/20250620054406/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG36(R3).pdf, lida em 2026-12-17, SHA-256 64367e603fbf90ac94c5e52f9f1080e5bd6933691264e81806134220772cfd37; depois: NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33, origem https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG36(R3).pdf, lida em 2026-12-29, SHA-256 fea88706e977b9330a84b22bc9ac44aeb524a63ba4c83ef56caf090a5121729e; fonte: servidor de documentos do CFC; data: 2026-12-28; por: Roberto Dias Duarte; motivo: a cópia antiga não tinha a Revisão NBC 33, e o robô mensal repetia o aviso
-+- mudança `TG36-4-DISPENSA`: antes: faltavam a permissão legal e a condição do registro em regulador; depois: traz as duas; fonte: NBCTG36R3, item 4(a); data: 2026-12-29; por: Roberto Dias Duarte; motivo: empresa em registro para oferta pública pareceria dispensada
++- mudança `TG36-4-DISPENSA`: antes: faltavam a permissão legal, a condição do registro em regulador e a controladora acima que mede as controladas ao valor justo, e os sócios eram "avisados"; depois: traz as três, e os sócios são "consultados"; fonte: NBCTG36R3, itens 4(a), 4C e 4D; data: 2026-12-29; por: Roberto Dias Duarte; motivo: empresa em registro para oferta pública pareceria dispensada, e quem tem acima uma entidade de investimento pareceria obrigado a consolidar
 +- mudança `TG36-31-ENTIDADE-DE-INVESTIMENTO`: antes: a exceção valia para toda controlada prestadora de serviços; depois: só para a que não é entidade de investimento; fonte: NBCTG36R3, itens 32 e B85E; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a redação seguia o texto de 2014, já alterado
 +- conflitos abertos: nenhum novo
 +- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
@@ -326,18 +326,20 @@ index 4e3ab7f..c562ddb 100644
  ## Como esta base aplica
  
 diff --git a/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-4-DISPENSA.md b/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-4-DISPENSA.md
-index 32b0c58..114a162 100644
+index 32b0c58..8ec975d 100644
 --- a/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-4-DISPENSA.md
 +++ b/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-4-DISPENSA.md
-@@ -19,7 +19,7 @@ codigo: null
+@@ -19,8 +19,8 @@ codigo: null
  
  ## O que a regra diz
  
 -Toda controladora apresenta demonstrações consolidadas. A dispensa existe para a controladora que é, ela própria, controlada, se todas as condições forem atendidas: sócios avisados e sem objeção, sem títulos em mercado público, e controladora acima que publique demonstrações consolidadas no Brasil.
-+Toda controladora apresenta demonstrações consolidadas. A dispensa existe para a controladora que é, ela própria, controlada, se a lei permitir e todas as condições forem atendidas: sócios avisados e sem objeção, sem títulos em mercado público, sem demonstrações arquivadas, ou em arquivamento, na Comissão de Valores Mobiliários ou em outro regulador para oferta pública, e controladora acima que publique demonstrações consolidadas no Brasil.
++Toda controladora apresenta demonstrações consolidadas. A dispensa existe para a controladora que é, ela própria, controlada, se a lei permitir e todas as condições forem atendidas: sócios consultados e sem objeção, sem títulos em mercado público, sem demonstrações arquivadas, ou em arquivamento, na Comissão de Valores Mobiliários ou em outro regulador para oferta pública, e uma controladora acima que publique no Brasil demonstrações, pelas normas do CFC, em que as controladas são consolidadas ou medidas ao valor justo por meio do resultado. Consolidadas em IFRS também servem.
  
  ## Como esta base aplica
  
+-A empresa acima precisa estar sujeita à regulamentação brasileira (item 4D). Tamanho pequeno ou controlada irrelevante não são motivos de dispensa na norma.
++A empresa acima precisa estar sujeita à regulamentação brasileira (item 4D). Esse item fala só em demonstrações consolidadas: se a empresa acima mede as controladas ao valor justo, confirme com quem assina antes de dispensar. Tamanho pequeno ou controlada irrelevante não são motivos de dispensa na norma.
 diff --git a/sdd/kb/nbc-instrumentos-financeiros/RULE_MAP.md b/sdd/kb/nbc-instrumentos-financeiros/RULE_MAP.md
 index 17170a2..e4ecba9 100644
 --- a/sdd/kb/nbc-instrumentos-financeiros/RULE_MAP.md
@@ -1313,10 +1315,10 @@ index 81c9b91..c6a3468 100644
 +Efeito a partir de 01/01/2027. Os dois prazos de 2026 já passaram: servem para conferir o que o cliente fez. O manual é anterior ao adiamento da incidência e da cobrança para 01/03/2027 (comunicado de 23/12/2026) e não diz o que acontece com a opção já feita. O ato do CGSN que fixa os prazos não foi lido.
 diff --git a/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-21-regras.json b/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-21-regras.json
 new file mode 100644
-index 0000000..617490e
+index 0000000..13047e9
 --- /dev/null
 +++ b/sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-21-regras.json
-@@ -0,0 +1,324 @@
+@@ -0,0 +1,327 @@
 +{
 +  "regras": [
 +    {
@@ -1465,12 +1467,15 @@ index 0000000..617490e
 +        "4A",
 +        "4B",
 +        "4C",
-+        "4D"
++        "4D",
++        "31",
++        "32",
++        "33"
 +      ],
 +      "mudou": "não",
 +      "resultado": "confere",
-+      "nota": "Texto corrigido conferido por inteiro: traz agora a condição do item 4(a)(iii) e o \"além de permitido legalmente\". Ressalvas: \"sócios avisados\" é mais fraco que o item 4(a)(i), que diz \"foram consultados e não fizeram objeção\"; a controladora que é entidade de investimento não consolida se medir todas as controladas a valor justo (4B), o que só aparece na TG36-31; demonstrações consolidadas em IFRS da controladora acima também servem (4C).",
-+      "texto_sha": "2509729cdad4d852",
++      "nota": "Todas as condições do item 4(a) estão na regra, com apoio no texto. Ressalva principal: \"Toda controladora apresenta demonstrações consolidadas\" diz mais do que a norma, porque pelo item 4B a controladora que é entidade de investimento não consolida se medir todas as controladas ao valor justo por meio do resultado; a resposta certa está na TG36-31, e falta a remissão. Ressalvas menores: o item 4C fala em IFRS \"como editadas pelo IASB\"; \"confirme com quem assina\" é orientação da base, não da norma. O alerta sobre o item 4D está correto.",
++      "texto_sha": "2ec7202976eaf5d3",
 +      "conferida_em": "2026-12-29"
 +    },
 +    {
@@ -1816,10 +1821,10 @@ index 4c9fd9d..66bff7b 100644
          self.assertEqual(estranhos, [])
 diff --git a/tests/test_f93_bases_s4.py b/tests/test_f93_bases_s4.py
 new file mode 100644
-index 0000000..1f8fb74
+index 0000000..f02310b
 --- /dev/null
 +++ b/tests/test_f93_bases_s4.py
-@@ -0,0 +1,735 @@
+@@ -0,0 +1,742 @@
 +#!/usr/bin/env python3
 +"""F93 s4 — as bases RTC sem regra confirmada apoiada em notícia, e as bases NBC com a NBC TG 52 e o texto atual do CFC.
 +
@@ -1894,7 +1899,8 @@ index 0000000..1f8fb74
 +                                     ("condições naturais", "uso próprio", "variabilidade", "compromissos não reconhecidos",
 +                                      "oneroso", "desempenho", "única nota")),
 +    "TG36-4-DISPENSA": (GI, "NBCTG36R3", ("itens 4 a 4D",), [], "confirmado", "2016-01-01",
-+                        ("a lei permitir", "Comissão de Valores Mobiliários", "oferta pública")),
++                        ("a lei permitir", "sócios consultados", "Comissão de Valores Mobiliários", "oferta pública",
++                         "valor justo por meio do resultado")),
 +    "TG36-31-ENTIDADE-DE-INVESTIMENTO": (GI, "NBCTG36R3", ("itens 27 a 33", "B85E"), [], "confirmado", "2016-01-01",
 +                                         ("não é, ela mesma, entidade de investimento", "atividade principal")),
 +    "TG40-25-VALOR-JUSTO": (IF, "NBCTG40R3", ("itens 25 e 29",), [], "confirmado", "2018-01-01", ("passivo de arrendamento",)),
@@ -2246,6 +2252,12 @@ index 0000000..1f8fb74
 +    def test_f93s4_at006_regra_de_energia(self):
 +        self.paradas_na_s4(IF)
 +        self.confere_regra("TG40-30A-ENERGIA-DA-NATUREZA")
++
++    def test_f93s4_at006_as_tres_regras_corrigidas(self):
++        for rid in sorted(CORRIGIDAS):
++            self.paradas_na_s4(REGRAS[rid][0])
++            with self.subTest(rid):
++                self.confere_regra(rid)
 +
 +    def test_f93s4_at006_as_tres_normas_apontam_para_o_cfc(self):
 +        for base in self.paradas_na_s4(RP, GI, IF):

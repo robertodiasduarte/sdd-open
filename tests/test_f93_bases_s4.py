@@ -72,7 +72,8 @@ REGRAS = {
                                      ("condições naturais", "uso próprio", "variabilidade", "compromissos não reconhecidos",
                                       "oneroso", "desempenho", "única nota")),
     "TG36-4-DISPENSA": (GI, "NBCTG36R3", ("itens 4 a 4D",), [], "confirmado", "2016-01-01",
-                        ("a lei permitir", "Comissão de Valores Mobiliários", "oferta pública")),
+                        ("a lei permitir", "sócios consultados", "Comissão de Valores Mobiliários", "oferta pública",
+                         "valor justo por meio do resultado")),
     "TG36-31-ENTIDADE-DE-INVESTIMENTO": (GI, "NBCTG36R3", ("itens 27 a 33", "B85E"), [], "confirmado", "2016-01-01",
                                          ("não é, ela mesma, entidade de investimento", "atividade principal")),
     "TG40-25-VALOR-JUSTO": (IF, "NBCTG40R3", ("itens 25 e 29",), [], "confirmado", "2018-01-01", ("passivo de arrendamento",)),
@@ -424,6 +425,12 @@ class Bases(Sandbox):
     def test_f93s4_at006_regra_de_energia(self):
         self.paradas_na_s4(IF)
         self.confere_regra("TG40-30A-ENERGIA-DA-NATUREZA")
+
+    def test_f93s4_at006_as_tres_regras_corrigidas(self):
+        for rid in sorted(CORRIGIDAS):
+            self.paradas_na_s4(REGRAS[rid][0])
+            with self.subTest(rid):
+                self.confere_regra(rid)
 
     def test_f93s4_at006_as_tres_normas_apontam_para_o_cfc(self):
         for base in self.paradas_na_s4(RP, GI, IF):

@@ -1,0 +1,6 @@
+$ python3 -B .agents/skills/sdd-nbc-review/scripts/nbc_review.py semente . --conferir
+RESULTADO: SEMENTE IGUAL À BASE MÃE — 9 bases, 484 arquivos
+[exit=0]
+$ python3 -B .agents/skills/sdd-rtc-review/scripts/rtc_review.py semente . --conferir
+RESULTADO: SEMENTE IGUAL À BASE MÃE — 2 bases, 150 arquivos
+[exit=0]

@@ -40,7 +40,7 @@
 |-----------|---------|------------|
 | `sdd/kb/rtc-*` (2 bases) | 5 regras, 9 rótulos, 5 fontes novas, alerta do adiamento, legenda dos tipos | Markdown |
 | `sdd/kb/nbc-*` (6 bases) | 3 regras novas, 3 corrigidas, 1 fonte nova, 3 normas relidas, 2 rótulos | Markdown |
-| `tests/test_f93_bases_s4.py` | 29 testes, AT-001 a AT-014; instala a base da v2.75.0 e roda os 2 revisores | unittest, stdlib |
+| `tests/test_f93_bases_s4.py` | 30 testes, AT-001 a AT-014; instala a base da v2.75.0 e roda os 2 revisores | unittest, stdlib |
 | sementes das 2 skills | geradas pelo comando `semente` de cada revisor | JSON |
 | 2 conferências, na pasta de evidências | o que um agente em contexto fresco leu, regra por regra | JSON |
 
@@ -195,7 +195,7 @@ permanente: log só cresce, registro de captura não muda, limites da semente, e
 
 | # | File | Action | Purpose | Agent | Dependencies |
 |---|------|--------|---------|-------|--------------|
-| 1 | `tests/test_f93_bases_s4.py` | Create | 29 testes, AT-001 a AT-014 | (general) | None |
+| 1 | `tests/test_f93_bases_s4.py` | Create | 30 testes, AT-001 a AT-014 | (general) | None |
 | 2 | `tests/test_f79_nbc_review.py` | Modify | soma de 64 caracteres aceita no `log.md` | (general) | None |
 | 3 | `sdd/kb/rtc-documentos-fiscais/` | Modify | R1 a R4, 4 rótulos, 4 fontes novas, 1 relida, legenda, alerta | (general) | 1 |
 | 4 | `sdd/kb/rtc-legislacao/` | Modify | R5, 5 rótulos, 2 fontes novas, legenda, alerta | (general) | 1 |
@@ -224,7 +224,7 @@ Aplicar, da raiz: `git apply --include='<caminho>*' sdd/anexos/F93/s4-prototipo.
 | 3 a 10 | `validate_kb.py <base>` sem `FAIL`; a pasta igual à do anexo |
 | 11 | verdes `at006` e `at014` |
 | 12, 13 | aplicar o anexo **e** gerar a semente (`nbc_review.py semente .` ou `rtc_review.py semente .`); `semente . --conferir` verde. Na 13, `check-versions.py --base v2.75.0` verde |
-| 14 | os 29 testes verdes; `publish-gate` verde sobre o pacote montado |
+| 14 | os 30 testes verdes; `publish-gate` verde sobre o pacote montado |
 
 ---
 
