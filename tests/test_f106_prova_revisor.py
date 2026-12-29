@@ -419,7 +419,7 @@ class Rodar(Base):
     def test_at005_sem_rede_para_e_nao_conta_contra_o_modelo(self):
         rc, out = self.mede()   # ninguém escuta na porta
         self.assertEqual(rc, 4, out)
-        self.assertIn("3 chamadas seguidas sem resposta (a conexão não abriu)", out)
+        self.assertIn("3 passadas seguidas sem resposta (a conexão não abriu)", out)
         self.assertIn("custo: US$ 0.0000", out)
         self.assertFalse((self.runs / "m" / "respostas").exists())
 
@@ -536,12 +536,18 @@ class Rodar(Base):
         self.assertFalse(self.runs.exists())
 
     def test_at010_medida_liberada_por_excecao_recusa(self):
-        self.escreve(".gitignore", "__pycache__/\nsdd/evals/*/runs/*\n!sdd/evals/*/runs/m/\n")
+        """A exceção pode ser da medida inteira ou de uma resposta só; com a pasta ignorada inteira, nenhuma vale."""
         self.serve(acerta)
-        rc, out = self.mede()
-        self.assertEqual(rc, 64, out)
-        self.assertIn("não está ignorada pelo git", out)
+        for excecao in ("!sdd/evals/*/runs/m/", "!sdd/evals/*/runs/m/\nsdd/evals/*/runs/m/*\n!sdd/evals/*/runs/m/respostas/\n"
+                        "sdd/evals/*/runs/m/respostas/*/*\n!*-2.json"):
+            self.escreve(".gitignore", "__pycache__/\nsdd/evals/*/runs/*\n" + excecao + "\n")
+            rc, out = self.mede()
+            self.assertEqual(rc, 64, out)
+            self.assertIn("não está ignorada pelo git", out)
         self.assertEqual(self.srv.pedidos, [])
+        self.escreve(".gitignore", "__pycache__/\nsdd/evals/*/runs/\n!*-2.json\n")
+        self.assertEqual(self.mede()[0], 0)
+        self.assertNotIn("runs", self.git(self.r, "status", "--porcelain", "-uall"))
 
     def test_at011_gasto_igual_ao_teto_cabe(self):
         self.precos("0", "1", "200000")

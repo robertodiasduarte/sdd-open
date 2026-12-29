@@ -377,14 +377,19 @@ class Conjunto:
         if any(erros):
             sai(2, "REPROVADO", "corrija os casos e rode de novo; nenhum modelo foi chamado.",
                 "%d caso(s) sem prova" % sum(1 for e in erros if e))
-        recibo = os.path.join(self.runs, "prova.json")
-        if ignorada(self, recibo):
-            grava_json(recibo, {"conjunto": self.digest, "quando": agora()})
+        if ignorada(self):
+            grava_json(os.path.join(self.runs, "prova.json"), {"conjunto": self.digest, "quando": agora()})
 
 
-def ignorada(conj, *caminhos):
-    """O git ignora todos os caminhos? Um só liberado por exceção (`!…`) já levaria resposta para o repositório."""
-    return all(git(conj.repo, "check-ignore", "-q", x)[0] == 0 for x in caminhos)
+def ignorada(conj):
+    """O git ignora a pasta runs/ inteira? Dentro de uma pasta ignorada, exceção (`!…`) não vale: nenhum arquivo escapa."""
+    nova = not os.path.isdir(conj.runs)
+    os.makedirs(conj.runs, exist_ok=True)   # o git só sabe que é uma pasta se ela existe; com "/" no fim, `runs/*` também casaria
+    try:
+        return git(conj.repo, "check-ignore", "-q", conj.runs)[0] == 0
+    finally:
+        if nova and not os.listdir(conj.runs):
+            os.rmdir(conj.runs)
 
 
 def cmd_casos(op, conj):
@@ -642,7 +647,7 @@ class Corrida:
                 break
         self.seguidas += 1
         if self.seguidas >= PENDENTES_SEGUIDAS:
-            self.parou = "%d chamadas seguidas sem resposta (%s)" % (self.seguidas, motivo)
+            self.parou = "%d passadas seguidas sem resposta (%s)" % (self.seguidas, motivo)
 
 
 def cmd_rodar(op, conj):
@@ -655,9 +660,9 @@ def cmd_rodar(op, conj):
         uso("--paralelo e --chamadas começam em 1")
     med = Medida(conj, op.id or datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
     material = conj.conferir_todos()
-    if not ignorada(conj, med.livro, *(med.resposta(m, c["id"], 1) for m in op.modelo for c in conj.casos)):
-        uso("a pasta %s não está ignorada pelo git: as respostas iriam para o repositório" % med.pasta,
-            "acrescente `sdd/evals/*/runs/` ao .gitignore, sem exceção para ela, e rode de novo.")
+    if not ignorada(conj):
+        uso("a pasta %s não está ignorada pelo git: as respostas iriam para o repositório" % conj.runs,
+            "acrescente a linha `sdd/evals/*/runs/`, com a barra no fim, ao .gitignore e rode de novo.")
     e = revisao()
     med.voando = set()
     prompt = sha(e["prompt_de"]("reviewer").encode("utf-8"))
