@@ -68,7 +68,7 @@ Conferidos na medida real, depois do Build, com o OK do mantenedor para o gasto:
 | AT-004 | Unwanted | **If** falta o OK explícito do gasto, **then** `rodar` **shall** mostrar a estimativa e sair sem chamar modelo; **if** o gasto feito mais o custo máximo da próxima chamada passa do teto (padrão US$ 10 por modelo e medida), **then** **shall** parar antes dela, guardar o que já fez e dizer quantas faltam; chamada cobrada sem custo informado **shall** contar pelo custo máximo | test |
 | AT-005 | State-driven | **While** uma medida está incompleta, `rodar` **shall** fazer só as chamadas que faltam: a já respondida, inclusive a contada como falha do modelo, não se repete; falha de rede ou limite passageiro volta a ser tentada; credencial recusada ou falta de crédito para a medida e não conta como falha do modelo | test |
 | AT-006 | Unwanted | **If** a resposta vem vazia, sem o bloco de vereditos ou com linha do bloco inválida, **then** the system **shall** contá-la como falha do modelo, sem nova chamada, e o placar **shall** mantê-la no denominador | test |
-| AT-007 | Event-driven | **When** `corrigir` roda, the system **shall** marcar cada achado como provável (mesmo arquivo do gabarito, até 10 linhas da região), conhecido (outro defeito anotado do caso), duvidoso (mesmo arquivo, mais longe ou sem linha) ou fora (outro arquivo, ou caso limpo), e gravar uma folha de leitura com todos os duvidosos e 10 dos decididos pelo programa, em ordem sorteada, sem modelo, passada, origem nem a marca do programa | test |
+| AT-007 | Event-driven | **When** `corrigir` roda, the system **shall** marcar cada achado como provável (mesmo arquivo do gabarito, até 10 linhas da região), conhecido (outro defeito anotado do caso), duvidoso (mesmo arquivo, mais longe ou sem linha, ou perto do defeito pontuado e de um conhecido) ou fora (outro arquivo, ou caso limpo), e gravar uma folha de leitura, agrupada por defeito e em ordem sorteada, com todo duvidoso que pode mudar o resultado da passada (a que não tem provável) e 10 dos decididos pelo programa, sem modelo, passada, origem nem a marca do programa, dizendo quantos duvidosos ficaram fora por não mudarem o resultado | test |
 | AT-008 | Event-driven / Unwanted | **When** a folha está respondida, `placar` **shall** mostrar, por modelo, por origem e no total, defeitos achados (em 2 de 3 passadas ou mais), achados nos casos limpos, falhas, custo e a concordância na amostra, com a frase de que 10 defeitos não separam dois modelos; **if** há item sem resposta, **then** **shall** sair como parcial, com a contagem; **if** a concordância é menor que 9 em 10, **then** **shall** dizer que a regra de correção precisa mudar. O placar **shall** nunca citar um modelo como recomendado | test |
 | AT-009 | Optional | **Where** o modelo roda por assinatura, `rodar` **shall** limitar a medida pelo número de chamadas em vez de dólares e mostrar o custo como assinatura, nunca como zero | test |
 | AT-010 | Non-regression / Unwanted | A revisão adversarial **shall continue to** funcionar sem mudança: `adversarial-review.sh`, `registry.tsv`, os prompts e os adaptadores ficam iguais aos da main, e nenhum comando grava `sdd/config.yaml` ou `git config`; **if** a pasta das respostas não é ignorada pelo git, **then** `rodar` **shall** recusar gravar | test |
@@ -92,6 +92,10 @@ Conferidos na medida real, depois do Build, com o OK do mantenedor para o gasto:
   Decidido pelo agente [auto · de rotina]
 - [x] (gasto) a medida real do piloto pode rodar depois do Build, pelo OpenRouter? → Sim, até US$ 8 no total; estimativa
   acima disso pede novo OK. Decidido por Roberto Dias Duarte
+
+- [x] (escopo) a folha leva só os duvidosos que podem mudar o resultado: com um provável na mesma passada, o defeito já conta como
+  achado, e ler o resto passaria das 2 horas combinadas; o provável é conferido pela amostra. Decidido pelo agente no Design
+  [auto · de rotina]
 
 ### Governança
 
@@ -203,6 +207,7 @@ None - ready for Design.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-29 | define-agent | Initial version |
 | 1.1 | 2026-12-29 | define-agent | governança: G09 aplicada (AT-011); OK do gasto do piloto |
+| 1.2 | 2026-12-29 | design-agent | AT-007: a folha leva os duvidosos que podem mudar o resultado, agrupados por defeito |
 
 ---
 
