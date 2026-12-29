@@ -9,6 +9,7 @@ test_ficha_no_dia_passa_e_sem_data_passa (test_f103_kb_frescor.Frescor.test_fich
 test_ficha_sem_o_campo_ou_fora_do_utf8_reprova (test_f103_kb_frescor.Frescor.test_ficha_sem_o_campo_ou_fora_do_utf8_reprova) ... ok
 test_ficha_vencida_reprova (test_f103_kb_frescor.Frescor.test_ficha_vencida_reprova) ... ok
 test_fonte_sem_endereco_reprova (test_f103_kb_frescor.Frescor.test_fonte_sem_endereco_reprova) ... ok
+test_indice_ou_log_fora_do_utf8_reprova_citando_o_arquivo (test_f103_kb_frescor.Frescor.test_indice_ou_log_fora_do_utf8_reprova_citando_o_arquivo) ... ok
 test_linha_com_coluna_a_menos_reprova (test_f103_kb_frescor.Frescor.test_linha_com_coluna_a_menos_reprova) ... ok
 test_linha_de_comando (test_f103_kb_frescor.Frescor.test_linha_de_comando) ... ok
 test_log_sem_a_conferencia_ou_sem_a_pessoa_reprova (test_f103_kb_frescor.Frescor.test_log_sem_a_conferencia_ou_sem_a_pessoa_reprova) ... ok
@@ -24,7 +25,7 @@ test_um_assunto_esquecido_reprova_so_ele (test_f103_kb_frescor.Frescor.test_um_a
 test_um_dia_alem_do_limite_reprova (test_f103_kb_frescor.Frescor.test_um_dia_alem_do_limite_reprova) ... ok
 
 ----------------------------------------------------------------------
-Ran 23 tests in 0.404s
+Ran 24 tests in 0.334s
 
 OK
 [exit=0]

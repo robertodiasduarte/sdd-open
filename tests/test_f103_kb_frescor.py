@@ -145,6 +145,14 @@ class Frescor(unittest.TestCase):
                 self.assertEqual(len(p := self.mod.conferir(self.base, 7, HOJE)), 1, p)
                 self.assertIn(f"STF-X: {falta}", p[0])
 
+    def test_indice_ou_log_fora_do_utf8_reprova_citando_o_arquivo(self):
+        for nome in ("index.md", "log.md"):
+            with self.subTest(nome):
+                self.gravar(linha())
+                (self.base / nome).write_bytes("# Seção\n".encode("latin-1"))
+                achados = [p for p in self.mod.conferir(self.base, 7, HOJE) if p.startswith(nome)]
+                self.assertEqual(achados, [f"{nome}: ilegível, não está em UTF-8"])
+
     def test_linha_com_coluna_a_menos_reprova(self):
         self.reprova("5 colunas", linha() + "| Bets | 2027-03-05 | Fulana de Tal |\n")
 

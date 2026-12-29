@@ -467,6 +467,20 @@ class AT012Centavos(unittest.TestCase):
     GUIA = (("48651.30", "7297.70"), ("166606.50", "24990.98"), ("14174.10", "2126.12"), ("49707.30", "7456.10"),
             ("168882.50", "25332.38"), ("3596.32", "539.45"))
 
+    def test_quota_unica_abaixo_de_cem_reais(self):
+        """A conta "imposto dividido por 50" daria zero quotas a quem deve R$ 40,00."""
+        texto = (BASE / "rules" / "PAG-QUOTAS.md").read_text(encoding="utf-8")
+        self.assertIn("Abaixo de R$ 100,00, é uma quota só", texto)
+        for imposto, esperado in (("40", 1), ("99.99", 1), ("100", 2), ("149.99", 2), ("400", 8), ("9000", 8)):
+            v = D(imposto)
+            self.assertEqual(1 if v < 100 else min(8, int(v / 50)), esperado, imposto)
+
+    def test_verba_nao_tributada_continua_informada(self):
+        """Isento não paga imposto, mas é informado: nenhuma regra manda deixá-lo fora da declaração."""
+        for arq in sorted((BASE / "rules").glob("*.md")):
+            self.assertNotRegex(arq.read_text(encoding="utf-8"), r"(?i)\bfora da (retenção e da )?declaração", arq.stem)
+        self.assertIn("informa", (BASE / "rules" / "TRAB-VERBAS-FORA.md").read_text(encoding="utf-8"))
+
     def test_a_base_diz_o_criterio(self):
         self.assertEqual(conferir_centavos(BASE), [])
 

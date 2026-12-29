@@ -1,14 +1,14 @@
 # BUILD REPORT: SDD_IRPF (F103 s1)
 
 > A base `irpf-legislacao` ganha a conferência do que ainda pode mudar, o critério dos centavos e testes alinhados aos 12 critérios do
-> DEFINE. Verify Gate verde em 2026-12-28; a publicação espera a s3 da F93.
+> DEFINE. Verify Gate verde em 2026-12-29, sobre 244 regras e 58 fichas; a s3 da F93 saiu na v2.75.0, e falta a release.
 
 ## Metadata
 
 | Attribute | Value |
 |-----------|-------|
 | **Feature** | SDD_IRPF |
-| **Date** | 2026-12-28 |
+| **Date** | 2026-12-28, com acréscimos em 2026-12-29 |
 | **Author** | build-agent |
 | **DEFINE** | [DEFINE_SDD_IRPF.md](../features/DEFINE_SDD_IRPF.md) (12 ATs) |
 | **DESIGN** | [DESIGN_SDD_IRPF.md](../features/DESIGN_SDD_IRPF.md) (1.2) |
@@ -20,10 +20,10 @@
 
 | Metric | Value |
 |--------|-------|
-| **Tasks Completed** | 10/10, mais 3 levas de consertos da revisão externa |
+| **Tasks Completed** | 10/10, mais 4 levas de consertos da revisão externa |
 | **Files Created** | 2 novos e 13 alterados, sem contar documentos e evidência |
 | **Build Time** | 1 dia (2026-12-28) |
-| **Tests Passing** | suíte de 5140 testes, 1 falha conhecida; 61 da F103 |
+| **Tests Passing** | suíte de 5140 testes, 1 falha conhecida (2026-12-28); 64 da F103 e 1.271 ligados às bases (2026-12-29) |
 | **Agents Used** | 1, mais os revisores externos |
 
 ---
@@ -91,6 +91,7 @@ revisão do DESIGN: dispensável (2 arquivo(s) novo(s), sem superfície de segur
 | 2 | `alcance.json` | 10 regras cujo título nomeia dois rendimentos ficavam escondidas de quem marca só um | defeito, achado da revisão | 9 famílias novas e um teste que olha todas as regras |
 | 3 | `DED-MENSAL-LISTA`, `ISEN-65-ANOS` | uma regra contradizia a outra sobre o simplificado mensal | defeito, achado da revisão | as duas acertadas, e a dúvida da lei no índice |
 | 4 | centavos | a decisão de arredondar foi tomada antes de lidas a Lei 9.069/1995 e o manual do eSocial, que apontam para o corte | confirmado pelo Roberto em 2026-12-28, já com as duas fontes à vista | critério mantido, com a divergência escrita no índice |
+| 5 | `TRAB-VERBAS-FORA`, `PAG-QUOTAS` | uma mandava deixar verba isenta fora da declaração; a outra dava zero quotas abaixo de R$ 50,00 | defeito, achado da revisão (rodada 4) | as duas acertadas, com teste |
 
 ---
 
@@ -98,17 +99,17 @@ revisão do DESIGN: dispensável (2 arquivo(s) novo(s), sem superfície de segur
 
 | File | Lines | Agent | Verified | Notes |
 | ---- | ----- | ----- | -------- | ----- |
-| `tests/test_f103_kb_frescor.py` | 194 | (direct) | ✅ | novo |
-| `scripts/kb-frescor.py` | 186 | (direct) | ✅ | novo |
-| `tests/test_f103_irpf_base.py` | 521 | (direct) | ✅ | alterado |
-| `sdd/kb/irpf-legislacao/index.md` | 129 | (direct) | ✅ | alterado |
+| `tests/test_f103_kb_frescor.py` | 202 | (direct) | ✅ | novo |
+| `scripts/kb-frescor.py` | 196 | (direct) | ✅ | novo |
+| `tests/test_f103_irpf_base.py` | 535 | (direct) | ✅ | alterado |
+| `sdd/kb/irpf-legislacao/index.md` | 130 | (direct) | ✅ | alterado |
 | `sdd/kb/irpf-legislacao/rules/PAG-QUOTAS.md` | 26 | (direct) | ✅ | alterado |
 | `sdd/kb/irpf-legislacao/patterns/calcular-irrf-mensal.md` | 41 | (direct) | ✅ | alterado |
-| `sdd/kb/irpf-legislacao/fontes/CATALOGO.md` | 111 | (direct) | ✅ | alterado |
-| `sdd/kb/irpf-legislacao/fontes/registro-captura-2026-12-28.txt` | 33 | (direct) | ✅ | alterado |
-| `sdd/kb/irpf-legislacao/log.md` | 102 | (direct) | ✅ | alterado |
-| `MANIFEST.txt` | 1175 | (direct) | ✅ | alterado |
-| `sdd/kb/irpf-legislacao/alcance.json` | 324 | (direct) | ✅ | alterado, fora do manifest |
+| `sdd/kb/irpf-legislacao/fontes/CATALOGO.md` | 129 | (direct) | ✅ | alterado |
+| `sdd/kb/irpf-legislacao/fontes/registro-captura-2026-12-28.txt` | 44 | (direct) | ✅ | alterado |
+| `sdd/kb/irpf-legislacao/log.md` | 163 | (direct) | ✅ | alterado |
+| `MANIFEST.txt` | 1178 | (direct) | ✅ | alterado |
+| `sdd/kb/irpf-legislacao/alcance.json` | 333 | (direct) | ✅ | alterado, fora do manifest |
 | `sdd/kb/irpf-legislacao/rules/DED-MENSAL-LISTA.md` | 26 | (direct) | ✅ | alterado, fora do manifest |
 | `sdd/kb/irpf-legislacao/rules/ISEN-65-ANOS.md` | 26 | (direct) | ✅ | alterado, fora do manifest |
 | `sdd/kb/irpf-legislacao/rules/TRAB-PLR.md` | 26 | (direct) | ✅ | alterado, fora do manifest |
@@ -126,6 +127,8 @@ lint: slot vazio
   `rm` dentro do Claude Code; o código dele não muda nesta fatia.
 - Os 29 arquivos ligados às bases (1.101 testes) rodaram sobre o texto final, verdes. Os demais rodaram durante os consertos da
   revisão, que só mudaram a base, o `kb-frescor.py` e os 2 testes da F103. O CI roda tudo de novo na release.
+- Em 2026-12-29, depois da pesquisa de atos e dos consertos da rodada 4: 30 arquivos ligados às bases, 1.271 testes, 2 pulados, nenhuma falha. A suíte
+  completa não rodou de novo: fica para a release.
 - `publish-gate` em modo `ci`, na cópia do pacote: verde. No modo da publicação, fica para a release.
 - 2 sabotagens, as duas acusadas (`evidence/SDD_IRPF/AT-010.sabotagem.log` e `AT-012.sabotagem.log`).
 
@@ -147,9 +150,9 @@ lint: slot vazio
 
 ## Advisor Ledger
 
-**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md`. 3 rodadas sobre o código (US$ 1,97 pagos; US$ 16,59 a preço de tabela, com a parte do `claude`, que sai da assinatura), 23 achados: 20 aplicados e 3 rebatidos
-com evidência. O decisor saiu PRONTO na rodada 3. Revisor `openrouter:openai/gpt-6.1-sol`, 2º revisor e desempate `claude`, auditor
-`openrouter:deepseek/deepseek-v4-flash`. Os consertos da rodada 3 vieram depois dela: a release pede uma revisão da versão final.
+**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md`. 4 rodadas sobre o código (US$ 2,70 pagos; US$ 24,80 a preço de tabela, com a parte do `claude`, que sai da assinatura), 31 achados: 25 aplicados e 6 rebatidos
+com evidência. O decisor saiu PRONTO nas rodadas 3 e 4. Revisor `openrouter:openai/gpt-6.1-sol`, 2º revisor e desempate `claude`, auditor
+`openrouter:deepseek/deepseek-v4-flash`. Os consertos da rodada 4 vieram depois dela: a release pede uma revisão da versão final.
 
 ---
 
@@ -172,7 +175,7 @@ nenhum
 
 | Blocker | Required Action | Owner |
 |---------|-----------------|-------|
-| a publicação espera a s3 da F93 (os revisores aprendem a ler ficha e fonte de apoio) | construir a s3 da F93; no dia da publicação, refazer as 4 conferências | Roberto |
+| as 4 conferências, de 2026-12-29, valem até 2027-01-05 | publicar até lá ou refazê-las | Roberto |
 
 ---
 
@@ -216,10 +219,11 @@ as 4 conferências.
 - [x] Todo `true` com evidência lida
 - [x] Revisão externa do código: PRONTO
 - [x] Verify Gate verde, com as 4 conferências confirmadas pelo Roberto
-- [ ] Publicação: espera a s3 da F93
+- [x] s3 da F93 publicada (v2.75.0) e base passada pelo modo Pesquisar
+- [ ] Publicação: revisão da versão final e `sdd-release`
 
 ---
 
 ## Next Step
 
-Depois da s3 da F93: passar a base pelo modo Pesquisar (DEC-7 da F93), refazer as 4 conferências, revisar a versão final e `sdd-release`.
+Revisar a versão final e `sdd-release`, até 2027-01-05 ou com as 4 conferências refeitas.

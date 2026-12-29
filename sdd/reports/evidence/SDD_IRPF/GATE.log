@@ -2,10 +2,10 @@ $ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_IRPF.md
 ▶ Verify Gate [test]: test -f tests/test_f103_irpf_base.py && python3 .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/irpf-legislacao && python3 -B -m unittest discover -s tests -p 'test_f103*.py' && python3 scripts/kb-frescor.py sdd/kb/irpf-legislacao --dias 7 && python3 -B -m unittest discover -s tests -p 'test_f87_rtc_*.py' && python3 -B -m unittest discover -s tests -p 'test_f79*.py' && bash sdd/bin/docs-varredura.sh .
    │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
    │ WARN: fontes/CATALOGO.md: SD-COSIT-9-2012: solucao-de-consulta without fontes/fichas/SD-COSIT-9-2012.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
-   │ PASS: KB lint passed (13 concept(s), 7 pattern(s); normativo: 242 rule(s), 105 source(s), 19 table(s), 13 case(s))
-   │ .............................................................
+   │ PASS: KB lint passed (13 concept(s), 7 pattern(s); normativo: 244 rule(s), 123 source(s), 20 table(s), 13 case(s))
+   │ ................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 61 tests in 2.260s
+   │ Ran 64 tests in 1.187s
    │ 
    │ OK
    │ ✅ o que ainda pode mudar em irpf-legislacao foi conferido há 7 dias ou menos
@@ -13,15 +13,15 @@ $ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_IRPF.md
    │ → siga.
    │ .............................................................................................................................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 173 tests in 56.220s
+   │ Ran 173 tests in 49.654s
    │ 
    │ OK
    │ .............................................................................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 125 tests in 76.066s
+   │ Ran 125 tests in 61.228s
    │ 
    │ OK
-   │ ✅ documentos do repositório: 7987 arquivo(s), nada achado.
+   │ ✅ documentos do repositório: 8113 arquivo(s), nada achado.
    │ RESULTADO: VERDE
    │ → siga.
 ✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).

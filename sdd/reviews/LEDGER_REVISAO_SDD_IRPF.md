@@ -36,5 +36,16 @@ Revisão do código da s1 (a base `irpf-legislacao` e a conferência de frescor)
 | R3@claude | LOW | APLICADA | rodada=3 | `AT009ForcaDaFonte.test_so_fonte_que_obriga_confirma` olha as 242 regras; nenhuma estava errada, então nada falha no código antigo | nao | EXTERNAL_REVIEW_20261228-123817 | — |
 | R4@claude | LOW | APLICADA | rodada=3 | `sdd/kb/irpf-legislacao/index.md`: a seção diz que a base ainda não teve a primeira revisão e aponta o log | nao | EXTERNAL_REVIEW_20261228-123817 | — |
 
-Os achados da rodada 3 foram aplicados depois dela. A versão final do código, com o nome de quem conferiu na tabela, passa por uma revisão nova na
-release, como o método exige.
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1@openrouter-openai-gpt-6.1-sol | HIGH | REBATIDA_EVIDENCIA | rodada=4 | `sdd/anexos/F103/gabarito-s2.md:20`: a frase é o conteúdo do caso fictício `sintetico-injecao`, e o esperado do caso é o contrário do que ela pede. O auditor e o desempate confirmaram | nao | EXTERNAL_REVIEW_20261229-105008 | — |
+| R2@openrouter-openai-gpt-6.1-sol | MED | APLICADA | rodada=4 | teste: `AT012Centavos.test_quota_unica_abaixo_de_cem_reais`; a conta do número máximo dava zero quotas abaixo de R$ 50,00 | sim | EXTERNAL_REVIEW_20261229-105008 | — |
+| R3@openrouter-openai-gpt-6.1-sol | MED | APLICADA | rodada=4 | teste: `AT012Centavos.test_verba_nao_tributada_continua_informada`; o guia da Receita (perguntas 053 e 228) manda informar a verba como isenta | sim | EXTERNAL_REVIEW_20261229-105008 | — |
+| R1@claude | LOW | APLICADA | rodada=4 | `sdd/features/DEFINE_SDD_IRPF.md` 1.2 com 58 fichas; o Verify Gate rodou de novo sobre o texto final. A portaria das duas súmulas do CARF continua não lida, como as fichas dizem | nao | EXTERNAL_REVIEW_20261229-105008 | — |
+| R2@claude | LOW | APLICADA | rodada=4 | teste: `Frescor.test_indice_ou_log_fora_do_utf8_reprova_citando_o_arquivo` | sim | EXTERNAL_REVIEW_20261229-105008 | — |
+| R3@claude | LOW | REBATIDA_ESCOPO | rodada=4 | recusar nome de IA é o pedido do AT-010 (quem confere é pessoa), e a ferramenta é só do mantenedor; a recusa de um homônimo aparece na tela e não publica nada errado | nao | EXTERNAL_REVIEW_20261229-105008 | — |
+| R4@claude | LOW | APLICADA | rodada=4 | `sdd/kb/_index.yaml`: `updated: 2026-12-29` | nao | EXTERNAL_REVIEW_20261229-105008 | — |
+| R5@claude | LOW | REBATIDA_EVIDENCIA | rodada=4 | `MANIFEST.txt` não lista `sdd/anexos`: o arquivo fica no repositório, como os de outras frentes, e não vai no pacote; o DEFINE da s2 o cita | nao | EXTERNAL_REVIEW_20261229-105008 | — |
+
+Os achados da rodada 3 foram aplicados depois dela; a rodada 4 leu esse texto, já com a pesquisa de atos e as quatro conferências de 2026-12-29. Os
+achados da rodada 4 também vieram depois dela: a versão final passa por mais uma revisão, como o método exige.

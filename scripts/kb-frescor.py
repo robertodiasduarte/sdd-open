@@ -80,6 +80,14 @@ def conferencias_no_log(log: str, assunto: str, de: str, ate: str) -> list[tuple
             if operacao == "lint" and de <= data <= ate for ln in corpo.splitlines() if cita(ln, assunto)]
 
 
+def ler(arq: Path) -> tuple[str, list[str]]:
+    """O texto do arquivo e o problema de leitura, se houver."""
+    try:
+        return arq.read_text(encoding="utf-8"), []
+    except UnicodeDecodeError:
+        return "", [f"{arq.name}: ilegível, não está em UTF-8"]
+
+
 def conferir_registro(reg: dict[str, str], log: str, dias: int, hoje: dt.date) -> list[str]:
     nome, problemas = reg["assunto"], []
     quando = data_real(reg["quando"])
@@ -130,9 +138,11 @@ def conferir_fichas(base: Path, hoje: dt.date) -> list[str]:
 
 def conferir(base: Path, dias: int, hoje: dt.date) -> list[str]:
     """Lista do que falta, uma frase por problema, sempre com o assunto; vazia quando a base pode ser publicada."""
-    regs, problemas = registros((base / "index.md").read_text(encoding="utf-8"))
+    index, ilegivel = ler(base / "index.md")
+    regs, problemas = ([], ilegivel) if ilegivel else registros(index)
     arq_log = base / "log.md"
-    log = arq_log.read_text(encoding="utf-8") if arq_log.is_file() else ""
+    log, ilegivel = ler(arq_log) if arq_log.is_file() else ("", [])
+    problemas += ilegivel
     nomes = [r["assunto"].lower() for r in regs]
     vistos: set[str] = set()
     for reg in regs:

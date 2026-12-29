@@ -53,7 +53,7 @@ abrir. O revisor que fará isso (a s2) precisa antes de uma base que o SDD Open 
 
 - [ ] 244 regras nas 21 famílias, `validate_kb.py` com exit 0; o único aviso aceito, além do pendente de revisão, é o da Solução de Divergência Cosit 9/2012, sem ficha por decisão do curador
 - [ ] 244 de 244 regras cobertas por exatamente 1 família do `alcance.json`; 0 valores fora das listas fechadas
-- [ ] 43 fichas (25 soluções de consulta, 12 decisões judiciais, 6 atos da PGFN); 0 regras `confirmado` apoiadas só em ato que não obriga a Receita
+- [ ] 58 fichas (38 soluções de consulta, 12 decisões judiciais, 6 atos da PGFN, 2 súmulas do CARF); 0 regras `confirmado` apoiadas só em ato que não obriga a Receita
 - [ ] 13 de 13 casos numéricos da Receita com o mesmo resultado, ao centavo
 - [ ] 100% das regras com `conflito_com` explicadas em "Conflitos entre fontes" do índice
 - [ ] 0 links relativos quebrados; 0 rastros (caminho de máquina, repositório privado, CPF ou CNPJ válido)
@@ -95,7 +95,7 @@ fatia. If/Then — AT-003, AT-004, AT-009, AT-010 e AT-012. São 12 ATs, 2 acima
 
 ### Session 2026-12-28
 
-- [x] (dados) Quem classifica cada ato? → o Roberto, como curador; 25 soluções de consulta e 18 decisões e atos da PGFN aprovados; integrado no AT-009
+- [x] (dados) Quem classifica cada ato? → o Roberto, como curador; 25 soluções de consulta e 18 decisões e atos da PGFN aprovados em 2026-12-28, mais 13 soluções e 2 súmulas do CARF da pesquisa de atos, em 2026-12-28 e 2026-12-29; integrado no AT-009
 - [x] (dados) Qual data vale para aprovar os lucros de 2025? → a da lei, 31/12/2025, com aviso da liminar em três regras; integrado no AT-008
 - [x] (sinal de conclusão) Quantos dias pode ter a última conferência do que ainda pode mudar no dia da publicação? → até 7 dias (Roberto); integrado no AT-010, em Goals e no Verify Gate
 
@@ -171,7 +171,7 @@ nome e o lugar do script o Design confirma. A suíte completa e o `publish-gate`
 | ID | Assumption | If Wrong, Impact | Validated? |
 |----|------------|------------------|------------|
 | A-001 | o `validate_kb.py` da `sdd-kb` 2.5.0 aceita a base escrita com a 2.4.0 | ajuste de formato | [x] PASS em 2026-12-28 |
-| A-002 | a s3 da F93 não muda o formato da ficha nem do campo `apoio` | ajuste nas 43 fichas | [ ] (antes da release) |
+| A-002 | a s3 da F93 não muda o formato da ficha nem do campo `apoio` | ajuste nas fichas | [x] (v2.75.0: `validate_kb.py` da `sdd-kb` 2.5.0 aprova as 58) |
 | A-003 | se a instrução do exercício 2027 sair antes da release, ela continua na s4 | a s1 cresce | [ ] (Roberto, se ocorrer) |
 
 ---
@@ -202,6 +202,7 @@ None - ready for Design.
 | 0.1 | 2026-12-28 | define-agent | rascunho a partir do Brainstorm e da base já escrita |
 | 1.0 | 2026-12-28 | define-agent | AT-010 com o prazo de 7 dias (Roberto) |
 | 1.1 | 2026-12-28 | define-agent | governança: G04 reescreve o AT-010, G09 cria o AT-012; NBC dispensada, RTC N.A. |
+| 1.2 | 2026-12-29 | build-agent | contagens depois da pesquisa de atos: 244 regras e 58 fichas |
 
 ---
 
