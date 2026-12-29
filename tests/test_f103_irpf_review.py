@@ -34,7 +34,9 @@ FONTE = RAIZ / "scripts" / "motor_revisao.py"
 VALIDADOR = SKILLS / "sdd-kb" / "scripts" / "validate_kb.py"
 BASE, PROPRIA = "irpf-legislacao", "irpf-proprio"
 HOJE, QUEM, QUANDO = "2026-12-29", "Contadora Exemplo", "2026-12-29T14:05Z"
-DATA_BASE = re.search(r"Data-base:\**\s*(\d{4}-\d{2}-\d{2})", (MAE / "index.md").read_text(encoding="utf-8")).group(1)
+# da semente, e não de sdd/kb/: o pacote exportado (e a cópia da sabotagem) não leva as bases
+SEMENTE = json.loads((SKILL / "semente" / "irpf-kb.json").read_text(encoding="utf-8"))["arquivos"]
+DATA_BASE = re.search(r"Data-base:\**\s*(\d{4}-\d{2}-\d{2})", SEMENTE[f"{BASE}/index.md"]).group(1)
 FRASE_FINAL = "A skill recomenda; o contador decide e responde."
 PENDENTE = "- **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** — · **Leitura escolhida:** —"
 NAO_REVISADA = "Confira antes de aceitar — base ainda não revisada por você"
