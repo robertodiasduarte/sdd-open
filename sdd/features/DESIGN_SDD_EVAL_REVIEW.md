@@ -112,7 +112,8 @@ com as variáveis de cada caso. Função que falta para o programa com o nome de
 - o DEFINE da F14 conta o defeito do caso no histórico de revisões — origem: codigo `sdd/features/DEFINE_F14_DRIVE.md:223` · estado: conferida
 
 **Choice:** `caminhos` nunca inclui `tests/`; o contexto é o DEFINE da frente cortado antes de `## Revision History`; `casos` reprova o
-material que contém o nome do teste, o id do caso ou o título do defeito.
+material que contém o nome do teste, o id do caso, o título ou qualquer frase da explicação de um defeito do gabarito, pontuado ou
+conhecido, sem diferença de maiúsculas, espaços e quebras de linha.
 
 **Rationale:** o mesmo corte vale para todos os casos, então não depende de olhar cada documento.
 
@@ -209,7 +210,8 @@ falhou, como na revisão real.
 **Premissas:** nenhuma
 
 **Choice:** cada grupo mostra o defeito esperado uma vez e, abaixo, os achados a julgar com `Resposta:` para `sim`, `não` ou `não sei`.
-Entram os duvidosos das passadas sem provável e uma amostra de 10 dos decididos pelo programa nos casos com defeito: 5 prováveis e 5
+Entram os duvidosos das passadas sem provável, os duvidosos das passadas cujo provável caiu na amostra (a pessoa pode negá-lo, e aí
+eles decidem) e uma amostra de 10 dos decididos pelo programa nos casos com defeito: 5 prováveis e 5
 dos outros (conhecidos e fora); se um dos dois lados tem menos de 5, o outro completa os 10. Com menos de 10 decididos ao todo, entram
 todos, e o placar mostra a concordância sobre esse número. A ordem é sorteada com `secrets`. A ligação com modelo, passada e marca fica em `chave.json`. O
 programa avisa quantos duvidosos ficaram de fora. O `placar` recusa a folha que não tem os mesmos itens da chave.
@@ -288,8 +290,9 @@ medida com conjunto ou prompt diferente. A prova dos casos vale enquanto o sha25
 | 9 | `sdd/evals/SDD_EVAL_REVIEW/cases.jsonl` | Create | os 12 casos e o gabarito | (general) | 2, 3, 4, 5, 6, 8 |
 | 10 | `sdd/evals/SDD_EVAL_REVIEW/README.md` | Create | como rodar, ler e mudar os casos | (general) | 8, 9 |
 | 11 | `tests/test_f106_prova_revisor.py` | Create | AT-001 a AT-011, com motores de mentira | (general) | 8 |
+| 12 | `MANIFEST.txt` | Modify | declara o programa e o teste | (general) | 8, 11 |
 
-**Total Files:** 11
+**Total Files:** 12
 
 ---
 
@@ -332,7 +335,7 @@ N.A. (1 camada: só ferramenta de linha de comando)
 
 ## Agent Assignment Rationale
 
-N.A. — uma sessão só escreve os 11 arquivos.
+N.A. — uma sessão só escreve os 12 arquivos.
 
 ---
 
@@ -478,6 +481,7 @@ N.A. — o andamento sai no terminal e em `medida.json`; ninguém acompanha mét
 |---------|------|--------|---------|
 | 1.0 | 2026-12-29 | design-agent | Initial version |
 | 1.1 | 2026-12-29 | design-agent | revisão D1: livro de chamadas e queda no meio (R1), limite por chamadas (R2), amostra que completa 10 (R3) |
+| 1.2 | 2026-12-29 | design-agent | revisão D2: a explicação do gabarito também não pode estar no material (R1); duvidosos junto do provável que está na amostra (R2); `MANIFEST.txt` no manifest |
 
 ---
 
