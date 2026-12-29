@@ -139,7 +139,7 @@ def configurar(tema, skill, entrada):
     T.aceita_sem_tipo = bool(r.get("aceita_sem_tipo"))
     T.cpf = bool(r.get("cpf"))
     T.provisoria = bool(r.get("provisoria"))
-    T.trilha_rigida = bool(r.get("trilha_rigida"))   # marcador de vazio não é nome; id de achado não se repete
+    T.trilha_rigida = bool(r.get("trilha_rigida"))   # vazio não é nome; id de achado não se repete; N.A. não traz achado
     if T.cpf and not T.registro_cpf:
         falta("nomes.registro_cpf")
     T.marcadoras = dict((tema.get("cobertura") or {}).get("marcadoras") or {})
@@ -1310,6 +1310,10 @@ def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase, 
     if res in ("NAO_SE_APLICA", "FORA_DA_JURISDICAO") and (d["motivo"] or "").strip() in VAZIO:
         prob.append(f"Resultado {res} sem **Motivo:** de 1 linha")
 
+    if T.trilha_rigida and res in ("NAO_SE_APLICA", "FORA_DA_JURISDICAO") and d["achados"]:
+        prob.append(f"Resultado {res} não traz achado: {', '.join(a['id'] for a in d['achados'])} → ou é REVISADO, ou o "
+                    "achado sai")
+
     # N.A. com termo do alarme
     if res == "NAO_SE_APLICA":
         termos = alarme(define_txt)
@@ -1529,7 +1533,10 @@ def situacao_da_ficha(raiz, base, fid):
     for b in [base] + (bases_instaladas(raiz) if base == T.propria else []):
         cam = os.path.join(raiz, "sdd", "kb", b, "fontes", "fichas", f"{fid}.md")
         if os.path.isfile(cam):
-            texto, _ = ler_do_aluno(cam)
+            try:
+                texto, _ = ler_do_aluno(cam)
+            except OSError:   # sem permissão de leitura
+                return None
             return (campos_do_topo(texto or "") or {}).get("situacao")
     return None
 
@@ -1806,6 +1813,9 @@ def cmd_manter_cpf(args):
     molde = os.path.join(T.skill, *(T.registro_cpf_template or "").split("/"))
     try:
         texto = ler(cam) if os.path.isfile(cam) else ler(molde) if os.path.isfile(molde) else CAB_CPF_MANTIDO
+        if cpfs(texto):
+            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"{T.registro_cpf} traz um CPF inteiro, escrito à mão"]
+                 + linhas_dos_cpfs(cpfs(texto)) + ["→ apague o número desse arquivo e rode de novo; nada foi gravado"])
         numeros = f"{len(achados)}: {', '.join(m for _, m in achados)}"
         linha = f"| {quando} | {define_rel} | {numeros} | {limpos['--quem']} | {limpos['--motivo']} |"
         novo = inserir_na_tabela(texto, [linha], "| Quando")
@@ -1831,6 +1841,15 @@ def exigir_cpf_decidido(raiz, define, alvo):
         sair(EXIT_REPROVADO, "CPF SEM DECISÃO", linhas_dos_cpfs(achados) + [
             como_manter(), "a foto não foi tirada: não despache o revisor"])
     return define_rel
+
+
+def cpfs_do_arquivo(caminho):
+    """Os CPFs inteiros de um arquivo, mesmo fora de UTF-8; vazio se ele não existe ou não se lê."""
+    try:
+        with open(caminho, "rb") as f:
+            return cpfs(f.read().decode("utf-8", errors="replace"))
+    except OSError:
+        return []
 
 
 def anotar_cpf_mantido(raiz, define_rel, relatorio):
@@ -2193,6 +2212,11 @@ def cmd_fronteira(args):
                               "Nada foi apagado; a revisão foi descartada. Reinstale a skill antes de revisar de novo.")
             sair(EXIT_REPROVADO, f"ESCRITA FORA DO PERMITIDO — {len(fora)} arquivo(s)", fora + fim)
         mudou = a.get(permitido) != d.get(permitido)
+        inteiros = cpfs_do_arquivo(perm_abs) if T.cpf and mudou else []
+        if inteiros:   # nada se escreve num relatório com CPF inteiro: quem o reprova é o `conferir`, no passo seguinte
+            sair(EXIT_OK, "SÓ O RELATÓRIO MUDOU", [
+                f"permitido: {permitido}", "o relatório traz um CPF inteiro: nenhuma linha foi escrita nele, e o conferir o reprova"]
+                + linhas_dos_cpfs(inteiros))
         copias = copias_guardadas(r, perm_abs)
         if mudou and copias and os.path.isfile(perm_abs):
             # a cópia do relatório que estava lá na foto de antes; sem ela, a mais nova (o nome começa pela hora)

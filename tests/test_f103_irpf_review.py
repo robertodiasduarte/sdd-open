@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import unittest
@@ -627,6 +628,24 @@ class Relatorio(Irpf):
         ficha_dela.unlink()
         self.aprova(d, self.liminar(leituras_da_liminar("prazo de 31/01/2026")))   # sem a ficha, idem
 
+    def test_at006_ficha_ilegivel_nao_derruba_a_conferencia(self):
+        self.projeto()
+        d = self.define()
+        ficha_dela = self.p / "sdd/kb" / BASE / "fontes/fichas/STF-ADI-7912-MC.md"
+        guardada = ficha_dela.read_bytes()
+        sem_frase = self.liminar(leituras_da_liminar("prazo de 31/01/2026"))
+        ficha_dela.write_bytes(guardada + b"\xff\xfe")             # fora de UTF-8
+        self.aprova(d, sem_frase)
+        ficha_dela.write_bytes(guardada)
+        ficha_dela.chmod(0)
+        try:
+            if os.access(ficha_dela, os.R_OK):
+                self.skipTest("este sistema lê o arquivo mesmo sem permissão")
+            self.aprova(d, sem_frase)
+            self.reprova(d, self.liminar(leituras_da_liminar()[:1]), LIMINAR[0])   # as leituras seguem cobradas
+        finally:
+            ficha_dela.chmod(0o644)
+
 
 # ── AT-007 · anos que a base não cobre e base velha ──────────────────────────────────────────────────────────
 
@@ -724,6 +743,21 @@ class Alarme(Irpf):
                     self.aprova(d, self.na(motivo))
                 else:
                     self.reprova(d, self.na(motivo), "N.A. recusado")
+
+    def test_at008_sem_revisao_nao_ha_achado(self):
+        self.projeto()
+        um = dict(achados=[achado(1, "novo", "divergente", "correção", "LUCRO-RETENCAO-2026")], vereditos=[])
+        na = self.define("Controla o estoque da loja.", nome="DEFINE_NA")
+        fora = self.define("Calcula o IRPF da Espanha.", nome="DEFINE_FORA")
+        com_at = dict(achados=[achado(1, "AT-001", "divergente", "correção", "LUCRO-RETENCAO-2026")],
+                      vereditos=[("AT-001", "divergente", "LUCRO-RETENCAO-2026", "A1")])
+        for nome, d, kw in (("N.A.", na, dict(resultado="NAO_SE_APLICA", motivo="não trata de imposto")),
+                            ("outro país", fora, dict(resultado="FORA_DA_JURISDICAO", motivo="outro país",
+                                                      extra='**Jurisdição:** "IRPF da Espanha"\n'))):
+            for forma, corpo in (("requisito novo", um), ("AT", com_at)):
+                with self.subTest(nome, forma=forma):
+                    self.reprova(d, self.texto(**corpo, **kw), "A1", "não traz achado")
+            self.aprova(d, self.texto([], [], **kw))
 
     def test_at008_pais_citado_nao_dispensa_quem_retem_no_brasil(self):
         self.projeto()
@@ -1065,7 +1099,7 @@ class Fronteira(Irpf):
         (self.p / "clientes").mkdir()
         antes = arvore(self.p)
         alvos = [self.p / "estado.json", self.p / "clientes" / "estado.json"]
-        if not SEM_SYMLINK:
+        if not SEM_SYMLINK[0]:
             (self.tmp / "atalho").symlink_to(self.p / "clientes", target_is_directory=True)
             alvos.append(self.tmp / "atalho" / "estado.json")
         for estado in alvos:
@@ -1229,6 +1263,7 @@ class Decisoes(Irpf):
                     rc, out = self.irpf("decidir", p, "LUCRO-RETENCAO-2026", "trazer", "--quem", kw.get("quem", QUEM),
                                         "--quando", kw.get("quando", QUANDO))
                     self.assertEqual(rc, 1, out)
+                    self.assertIn("falta --" + next(iter(kw)), out)   # recusado pelo campo, antes de procurar o item
         self.assertEqual(arvore(p), antes)
 
 
@@ -1301,6 +1336,50 @@ class RegistroDoCpf(Irpf):
         self.assertFalse(estado.exists())
         self.assertFalse((self.p / "sdd/reviews/historico").exists())
         self.sem_o_numero(out, fora=(self.rel,))
+
+    def test_at014_a_comparacao_nao_regrava_relatorio_com_cpf_inteiro(self):
+        d = self.com_cpf()
+        self.assertEqual(self.manter(d)[0], 0)
+        self.grava(self.dividendos())                              # um relatório já decidido, para haver cópia guardada
+        self.assertEqual(self.registrar("A1", "aplicar")[0], 0)
+        rc, out, estado, selo = self.foto(d)
+        self.assertEqual(rc, 0, out)
+        self.assertTrue((self.p / "sdd/reviews/historico").is_dir())
+        self.grava(self.dividendos().replace("trecho fictício", f"titular {N1}"))
+        escrito = self.rel.read_bytes()
+        rc, out = self.compara(estado, selo)
+        self.assertEqual(rc, 0, out)                               # o revisor só mexeu no relatório: isso é verdade
+        self.assertIn("traz um CPF inteiro", out)
+        self.assertIn(mascara(N1), out)
+        self.assertEqual(self.rel.read_bytes(), escrito)           # nem a revisão anterior nem o CPF mantido foram escritos
+        rc, conf = self.confere(d)
+        self.assertEqual(rc, 1, conf)
+        self.assertIn(mascara(N1), conf)
+        self.sem_o_numero(out, conf, fora=(d, self.rel))
+
+    def test_at014_registro_com_cpf_escrito_a_mao_nao_e_regravado(self):
+        d = self.com_cpf()
+        self.assertEqual(self.manter(d)[0], 0)
+        self.registro.write_text(self.registro.read_text(encoding="utf-8") + f"\nanotação: {N1}\n", encoding="utf-8")
+        antes = arvore(self.p)
+        rc, out = self.manter(d, motivo="segundo motivo", quando="2026-12-29T16:00Z")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("DECISÃO NÃO GRAVADA", out)
+        self.assertIn(mascara(N1), out)
+        self.assertEqual(arvore(self.p), antes)
+        self.sem_o_numero(out, fora=(d, self.registro))
+
+    def test_at014_copia_do_historico_apagada_e_acusada_sem_erro_bruto(self):
+        d = self.com_cpf("Dividendos do mês.")
+        self.grava(self.dividendos())
+        self.assertEqual(self.registrar("A1", "aplicar")[0], 0)
+        rc, out, estado, selo = self.foto(d)
+        self.assertEqual(rc, 0, out)
+        shutil.rmtree(self.p / "sdd/reviews/historico")
+        self.grava(self.dividendos())
+        rc, out = self.compara(estado, selo)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("apagado: sdd/reviews/historico/", out)
 
     def test_at014_revisao_descartada_ou_refeita_nao_apaga_o_registro(self):
         d = self.com_cpf()

@@ -9,7 +9,7 @@
     "registrar e aplicar (scripts/irpf_review.py): a escolha de leitura sem motivo, quem, data e hora em UTC não grava nada; texto com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres é recusado; trocar uma decisão pede motivo e mantém a anterior; o relatório já decidido é guardado em sdd/reviews/historico/ antes de um novo",
     "motor comum (scripts/motor_revisao.py, cópia byte a byte da fonte do Open): a entrada confere o sha256 do motor antes de carregá-lo, e um teste reprova divergência entre as cópias das skills",
     "novidades e decidir (scripts/irpf_review.py): regras, famílias do alcance.json, tabelas e fichas de ato, um item por chamada (lista, curinga e 'todas' recusados), cada decisão grava só o item trazido e uma linha em sdd/IRPF_SEMENTE.md; a irpf-proprio só é lida para os avisos e nunca gravada",
-    "testes de aceitação AT-001 a AT-014 em tests/test_f103_irpf_review.py, com 12 sabotagens em 9 deles registradas em sdd/reports/evidence/SDD_IRPF_s2/"
+    "testes de aceitação AT-001 a AT-014 em tests/test_f103_irpf_review.py, com 19 sabotagens em 10 deles registradas em sdd/reports/evidence/SDD_IRPF_s2/"
   ],
   "nucleo": [
     "SKILL.md",

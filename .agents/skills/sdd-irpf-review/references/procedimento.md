@@ -219,6 +219,7 @@ python3 .agents/skills/sdd-irpf-review/scripts/irpf_review.py fronteira --compar
 - Aprovada a comparação, o próprio script escreve no relatório novo a linha `**Revisão anterior:** <cópia>`, quando há
   cópia guardada, e a linha `**CPF mantido:** <registro>`, quando o aluno manteve um CPF. Não as escreva nem as apague à
   mão: a conferência as exige.
+- Se a saída diz que o relatório `traz um CPF inteiro`, o script não escreveu nada nele. Siga: o passo 7 o reprova.
 - `ESCRITA FORA DO PERMITIDO` (exit 1) ⇒ o revisor criou, alterou ou apagou arquivo além do relatório (o DEFINE,
   `sdd/kb/`, inclusive a `irpf-proprio`, o `sdd/IRPF_ESCOPO.md` ou a pasta da skill). **Descarte a revisão**, não apague
   nada e pare:
@@ -248,6 +249,7 @@ O script reprova, listando cada caso, quando:
   base velha (mais de 60 dias) na 1ª linha, a linha da base ou a última linha
   `A skill recomenda; o contador decide e responde.`;
 - o resultado é N.A., ou fora da jurisdição sem a linha `Jurisdição:`, e o DEFINE contém termo do alarme (abaixo);
+- o resultado é N.A. ou fora da jurisdição, e o relatório traz achado;
 - falta a linha `Anos cobertos` que o `funil` mostrou, ou ela difere;
 - a leitura de uma decisão provisória não diz que ela "ainda não é definitiva";
 - o relatório traz um CPF inteiro, ou o DEFINE traz CPF sem registro de quem o manteve;
@@ -472,7 +474,8 @@ python3 .agents/skills/sdd-irpf-review/scripts/irpf_review.py decidir . <item> t
   ou `<base>/fontes/fichas/<código>.md`.
   Lista, curinga (`*`, `?`, vírgula, espaço) ou "todas" ⇒ `DECISÃO NÃO GRAVADA`, `uma decisão por item`.
 - `--quem` é o nome que o aluno usou nas decisões dos achados; `--quando` é a data e a hora de agora, em UTC. Nome e
-  motivo sem barra vertical nem quebra de linha, até 200 caracteres; `—`, `-` ou `n/a` valem como vazio.
+  motivo sem barra vertical nem quebra de linha, até 200 caracteres; `—`, `-` ou `n/a` são recusados: sem motivo a dizer,
+  deixe a opção `--motivo` de fora.
 - Toda decisão, inclusive o trazer, grava uma linha em `sdd/IRPF_SEMENTE.md` (o registro nasce do molde
   `assets/IRPF_SEMENTE_TEMPLATE.md`), sem mudar as anteriores. Se o registro não puder ser gravado (pasta, link, sem
   permissão), nada é gravado.
