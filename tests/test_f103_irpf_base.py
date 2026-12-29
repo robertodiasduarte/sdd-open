@@ -1,7 +1,7 @@
 """F103 s1 — a base do IRPF no SDD Open (sdd/kb/irpf-legislacao).
 
 Prova, com a numeração do DEFINE_SDD_IRPF (o AT-010 está em test_f103_kb_frescor.py; o AT-011, nos testes da F87 e F79):
-  AT-001 a base existe, com 244 regras nas 21 famílias, registrada no _index.yaml como normativa, e o validate_kb.py
+  AT-001 a base existe, com 246 regras nas 21 famílias, registrada no _index.yaml como normativa, e o validate_kb.py
          sai 0;
   AT-002 todo link relativo aponta para arquivo que existe, e toda tabela ou caso citado entre crases também;
   AT-003 o alcance.json cobre toda regra com uma família, só com valores das listas fechadas, e a conferência reprova
@@ -31,7 +31,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 KB = RAIZ / "sdd" / "kb"
 BASE = KB / "irpf-legislacao"
-N_REGRAS = 244
+N_REGRAS = 246
 DATA_BASE = "2026-12-27"
 PENDENTE = "PENDENTE DE REVISÃO"
 FAMILIAS = set("TAB DED DAA PAG FONTE CLEAO ISEN MINIMA RESID NRES SAIDA TRAB ALUG LUCRO APLIC GCAP EXT RURAL PENSAO "
@@ -317,6 +317,31 @@ class AT006AnoCalendario(unittest.TestCase):
         listada = "**Declaração do exercício 2027:**" in fora.split("\n---", 1)[0]
         self.assertNotEqual(listada, any("exercício 2027" in ti for ti in titulos),
                             "a declaração de 2027 está numa regra ou na lista do que falta, nunca nas duas nem em nenhuma")
+
+
+class AT006SemPeriodoDescoberto(unittest.TestCase):
+    """Achado da rodada 7: a obrigação existia em 2025 e 2026, mas a base só tinha a regra de um pedaço do período."""
+
+    def _vigentes(self, prefixo, data):
+        achadas = {}
+        for arq in sorted((BASE / "rules").glob(f"{prefixo}*.md")):
+            t = arq.read_text(encoding="utf-8")
+            ate = campo(t, "  ate")
+            if campo(t, "  de") <= data and (ate == "null" or ate >= data):
+                achadas[arq.stem] = campo(t, "titulo")
+        return achadas
+
+    def test_informar_criptoativos_tem_uma_regra_por_data(self):
+        for data, limite in (("2025-01-01", "30.000,00"), ("2026-06-30", "30.000,00"), ("2026-07-01", "35.000,00")):
+            with self.subTest(data=data):
+                achadas = [t for t in self._vigentes("APLIC-CRIPTO-", data).values() if "informar" in t]
+                self.assertEqual([limite in t for t in achadas], [True], achadas)
+
+    def test_pronon_e_pronas_tem_uma_regra_por_ano(self):
+        for data, trecho in (("2025-12-31", "até 1%"), ("2026-01-01", "não deduz")):
+            with self.subTest(data=data):
+                achadas = list(self._vigentes("DED-PRONON", data).values())
+                self.assertEqual([trecho in t for t in achadas], [True], achadas)
 
 
 class AT007ExemplosDaReceita(unittest.TestCase):

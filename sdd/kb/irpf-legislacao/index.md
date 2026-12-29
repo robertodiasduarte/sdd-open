@@ -8,7 +8,7 @@
 > **Revisado por:** PENDENTE DE REVISÃO
 > **Curadoria:** as regras desta base são a interpretação primária de uma curadoria prévia das fontes oficiais, feita para o SDD Open; não são revisão de um contador nem aconselhamento tributário. Quem usa a base é o contador: revise cada regra, ajuste-a à sua interpretação e troque PENDENTE DE REVISÃO pelo seu nome.
 
-> **O que está escrito:** 244 regras em 21 famílias. Servem a todos: `TAB`, `DED`, `DAA`, `PAG`, `FONTE`, `CLEAO`, `ISEN`, `MINIMA`. Por residência: `RESID`, `NRES`, `SAIDA`. Por rendimento: `TRAB`, `ALUG`, `LUCRO`, `APLIC`, `GCAP`, `EXT`, `RURAL`, `PENSAO`, `RRA`, `PREMIO`. A falta de uma regra não quer dizer que não haja norma.
+> **O que está escrito:** 246 regras em 21 famílias. Servem a todos: `TAB`, `DED`, `DAA`, `PAG`, `FONTE`, `CLEAO`, `ISEN`, `MINIMA`. Por residência: `RESID`, `NRES`, `SAIDA`. Por rendimento: `TRAB`, `ALUG`, `LUCRO`, `APLIC`, `GCAP`, `EXT`, `RURAL`, `PENSAO`, `RRA`, `PREMIO`. A falta de uma regra não quer dizer que não haja norma.
 
 ## Comece por aqui
 
@@ -86,7 +86,7 @@ Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base ad
 - **Redutor de 2026 na participação nos lucros.** A lei o prevê para a incidência mensal e para o 13º, e não cita a participação nos lucros, que tem tabela própria. A base não o aplica. Afeta [TRAB-PLR](rules/TRAB-PLR.md).
 - **Isenção dos 65 anos e desconto simplificado mensal.** A Lei 9.250/1995, art. 4º, e a IN 1.500, art. 52, listam a parcela isenta entre as deduções que o simplificado substitui. A Lei 7.713/1988, art. 6º, XV, trata a mesma parcela como isenção, e a Receita responde que o simplificado não a substitui, mas falando da declaração anual (Perguntas e Respostas 2026, pergunta 018). A base mantém a isenção e o simplificado juntos também no mês. Afeta [ISEN-65-ANOS](rules/ISEN-65-ANOS.md) e [DED-MENSAL-LISTA](rules/DED-MENSAL-LISTA.md).
 - **Participação nos lucros em duas parcelas de 2025, uma até abril e outra depois.** A IN manda recalcular sobre o total, sem dizer com qual das duas tabelas. Afeta [TRAB-PLR](rules/TRAB-PLR.md).
-- **Pronon e Pronas/PCD em 2026.** A IN só prevê a dedução até o ano-calendário 2025; lei posterior não foi conferida. Afeta [DED-PRONON-PRONAS-2025](rules/DED-PRONON-PRONAS-2025.md).
+- **Criptoativos operados em junho de 2026.** O prazo para informar cai em julho, com a IN 1.888 já revogada, e nenhum texto lido diz qual limite usar. A base usa o do mês da operação, R$ 30.000,00. Afeta [APLIC-CRIPTO-INFORMAR-ATE-2026-JUN](rules/APLIC-CRIPTO-INFORMAR-ATE-2026-JUN.md).
 - **Tributação mínima sem instrução.** A lei vale para 2026, mas a instrução que a detalha não havia saído até a data-base. A consulta pública da minuta terminou em 13/12/2026, e minuta não sustenta regra. Afeta toda a família `MINIMA`, [LUCRO-NRES-CREDITO](rules/LUCRO-NRES-CREDITO.md) e [LUCRO-AJUSTE-2026](rules/LUCRO-AJUSTE-2026.md).
 - **Redutor de 2026 em duas rendas.** A fonte e o carnê-leão medem o redutor cada um pela sua renda, e a declaração o recalcula. Nenhum texto lido manda juntar as rendas no mês. Afeta [CLEAO-REDUTOR-2026](rules/CLEAO-REDUTOR-2026.md).
 - **Redutor anual nos limites.** Os coeficientes da lei deixam sobra de arredondamento em R$ 60.000,00 e em R$ 88.200,00. Afeta [TAB-REDUTOR-ANUAL-2026](rules/TAB-REDUTOR-ANUAL-2026.md).

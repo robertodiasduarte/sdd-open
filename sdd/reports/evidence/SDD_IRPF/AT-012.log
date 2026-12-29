@@ -16,7 +16,7 @@ test_verba_nao_tributada_continua_informada (test_f103_irpf_base.AT012Centavos.t
 Isento não paga imposto, mas é informado: nenhuma regra manda deixá-lo fora da declaração. ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.025s
+Ran 12 tests in 0.037s
 
 OK
 [exit=0]

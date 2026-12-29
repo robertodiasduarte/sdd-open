@@ -2,7 +2,7 @@ $ python3 -B -m unittest discover -s tests -p test_f103_irpf_base.py -v -k AT002
 test_links_e_arquivos_citados (test_f103_irpf_base.AT002Links.test_links_e_arquivos_citados) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.044s
+Ran 1 test in 0.063s
 
 OK
 [exit=0]

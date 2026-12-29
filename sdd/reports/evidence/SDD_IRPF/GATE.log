@@ -1,10 +1,10 @@
 ▶ Verify Gate [test]: test -f tests/test_f103_irpf_base.py && python3 .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/irpf-legislacao && python3 -B -m unittest discover -s tests -p 'test_f103*.py' && python3 scripts/kb-frescor.py sdd/kb/irpf-legislacao --dias 7 && python3 -B -m unittest discover -s tests -p 'test_f87_rtc_*.py' && python3 -B -m unittest discover -s tests -p 'test_f79*.py' && bash sdd/bin/docs-varredura.sh .
    │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
    │ WARN: fontes/CATALOGO.md: SD-COSIT-9-2012: solucao-de-consulta without fontes/fichas/SD-COSIT-9-2012.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
-   │ PASS: KB lint passed (13 concept(s), 7 pattern(s); normativo: 244 rule(s), 123 source(s), 20 table(s), 13 case(s))
-   │ ....................................................................
+   │ PASS: KB lint passed (13 concept(s), 7 pattern(s); normativo: 246 rule(s), 126 source(s), 20 table(s), 13 case(s))
+   │ ......................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 68 tests in 1.590s
+   │ Ran 70 tests in 1.449s
    │ 
    │ OK
    │ ✅ o que ainda pode mudar em irpf-legislacao foi conferido há 7 dias ou menos
@@ -12,15 +12,15 @@
    │ → siga.
    │ .............................................................................................................................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 173 tests in 62.685s
+   │ Ran 173 tests in 60.565s
    │ 
    │ OK
    │ .............................................................................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 125 tests in 94.756s
+   │ Ran 125 tests in 66.432s
    │ 
    │ OK
-   │ ✅ documentos do repositório: 8186 arquivo(s), nada achado.
+   │ ✅ documentos do repositório: 8188 arquivo(s), nada achado.
    │ RESULTADO: VERDE
    │ → siga.
 ✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).

@@ -168,3 +168,10 @@
 - DED-MENSAL-LISTA: a previdência complementar também sai da base mensal do aposentado e do pensionista, quando a fonte a desconta e recolhe
 - EXT-CAMBIO e PREMIO-BENS: apontam para a regra certa do câmbio do carnê-leão e do prêmio por desempenho
 - conceitos, receitas e consulta rápida: trechos que contradiziam ou omitiam a regra, como o lucro até 2025, que precisa ser pago até 2028
+
+## [2026-12-29] ingerir | Duas regras para períodos que estavam sem regra
+
+- APLIC-CRIPTO-INFORMAR-ATE-2026-JUN: até junho de 2026, o limite para informar é de R$ 30.000,00 no mês (IN RFB 1.888/2019); a base só tinha a regra de julho em diante
+- DED-PRONON-PRONAS-2026: a pessoa física não deduz desde 2026 (Lei 12.715, art. 4º, na redação da Lei 15.513/2026); a dúvida sai do índice
+- NRES-PAIS-FAVORECIDO: a IN RFB 2.265/2025 foi lida e confirma os 17%; a regra não muda
+- a base passa de 244 para 246 regras, nas mesmas 21 famílias; decisão de Roberto Dias Duarte

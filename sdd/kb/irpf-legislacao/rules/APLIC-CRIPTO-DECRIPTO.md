@@ -23,4 +23,4 @@ A pessoa física que opera criptoativo por prestadora no exterior, por plataform
 
 ## Como esta base aplica
 
-Vale desde 1º de julho de 2026. Antes valia a IN 1.888/2019, que não foi lida para esta base. É obrigação de informar; o imposto é apurado à parte. O atraso custa R$ 100,00 por mês, pela metade antes de procedimento de ofício.
+Vale desde 1º de julho de 2026. Até junho de 2026, vale [APLIC-CRIPTO-INFORMAR-ATE-2026-JUN](APLIC-CRIPTO-INFORMAR-ATE-2026-JUN.md), com limite de R$ 30.000,00. É obrigação de informar; o imposto é apurado à parte. O atraso custa R$ 100,00 por mês, pela metade antes de procedimento de ofício.

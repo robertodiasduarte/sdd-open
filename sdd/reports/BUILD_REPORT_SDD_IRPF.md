@@ -1,7 +1,7 @@
 # BUILD REPORT: SDD_IRPF (F103 s1)
 
 > A base `irpf-legislacao` ganha a conferência do que ainda pode mudar, o critério dos centavos e testes alinhados aos 12 critérios do
-> DEFINE. Verify Gate verde em 2026-12-29, sobre 244 regras e 58 fichas; a s3 da F93 saiu na v2.75.0, e falta a release.
+> DEFINE. Verify Gate verde em 2026-12-29, sobre 246 regras e 58 fichas; a s3 da F93 saiu na v2.75.0, e falta a release.
 
 ## Metadata
 
@@ -20,10 +20,10 @@
 
 | Metric | Value |
 |--------|-------|
-| **Tasks Completed** | 10/10, mais 6 levas de consertos da revisão externa |
+| **Tasks Completed** | 10/10, mais 7 levas de consertos da revisão externa |
 | **Files Created** | 2 novos e 13 alterados, sem contar documentos e evidência |
 | **Build Time** | 1 dia (2026-12-28) |
-| **Tests Passing** | suíte de 5140 testes, 1 falha conhecida (2026-12-28); 68 da F103 e 1.305 ligados às bases (2026-12-29) |
+| **Tests Passing** | suíte de 5140 testes, 1 falha conhecida (2026-12-28); 70 da F103 e 1.307 ligados às bases (2026-12-29) |
 | **Agents Used** | 1, mais os revisores externos |
 
 ---
@@ -93,6 +93,7 @@ revisão do DESIGN: dispensável (2 arquivo(s) novo(s), sem superfície de segur
 | 4 | centavos | a decisão de arredondar foi tomada antes de lidas a Lei 9.069/1995 e o manual do eSocial, que apontam para o corte | confirmado pelo Roberto em 2026-12-28, já com as duas fontes à vista | critério mantido, com a divergência escrita no índice |
 | 5 | `TRAB-VERBAS-FORA`, `PAG-QUOTAS` | uma mandava deixar verba isenta fora da declaração; a outra dava zero quotas abaixo de R$ 50,00 | defeito, achado da revisão (rodada 4) | as duas acertadas, com teste |
 | 6 | `DED-MENSAL-LISTA`, `NRES-PAIS-FAVORECIDO` e 9 páginas | uma esquecia o aposentado e o pensionista; a outra trazia 20% no lugar de 17%; as páginas omitiam a regra ou apontavam a errada | defeito, achado da revisão (rodada 6) e da releitura da base inteira | acertadas, com teste; os 17%, por decisão do Roberto |
+| 7 | criptoativos até junho de 2026; Pronon e Pronas em 2026 | dois períodos sem regra, embora o DEFINE peça 2025 e 2026 completos | defeito, achado da revisão (rodada 7) e da busca por casos parecidos | 2 regras novas, com teste; decisão do Roberto |
 
 ---
 
@@ -130,6 +131,7 @@ lint: slot vazio
   revisão, que só mudaram a base, o `kb-frescor.py` e os 2 testes da F103. O CI roda tudo de novo na release.
 - Em 2026-12-29, com a main da v2.76.0 e os consertos da rodada 6 e da releitura: os arquivos ligados às bases, 1.305 testes, nenhuma falha. O restante
   da suíte (4.073 testes) rodou sobre o commit 25b305d3, com 2 falhas: a já conhecida do `rm` e uma por tempo em `test_checar`, que passou sozinha.
+- Depois da rodada 7, com as duas regras novas: os arquivos ligados às bases, 1.307 testes, nenhuma falha.
 - `publish-gate` em modo `ci`, na cópia do pacote: verde. No modo da publicação, fica para a release.
 - 2 sabotagens, as duas acusadas (`evidence/SDD_IRPF/AT-010.sabotagem.log` e `AT-012.sabotagem.log`).
 
@@ -151,9 +153,9 @@ lint: slot vazio
 
 ## Advisor Ledger
 
-**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md`. 6 rodadas sobre o código (US$ 4,20 pagos; US$ 37,83 a preço de tabela, com a parte do `claude`, que sai da assinatura), 47 achados: 33 aplicados e 14 rebatidos
+**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md`. 7 rodadas sobre o código (US$ 4,94 pagos; US$ 45,96 a preço de tabela, com a parte do `claude`, que sai da assinatura), 51 achados: 34 aplicados e 17 rebatidos
 com evidência. O decisor saiu PRONTO nas rodadas 3, 4 e 5. Revisor `openrouter:openai/gpt-6.1-sol`, 2º revisor e desempate `claude`, auditor
-`openrouter:deepseek/deepseek-v4-flash`. Os consertos da rodada 6 e os da releitura vieram depois dela: a release pede uma revisão da versão final.
+`openrouter:deepseek/deepseek-v4-flash`. As duas regras da rodada 7 vieram depois dela: a release pede uma revisão da versão final.
 
 ---
 
@@ -194,7 +196,7 @@ O `Antes` roda os testes desta fatia na `origin/main`, que não tem a base. O AT
 
 | ID | Critério (EARS, verbatim do DEFINE) | Antes | Resultado | Evidência |
 |----|-------------------------------------|-------|-----------|-----------|
-| AT-001 | **When** a suíte lê `sdd/kb/irpf-legislacao`, the system **shall** achar 244 regras cujos prefixos são exatamente os 21 fixados no Brainstorm, a base registrada no `_index.yaml` com `perfil: normativo`, e o `validate_kb.py` **shall** sair 0 | `evidence/SDD_IRPF/AT-001.antes.log` | true | `evidence/SDD_IRPF/AT-001.log` |
+| AT-001 | **When** a suíte lê `sdd/kb/irpf-legislacao`, the system **shall** achar 246 regras cujos prefixos são exatamente os 21 fixados no Brainstorm, a base registrada no `_index.yaml` com `perfil: normativo`, e o `validate_kb.py` **shall** sair 0 | `evidence/SDD_IRPF/AT-001.antes.log` | true | `evidence/SDD_IRPF/AT-001.log` |
 | AT-002 | Todo link relativo da base **shall** apontar para arquivo que existe, e toda tabela ou caso citado entre crases também | `evidence/SDD_IRPF/AT-002.antes.log` | true | `evidence/SDD_IRPF/AT-002.log` |
 | AT-003 | **If** uma regra não casa com nenhuma família do `alcance.json`, um prefixo se repete, um valor sai das listas de residência ou de rendimentos, ou o motivo não cita trecho do título, **then** a conferência do alcance **shall** reprovar citando a regra ou a família (fixture negativa) | `evidence/SDD_IRPF/AT-003.antes.log` | true | `evidence/SDD_IRPF/AT-003.log` |
 | AT-004 | **If** um arquivo da base contém caminho absoluto de máquina, o nome do repositório privado da plataforma ou CPF/CNPJ válido, **then** a conferência **shall** reprovar citando o arquivo (fixture negativa) | `evidence/SDD_IRPF/AT-004.antes.log` | true | `evidence/SDD_IRPF/AT-004.log` |

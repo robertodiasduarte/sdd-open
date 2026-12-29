@@ -21,7 +21,7 @@ Uma dedução certa no lugar errado muda o imposto. Despesa médica, por exemplo
 | Livro-caixa | não na fonte; sim no carnê-leão | sim | receita da atividade | [DED-LIVRO-CAIXA](../rules/DED-LIVRO-CAIXA.md) |
 | Desconto simplificado | sim, no lugar das outras | sim, no lugar das outras | R$ 607,20 por mês; 20% até R$ 17.640,00 em 2026 | [DED-SIMPLIF-MENSAL-2025-MAI](../rules/DED-SIMPLIF-MENSAL-2025-MAI.md), [DED-SIMPLIF-ANUAL-2026](../rules/DED-SIMPLIF-ANUAL-2026.md) |
 
-**Deduções do imposto.** Doações e incentivos abatem o imposto já calculado, com limites próprios: [DED-INCENTIVOS-LIMITE](../rules/DED-INCENTIVOS-LIMITE.md) e [DED-PRONON-PRONAS-2025](../rules/DED-PRONON-PRONAS-2025.md).
+**Deduções do imposto.** Doações e incentivos abatem o imposto já calculado, com limites próprios: [DED-INCENTIVOS-LIMITE](../rules/DED-INCENTIVOS-LIMITE.md) e [DED-PRONON-PRONAS-2025](../rules/DED-PRONON-PRONAS-2025.md), que acabou em 2025 para a pessoa física: [DED-PRONON-PRONAS-2026](../rules/DED-PRONON-PRONAS-2026.md).
 
 **Dependentes.** Quem pode ser: [DED-DEPENDENTE-QUEM](../rules/DED-DEPENDENTE-QUEM.md). Sem duplicidade: [DED-DEPENDENTE-UNICO](../rules/DED-DEPENDENTE-UNICO.md).
 

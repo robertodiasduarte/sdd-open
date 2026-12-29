@@ -18,7 +18,7 @@
 ## Architecture Overview
 
 ```text
-sdd/kb/irpf-legislacao/  (244 regras, 58 fichas, 13 casos: já escritos e commitados)
+sdd/kb/irpf-legislacao/  (246 regras, 58 fichas, 13 casos: já escritos e commitados)
    index.md ── "O que ainda pode mudar"  (1 linha por assunto: data · pessoa · fonte · resultado)
         │                                      │
         │                         scripts/kb-frescor.py <base> --dias 7 [--hoje AAAA-MM-DD]

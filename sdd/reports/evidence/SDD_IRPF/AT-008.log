@@ -3,7 +3,7 @@ test_todo_conflito_esta_no_indice (test_f103_irpf_base.AT008Conflitos.test_todo_
 test_trechos (test_f103_irpf_base.AT008PaginasSeguemAsRegras.test_trechos) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.008s
+Ran 2 tests in 0.013s
 
 OK
 [exit=0]

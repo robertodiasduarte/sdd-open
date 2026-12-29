@@ -26,6 +26,8 @@ Em renda fixa e fundos, quem calcula é o banco. Em bolsa, é o próprio investi
 
 **Perdas.** Cada grupo só compensa com o seu: [APLIC-BOLSA-PERDAS](../rules/APLIC-BOLSA-PERDAS.md), [APLIC-FUNDOS-PERDAS](../rules/APLIC-FUNDOS-PERDAS.md).
 
+**Informar criptoativos.** Quem opera no exterior ou sem prestadora informa a Receita todo mês: acima de R$ 30.000,00 até junho de 2026 ([APLIC-CRIPTO-INFORMAR-ATE-2026-JUN](../rules/APLIC-CRIPTO-INFORMAR-ATE-2026-JUN.md)) e de R$ 35.000,00 desde julho ([APLIC-CRIPTO-DECRIPTO](../rules/APLIC-CRIPTO-DECRIPTO.md)).
+
 **Na declaração.** Tudo é informado, e nada volta à base do ajuste: [APLIC-DEFINITIVO](../rules/APLIC-DEFINITIVO.md). A exceção é a previdência na tabela comum, que entra no ajuste.
 
 ## O que costuma ser confundido

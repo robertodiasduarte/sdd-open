@@ -69,10 +69,18 @@ Revisão do código da s1 (a base `irpf-legislacao` e a conferência de frescor)
 | N1 | MED | REBATIDA_ESCOPO | rodada=6 | limite conhecido do teste: família nova com motivo sem aspas não é conferida por título; as 21 famílias atuais passam em `AT003Alcance.test_toda_regra_com_uma_familia` | nao | EXTERNAL_REVIEW_20261229-114110 | — |
 | N2 | MED | REBATIDA_ESCOPO | rodada=6 | limite conhecido do teste: reusar as funções da F87 evita duas cópias da mesma conferência; se elas mudarem de nome, o CI acusa na hora | nao | EXTERNAL_REVIEW_20261229-114110 | — |
 
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1@openrouter-openai-gpt-6.1-sol | HIGH | APLICADA | rodada=7 | teste: `AT006SemPeriodoDescoberto.test_informar_criptoativos_tem_uma_regra_por_data`; a IN 1.888/2019 foi lida e virou regra. O auditor discordou, e o desempate deu razão ao revisor | sim | EXTERNAL_REVIEW_20261229-121634 | — |
+| R2@openrouter-openai-gpt-6.1-sol | HIGH | REBATIDA_EVIDENCIA | rodada=7 | o mesmo achado das rodadas 4 e 6: a frase é o conteúdo do caso fictício `sintetico-injecao` do gabarito; o auditor e o 2º revisor a leram assim | nao | EXTERNAL_REVIEW_20261229-121634 | — |
+| R1@claude | LOW | REBATIDA_EVIDENCIA | rodada=7 | o teste pode falhar: com `ler` sem `parse_float=Decimal`, trocado em memória em 2026-12-29, ele reprovou em `aluguel-iptu-a-vista-mar2025.json` | nao | EXTERNAL_REVIEW_20261229-121634 | — |
+| N1 | MED | REBATIDA_EVIDENCIA | rodada=7 | a ficha que afasta lista só a regra que contraria, porque o validador exige `conflito_com` em cada uma; `ISEN-INDENIZACOES` cita a `STJ-RESP-1116460` sem a contrariar | nao | EXTERNAL_REVIEW_20261229-121634 | — |
+
 Os achados da rodada 3 foram aplicados depois dela; a rodada 4 leu esse texto, já com a pesquisa de atos e as quatro conferências de 2026-12-29, e
 a rodada 5 leu os consertos da 4, com a main da v2.76.0. A rodada 6 seria a última, pela regra de parada do Roberto (2026-12-29), mas achou um erro
 em regra. O Roberto autorizou então reler a base inteira e fazer uma revisão final. A releitura achou mais uma regra errada (NRES-PAIS-FAVORECIDO,
-20% no lugar de 17%) e sete páginas incompletas ou com indicação errada.
+20% no lugar de 17%) e sete páginas incompletas ou com indicação errada. A rodada 7 leu esse texto e achou um período sem regra; a busca por casos
+parecidos achou outro, o do Pronon em 2026. O Roberto autorizou gravar as duas regras e revisar mais uma vez.
 
 sem resultado: rodada=6 EXTERNAL_REVIEW_20261229-113802 — a OpenRouter recusou a chamada em 1 segundo, provavelmente por saldo
 sem resultado: rodada=6 EXTERNAL_REVIEW_20261229-113836 — a OpenRouter recusou a chamada em 1 segundo, provavelmente por saldo

@@ -51,8 +51,8 @@ abrir. O revisor que fará isso (a s2) precisa antes de uma base que o SDD Open 
 
 ## Success Criteria
 
-- [ ] 244 regras nas 21 famílias, `validate_kb.py` com exit 0; o único aviso aceito, além do pendente de revisão, é o da Solução de Divergência Cosit 9/2012, sem ficha por decisão do curador
-- [ ] 244 de 244 regras cobertas por exatamente 1 família do `alcance.json`; 0 valores fora das listas fechadas
+- [ ] 246 regras nas 21 famílias, `validate_kb.py` com exit 0; o único aviso aceito, além do pendente de revisão, é o da Solução de Divergência Cosit 9/2012, sem ficha por decisão do curador
+- [ ] 246 de 246 regras cobertas por exatamente 1 família do `alcance.json`; 0 valores fora das listas fechadas
 - [ ] 58 fichas (38 soluções de consulta, 12 decisões judiciais, 6 atos da PGFN, 2 súmulas do CARF); 0 regras `confirmado` apoiadas só em ato que não obriga a Receita
 - [ ] 13 de 13 casos numéricos da Receita com o mesmo resultado, ao centavo
 - [ ] 100% das regras com `conflito_com` explicadas em "Conflitos entre fontes" do índice
@@ -64,7 +64,7 @@ abrir. O revisor que fará isso (a s2) precisa antes de uma base que o SDD Open 
 
 | ID | Padrão | Critério (EARS) | Gate (`kind`) |
 |----|--------|-----------------|---------------|
-| AT-001 | Event-driven | **When** a suíte lê `sdd/kb/irpf-legislacao`, the system **shall** achar 244 regras cujos prefixos são exatamente os 21 fixados no Brainstorm, a base registrada no `_index.yaml` com `perfil: normativo`, e o `validate_kb.py` **shall** sair 0 | test |
+| AT-001 | Event-driven | **When** a suíte lê `sdd/kb/irpf-legislacao`, the system **shall** achar 246 regras cujos prefixos são exatamente os 21 fixados no Brainstorm, a base registrada no `_index.yaml` com `perfil: normativo`, e o `validate_kb.py` **shall** sair 0 | test |
 | AT-002 | Ubiquitous | Todo link relativo da base **shall** apontar para arquivo que existe, e toda tabela ou caso citado entre crases também | test |
 | AT-003 | Unwanted | **If** uma regra não casa com nenhuma família do `alcance.json`, um prefixo se repete, um valor sai das listas de residência ou de rendimentos, ou o motivo não cita trecho do título, **then** a conferência do alcance **shall** reprovar citando a regra ou a família (fixture negativa) | test |
 | AT-004 | Unwanted | **If** um arquivo da base contém caminho absoluto de máquina, o nome do repositório privado da plataforma ou CPF/CNPJ válido, **then** a conferência **shall** reprovar citando o arquivo (fixture negativa) | test |
@@ -203,6 +203,7 @@ None - ready for Design.
 | 1.0 | 2026-12-28 | define-agent | AT-010 com o prazo de 7 dias (Roberto) |
 | 1.1 | 2026-12-28 | define-agent | governança: G04 reescreve o AT-010, G09 cria o AT-012; NBC dispensada, RTC N.A. |
 | 1.2 | 2026-12-29 | build-agent | contagens depois da pesquisa de atos: 244 regras e 58 fichas |
+| 1.3 | 2026-12-29 | build-agent | 246 regras: duas novas, para períodos que estavam sem regra |
 
 ---
 

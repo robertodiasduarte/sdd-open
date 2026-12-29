@@ -23,4 +23,4 @@ Doações e patrocínios ao Pronon e ao Pronas/PCD deduzem do imposto até 1% ca
 
 ## Como esta base aplica
 
-Para o ano-calendário 2026, a IN não prevê a dedução. Esta base não conferiu se lei posterior a prorrogou: é lacuna, e não proibição confirmada.
+Desde 2026, a pessoa física não deduz: [DED-PRONON-PRONAS-2026](DED-PRONON-PRONAS-2026.md).

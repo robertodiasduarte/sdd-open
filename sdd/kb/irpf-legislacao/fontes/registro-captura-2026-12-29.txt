@@ -15,3 +15,11 @@ IN SRF 588/2005 e IN Conjunta 524/2005: SHA-256 do texto extraído da visão vig
 mesmo método das demais instruções (registro de 2026-12-27). O formulário do Anexo Único da 524 não foi conferido.
 Soluções de Consulta Cosit 116, 156 e 172/2026: SHA-256 do PDF; lidas por inteiro. Cosit 51/2026: SHA-256 do PDF; lidas a
 ementa e a conclusão.
+
+Períodos sem regra, achados pela revisão externa
+IN RFB 1.888/2019: SHA-256 do texto extraído da visão vigente no portal de normas da Receita, já com a IN RFB 1.899/2019;
+lida por inteiro. Substitui a anotação de 2026-12-27, que a dava como não lida.
+Lei 12.715/2012: SHA-256 do texto extraído da página do Planalto; lido o art. 4º, também conferido no site da Câmara.
+IN RFB 2.265/2025: SHA-256 do texto extraído da visão vigente no portal de normas da Receita; lida por inteiro. A lista de
+países da IN RFB 1.037/2010 não foi lida.
+Lei 15.513/2026: lida por inteiro no Planalto; não entrou no catálogo, porque a Lei 12.715 já traz a redação dela.
