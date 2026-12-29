@@ -494,6 +494,7 @@ corte: v2.31.1
 - prioridade: alta
 - esforco: girafa
 - branch: kb-atos-interpretativos
+- decisao: encerrada 2026-12-29, s1 a s4 publicadas (v2.73.0 a v2.76.0): a sdd-kb cataloga e pesquisa atos, e as bases RTC e NBC foram corrigidas; sobras com destino na F107, na F103 e na F87
 
 ## F94 Conferência de versões aponta o teste preso ao número antigo
 - features: VERSAO_ANTIGA_NOS_TESTES
