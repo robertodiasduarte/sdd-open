@@ -51,7 +51,15 @@ OK    PENDENTE DE REVISAO rtc-documentos-fiscais
    ultima pesquisa: 1
 OK    captura intacta registro-captura-2026-12-19.txt rtc-documentos-fiscais
 OK    captura intacta registro-captura-2026-12-23.txt rtc-documentos-fiscais
-   rtc-legislacao rotulos mudados: ['COM-RFB-CGIBS-20261223-ADIAMENTO', 'MF-NOTICIA-RAD-2026-11', 'RFB-NOTICIA-APIS-2026-11', 'RFB-NOTICIA-APIS-2026-12', 'RFB-NOTICIA-RAD-2026-11'] | fontes novas: ['AGU-NOT-20261221', 'RFB-MANUAL-SN-REGULAR-20260901']
+   rtc-legislacao rotulos mudados (linha quebrada depois da execução: a varredura de segredos confundia os códigos com chave):
+     COM-RFB-CGIBS-20261223-ADIAMENTO
+     MF-NOTICIA-RAD-2026-11
+     RFB-NOTICIA-APIS-2026-11
+     RFB-NOTICIA-APIS-2026-12
+     RFB-NOTICIA-RAD-2026-11
+   rtc-legislacao fontes novas:
+     AGU-NOT-20261221
+     RFB-MANUAL-SN-REGULAR-20260901
 OK    log so cresce rtc-legislacao 
 OK    sem entrada revisar nova rtc-legislacao 
 OK    PENDENTE DE REVISAO rtc-legislacao 
