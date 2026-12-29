@@ -489,12 +489,12 @@ corte: v2.31.1
 - esforco: formiga
 
 ## F93 Jurisprudência, CARF, soluções de consulta e FAQ oficial nas bases normativas
-- features: KB_DEGRAU_DECISAO_JUDICIAL
-- proxima: decidir com o Roberto o destino das sobras e se a frente se encerra, pelo prompt de retomada da ficha HANDOFF_KB_DEGRAU_DECISAO_JUDICIAL; as 4 fatias saíram (v2.76.0). A base IRPF é atualizada na F103
+- features: KB_DEGRAU_DECISAO_JUDICIAL, KB_DEGRAU_DECISAO_JUDICIAL_s2, KB_DEGRAU_DECISAO_JUDICIAL_s3, KB_DEGRAU_DECISAO_JUDICIAL_s4
 - por que: a sdd-kb só cataloga norma: decisão judicial, CARF e FAQ não têm tipo, solução de consulta superada passa por certa, decisão provisória fica como confirmado (caso real: STF, ADI 8.053 e 8.071, catalogada como constituicao) e nenhum passo da skill pesquisa os atos
 - prioridade: alta
 - esforco: girafa
 - branch: kb-atos-interpretativos
+- decisao: encerrada 2026-12-29, s1 a s4 publicadas (v2.73.0 a v2.76.0): a sdd-kb cataloga e pesquisa atos, e as bases RTC e NBC foram corrigidas; sobras com destino na F107, na F103 e na F87
 
 ## F94 Conferência de versões aponta o teste preso ao número antigo
 - features: VERSAO_ANTIGA_NOS_TESTES
@@ -568,3 +568,12 @@ corte: v2.31.1
 - proxima: /sdd-brainstorm: conjunto de casos e prova do papel de revisor; decidir o que compartilhar com a F90
 - por que: trocar o modelo de um revisor hoje depende de teste à mão: em 10 diffs, os modelos baratos quase não reencontraram os defeitos conhecidos, e nada no método mede isso
 - esforco: elefante
+- branch: sdd-eval-review
+
+## F107 Acertos das bases NBC, da sdd-kb e do Starter
+- features: KB_ACERTOS
+- proxima: /sdd-define da s1: ajustes das bases NBC, de preferência antes do fechamento de 2027
+- por que: a F93 deixou acertos pequenos já conferidos; sem uma frente, eles se perdem e o Starter continua com as versões antigas
+- prioridade: baixa
+- esforco: girafa
+- branch: kb-acertos

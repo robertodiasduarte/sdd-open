@@ -9,7 +9,7 @@
 | **Feature** | KB_DEGRAU_DECISAO_JUDICIAL |
 | **Código** | F93 |
 | **Objetivo** | quem mantém uma base normativa cataloga decisão judicial, decisão do CARF e solução de consulta, sabe quem cada ato obriga, pesquisa atos novos em site oficial e não consegue tratar como confirmado o que só tem apoio de decisão provisória ou sem efeito geral |
-| **Status** | 🚢 s4 publicada na v2.76.0 (`sdd-nbc-review` e `sdd-rtc-review` 1.4.0): bases RTC sem regra confirmada apoiada só em notícia, e bases NBC com a NBC TG 52, os contratos de energia e o texto atual do CFC. As 4 fatias saíram; falta o Roberto decidir se encerra a frente. A base IRPF é da F103 |
+| **Status** | 🚢 s4 publicada na v2.76.0 (`sdd-nbc-review` e `sdd-rtc-review` 1.4.0): bases RTC sem regra confirmada apoiada só em notícia, e bases NBC com a NBC TG 52, os contratos de energia e o texto atual do CFC. As 4 fatias saíram, e o Roberto encerrou a frente em 2026-12-29; as sobras têm destino na seção "Falta" |
 | **Última sessão** | 2026-12-29 |
 | **Branch / pasta** | `kb-atos-interpretativos` · a worktree dessa branch (`git worktree list`) |
 | **Artefatos** | `sdd/anexos/F93/plano-atos-interpretativos.md` (o plano das 4 fatias) · da s4: `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s4.md`, `sdd/features/DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s4.md`, `sdd/reports/BUILD_REPORT_KB_DEGRAU_DECISAO_JUDICIAL_s4.md`, `sdd/reviews/LEDGER_REVISAO_KB_DEGRAU_DECISAO_JUDICIAL_s4.md`, `sdd/reviews/GOVERNANCA_REVIEW_KB_DEGRAU_DECISAO_JUDICIAL_s4.md` · da s3: `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/features/DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/reports/BUILD_REPORT_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/reviews/LEDGER_REVISAO_KB_DEGRAU_DECISAO_JUDICIAL_s3.md` · da s2: `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/features/DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/reports/BUILD_REPORT_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/reviews/LEDGER_REVISAO_KB_DEGRAU_DECISAO_JUDICIAL_s2.md` · da s1: os mesmos nomes, sem `_s2` |
@@ -24,27 +24,26 @@
 - 2026-12-27 · s1 · 2.73.0 · parcial · CONCERNS · deploy release automática pelo workflow release.yml (push na main com a tag v2.73.0 no mesmo commit) · trilha completa · daa0a394
 <!-- publicado:fim -->
 
-## ⚠️ Atualizar as bases NBC, RTC e IRPF com a sdd-kb nova
+## Bases atualizadas com a sdd-kb nova
 
-Decisão do Roberto em 2026-12-27. A `sdd-kb` 2.5.0 é a ferramenta; RTC e NBC já passaram por ela na s4
-(v2.76.0); **a do IRPF ainda não**, e o caminho está livre desde a v2.75.0.
-
-| Base | O que fazer | Onde |
-|---|---|---|
-| RTC (`sdd/kb/rtc-*`) | feito na s4: regras apoiadas só em notícia corrigidas, atos novos pesquisados | s4, publicada na v2.76.0 |
-| IRPF | rever as 11 regras com a ficha do ato e pesquisar atos novos | F103, branch `kb-irpf` |
-| NBC (`sdd/kb/nbc-*`) | feito na s4: NBC TG 52, contratos de energia e as 3 normas relidas | s4, publicada na v2.76.0 |
+Decisão do Roberto em 2026-12-27, cumprida: RTC e NBC na s4 (v2.76.0); IRPF na F103 s1, publicada em 2026-12-29, com 58 fichas de atos e duas rodadas de pesquisa.
 
 O Roberto escolhe o que entra, ato por ato. Gravou numa base `nbc-*` ou `rtc-*`, inclusive só a linha "Última pesquisa": regere a semente do
 revisor e confira com `semente --conferir`; sem isso, `test_f79_nbc_review`, `test_f79_nbc_s2` e `test_f87_rtc_review` reprovam.
 
 ## Falta
 
-Ordem das fatias: `bash sdd/bin/roadmap.sh fatias F93`.
+Nada nesta frente. Em 2026-12-29 o Roberto deu destino a cada sobra; o detalhe de cada uma está nas duas listas abaixo.
 
-1. **Decidir se a F93 se encerra.** As 4 fatias saíram; o que sobra abaixo cabe na curadoria das bases ou em outra frente. Só o Roberto encerra.
-2. **Antes de uma versão futura mudar de novo um ato já publicado, corrigir o limite 6 do motor.** Os outros 6 a s4 evita pelo conteúdo, com teste: tabela "Limites conhecidos" do `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`.
-3. **Atualizar a base IRPF** com a `sdd-kb` nova, na F103.
+| Destino | O que foi |
+|---|---|
+| **F107** (`bash sdd/bin/roadmap.sh ficha F107`), s1 | bases NBC: os 4 ajustes da Revisão NBC 31, `TG40-25`, `TG52-20`, ressalvas menores e o `updated:` do índice |
+| **F107**, s2 | `sdd-kb`: `finNFe` do exemplo, aviso sobre "pendente de revisão", Regimento do CARF, testes do teto de 20 páginas e da recusa, CPF sem pontuação |
+| **F107**, s3 | `sdd-starter` e preços dos modelos |
+| **F103**, DEC-10 | os 7 limites do motor (tabela "Limites conhecidos" do `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`; o 6 antes de uma versão mudar de novo um ato publicado), uso real do `trazer` e a ficha da `SD-COSIT-9-2012` |
+| **F87**, DEC-17 | decisão do STF, regras da NF-e e do Simples, prazo de 2026 no quick-reference da RTC |
+| **Aceito como está** | os 3 comportamentos raros do `trazer`, a base com defeito vindo da v2.74.0 ou anterior, os avisos que não chegam por item e a NBC TG 52 na lista das micro e pequenas |
+| **Resolvido** | base IRPF; modo Pesquisar em sites reais (s4 e F103); IN RFB 2.058/2021 lida para a base IRPF; custo da frente com as 4 fatias |
 
 🐛 bug fix
 - quem trouxe regra da RTC com a v2.74.0 ou anterior pode ter a base reprovada na `sdd-kb`: falta uma fonte no catálogo e as linhas de conflito no índice. A v2.75.0 não repete o defeito nem conserta a base; o aluno roda o `validate_kb.py` e acerta com a `sdd-kb`.
@@ -70,14 +69,12 @@ Ordem das fatias: `bash sdd/bin/roadmap.sh fatias F93`.
 - as 2 regras da NBC TG 52 aparecem também na lista de micro e pequena empresa (o `@nbc-quadro-geral` vale para todo porte), como a `TG51-VIGENCIA`.
 - `sdd/kb/_index.yaml` guarda `updated:` antigo nas 8 bases; nenhum programa lê o campo.
 - exercitar o caminho novo do `trazer` com um ato verdadeiro: até aqui, só bases fictícias.
-- usar o modo Pesquisar uma vez contra os sites reais: as 18 execuções usaram páginas fictícias.
 - exercitar o teto de 20 páginas por rodada e a recusa da oferta, que hoje só têm prova de texto.
 - lacuna escrita com as palavras "pendente de revisão" na linha "Última pesquisa" faria o `--strict` recusar uma base assinada: avisar no texto da skill.
-- ler na fonte oficial a IN RFB 2.058/2021 (se mudou depois da IN RFB 2.183/2024) e o Regimento do CARF consolidado, arts. 99, 123 e 129: não abriram por acesso automático, e os textos da skill dizem isso.
+- ler na fonte oficial o Regimento do CARF consolidado, arts. 99, 123 e 129: não abriu por acesso automático. A IN RFB 2.058/2021 já foi lida para a base IRPF (visão vigente em 2026-12-27); falta conferir os textos da skill contra ela.
 - barrar CPF sem pontuação na ficha (G14, adiado): 11 dígitos seguidos também aparecem em número de processo.
 - pôr em `sdd/precos/` o preço dos modelos do Claude em uso (`claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`): o custo da sessão saiu `n/d`.
 - publicar o `sdd-starter` com a `sdd-kb` 2.5.0 e os revisores 1.4.0: a cópia foi gerada só como teste.
-- o `CUSTO_FRENTE_F93.md` só soma a s1: a linha `features:` da F93 na fila não lista a s2, a s3 nem a s4. O custo de cada uma está no `CUSTO_` da própria fatia, em `sdd/reports/`.
 
 Curadoria: na fila (`sdd/curadoria/fila/KB_DEGRAU_DECISAO_JUDICIAL_s4/20261229T140911Z`: 4 deltas, 1 candidata, 4 promoções); a da s3 também espera o lote.
 
@@ -87,11 +84,11 @@ Curadoria: na fila (`sdd/curadoria/fila/KB_DEGRAU_DECISAO_JUDICIAL_s4/20261229T1
 - [x] A pessoa pede uma pesquisa e recebe a lista de candidatos antes de qualquer gravação (s2).
 - [x] O `trazer` dos revisores NBC e RTC leva a ficha e o `apoio` (s3).
 - [x] As bases de `sdd/kb/` têm cada linha da lista da s4 decidida pelo Roberto.
-- [x] As bases NBC e RTC passaram pela `sdd-kb` nova (s4); a do IRPF, na F103.
+- [x] As bases NBC e RTC passaram pela `sdd-kb` nova (s4); a do IRPF, na F103 s1.
 
 ## ⛔ Landmines desta feature
 
-- **Ato numa base mãe:** a s4 publicou as primeiras linhas `orientacao-oficial`; nenhuma base tem ficha de ato ainda. Os limites do motor estão no DEFINE da s3, e `tests/test_f93_bases_s4.py` reprova semente que caia neles, menos no 6.
+- **Ato numa base mãe:** a s4 publicou as primeiras linhas `orientacao-oficial`; nenhuma base `nbc-*` ou `rtc-*` tem ficha de ato ainda; a `irpf-legislacao` (F103) tem 58. Os limites do motor estão no DEFINE da s3, e `tests/test_f93_bases_s4.py` reprova semente que caia neles, menos no 6.
 - **O motor é um só:** mude `scripts/motor_revisao.py` e rode `python3 scripts/gerar-motor-revisao.py`; não edite as cópias dentro das duas skills.
 - **Expressão que lê dado (INV-005):** forma nova no motor entra na lista "Formas dos dados que o motor lê" do DEFINE da s3, com um teste.
 - **`log.md` não ganha operação nova:** o validador antigo recusaria a entrada. A pesquisa se registra na linha "Última pesquisa" do `index.md`.
@@ -103,6 +100,7 @@ Curadoria: na fila (`sdd/curadoria/fila/KB_DEGRAU_DECISAO_JUDICIAL_s4/20261229T1
 
 ## Eventos
 
+- 2026-12-29 — o Roberto encerrou a F93, abriu a F107 para os acertos pequenos e mandou anotar as outras sobras na F103 e na F87.
 - 2026-12-29 — dúvida da `TG40-7-SIGNIFICANCIA` resolvida: a regra está certa. A alteração 5 da Revisão NBC 31, lida no CFC e no Diário Oficial, muda os itens 8 e 20 da NBC TG 40 para quando a NBC TG 51 for aplicada; a cópia da norma no site do CFC ainda não traz a mudança. A base não mudou; o Roberto mandou anotar 4 ajustes para a próxima atualização da base NBC.
 - 2026-12-29 — Release da v2.76.0 no ar: testes da tag verdes em Linux, macOS e Windows; soma e atestado do pacote conferidos; os 2 revisores 1.4.0 dentro dele, iguais aos da tag.
 - 2026-12-29 — o Roberto dispensou a revisão externa das 2 sementes geradas e do anexo do desenho, julgou que a INV-005 não se aplica à s4 e autorizou uma execução do `test_python_resolver.Limpeza` sem a proteção do `rm`; passou.
@@ -130,20 +128,9 @@ Curadoria: na fila (`sdd/curadoria/fila/KB_DEGRAU_DECISAO_JUDICIAL_s4/20261229T1
 ## Prompt de retomada
 
 ```text
-Feche as sobras da F93 no SDD Open (atos interpretativos nas bases normativas) e ajude o Roberto a decidir se a frente se encerra. Responda em português.
-
-Contexto: as 4 fatias saíram (v2.73.0 a v2.76.0). A sdd-kb cataloga e pesquisa atos; os revisores NBC e RTC levam a ficha e o apoio para a base do aluno; as bases RTC e NBC foram atualizadas.
-Pasta: a worktree da branch kb-atos-interpretativos (ache com git worktree list). Confira com pwd e git status -sb; se a sessão nasceu em outra pasta, pare e avise.
-Leia primeiro: sdd/handoffs/HANDOFF_KB_DEGRAU_DECISAO_JUDICIAL.md, seção "Falta"; sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-21-regras.json, campo nota.
-
-Tarefas:
-1. git fetch origin && git merge --ff-only origin/main.
-2. Mostre ao Roberto cada item de "Falta" com a recomendação: corrigir agora numa fatia nova, mandar para a curadoria ou para outra frente (F87 s6 para as normas da reforma). A TG40-7-SIGNIFICANCIA já foi conferida e está certa; os 4 ajustes da Revisão NBC 31 esperam a próxima atualização da base NBC.
-3. Pergunte se a F93 se encerra. Só ele encerra.
-Pronto quando cada item de "Falta" tiver destino decidido pelo Roberto.
-
-Não faça: gravar em sdd/kb/ sem decisão item por item; mexer na base do IRPF, que é da F103; publicar o sdd-starter.
-Landmines: mudou regra ou catálogo de base nbc-* ou rtc-*, regere a semente e confira com semente --conferir; número de 11 dígitos e CPF ou CNPJ fictício são barrados na publicação; git add só por nome, sem git stash.
+A F93 (atos interpretativos nas bases normativas) do SDD Open está encerrada: s1 a s4 publicadas, v2.73.0 a v2.76.0. Não a reabra.
+Para os acertos das bases NBC, da sdd-kb e do Starter, siga a F107: bash sdd/bin/roadmap.sh ficha F107 --prompt. Para o motor dos revisores com fichas de ato, a F103; para as normas da reforma tributária, a F87.
+Consulte aqui as seções "Falta" (o detalhe de cada sobra) e "Landmines". Responda em português.
 ```
 
 ---
