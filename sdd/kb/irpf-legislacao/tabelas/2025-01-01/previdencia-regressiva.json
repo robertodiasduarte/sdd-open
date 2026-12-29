@@ -1,0 +1,39 @@
+{
+  "vigencia": {
+    "de": "2025-01-01",
+    "ate": null
+  },
+  "fonte": {
+    "id": "LEI11053-2004",
+    "localizador": "art. 1º, I a VI"
+  },
+  "descricao": "Retenção definitiva sobre benefício e resgate de previdência complementar com opção pela tabela regressiva, por prazo de acumulação em anos",
+  "dados": {
+    "faixas": [
+      {
+        "ate_anos": 2,
+        "aliquota": 0.35
+      },
+      {
+        "ate_anos": 4,
+        "aliquota": 0.3
+      },
+      {
+        "ate_anos": 6,
+        "aliquota": 0.25
+      },
+      {
+        "ate_anos": 8,
+        "aliquota": 0.2
+      },
+      {
+        "ate_anos": 10,
+        "aliquota": 0.15
+      },
+      {
+        "ate_anos": null,
+        "aliquota": 0.1
+      }
+    ]
+  }
+}

@@ -18,15 +18,15 @@
 ## Feito
 
 - **Brainstorm (2026-12-27):** uma base só, a da lei (`irpf-legislacao`); leituras do aluno em `irpf-proprio`; escopo por período, residência fiscal e rendimentos; vigência pelo ano-calendário do rendimento; 21 prefixos; 10 itens fora, com o motivo.
-- **Base da s1:** 242 regras (231 `confirmado`, 10 `premissa`, 1 `nao-confirmado`), 116 fontes, 54 fichas (34 soluções de consulta, 20 decisões de tribunal, atos da PGFN e súmulas do CARF), 19 tabelas e 13 casos de cálculo. Anos-calendário 2025 e 2026, e 2027 só no publicado. `PENDENTE DE REVISÃO` de propósito. O histórico está no `log.md` da base.
+- **Base da s1:** 244 regras (233 `confirmado`, 10 `premissa`, 1 `nao-confirmado`), 123 fontes, 58 fichas (38 soluções de consulta, 20 decisões de tribunal, atos da PGFN e súmulas do CARF), 20 tabelas e 13 casos de cálculo. Anos-calendário 2025 e 2026, e 2027 só no publicado. `PENDENTE DE REVISÃO` de propósito. O histórico está no `log.md` da base.
 - **Design e Build da s1 (2026-12-28):** `scripts/kb-frescor.py` recusa a publicação sem conferência de até 7 dias, com pessoa, fonte e log; o critério dos centavos está escrito; 61 testes da F103. Três rodadas de revisão externa: 23 achados, 20 aplicados.
 - **Define da s2 (2026-12-28):** 14 ATs, governança com 2 lacunas aplicadas, revisões NBC e RTC dispensadas pelo Roberto. Proposta de 10 casos em `sdd/anexos/F103/gabarito-s2.md`.
 - **Fila:** 4 fatias, a dependência da F93 e as decisões da F103 estão na main. Conferir: `bash sdd/bin/roadmap.sh decisoes F103`.
 
 ## Falta
 
-1. **Previdência complementar:** a segunda rodada da pesquisa, curta, foi feita em 2026-12-29. As Cosit 120 e 183/2026 já entraram; o parecer sobre folgas não mudou nada. Faltam duas regras, que o Roberto quer ver antes: o resgate na tabela comum e a tabela regressiva (Cosit 116, 156 e 172/2026).
-2. **Publicar a s1 pela `sdd-release`.** No dia: refazer as 4 conferências, com o nome do Roberto só depois que ele vir os resultados; trazer a main; revisar a versão final, porque os últimos consertos vieram depois da 3ª rodada.
+1. **As quatro conferências** de "O que ainda pode mudar", no `index.md`: refazer na fonte e mostrar ao Roberto antes de pôr o nome dele. A pesquisa de atos está encerrada (duas rodadas, a última em 2026-12-29).
+2. **Publicar a s1 pela `sdd-release`.** No dia: as conferências do item 1 com menos de 7 dias; trazer a main; revisar a versão final, porque os últimos consertos vieram depois da 3ª rodada.
 3. **Design da s2**, sobre `sdd/features/DEFINE_SDD_IRPF_s2.md`, com a s3 da F93 e a s1 na main. O motor comum precisa aprender os filtros de residência e rendimentos (`familias_de`, `familia_da_regra` e `no_funil` leem só `regimes` e `documentos`).
 4. **Roberto confere os 10 casos** da s2 antes do Build, depois da base atualizada.
 
@@ -35,7 +35,7 @@
 - [x] Base escrita, com fichas, registrada no `_index.yaml` e `validate_kb.py` PASS
 - [x] Define, Design e Build da s1, com o Verify Gate verde em 2026-12-28
 - [x] Define da s2
-- [x] Base passada pelo modo Pesquisar (DEC-7 da F93), na primeira rodada, em 2026-12-29
+- [x] Base passada pelo modo Pesquisar (DEC-7 da F93), em duas rodadas, até 2026-12-29
 - [ ] s1 publicada
 - [ ] s2, s3 e s4 publicadas
 
@@ -87,7 +87,7 @@
 ```text
 Retomar a feature SDD_IRPF (F103, o revisor do IRPF no DEFINE) no SDD Open. Responda em português.
 
-Contexto: a s1 é a base normativa sdd/kb/irpf-legislacao (242 regras, 54 fichas), com Define, Design e Build prontos na branch kb-irpf, fora da main. A s2 é a skill sdd-irpf-review, só com o Define pronto. A s3 da F93 saiu na v2.75.0.
+Contexto: a s1 é a base normativa sdd/kb/irpf-legislacao (244 regras, 58 fichas), com Define, Design e Build prontos na branch kb-irpf, fora da main. A s2 é a skill sdd-irpf-review, só com o Define pronto. A s3 da F93 saiu na v2.75.0.
 Pasta: a worktree kb-irpf · branch kb-irpf. Abra a sessão dentro dela.
 Leia primeiro: sdd/handoffs/HANDOFF_SDD_IRPF.md, sdd/reports/BUILD_REPORT_SDD_IRPF.md, .agents/skills/sdd-kb/SKILL.md e .agents/skills/sdd-kb/references/normativo.md.
 
@@ -96,7 +96,7 @@ Setup:
 2. git merge origin/main
 
 Tarefas:
-1. Mostrar ao Roberto o texto das duas regras de previdência (item 1 de "Falta") e só gravar com o OK dele.
+1. Ler "Falta" acima: a pesquisa de atos está encerrada.
 2. Refazer as 4 conferências de "O que ainda pode mudar" (index.md): liminar das ADIs 7912 e 7914, MP 1.394, instrução da tributação mínima e instrução da declaração de 2027. O nome do Roberto entra só depois que ele vir os resultados, com uma entrada lint nova no log.md. Olhe também a ADI 7917.
 3. Conferir: python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map sdd/kb/irpf-legislacao; bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_IRPF.md (verde em 2026-12-28; volta a reprovar 7 dias depois da última conferência, de propósito).
 4. Revisar a versão final e publicar a s1 pela sdd-release, com o OK do Roberto.

@@ -8,3 +8,10 @@ Soluções de Consulta Cosit 120 e 183/2026: lidas por inteiro.
 Solução de Consulta Interna Cosit 2/2026: lida em parte, só para entender a 120; não entrou no catálogo.
 Parecer SEI 415/2024/MF, da PGFN (folgas não gozadas): lido quase inteiro; não entrou no catálogo, porque a IN RFB 1.500/2014,
 art. 62, § 10, I, já o aplica e o cita.
+
+Previdência complementar
+Lei 11.053/2004: SHA-256 do PDF do texto atualizado no site da Câmara dos Deputados. O Planalto recusou a conexão.
+IN SRF 588/2005 e IN Conjunta 524/2005: SHA-256 do texto extraído da visão vigente no portal de normas da Receita, pelo
+mesmo método das demais instruções (registro de 2026-12-27). O formulário do Anexo Único da 524 não foi conferido.
+Soluções de Consulta Cosit 116, 156 e 172/2026: SHA-256 do PDF; lidas por inteiro. Cosit 51/2026: SHA-256 do PDF; lidas a
+ementa e a conclusão.

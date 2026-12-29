@@ -23,4 +23,4 @@ O imposto retido sobre aplicação financeira e o pago sobre o ganho líquido me
 
 ## Como esta base aplica
 
-O rendimento é informado na declaração como tributação exclusiva. A exceção é a retenção de 0,005% em bolsa que sobrar no ano: [APLIC-BOLSA-FONTE](APLIC-BOLSA-FONTE.md).
+O rendimento é informado na declaração como tributação exclusiva. A exceção é a retenção de 0,005% em bolsa que sobrar no ano: [APLIC-BOLSA-FONTE](APLIC-BOLSA-FONTE.md). Previdência complementar tem regra própria: [APLIC-PREVIDENCIA-COMUM](APLIC-PREVIDENCIA-COMUM.md), que entra no ajuste, e [APLIC-PREVIDENCIA-REGRESSIVA](APLIC-PREVIDENCIA-REGRESSIVA.md), que não entra.

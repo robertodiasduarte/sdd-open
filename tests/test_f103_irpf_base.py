@@ -1,7 +1,7 @@
 """F103 s1 — a base do IRPF no SDD Open (sdd/kb/irpf-legislacao).
 
 Prova, com a numeração do DEFINE_SDD_IRPF (o AT-010 está em test_f103_kb_frescor.py; o AT-011, nos testes da F87 e F79):
-  AT-001 a base existe, com 242 regras nas 21 famílias, registrada no _index.yaml como normativa, e o validate_kb.py
+  AT-001 a base existe, com 244 regras nas 21 famílias, registrada no _index.yaml como normativa, e o validate_kb.py
          sai 0;
   AT-002 todo link relativo aponta para arquivo que existe, e toda tabela ou caso citado entre crases também;
   AT-003 o alcance.json cobre toda regra com uma família, só com valores das listas fechadas, e a conferência reprova
@@ -31,7 +31,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 KB = RAIZ / "sdd" / "kb"
 BASE = KB / "irpf-legislacao"
-N_REGRAS = 242
+N_REGRAS = 244
 DATA_BASE = "2026-12-27"
 PENDENTE = "PENDENTE DE REVISÃO"
 FAMILIAS = set("TAB DED DAA PAG FONTE CLEAO ISEN MINIMA RESID NRES SAIDA TRAB ALUG LUCRO APLIC GCAP EXT RURAL PENSAO "
@@ -369,7 +369,7 @@ class AT009Fichas(unittest.TestCase):
         cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
         sol = set(re.findall(r"(?m)^\| ([A-Z0-9-]+) \|[^|]*\| solucao-de-consulta \|", cat))
         fichas = {f.stem: f.read_text(encoding="utf-8") for f in (BASE / "fontes" / "fichas").glob("*.md")}
-        self.assertEqual(len(sol), 35)
+        self.assertEqual(len(sol), 39)
         self.assertEqual(sol - set(fichas), self.SEM_FICHA)
         for nome, t in fichas.items():
             with self.subTest(ficha=nome):

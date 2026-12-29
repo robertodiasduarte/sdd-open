@@ -1,7 +1,7 @@
 # Aplicações financeiras no País: quem apura e com que alíquota
 
 > **O que é:** como cada tipo de aplicação paga imposto e o que muda em 2027.
-> **Fonte:** Lei 11.033, arts. 1º a 3º; Lei 14.754, arts. 17 a 32; Lei 15.588, arts. 36 a 38; IN 1.585 — ver [fontes/CATALOGO.md](../fontes/CATALOGO.md).
+> **Fonte:** Lei 11.033, arts. 1º a 3º; Lei 11.053, arts. 1º a 3º; Lei 14.754, arts. 17 a 32; Lei 15.588, arts. 36 a 38; IN 1.585 — ver [fontes/CATALOGO.md](../fontes/CATALOGO.md).
 > **Vale para:** residentes, desde 2025-01-01; os 5% sobre LCI e LCA, desde 2027-01-01.
 
 ## Por que isto existe
@@ -19,12 +19,14 @@ Em renda fixa e fundos, quem calcula é o banco. Em bolsa, é o próprio investi
 | Ações, opções e futuros | o investidor, por mês | 15%; day trade, 20% | [APLIC-BOLSA-ALIQUOTAS](../rules/APLIC-BOLSA-ALIQUOTAS.md) |
 | Cota de fundo imobiliário vendida | o investidor, por mês | 20% | [APLIC-FII-GANHO](../rules/APLIC-FII-GANHO.md) |
 | Criptoativo no País | quem vende | faixas do ganho de capital | [APLIC-CRIPTO-PAIS](../rules/APLIC-CRIPTO-PAIS.md) |
+| Previdência complementar, tabela comum | quem paga | tabela do mês; no resgate, 15% | [APLIC-PREVIDENCIA-COMUM](../rules/APLIC-PREVIDENCIA-COMUM.md) |
+| Previdência complementar, tabela regressiva | quem paga | 35% a 10%, pelo prazo | [APLIC-PREVIDENCIA-REGRESSIVA](../rules/APLIC-PREVIDENCIA-REGRESSIVA.md) |
 
 **O que muda em 2027.** LCI, LCA, CRI, CRA e LIG passam a pagar 5%. Quem tem título emitido **e** integralizado até 31/12/2026 continua isento: [APLIC-LCI-LCA-ISENTAS](../rules/APLIC-LCI-LCA-ISENTAS.md), [APLIC-LCI-LCA-2027](../rules/APLIC-LCI-LCA-2027.md). Poupança continua isenta: [APLIC-ISENTOS](../rules/APLIC-ISENTOS.md).
 
 **Perdas.** Cada grupo só compensa com o seu: [APLIC-BOLSA-PERDAS](../rules/APLIC-BOLSA-PERDAS.md), [APLIC-FUNDOS-PERDAS](../rules/APLIC-FUNDOS-PERDAS.md).
 
-**Na declaração.** Tudo é informado, e nada volta à base do ajuste: [APLIC-DEFINITIVO](../rules/APLIC-DEFINITIVO.md).
+**Na declaração.** Tudo é informado, e nada volta à base do ajuste: [APLIC-DEFINITIVO](../rules/APLIC-DEFINITIVO.md). A exceção é a previdência na tabela comum, que entra no ajuste.
 
 ## O que costuma ser confundido
 

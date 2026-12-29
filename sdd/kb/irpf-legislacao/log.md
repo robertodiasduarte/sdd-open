@@ -139,3 +139,12 @@
 - casos acrescentados: recolhimento atrasado, mas inteiro, em PAG-NAO-RETIDO; imóvel rural entregue como capital, em GCAP-RURAL-TERRA-NUA; entrega de bens como capital, em GCAP-FATO, pela Lei 9.249/1995 e pela pergunta 604
 - lido e não incluído: Parecer SEI 415/2024/MF, que a IN RFB 1.500/2014 já aplica
 - status: as três regras continuam `confirmado`, com a mesma `fonte`
+
+## [2026-12-29] ingerir | Previdência complementar: tabela comum e tabela regressiva
+
+- arquivos: rules/APLIC-PREVIDENCIA-COMUM.md, rules/APLIC-PREVIDENCIA-REGRESSIVA.md, tabelas/2025-01-01/previdencia-regressiva.json, alcance.json, fontes/CATALOGO.md, fontes/registro-captura-2026-12-29.txt, quatro fichas em fontes/fichas/, concepts/aplicacoes-financeiras.md, rules/APLIC-DEFINITIVO.md, index.md e RULE_MAP.md
+- fonte: segunda rodada da pesquisa de atos, curta, de 2026-12-29, com a escolha de Roberto Dias Duarte
+- regras novas, as duas `confirmado`, pela Lei 11.053/2004: APLIC-PREVIDENCIA-COMUM e APLIC-PREVIDENCIA-REGRESSIVA; a base passa de 242 para 244 regras, nas mesmas 21 famílias
+- fichas, as quatro "ato novo" → `administracao`, `vigente`, `interpreta`: SC-COSIT-51-2026, SC-COSIT-116-2026, SC-COSIT-156-2026 e SC-COSIT-172-2026; motivo: solução da Cosit obriga a Receita (IN RFB 2.058/2021, art. 33, I)
+- alcance: família APLIC-PREVIDENCIA, para "aplicacoes" e "outros"
+- lacuna fechada: a previdência complementar com tabela regressiva saiu de "O que este domínio NÃO cobre"

@@ -67,6 +67,15 @@
       "motivo": "os títulos dizem 'Aplicações em criptoativos'; no País, a venda é 'ganho de capital'"
     },
     {
+      "prefixo": "APLIC-PREVIDENCIA",
+      "residencia": "todos",
+      "rendimentos": [
+        "aplicacoes",
+        "outros"
+      ],
+      "motivo": "os títulos dizem 'Aplicações em previdência complementar'; o benefício mensal está em outros rendimentos"
+    },
+    {
       "prefixo": "CLEAO",
       "residencia": "todos",
       "rendimentos": "todos",

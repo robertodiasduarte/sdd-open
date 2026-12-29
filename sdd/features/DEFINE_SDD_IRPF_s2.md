@@ -22,7 +22,7 @@
 
 O contador que especifica um sistema que calcula, retém ou declara imposto de renda da pessoa física não tem como conferir,
 antes do Design, se os requisitos seguem a regra do ano-calendário certo, com citação que ele possa abrir. A base
-`irpf-legislacao` está escrita (242 regras), mas nenhuma skill a usa. As duas revisões que existem (NBC e RTC) deixam esse
+`irpf-legislacao` está escrita (244 regras), mas nenhuma skill a usa. As duas revisões que existem (NBC e RTC) deixam esse
 imposto de fora, e o motor comum só sabe filtrar por regime e documento fiscal.
 
 ---

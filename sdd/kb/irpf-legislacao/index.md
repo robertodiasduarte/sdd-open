@@ -8,7 +8,7 @@
 > **Revisado por:** PENDENTE DE REVISÃO
 > **Curadoria:** as regras desta base são a interpretação primária de uma curadoria prévia das fontes oficiais, feita para o SDD Open; não são revisão de um contador nem aconselhamento tributário. Quem usa a base é o contador: revise cada regra, ajuste-a à sua interpretação e troque PENDENTE DE REVISÃO pelo seu nome.
 
-> **O que está escrito:** 242 regras em 21 famílias. Servem a todos: `TAB`, `DED`, `DAA`, `PAG`, `FONTE`, `CLEAO`, `ISEN`, `MINIMA`. Por residência: `RESID`, `NRES`, `SAIDA`. Por rendimento: `TRAB`, `ALUG`, `LUCRO`, `APLIC`, `GCAP`, `EXT`, `RURAL`, `PENSAO`, `RRA`, `PREMIO`. A falta de uma regra não quer dizer que não haja norma.
+> **O que está escrito:** 244 regras em 21 famílias. Servem a todos: `TAB`, `DED`, `DAA`, `PAG`, `FONTE`, `CLEAO`, `ISEN`, `MINIMA`. Por residência: `RESID`, `NRES`, `SAIDA`. Por rendimento: `TRAB`, `ALUG`, `LUCRO`, `APLIC`, `GCAP`, `EXT`, `RURAL`, `PENSAO`, `RRA`, `PREMIO`. A falta de uma regra não quer dizer que não haja norma.
 
 ## Comece por aqui
 
@@ -96,7 +96,7 @@ Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base ad
 - **Preço condicionado e preço inicial fixo.** As soluções lidas mandam somar a antecipação e as parcelas do mesmo cumprimento, mas não dizem se um preço inicial fixo, já recebido com as faixas em vigor, também se soma. Afeta [GCAP-PRECO-CONDICIONAL](rules/GCAP-PRECO-CONDICIONAL.md).
 - **Multa de mora no imposto já declarado, desde a LC 236/2026.** Desde 04/09/2026, o CTN, art. 138, cita a multa de mora entre as que a denúncia espontânea exclui. As soluções lidas não mencionam essa mudança e mantêm a multa para o imposto declarado e só pago em atraso. Esta base segue as soluções. Afeta [PAG-DENUNCIA-ESPONTANEA](rules/PAG-DENUNCIA-ESPONTANEA.md) e [PAG-MULTA-MORA](rules/PAG-MULTA-MORA.md).
 - **Centavos.** Nenhuma norma lida diz como levar o imposto da pessoa física ao centavo, e as fontes divergem. O guia da Receita arredonda (Perguntas e Respostas 2026, pergunta 639: nas seis contas em que os dois jeitos diferem, o imposto está arredondado). A Lei 9.069/1995, art. 1º, § 5º, e art. 12, § 1º, no capítulo da conversão para o Real, manda desprezar a fração menor que um centavo, e o eSocial corta os centavos nos cálculos dos próprios totalizadores, inclusive o do imposto retido (manual S-1.3, evento S-5012, item 1.5). Esta base adota o guia: arredonda o valor final do imposto, com meio centavo para cima, e põe na primeira quota o centavo que sobra da divisão. Na folha, o total do eSocial pode ficar um centavo abaixo. Afeta toda regra que calcula imposto e [PAG-QUOTAS](rules/PAG-QUOTAS.md).
-- **Soluções de consulta.** O catálogo tem 35: 25 de 2026 e 10 anteriores, só as que sustentam regras; as demais não foram procuradas. Trinta e quatro têm ficha em `fontes/fichas/`, que diz quem o ato obriga e se ainda vale: todas obrigam a Receita e estavam vigentes na data da captura. As Soluções Disit/SRRF03 3033/2026 e Disit/SRRF01 1006/2026 foram lidas só pela ementa. A Solução de Divergência Cosit 9/2012 fica sem ficha, só como apoio de [PREMIO-DESEMPENHO](rules/PREMIO-DESEMPENHO.md): é anterior a 17/09/2013, data desde a qual a IN RFB 2.058/2021, art. 34, § 2º, aceita vinculação.
+- **Soluções de consulta.** O catálogo tem 39: 29 de 2026 e 10 anteriores, só as que sustentam regras; as demais não foram procuradas. Trinta e oito têm ficha em `fontes/fichas/`, que diz quem o ato obriga e se ainda vale: todas obrigam a Receita e estavam vigentes na data da captura. As Soluções Disit/SRRF03 3033/2026 e Disit/SRRF01 1006/2026 foram lidas só pela ementa. A Solução de Divergência Cosit 9/2012 fica sem ficha, só como apoio de [PREMIO-DESEMPENHO](rules/PREMIO-DESEMPENHO.md): é anterior a 17/09/2013, data desde a qual a IN RFB 2.058/2021, art. 34, § 2º, aceita vinculação.
 - **Decisões judiciais, atos da PGFN e súmulas do CARF.** São 20, cada um com ficha: 18 obrigam a Receita, 1 é liminar que ainda pode cair e 1 ([GCAP-OPCAO-ACOES](rules/GCAP-OPCAO-ACOES.md)) obriga só os tribunais. Saíram das listas da Receita (10/11/2026) e da PGFN (06/11/2026) e da página de súmulas do CARF. A Portaria MF 1.785/2026, que torna vinculantes as Súmulas CARF 214 e 221, não foi lida: a página do CARF a cita. Dos acórdãos foram lidos a ementa, a tese e trechos do voto, não o texto inteiro.
 
 ## O que ainda pode mudar
@@ -116,7 +116,7 @@ A base ainda não teve a primeira revisão de um profissional: tudo nela está p
 
 ## O que este domínio NÃO cobre
 
-- **Regras citadas e não detalhadas:** aplicações financeiras de não residente, lista de países com tributação favorecida, multas do livro-caixa digital, aumentos e reduções da multa de ofício e previdência complementar com tabela regressiva.
+- **Regras citadas e não detalhadas:** aplicações financeiras de não residente, lista de países com tributação favorecida, multas do livro-caixa digital e aumentos e reduções da multa de ofício.
 - **Declaração do exercício 2027:** a Receita não havia publicado a instrução nem o guia até a data-base. Os prazos de 2026 não valem para 2027.
 - **Outras decisões judiciais:** ficaram fora casos antigos ou raros, como a previdência de 1989 a 1995 e os técnicos da ONU, e o que a IN 1.500 já resolve, como férias indenizadas e demissão voluntária.
 - Programa da Receita, arquivo da declaração e transmissão.
