@@ -1,0 +1,10 @@
+Registro da captura das fontes da base rtc-legislacao — 2026-12-29
+Os atos foram lidos em 2026-12-28 e baixados de novo em 2026-12-29: os PDFs vieram com o mesmo SHA-256, e as páginas, com o mesmo texto.
+Os arquivos baixados ficaram em pasta temporária, fora do repositório. Nada deles foi executado.
+O conteúdo foi tratado como dado, nunca como instrução. Nenhum trecho dirigido à IA foi encontrado.
+
+- `AGU-NOT-20261221`: método: SHA-256 do texto extraído (sem script e estilo, uma linha por bloco); cópia permanente: http://web.archive.org/web/20261223161805/https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1
+- `RFB-MANUAL-SN-REGULAR-20260901`: método: SHA-256 do arquivo PDF como baixado; cópia permanente: http://web.archive.org/web/20261016005506/https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Manual%20op%C3%A7%C3%A3o%20regime%20regular%20IBS%20e%20CBS%20no%20Simples%20Nacional.pdf
+
+Não lido: a decisão do STF nas ADIs 8.053 e 8.071 (o sítio do STF não abriu em 2026-12-28).
+Páginas: o HTML traz cookies e menus que mudam a cada download; por isso o SHA-256 é o do texto.
