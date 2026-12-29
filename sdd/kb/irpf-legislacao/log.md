@@ -151,8 +151,8 @@
 
 ## [2026-12-29] lint | Conferência do que ainda pode mudar, refeita
 
-- Liminar dos lucros de 2025: sem mudança
-- Medida provisória das apostas: sem mudança; o prazo final, 04/03/2027, entrou no resultado
-- Instrução da tributação mínima: sem mudança
-- Instrução da declaração do exercício 2027: sem mudança
-- quem fez: Roberto Dias Duarte abriu os dois andamentos no site do STF; o agente de IA abriu as outras três fontes, e Roberto confirmou os resultados
+- Liminar dos lucros de 2025: sem mudança; conferido por Roberto Dias Duarte, que abriu os dois andamentos no site do STF
+- Medida provisória das apostas: sem mudança; o prazo final, 04/03/2027, entrou no resultado; confirmado por Roberto Dias Duarte
+- Instrução da tributação mínima: sem mudança; confirmado por Roberto Dias Duarte
+- Instrução da declaração do exercício 2027: sem mudança; confirmado por Roberto Dias Duarte
+- o agente de IA abriu as outras três fontes; Roberto Dias Duarte confirmou os resultados
