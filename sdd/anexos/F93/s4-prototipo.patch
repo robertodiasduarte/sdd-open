@@ -1816,7 +1816,7 @@ index 4c9fd9d..66bff7b 100644
          self.assertEqual(estranhos, [])
 diff --git a/tests/test_f93_bases_s4.py b/tests/test_f93_bases_s4.py
 new file mode 100644
-index 0000000..179df71
+index 0000000..6a5fc69
 --- /dev/null
 +++ b/tests/test_f93_bases_s4.py
 @@ -0,0 +1,727 @@
@@ -1829,7 +1829,6 @@ index 0000000..179df71
 +"""
 +from __future__ import annotations
 +
-+import functools
 +import hashlib
 +import importlib.util
 +import json
@@ -1840,6 +1839,7 @@ index 0000000..179df71
 +import subprocess
 +import unittest
 +from concurrent.futures import ThreadPoolExecutor
++from functools import lru_cache
 +from pathlib import Path
 +
 +from apoio import PYTHON, RAIZ, Sandbox
@@ -1953,19 +1953,19 @@ index 0000000..179df71
 +    return base[:3]
 +
 +
-+@functools.lru_cache(None)
++@lru_cache(None)
 +def atual(base: str) -> dict:
 +    """{caminho na base: texto} do que está em sdd/kb/."""
 +    return {f.relative_to(KB / base).as_posix(): lf(f.read_text(encoding="utf-8"))
 +            for f in sorted((KB / base).rglob("*")) if f.is_file() and f.name != ".DS_Store"}
 +
 +
-+@functools.lru_cache(None)
++@lru_cache(None)
 +def semente(t: str) -> dict:
 +    return json.loads((SKILLS / TEMAS[t][0] / "semente" / f"{t}-kb.json").read_text(encoding="utf-8"))
 +
 +
-+@functools.lru_cache(None)
++@lru_cache(None)
 +def semente_da_tag(t: str):
 +    """O texto da semente publicada na v2.75.0, ou None quando a cópia do repositório não traz a tag."""
 +    r = subprocess.run(["git", "show", f"{TAG}:.agents/skills/{TEMAS[t][0]}/semente/{t}-kb.json"], cwd=str(RAIZ),
@@ -1973,7 +1973,7 @@ index 0000000..179df71
 +    return r.stdout.decode("utf-8") if r.returncode == 0 else None
 +
 +
-+@functools.lru_cache(None)
++@lru_cache(None)
 +def antiga(base: str) -> dict:
 +    s = json.loads(semente_da_tag(tema(base)))
 +    return {k.split("/", 1)[1]: lf(v) for k, v in s["arquivos"].items() if k.split("/", 1)[0] == base}
