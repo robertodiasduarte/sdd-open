@@ -105,10 +105,10 @@ Cada linha é uma conferência na fonte. Antes de publicar a base, todas são re
 
 | Assunto | Conferido em | Quem conferiu | Fonte consultada | Resultado |
 |---|---|---|---|---|
-| Liminar dos lucros de 2025 | 2026-12-28 | Roberto Dias Duarte | https://portal.stf.jus.br/processos/detalhe.asp?incidente=7466925 e https://portal.stf.jus.br/processos/detalhe.asp?incidente=7471784 | sem mudança: sem julgamento final; com o relator desde 21/10/2026 (ADI 7912) e 25/11/2026 (ADI 7914) |
-| Medida provisória das apostas | 2026-12-28 | Roberto Dias Duarte | https://legis.senado.leg.br/dadosabertos/processo/9110686.json | sem mudança: em tramitação, aguardando a instalação da comissão |
-| Instrução da tributação mínima | 2026-12-28 | Roberto Dias Duarte | https://normas.receita.fazenda.gov.br/ | sem mudança: nenhuma instrução sobre o assunto entre os atos publicados até 28/12/2026 |
-| Instrução da declaração do exercício 2027 | 2026-12-28 | Roberto Dias Duarte | https://normas.receita.fazenda.gov.br/ | sem mudança: nenhuma instrução sobre o assunto entre os atos publicados até 28/12/2026 |
+| Liminar dos lucros de 2025 | 2026-12-29 | Roberto Dias Duarte | https://portal.stf.jus.br/processos/detalhe.asp?incidente=7466925 e https://portal.stf.jus.br/processos/detalhe.asp?incidente=7471784 | sem mudança: sem julgamento final; com o relator desde 21/10/2026 (ADI 7912) e 25/11/2026 (ADI 7914) |
+| Medida provisória das apostas | 2026-12-29 | Roberto Dias Duarte | https://legis.senado.leg.br/dadosabertos/processo/9110686.json | sem mudança: em tramitação, aguardando a instalação da comissão; prazo final em 04/03/2027 |
+| Instrução da tributação mínima | 2026-12-29 | Roberto Dias Duarte | https://normas.receita.fazenda.gov.br/ | sem mudança: nenhuma instrução sobre o assunto entre os atos publicados até 29/12/2026 |
+| Instrução da declaração do exercício 2027 | 2026-12-29 | Roberto Dias Duarte | https://normas.receita.fazenda.gov.br/ | sem mudança: nenhuma instrução sobre o assunto entre os atos publicados até 29/12/2026 |
 
 ## Alterado desde a última revisão
 

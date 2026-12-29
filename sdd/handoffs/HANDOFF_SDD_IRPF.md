@@ -25,7 +25,7 @@
 
 ## Falta
 
-1. **As quatro conferências** de "O que ainda pode mudar", no `index.md`: refazer na fonte e mostrar ao Roberto antes de pôr o nome dele. A pesquisa de atos está encerrada (duas rodadas, a última em 2026-12-29).
+1. **As quatro conferências** de "O que ainda pode mudar", no `index.md`: refeitas em 2026-12-29, com a confirmação do Roberto; valem até 05/01/2027. O site do STF recusa o acesso do agente: quem abre os andamentos é o Roberto. A pesquisa de atos está encerrada (duas rodadas, a última em 2026-12-29).
 2. **Publicar a s1 pela `sdd-release`.** No dia: as conferências do item 1 com menos de 7 dias; trazer a main; revisar a versão final, porque os últimos consertos vieram depois da 3ª rodada.
 3. **Design da s2**, sobre `sdd/features/DEFINE_SDD_IRPF_s2.md`, com a s3 da F93 e a s1 na main. O motor comum precisa aprender os filtros de residência e rendimentos (`familias_de`, `familia_da_regra` e `no_funil` leem só `regimes` e `documentos`).
 4. **Roberto confere os 10 casos** da s2 antes do Build, depois da base atualizada.

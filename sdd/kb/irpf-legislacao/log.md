@@ -148,3 +148,11 @@
 - fichas, as quatro "ato novo" → `administracao`, `vigente`, `interpreta`: SC-COSIT-51-2026, SC-COSIT-116-2026, SC-COSIT-156-2026 e SC-COSIT-172-2026; motivo: solução da Cosit obriga a Receita (IN RFB 2.058/2021, art. 33, I)
 - alcance: família APLIC-PREVIDENCIA, para "aplicacoes" e "outros"
 - lacuna fechada: a previdência complementar com tabela regressiva saiu de "O que este domínio NÃO cobre"
+
+## [2026-12-29] lint | Conferência do que ainda pode mudar, refeita
+
+- Liminar dos lucros de 2025: sem mudança
+- Medida provisória das apostas: sem mudança; o prazo final, 04/03/2027, entrou no resultado
+- Instrução da tributação mínima: sem mudança
+- Instrução da declaração do exercício 2027: sem mudança
+- quem fez: Roberto Dias Duarte abriu os dois andamentos no site do STF; o agente de IA abriu as outras três fontes, e Roberto confirmou os resultados
