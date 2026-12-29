@@ -5,6 +5,7 @@
 > **Data-base:** 2026-12-17
 > **Última revisão:** 2026-12-17
 > **Revisado por:** PENDENTE DE REVISÃO
+> **Última pesquisa:** 2026-12-28 (normas: CFC e Diário Oficial desde 17/12/2026, mais NBC TG 12, 36 e 40; soluções de consulta: lacuna, não procuradas; decisões judiciais: lacuna, não procuradas; decisões administrativas: lacuna, não procuradas; orientação oficial: coberta, CFC no Diário Oficial)
 
 Os textos do CPC e do CFC foram lidos em 17/12/2026, estes em cópias arquivadas ou no LegisWeb. As regras que citam o CPC tiveram os itens principais comparados com a NBC, sem diferença de conteúdo. Antes de assinar, confira no DOU.
 
@@ -72,9 +73,9 @@ Para uma dúvida pontual, [quick-reference.md](quick-reference.md). Para saber o
 - patterns/preparar-2026-para-tg51.md — 2026-12-17 (ingerir)
 - patterns/revisar-conjunto.md — 2026-12-17 (ingerir)
 - quick-reference.md — 2026-12-17 (ingerir)
-- fontes/CATALOGO.md — 2026-12-17 (ingerir)
 - rules/TG03-34A-JUROS-ATE-2026.md — 2026-12-17 (ingerir)
-- index.md — 2026-12-17 (ingerir)
+- index.md — 2026-12-29 (ingerir)
+- fontes/CATALOGO.md — 2026-12-29 (ingerir)
 
 ## O que este domínio NÃO cobre
 

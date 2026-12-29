@@ -22,3 +22,11 @@
 - arquivos: fontes/CATALOGO.md
 - fonte: NBC TG 26 (R5) com as Revisões NBC 13, 16 e 19 incorporadas
 - mudança: só o catálogo; nenhuma regra mudou
+
+## [2026-12-29] ingerir | Pesquisa de atos de 2026-12-28
+
+- pesquisa de 2026-12-28, com o sim de Roberto Dias Duarte: normas e orientação oficial do CFC no Diário Oficial, desde 17/12/2026, e as NBC TG 12, 36 e 40; não procurados: soluções de consulta, decisões judiciais e decisões administrativas
+- arquivos: fontes/CATALOGO.md, index.md
+- mudança `OTCFC1`: antes: tipo ato-tecnico; depois: tipo orientacao-oficial; fonte: OTCFC1; data: 2026-12-28; por: Roberto Dias Duarte; motivo: o próprio CFC diz que ela não é vinculante; as regras que ela sustenta já são premissa
+- conflitos abertos: nenhum novo
+- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO

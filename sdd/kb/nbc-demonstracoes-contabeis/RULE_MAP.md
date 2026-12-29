@@ -5,10 +5,10 @@
 | Regra | Vigência | Fonte (documento · localizador · degrau) | Status | Conflito com | Implementação | Teste | Sev. | Código |
 |---|---|---|---|---|---|---|---|---|
 | CTG07-32-SEM-COPIA | 2023-11-01 → sem termo final | CTG 07 (R1) — Evidenciação nos relatórios de propósito geral · itens 22, 28, 32, 33 e 38 · ato-normativo | confirmado | — | — | — | — | — |
-| OTCFC1-12-CREDITO | 2026-01-01 → sem termo final | Orientação Técnica CFC 1 — IBS, CBS e o período de teste de 2026 (não vinculante) · itens 9 a 12, 14 e 15.1 · ato-tecnico | premissa | — | — | — | — | — |
-| OTCFC1-16-SPLIT-DFC | 2026-01-01 → sem termo final | Orientação Técnica CFC 1 — IBS, CBS e o período de teste de 2026 (não vinculante) · itens 16.1, 16.3, 22 e 23 · ato-tecnico | premissa | — | — | — | — | — |
-| OTCFC1-30-NOTA-2026 | 2026-01-01 → 2026-12-31 | Orientação Técnica CFC 1 — IBS, CBS e o período de teste de 2026 (não vinculante) · itens 17 e 25 a 30 · ato-tecnico | premissa | — | — | — | — | — |
-| OTCFC1-5-RECEITA-LIQUIDA | 2026-01-01 → sem termo final | Orientação Técnica CFC 1 — IBS, CBS e o período de teste de 2026 (não vinculante) · itens 5, 6 e 16.2 · ato-tecnico | premissa | — | — | — | — | — |
+| OTCFC1-12-CREDITO | 2026-01-01 → sem termo final | Orientação Técnica CFC 1 — IBS, CBS e o período de teste de 2026 (não vinculante) · itens 9 a 12, 14 e 15.1 · orientacao-oficial | premissa | — | — | — | — | — |
+| OTCFC1-16-SPLIT-DFC | 2026-01-01 → sem termo final | Orientação Técnica CFC 1 — IBS, CBS e o período de teste de 2026 (não vinculante) · itens 16.1, 16.3, 22 e 23 · orientacao-oficial | premissa | — | — | — | — | — |
+| OTCFC1-30-NOTA-2026 | 2026-01-01 → 2026-12-31 | Orientação Técnica CFC 1 — IBS, CBS e o período de teste de 2026 (não vinculante) · itens 17 e 25 a 30 · orientacao-oficial | premissa | — | — | — | — | — |
+| OTCFC1-5-RECEITA-LIQUIDA | 2026-01-01 → sem termo final | Orientação Técnica CFC 1 — IBS, CBS e o período de teste de 2026 (não vinculante) · itens 5, 6 e 16.2 · orientacao-oficial | premissa | — | — | — | — | — |
 | TG03-18-METODO-2027 | 2027-01-01 → sem termo final | Revisão NBC 31 (Revisão CPC 28) · alteração 16, itens 18, 20, 20A e 64 da NBC TG 03 (R3) · ato-normativo | confirmado | — | — | — | — | — |
 | TG03-18-METODO-ATE-2026 | 2016-12-22 → 2026-12-31 | CPC 03 (R2) — Demonstração dos Fluxos de Caixa (NBC TG 03 (R3)) · itens 18, 20 e 20A · ato-tecnico | confirmado | — | — | — | — | — |
 | TG03-34A-JUROS-2027 | 2027-01-01 → sem termo final | Revisão NBC 31 (Revisão CPC 28) · alteração 16, itens 33A, 34A a 34D e 64 da NBC TG 03 (R3) · ato-normativo | confirmado | — | — | — | — | — |
