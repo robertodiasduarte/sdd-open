@@ -13,3 +13,5 @@
 {"ts":"2026-12-29T13:51:49Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s4","src":"fase","evento":"fim","fase":"papel-avaliador"}
 {"ts":"2026-12-29T14:02:00Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s4","src":"fase","evento":"inicio","fase":"release"}
 {"ts":"2026-12-29T14:08:16Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s4","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s4.md"}
+{"ts":"2026-12-29T14:09:11Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s4","src":"curator","kind":"colher","exit":0,"deltas":4,"ajudou":4,"mordeu":0,"candidatos":1,"rejeitados":0,"promocoes":4,"sugestoes":2}
+{"ts":"2026-12-29T16:34:01Z","feature":"KB_DEGRAU_DECISAO_JUDICIAL_s4","src":"fase","evento":"fim","fase":"release"}
