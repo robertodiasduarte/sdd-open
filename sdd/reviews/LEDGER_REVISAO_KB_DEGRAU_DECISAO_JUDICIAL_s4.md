@@ -31,3 +31,13 @@ trouxe um. Custo: US$ 1,4541.
 revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 66 arquivos (limiar 8))
 
 Limite de 3 rodadas atingido. Roberto Dias Duarte liberou a 4ª em 2026-12-29.
+
+Rodada 4 sobre os consertos da rodada 3, com os mesmos modelos. O auditor discordou do R1, concordou com o R2 e trouxe um. Nenhum
+grave. Custo: US$ 0,2620. Total da fatia: US$ 3,4016.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | MED | REBATIDA_ESCOPO | rodada=4 | o ponto existe e é de redação: na saída da norma, a condição do item 15 não é repetida; ela está escrita para quem entra. Roberto Dias Duarte decidiu, ao liberar a rodada, que ajuste de redação fica anotado para depois: vai para a ficha da frente | nao | EXTERNAL_REVIEW_20261229-103227 | — |
+| R2 | MED | REBATIDA_EVIDENCIA | rodada=4 | `.agents/skills/sdd-kb/references/manutencao.md`, item 6: a lista é de arquivo de conteúdo; o `RULE_MAP.md` é gerado de `rules/`, e nenhuma base publicada o lista | nao | EXTERNAL_REVIEW_20261229-103227 | — |
+| N1 | MED | REBATIDA_EVIDENCIA | rodada=4 | o motor é o mesmo arquivo nos dois revisores; `test_f93_trazer_ficha` roda a edição do aluno nos dois, e `AVAL-at009.log` a repete em `nbc-grupos-e-investimentos` e `nbc-pequenas-e-micro` | nao | EXTERNAL_REVIEW_20261229-103227 | — |
+revisor2: dispensado rodada=4 — sem superfície de risco (regra antiga: 66 arquivos (limiar 8))
