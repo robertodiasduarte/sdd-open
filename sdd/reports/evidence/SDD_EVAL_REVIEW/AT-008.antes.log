@@ -81,7 +81,7 @@ AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Py
 
 
 ----------------------------------------------------------------------
-Ran 6 tests in 3.733s
+Ran 6 tests in 2.394s
 
 FAILED (failures=6)
 [exit=1]

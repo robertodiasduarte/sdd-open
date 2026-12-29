@@ -1,0 +1,62 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at010_
+# sabotagem: scripts/prova_revisor.py: «if not ignorada(» → «if False and not ignorada(» (cópia de HEAD 2f0f3190)
+# sem a sabotagem: exit 0
+F.F
+======================================================================
+FAIL: test_at010_medida_liberada_por_excecao_recusa (test_f106_prova_revisor.Rodar.test_at010_medida_liberada_por_excecao_recusa)
+A exceção pode ser da medida inteira ou de uma resposta só; com a pasta ignorada inteira, nenhuma vale.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/copia/tests/test_f106_prova_revisor.py", line 545, in test_at010_medida_liberada_por_excecao_recusa
+    self.assertEqual(rc, 64, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 64 : Medida m · 3 casos × 3 passadas · conjunto 591dfeb9f76b
+- openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 10.0000
+✅ real-1: falha com o defeito e passa sem ele
+✅ plantado-1: falha com o defeito e passa sem ele
+✅ limpo-1: limpo, testes passam
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+- openrouter:modelo/a: 9 de 9 respostas · custo: US$ 0.0900
+RESULTADO: PRONTO
+→ rode `python3 scripts/prova_revisor.py corrigir --id m`
+
+
+======================================================================
+FAIL: test_at010_pasta_que_o_git_veria_recusa (test_f106_prova_revisor.Rodar.test_at010_pasta_que_o_git_veria_recusa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/copia/tests/test_f106_prova_revisor.py", line 533, in test_at010_pasta_que_o_git_veria_recusa
+    self.assertEqual(rc, 64, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 64 : Medida m · 3 casos × 3 passadas · conjunto 01d7de2695f7
+- openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 10.0000
+✅ real-1: falha com o defeito e passa sem ele
+✅ plantado-1: falha com o defeito e passa sem ele
+✅ limpo-1: limpo, testes passam
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+- openrouter:modelo/a: 9 de 9 respostas · custo: US$ 0.0900
+RESULTADO: PRONTO
+→ rode `python3 scripts/prova_revisor.py corrigir --id m`
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 7.033s
+
+FAILED (failures=2)
+[exit=1]

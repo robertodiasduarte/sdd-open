@@ -10,6 +10,7 @@ programa já com as correções da D4 (R1 e N1).
 Rodada 1 sobre o código (commit 688e8d80): 3 achados, com o acordo do auditor, que trouxe 1.
 Rodada 2 (commit 5654bd09): 2 achados, com o acordo do auditor, que trouxe 2.
 Rodada 3 (commit cb71fa33): 2 achados, com o acordo do auditor, que trouxe 1.
+Rodada 4 (commit cb96e60b, além do teto de 3, com o OK do mantenedor em 2026-12-29): 2 achados, com o acordo do auditor, que trouxe 1.
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -41,6 +42,9 @@ Rodada 3 (commit cb71fa33): 2 achados, com o acordo do auditor, que trouxe 1.
 | R1 | HIGH | APLICADA | rodada=3 | o arquivo temporário leva o mesmo nome único da pasta de respostas; teste: test_at005_modelos_de_nome_parecido_ao_mesmo_tempo (vermelho em cb71fa33) | sim | EXTERNAL_REVIEW_20261229-173207 | — |
 | R2 | MED | APLICADA | rodada=3 | a checagem do git olha o livro e cada resposta da medida, não só uma sonda; teste: test_at010_medida_liberada_por_excecao_recusa (vermelho em cb71fa33) | sim | EXTERNAL_REVIEW_20261229-173207 | — |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | `scripts/prova_revisor.py:680`: o pedido leva o mesmo texto que a procura leu, decodificado do mesmo jeito (`errors="replace"`); o que o modelo recebe é o que foi conferido | nao | EXTERNAL_REVIEW_20261229-173207 | — |
+| R1 | HIGH | APLICADA | rodada=4 | o git precisa ignorar a pasta `runs/` inteira, onde exceção não vale; teste: test_at010_medida_liberada_por_excecao_recusa (vermelho em cb96e60b) | sim | EXTERNAL_REVIEW_20261229-174043 | — |
+| R2 | MED | REBATIDA_EVIDENCIA | rodada=4 | `sdd/features/DESIGN_SDD_EVAL_REVIEW.md:185`: a mesma passada tenta até 3 vezes na rodada; se cada envio contasse, a 1ª passada já pararia o modelo e as duas regras seriam uma só. A pendência que conta é a da passada; a mensagem dizia "chamadas" e agora diz "passadas" | nao | EXTERNAL_REVIEW_20261229-174043 | — |
+| N1 | HIGH | APLICADA | rodada=4 | o mesmo conserto do R1: medida, chave, folha e placar ficam na pasta ignorada; o teste confere que nada de `runs` aparece no `git status` | nao | EXTERNAL_REVIEW_20261229-174043 | — |
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
 revisor2: dispensado rodada=D3 — sem superfície de risco
@@ -48,3 +52,4 @@ revisor2: dispensado rodada=D4 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco
 revisor2: dispensado rodada=2 — sem superfície de risco
 revisor2: dispensado rodada=3 — sem superfície de risco
+revisor2: dispensado rodada=4 — sem superfície de risco
