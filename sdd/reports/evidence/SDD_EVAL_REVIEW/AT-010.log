@@ -1,7 +1,7 @@
-$ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at010_
-...
+$ python3 -B -m unittest discover -s tests -p test_revisao*.py
+..........................................................................................................................
 ----------------------------------------------------------------------
-Ran 3 tests in 7.043s
+Ran 122 tests in 189.330s
 
 OK
 [exit=0]

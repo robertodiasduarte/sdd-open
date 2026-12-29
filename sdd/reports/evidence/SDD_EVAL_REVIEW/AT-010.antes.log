@@ -1,47 +1,7 @@
-$ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at010_
-FFF
-======================================================================
-FAIL: test_at010_medida_liberada_por_excecao_recusa (test_f106_prova_revisor.Rodar.test_at010_medida_liberada_por_excecao_recusa)
-A exceção pode ser da medida inteira ou de uma resposta só; com a pasta ignorada inteira, nenhuma vale.
+$ python3 -B -m unittest discover -s tests -p test_revisao*.py
+..........................................................................................................................
 ----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<projeto>/tests/test_f106_prova_revisor.py", line 128, in setUp
-    self.grava_casos()
-    ~~~~~~~~~~~~~~~~^^
-  File "<projeto>/tests/test_f106_prova_revisor.py", line 158, in grava_casos
-    self.assertEqual(rc, 0, out)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/prova_revisor.py': [Errno 2] No such file or directory
+Ran 122 tests in 190.764s
 
-
-======================================================================
-FAIL: test_at010_nada_muda_na_configuracao (test_f106_prova_revisor.Rodar.test_at010_nada_muda_na_configuracao)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<projeto>/tests/test_f106_prova_revisor.py", line 128, in setUp
-    self.grava_casos()
-    ~~~~~~~~~~~~~~~~^^
-  File "<projeto>/tests/test_f106_prova_revisor.py", line 158, in grava_casos
-    self.assertEqual(rc, 0, out)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/prova_revisor.py': [Errno 2] No such file or directory
-
-
-======================================================================
-FAIL: test_at010_pasta_que_o_git_veria_recusa (test_f106_prova_revisor.Rodar.test_at010_pasta_que_o_git_veria_recusa)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<projeto>/tests/test_f106_prova_revisor.py", line 128, in setUp
-    self.grava_casos()
-    ~~~~~~~~~~~~~~~~^^
-  File "<projeto>/tests/test_f106_prova_revisor.py", line 158, in grava_casos
-    self.assertEqual(rc, 0, out)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/prova_revisor.py': [Errno 2] No such file or directory
-
-
-----------------------------------------------------------------------
-Ran 3 tests in 1.026s
-
-FAILED (failures=3)
-[exit=1]
+OK
+[exit=0]
