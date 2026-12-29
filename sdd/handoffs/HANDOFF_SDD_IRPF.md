@@ -19,14 +19,14 @@
 
 - **Brainstorm (2026-12-27):** uma base só, a da lei (`irpf-legislacao`); leituras do aluno em `irpf-proprio`; escopo por período, residência fiscal e rendimentos; vigência pelo ano-calendário do rendimento; 21 prefixos; 10 itens fora, com o motivo.
 - **Base da s1:** 244 regras (233 `confirmado`, 10 `premissa`, 1 `nao-confirmado`), 123 fontes, 58 fichas (38 soluções de consulta, 20 decisões de tribunal, atos da PGFN e súmulas do CARF), 20 tabelas e 13 casos de cálculo. Anos-calendário 2025 e 2026, e 2027 só no publicado. `PENDENTE DE REVISÃO` de propósito. O histórico está no `log.md` da base.
-- **Design e Build da s1 (2026-12-28):** `scripts/kb-frescor.py` recusa a publicação sem conferência de até 7 dias, com pessoa, fonte e log; o critério dos centavos está escrito; 67 testes da F103. Cinco rodadas de revisão externa até 2026-12-29 (37 achados: 29 aplicados, 8 rebatidos).
+- **Design e Build da s1 (2026-12-28):** `scripts/kb-frescor.py` recusa a publicação sem conferência de até 7 dias, com pessoa, fonte e log; o critério dos centavos está escrito; 68 testes da F103. Seis rodadas de revisão externa até 2026-12-29 (47 achados: 33 aplicados, 14 rebatidos) e uma releitura da base inteira.
 - **Define da s2 (2026-12-28):** 14 ATs, governança com 2 lacunas aplicadas, revisões NBC e RTC dispensadas pelo Roberto. Proposta de 10 casos em `sdd/anexos/F103/gabarito-s2.md`.
 - **Fila:** 4 fatias, a dependência da F93 e as decisões da F103 estão na main. Conferir: `bash sdd/bin/roadmap.sh decisoes F103`.
 
 ## Falta
 
 1. **As quatro conferências** de "O que ainda pode mudar", no `index.md`: refeitas em 2026-12-29, com a confirmação do Roberto; valem até 05/01/2027. O site do STF recusa o acesso do agente: quem abre os andamentos é o Roberto. A pesquisa de atos está encerrada (duas rodadas, a última em 2026-12-29).
-2. **Publicar a s1 pela `sdd-release`.** No dia: as conferências do item 1 com menos de 7 dias; trazer a main; revisar a versão final, porque os últimos consertos vieram depois da 5ª rodada.
+2. **Publicar a s1 pela `sdd-release`.** No dia: as conferências do item 1 com menos de 7 dias; trazer a main; revisar a versão final, porque os últimos consertos vieram depois da 6ª rodada.
 3. **Design da s2**, sobre `sdd/features/DEFINE_SDD_IRPF_s2.md`, com a s3 da F93 e a s1 na main. O motor comum precisa aprender os filtros de residência e rendimentos (`familias_de`, `familia_da_regra` e `no_funil` leem só `regimes` e `documentos`).
 4. **Roberto confere os 10 casos** da s2 antes do Build, depois da base atualizada.
 
@@ -47,6 +47,7 @@
 - A ementa engana: a da SC Cosit 213/2019 parece negar o IPTU de anos anteriores, e a da 96/2026 não diz que as parcelas se somam. Leia o PDF do inteiro teor antes de apoiar regra nela. Só a 3033/2026 e a 1006/2026 seguem lidas pela ementa, porque o portal não traz o PDF.
 - A liminar das ADIs 7912 e 7914 (lucros de 2025 aprovados até 31/01/2026) pode cair ou ser mantida: reconferir até 2027-03-01 e antes de publicar. O mesmo vale para o novo pedido na ADI 7917 (Simples).
 - Ficha com `efeito: afasta` ou `suspende` só lista em `regras_afetadas` a regra que perde força; a que a decisão confirma leva o ato em `apoio`.
+- País com tributação favorecida: o limite é 17% (Lei 9.430, art. 24). A Lei 9.779, a IN 208 e o Regulamento ainda dizem 20%; não volte o número por causa delas.
 - Edite a base à mão. Ela nasceu de geradores temporários, que não foram guardados.
 - Depois de editar, rode o `rule-map` e ajuste `N_REGRAS` no teste, se o número de regras mudar.
 - Rode os testes com `python3 -B`, como o CI. Sem o `-B`, um `__pycache__` dentro da skill reprova o `test_f66_abertura.py`.
@@ -56,7 +57,7 @@
 
 ## Casos e testes em aberto
 
-- 16 conflitos entre fontes, 3 assuntos em discussão no STF e os pontos sem resposta, todos no `index.md` da base.
+- 17 conflitos entre fontes, 3 assuntos em discussão no STF e os pontos sem resposta, todos no `index.md` da base.
 - `publish-gate` em modo `ci`, na cópia do pacote: verde em 2026-12-28. No modo da publicação, falta rodar.
 - A ação da OAB (ADI 7917, Simples) está em discussão no índice, mas não é um dos 4 assuntos que a trava confere.
 

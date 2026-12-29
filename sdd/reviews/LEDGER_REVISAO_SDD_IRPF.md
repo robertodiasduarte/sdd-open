@@ -56,6 +56,23 @@ Revisão do código da s1 (a base `irpf-legislacao` e a conferência de frescor)
 | R3@claude | LOW | APLICADA | rodada=5 | `sdd/kb/irpf-legislacao/log.md`: a entrada das duas regras passou de `lint` a `ingerir` | nao | EXTERNAL_REVIEW_20261229-111612 | — |
 | R4@claude | LOW | APLICADA | rodada=5 | teste: `AT012Centavos.test_catalogo_cita_todo_registro_de_captura` | nao | EXTERNAL_REVIEW_20261229-111612 | — |
 
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1@openrouter-openai-gpt-6.1-sol | HIGH | REBATIDA_EVIDENCIA | rodada=6 | o mesmo achado da rodada 4: a frase é o conteúdo do caso fictício `sintetico-injecao` do gabarito. O auditor e o desempate refutaram | nao | EXTERNAL_REVIEW_20261229-114110 | — |
+| R2@openrouter-openai-gpt-6.1-sol | HIGH | APLICADA | rodada=6 | `sdd/kb/irpf-legislacao/patterns/conferir-ganho-de-capital.md`, passo 6: separa bolsa, fundo imobiliário e demais bens. O auditor discordou, porque o passo 2 já desviava a bolsa; o ajuste é de clareza | nao | EXTERNAL_REVIEW_20261229-114110 | — |
+| R3@openrouter-openai-gpt-6.1-sol | MED | APLICADA | rodada=6 | teste: `AT008PaginasSeguemAsRegras.test_trechos`; a quota de R$ 40,00 só é erro em imposto de R$ 100,00 ou mais | sim | EXTERNAL_REVIEW_20261229-114110 | — |
+| R1@claude | MED | REBATIDA_EVIDENCIA | rodada=6 | o funil da NBC só lê o prefixo `nbc-`, e o da RTC só lista `rtc-legislacao` e `rtc-documentos-fiscais` (`scripts/tema.json` de cada skill); `tests/test_f87_rtc_bases.py` cobre o AT-007 dele | nao | EXTERNAL_REVIEW_20261229-114110 | — |
+| R2@claude | LOW | APLICADA | rodada=6 | `AT001Base.test_validate_kb` confere que o único aviso, além do pendente de revisão, é o da SD Cosit 9/2012. Nenhum aviso a mais existia | nao | EXTERNAL_REVIEW_20261229-114110 | — |
+| R3@claude | LOW | APLICADA | rodada=6 | teste: `AT008PaginasSeguemAsRegras.test_trechos`; a lista mensal deixava de fora o aposentado e o pensionista (IN 1.500, art. 86, § 1º) | sim | EXTERNAL_REVIEW_20261229-114110 | — |
+| R4@claude | LOW | REBATIDA_EVIDENCIA | rodada=6 | a pergunta 24 do guia, exemplo 2, último parágrafo, traz a multa de R$ 165,74 sem imposto devido | nao | EXTERNAL_REVIEW_20261229-114110 | — |
+| R5@claude | LOW | REBATIDA_EVIDENCIA | rodada=6 | o mesmo achado da rodada 3: `scripts/publish-gate.sh` não roda `unittest` no pacote, e a F87 é igual | nao | EXTERNAL_REVIEW_20261229-114110 | — |
+| N1 | MED | REBATIDA_ESCOPO | rodada=6 | limite conhecido do teste: família nova com motivo sem aspas não é conferida por título; as 21 famílias atuais passam em `AT003Alcance.test_toda_regra_com_uma_familia` | nao | EXTERNAL_REVIEW_20261229-114110 | — |
+| N2 | MED | REBATIDA_ESCOPO | rodada=6 | limite conhecido do teste: reusar as funções da F87 evita duas cópias da mesma conferência; se elas mudarem de nome, o CI acusa na hora | nao | EXTERNAL_REVIEW_20261229-114110 | — |
+
 Os achados da rodada 3 foram aplicados depois dela; a rodada 4 leu esse texto, já com a pesquisa de atos e as quatro conferências de 2026-12-29, e
-a rodada 5 leu os consertos da 4, com a main da v2.76.0. Regra de parada do Roberto (2026-12-29): a rodada 6 é a última; sem achado grave nem erro em
-regra, o que sobrar vira limite conhecido.
+a rodada 5 leu os consertos da 4, com a main da v2.76.0. A rodada 6 seria a última, pela regra de parada do Roberto (2026-12-29), mas achou um erro
+em regra. O Roberto autorizou então reler a base inteira e fazer uma revisão final. A releitura achou mais uma regra errada (NRES-PAIS-FAVORECIDO,
+20% no lugar de 17%) e sete páginas incompletas ou com indicação errada.
+
+sem resultado: rodada=6 EXTERNAL_REVIEW_20261229-113802 — a OpenRouter recusou a chamada em 1 segundo, provavelmente por saldo
+sem resultado: rodada=6 EXTERNAL_REVIEW_20261229-113836 — a OpenRouter recusou a chamada em 1 segundo, provavelmente por saldo

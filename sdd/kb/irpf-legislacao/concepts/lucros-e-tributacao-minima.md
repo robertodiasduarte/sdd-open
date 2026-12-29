@@ -14,7 +14,7 @@ Até 2025, o lucro distribuído era isento, e ponto. Desde 2026, o mesmo pagamen
 2. **No ano, na pessoa.** Mais de R$ 600.000,00 de rendimentos de todo tipo: tributação mínima de até 10%. [MINIMA-QUEM](../rules/MINIMA-QUEM.md), [MINIMA-BASE](../rules/MINIMA-BASE.md), [MINIMA-ALIQUOTA](../rules/MINIMA-ALIQUOTA.md).
 3. **No acerto.** A retenção do passo 1 é descontada do passo 2, e o resultado entra no saldo da declaração. [MINIMA-DEDUCOES](../rules/MINIMA-DEDUCOES.md), [MINIMA-AJUSTE](../rules/MINIMA-AJUSTE.md), [LUCRO-AJUSTE-2026](../rules/LUCRO-AJUSTE-2026.md).
 
-**O lucro antigo.** O apurado até 2025 e aprovado até 31/12/2025 fica fora das duas contas, se pago como aprovado: [LUCRO-ATE-2025-SEM-RETENCAO](../rules/LUCRO-ATE-2025-SEM-RETENCAO.md) e [MINIMA-LUCRO-ATE-2025](../rules/MINIMA-LUCRO-ATE-2025.md). Uma liminar do STF estendeu essa data para 31/01/2026, ainda sem julgamento final.
+**O lucro antigo.** O apurado até 2025 e aprovado até 31/12/2025 fica fora das duas contas, se pago como aprovado e até 2028: [LUCRO-ATE-2025-SEM-RETENCAO](../rules/LUCRO-ATE-2025-SEM-RETENCAO.md) e [MINIMA-LUCRO-ATE-2025](../rules/MINIMA-LUCRO-ATE-2025.md). Uma liminar do STF estendeu essa data para 31/01/2026, ainda sem julgamento final.
 
 **Sócio no exterior.** Retenção de 10% sobre qualquer valor, no mesmo dia: [LUCRO-NRES-2026](../rules/LUCRO-NRES-2026.md).
 

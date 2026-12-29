@@ -25,7 +25,7 @@ O residente paga sobre a renda do mundo todo, com tabela, deduções e declaraç
 | Atividade rural | 15% do resultado | [RURAL-NRES](../rules/RURAL-NRES.md) |
 | Demais | 15% | [NRES-DEMAIS](../rules/NRES-DEMAIS.md) |
 
-País com tributação favorecida: 25% ([NRES-PAIS-FAVORECIDO](../rules/NRES-PAIS-FAVORECIDO.md)). Acordo internacional pode mudar tudo isso: [NRES-ACORDO](../rules/NRES-ACORDO.md).
+País com tributação favorecida, que não tributa a renda ou a tributa abaixo de 17%: 25% ([NRES-PAIS-FAVORECIDO](../rules/NRES-PAIS-FAVORECIDO.md)), menos nos lucros, que seguem em 10%, segundo o manual da Receita ([LUCRO-NRES-2026](../rules/LUCRO-NRES-2026.md)). Acordo internacional pode mudar tudo isso: [NRES-ACORDO](../rules/NRES-ACORDO.md).
 
 **Quem sai de vez faz duas entregas:** a Comunicação, até o fim de fevereiro ([SAIDA-COMUNICACAO](../rules/SAIDA-COMUNICACAO.md)), e a Declaração, até o último dia útil de abril ([SAIDA-DECLARACAO](../rules/SAIDA-DECLARACAO.md)). E avisa quem paga: [SAIDA-FONTE-PAGADORA](../rules/SAIDA-FONTE-PAGADORA.md).
 

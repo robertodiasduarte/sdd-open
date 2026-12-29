@@ -18,7 +18,7 @@
 
 1. **Data do pagamento.** O requisito escolhe a tabela pela data do pagamento? [TAB-MENSAL-2025-JAN-ABR](../rules/TAB-MENSAL-2025-JAN-ABR.md) até 30/04/2025; [TAB-MENSAL-2025-MAI](../rules/TAB-MENSAL-2025-MAI.md) depois.
 2. **Soma do mês.** Soma todos os pagamentos da mesma fonte, com matriz e filiais? [FONTE-SOMA-MES](../rules/FONTE-SOMA-MES.md).
-3. **Deduções.** Compara as legais com o desconto simplificado e usa a maior? [DED-SIMPLIF-MENSAL-2025-MAI](../rules/DED-SIMPLIF-MENSAL-2025-MAI.md).
+3. **Deduções.** Compara as legais com o desconto simplificado e usa a maior? [DED-SIMPLIF-MENSAL-2025-JAN-ABR](../rules/DED-SIMPLIF-MENSAL-2025-JAN-ABR.md) até 30/04/2025; [DED-SIMPLIF-MENSAL-2025-MAI](../rules/DED-SIMPLIF-MENSAL-2025-MAI.md) depois. A parcela isenta dos 65 anos sai antes, nos dois caminhos: [ISEN-65-ANOS](../rules/ISEN-65-ANOS.md).
 4. **Tabela.** Aplica a faixa à base e abate a parcela a deduzir?
 5. **Redutor.** Para pagamento desde 01/01/2026, abate o redutor medido pelo rendimento bruto tributável, limitado ao imposto? [TAB-REDUTOR-MENSAL-2026](../rules/TAB-REDUTOR-MENSAL-2026.md).
 6. **Mínimo e prazo.** Trata a dispensa de até R$ 10,00 ([FONTE-MINIMO-10](../rules/FONTE-MINIMO-10.md)) e o vencimento ([FONTE-PRAZO](../rules/FONTE-PRAZO.md); doméstico em [FONTE-PRAZO-DOMESTICO](../rules/FONTE-PRAZO-DOMESTICO.md))?

@@ -26,7 +26,7 @@ test_um_assunto_esquecido_reprova_so_ele (test_f103_kb_frescor.Frescor.test_um_a
 test_um_dia_alem_do_limite_reprova (test_f103_kb_frescor.Frescor.test_um_dia_alem_do_limite_reprova) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 0.520s
+Ran 25 tests in 0.416s
 
 OK
 [exit=0]

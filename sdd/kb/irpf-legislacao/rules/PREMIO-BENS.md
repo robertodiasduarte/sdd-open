@@ -23,4 +23,4 @@ O prêmio entregue em bens ou serviços, por concurso ou sorteio, paga 20% sobre
 
 ## Como esta base aplica
 
-O imposto é da empresa que distribui e não há reajuste da base. Vale para carro, viagem ou curso sorteado.
+O imposto é da empresa que distribui e não há reajuste da base. Vale para carro, viagem ou curso sorteado. O bem ganho em concurso que julga o desempenho segue [PREMIO-DESEMPENHO](PREMIO-DESEMPENHO.md).

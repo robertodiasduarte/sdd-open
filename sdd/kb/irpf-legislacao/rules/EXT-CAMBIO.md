@@ -23,4 +23,4 @@ A conversão para reais usa a cotação de fechamento, para venda, do Banco Cent
 
 ## Como esta base aplica
 
-O imposto pago no exterior usa a cotação de **compra** do dia do pagamento. Os rendimentos do carnê-leão seguem outra data: [CLEAO-EXTERIOR](CLEAO-EXTERIOR.md).
+O imposto pago no exterior usa a cotação de **compra** do dia do pagamento. Os rendimentos do carnê-leão seguem outra cotação e outra data: [CLEAO-CONVERSAO](CLEAO-CONVERSAO.md).

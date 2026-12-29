@@ -161,3 +161,10 @@
 
 - TRAB-VERBAS-FORA: a verba não tributada não é retida nem tributada, mas é informada na declaração como isenta; o texto antigo a deixava fora da declaração
 - PAG-QUOTAS: imposto abaixo de R$ 100,00 é uma quota só; a conta do número máximo dava zero abaixo de R$ 50,00; o título dizia Selic desde a segunda quota, e ela começa na terceira
+
+## [2026-12-29] ingerir | Releitura da base inteira, com uma regra corrigida
+
+- NRES-PAIS-FAVORECIDO: o limite passa de 20% para 17% (Lei 9.430, art. 24, na redação da Lei 14.596/2023), com o critério do país que esconde os donos e a divergência entre as fontes no índice; decisão de Roberto Dias Duarte
+- DED-MENSAL-LISTA: a previdência complementar também sai da base mensal do aposentado e do pensionista, quando a fonte a desconta e recolhe
+- EXT-CAMBIO e PREMIO-BENS: apontam para a regra certa do câmbio do carnê-leão e do prêmio por desempenho
+- conceitos, receitas e consulta rápida: trechos que contradiziam ou omitiam a regra, como o lucro até 2025, que precisa ser pago até 2028

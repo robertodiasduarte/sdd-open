@@ -203,6 +203,9 @@ class AT001Base(unittest.TestCase):
         r = subprocess.run([sys.executable, str(RTC.VALIDATE), str(BASE)], capture_output=True, text=True,
                            encoding="utf-8", errors="replace")
         self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
+        avisos = [x for x in (r.stdout + r.stderr).splitlines() if x.startswith("WARN") and "PENDENTE DE REVIS" not in x]
+        self.assertEqual(len(avisos), 1, avisos)
+        self.assertIn("SD-COSIT-9-2012", avisos[0])
 
 
 class AT002Links(unittest.TestCase):
@@ -342,6 +345,32 @@ class AT008Conflitos(unittest.TestCase):
                if campo(f.read_text(encoding="utf-8"), "conflito_com") not in ("", "[]")]
         self.assertGreater(len(com), 10)
         self.assertEqual([r for r in com if f"[{r}]" not in secao], [])
+
+
+class AT008PaginasSeguemAsRegras(unittest.TestCase):
+    """Contradições entre páginas achadas na releitura de 2026-12-29: cada trecho faltava ou apontava a regra errada."""
+
+    TRECHOS = (
+        ("rules/DED-MENSAL-LISTA.md", "de aposentado ou pensionista"),
+        ("rules/EXT-CAMBIO.md", "[CLEAO-CONVERSAO]"),
+        ("rules/NRES-PAIS-FAVORECIDO.md", "à alíquota máxima abaixo de 17%"),
+        ("rules/PREMIO-BENS.md", "[PREMIO-DESEMPENHO]"),
+        ("concepts/lucros-e-tributacao-minima.md", "se pago como aprovado e até 2028"),
+        ("concepts/renda-no-exterior.md", "[CLEAO-CONVERSAO]"),
+        ("concepts/retencao-mensal.md", "[TAB-MENSAL-2025-JAN-ABR]"),
+        ("concepts/retencao-mensal.md", "[DED-SIMPLIF-MENSAL-2025-JAN-ABR]"),
+        ("concepts/residencia-e-saida.md", "menos nos lucros, que seguem em 10%"),
+        ("patterns/calcular-irrf-mensal.md", "[DED-SIMPLIF-MENSAL-2025-JAN-ABR]"),
+        ("patterns/conferir-ganho-de-capital.md", "[APLIC-FII-GANHO]"),
+        ("patterns/conferir-declaracao-anual.md", "em imposto de R$ 100,00 ou mais"),
+        ("quick-reference.md", "abaixo de R$ 100,00, quota única"),
+        ("quick-reference.md", "lucros 10%; demais 15%"),
+    )
+
+    def test_trechos(self):
+        for arq, trecho in self.TRECHOS:
+            with self.subTest(arq=arq, trecho=trecho):
+                self.assertIn(trecho, (BASE / arq).read_text(encoding="utf-8"))
 
 
 class AT009ForcaDaFonte(unittest.TestCase):

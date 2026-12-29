@@ -1,11 +1,10 @@
-$ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_IRPF.md
 ▶ Verify Gate [test]: test -f tests/test_f103_irpf_base.py && python3 .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/irpf-legislacao && python3 -B -m unittest discover -s tests -p 'test_f103*.py' && python3 scripts/kb-frescor.py sdd/kb/irpf-legislacao --dias 7 && python3 -B -m unittest discover -s tests -p 'test_f87_rtc_*.py' && python3 -B -m unittest discover -s tests -p 'test_f79*.py' && bash sdd/bin/docs-varredura.sh .
    │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
    │ WARN: fontes/CATALOGO.md: SD-COSIT-9-2012: solucao-de-consulta without fontes/fichas/SD-COSIT-9-2012.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
    │ PASS: KB lint passed (13 concept(s), 7 pattern(s); normativo: 244 rule(s), 123 source(s), 20 table(s), 13 case(s))
-   │ ...................................................................
+   │ ....................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 67 tests in 1.368s
+   │ Ran 68 tests in 1.590s
    │ 
    │ OK
    │ ✅ o que ainda pode mudar em irpf-legislacao foi conferido há 7 dias ou menos
@@ -13,12 +12,12 @@ $ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_IRPF.md
    │ → siga.
    │ .............................................................................................................................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 173 tests in 54.211s
+   │ Ran 173 tests in 62.685s
    │ 
    │ OK
    │ .............................................................................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 125 tests in 63.374s
+   │ Ran 125 tests in 94.756s
    │ 
    │ OK
    │ ✅ documentos do repositório: 8186 arquivo(s), nada achado.
@@ -27,4 +26,3 @@ $ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_IRPF.md
 ✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
 RESULTADO: VERDE
 → siga para o próximo passo.
-[exit=0]

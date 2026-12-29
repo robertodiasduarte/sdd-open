@@ -20,7 +20,7 @@
 3. **Guarda o custo e a prova?** [GCAP-CUSTO](../rules/GCAP-CUSTO.md), [GCAP-PARTICIPACAO](../rules/GCAP-PARTICIPACAO.md).
 4. **Testa a isenção certa, pelo valor de venda?** [APLIC-BOLSA-ISENCAO-20-MIL](../rules/APLIC-BOLSA-ISENCAO-20-MIL.md), [GCAP-PEQUENO-VALOR](../rules/GCAP-PEQUENO-VALOR.md), [GCAP-UNICO-IMOVEL](../rules/GCAP-UNICO-IMOVEL.md), [GCAP-IMOVEL-180-DIAS](../rules/GCAP-IMOVEL-180-DIAS.md).
 5. **É imóvel?** Aplica os fatores de redução? [GCAP-REDUCAO-IMOVEL](../rules/GCAP-REDUCAO-IMOVEL.md).
-6. **Alíquota por parcela do ganho?** [GCAP-ALIQUOTAS](../rules/GCAP-ALIQUOTAS.md).
+6. **Alíquota certa?** Fora da bolsa, por parcela do ganho: [GCAP-ALIQUOTAS](../rules/GCAP-ALIQUOTAS.md). Em bolsa, 15%, ou 20% no day trade: [APLIC-BOLSA-ALIQUOTAS](../rules/APLIC-BOLSA-ALIQUOTAS.md). Cota de fundo imobiliário, 20%: [APLIC-FII-GANHO](../rules/APLIC-FII-GANHO.md).
 7. **Venda a prazo?** Imposto a cada parcela, com juros à parte: [GCAP-A-PRAZO](../rules/GCAP-A-PRAZO.md).
 8. **Vencimento no mês seguinte?** [GCAP-PRAZO](../rules/GCAP-PRAZO.md).
 

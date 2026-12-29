@@ -19,7 +19,7 @@ O residente paga no Brasil sobre a renda do mundo todo. Desde 2024, aplicação 
 | Trabalho, aluguel e pensão previdenciária | carnê-leão, no mês | [CLEAO-EXTERIOR](../rules/CLEAO-EXTERIOR.md) |
 | Trust | conforme o titular dos bens em cada momento | [EXT-TRUST](../rules/EXT-TRUST.md) |
 
-**Câmbio.** Cotação de venda do dia do fato: [EXT-CAMBIO](../rules/EXT-CAMBIO.md). Conta sem juros não paga sobre a variação: [EXT-CONTA-SEM-JUROS](../rules/EXT-CONTA-SEM-JUROS.md). Moeda em espécie tem limite anual: [EXT-MOEDA-ESPECIE](../rules/EXT-MOEDA-ESPECIE.md).
+**Câmbio.** Nas aplicações e controladas, a cotação de venda do dia do fato: [EXT-CAMBIO](../rules/EXT-CAMBIO.md). No carnê-leão, a de compra da quinzena anterior: [CLEAO-CONVERSAO](../rules/CLEAO-CONVERSAO.md). Conta sem juros não paga sobre a variação: [EXT-CONTA-SEM-JUROS](../rules/EXT-CONTA-SEM-JUROS.md). Moeda em espécie tem limite anual: [EXT-MOEDA-ESPECIE](../rules/EXT-MOEDA-ESPECIE.md).
 
 **Imposto pago lá.** Só é descontado com acordo ou reciprocidade: [EXT-IMPOSTO-PAGO](../rules/EXT-IMPOSTO-PAGO.md).
 

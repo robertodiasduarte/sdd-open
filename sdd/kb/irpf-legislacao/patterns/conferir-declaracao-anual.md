@@ -35,5 +35,5 @@ Imposto devido de R$ 50.000,00, com R$ 70.000,00 já pagos e entrega em atraso, 
 |---|---|---|
 | Multa zero para quem tem restituição | calculou sobre o saldo | passo 9 |
 | Prazo de 29 de maio repetido para 2027 | data fixa no código | passo 1 |
-| Quota de R$ 40,00 | não limitou o número de quotas | passo 8 |
+| Quota de R$ 40,00 em imposto de R$ 100,00 ou mais | não limitou o número de quotas | passo 8 |
 | 13º somado aos salários | faltou classificar | passo 3 |

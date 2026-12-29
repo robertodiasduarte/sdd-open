@@ -49,17 +49,17 @@
 | Imóvel cedido de graça | 10% do valor venal, na declaração | [ALUG-CESSAO-GRATUITA](rules/ALUG-CESSAO-GRATUITA.md) |
 | Obriga a declarar, exercício 2026 | tributáveis acima de R$ 35.584,00; isentos, R$ 200.000,00; bens, R$ 800.000,00; e outros casos | [DAA-OBRIGADOS-2025](rules/DAA-OBRIGADOS-2025.md) |
 | Prazo da declaração, exercício 2026 | 29/05/2026; o de 2027 não havia saído | [DAA-PRAZO-2025](rules/DAA-PRAZO-2025.md) |
-| Quotas do saldo | até 8, de no mínimo R$ 50,00 | [PAG-QUOTAS](rules/PAG-QUOTAS.md) |
-| Atraso na declaração | 1% ao mês do imposto devido, de R$ 165,74 a 20% | [PAG-MULTA-DECLARACAO-2025](rules/PAG-MULTA-DECLARACAO-2025.md) |
-| Atraso no pagamento | 0,33% ao dia, até 20%, mais Selic | [PAG-MULTA-MORA](rules/PAG-MULTA-MORA.md) |
+| Quotas do saldo | até 8, de no mínimo R$ 50,00; abaixo de R$ 100,00, quota única | [PAG-QUOTAS](rules/PAG-QUOTAS.md) |
+| Atraso na declaração | 1% ao mês do imposto devido, de R$ 165,74 a 20% | [PAG-MULTA-DECLARACAO](rules/PAG-MULTA-DECLARACAO.md), [PAG-MULTA-DECLARACAO-2025](rules/PAG-MULTA-DECLARACAO-2025.md) |
+| Atraso no pagamento | 0,33% ao dia, até 20%, mais Selic e 1% | [PAG-MULTA-MORA](rules/PAG-MULTA-MORA.md) |
 | Isenção aos 65 anos | R$ 1.903,98 por mês | [ISEN-65-ANOS](rules/ISEN-65-ANOS.md) |
 | Renda fixa | 22,5%, 20%, 17,5% ou 15%, pelo prazo | [APLIC-RENDA-FIXA](rules/APLIC-RENDA-FIXA.md) |
 | LCI, LCA, CRI, CRA e LIG | isentas se emitidas e integralizadas até 31/12/2026; 5% desde 2027 | [APLIC-LCI-LCA-2027](rules/APLIC-LCI-LCA-2027.md) |
-| Ações | 15%; isento até R$ 20.000,00 de vendas no mês | [APLIC-BOLSA-ISENCAO-20-MIL](rules/APLIC-BOLSA-ISENCAO-20-MIL.md) |
-| Ganho de capital | 15% a 22,5% por parcela; bem de até R$ 35.000,00 no mês é isento | [GCAP-ALIQUOTAS](rules/GCAP-ALIQUOTAS.md) |
+| Ações | 15%, ou 20% no day trade; isento até R$ 20.000,00 de vendas no mês, menos no day trade | [APLIC-BOLSA-ALIQUOTAS](rules/APLIC-BOLSA-ALIQUOTAS.md), [APLIC-BOLSA-ISENCAO-20-MIL](rules/APLIC-BOLSA-ISENCAO-20-MIL.md) |
+| Ganho de capital | 15% a 22,5% por parcela; bem de até R$ 35.000,00 no mês é isento | [GCAP-ALIQUOTAS](rules/GCAP-ALIQUOTAS.md), [GCAP-PEQUENO-VALOR](rules/GCAP-PEQUENO-VALOR.md) |
 | Único imóvel | isento até R$ 440.000,00, sem venda em cinco anos | [GCAP-UNICO-IMOVEL](rules/GCAP-UNICO-IMOVEL.md) |
 | Aplicações no exterior | 15% na declaração | [EXT-APLICACOES](rules/EXT-APLICACOES.md) |
 | Atividade rural | livro-caixa acima de R$ 56.000,00; digital acima de R$ 4.800.000,00 | [RURAL-LIVRO-CAIXA](rules/RURAL-LIVRO-CAIXA.md), [RURAL-LCDPR](rules/RURAL-LCDPR.md) |
 | Loteria | 30% acima da primeira faixa mensal | [PREMIO-LOTERIA](rules/PREMIO-LOTERIA.md) |
-| Não residente | trabalho 25%; aposentadoria pela tabela; demais 15% | [NRES-REGRA-GERAL](rules/NRES-REGRA-GERAL.md) |
+| Não residente | trabalho 25%; aposentadoria pela tabela; venda de bens 15% a 22,5%; lucros 10%; demais 15%; país com tributação favorecida tem regra própria | [NRES-TRABALHO](rules/NRES-TRABALHO.md), [NRES-APOSENTADORIA](rules/NRES-APOSENTADORIA.md), [NRES-GANHO-CAPITAL](rules/NRES-GANHO-CAPITAL.md), [LUCRO-NRES-2026](rules/LUCRO-NRES-2026.md), [NRES-DEMAIS](rules/NRES-DEMAIS.md), [NRES-PAIS-FAVORECIDO](rules/NRES-PAIS-FAVORECIDO.md) |
 | Saída definitiva | Comunicação até fevereiro; Declaração até abril | [SAIDA-DECLARACAO](rules/SAIDA-DECLARACAO.md) |

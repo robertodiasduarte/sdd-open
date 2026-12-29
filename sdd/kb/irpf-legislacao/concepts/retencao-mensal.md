@@ -11,8 +11,8 @@ A retenção antecipa o imposto que a pessoa acertará na declaração. A maior 
 ## Como funciona
 
 1. **Somar** os rendimentos tributáveis que a mesma fonte pagou à pessoa no mês: [FONTE-SOMA-MES](../rules/FONTE-SOMA-MES.md).
-2. **Deduzir** o maior entre as deduções legais ([DED-MENSAL-LISTA](../rules/DED-MENSAL-LISTA.md)) e o desconto simplificado ([DED-SIMPLIF-MENSAL-2025-MAI](../rules/DED-SIMPLIF-MENSAL-2025-MAI.md)).
-3. **Aplicar a tabela** do mês do pagamento sobre a base: [TAB-MENSAL-2025-MAI](../rules/TAB-MENSAL-2025-MAI.md).
+2. **Deduzir** o maior entre as deduções legais ([DED-MENSAL-LISTA](../rules/DED-MENSAL-LISTA.md)) e o desconto simplificado ([DED-SIMPLIF-MENSAL-2025-JAN-ABR](../rules/DED-SIMPLIF-MENSAL-2025-JAN-ABR.md) até abril de 2025; [DED-SIMPLIF-MENSAL-2025-MAI](../rules/DED-SIMPLIF-MENSAL-2025-MAI.md) depois). A parcela isenta dos 65 anos sai antes, nos dois caminhos: [ISEN-65-ANOS](../rules/ISEN-65-ANOS.md).
+3. **Aplicar a tabela** do mês do pagamento sobre a base: [TAB-MENSAL-2025-JAN-ABR](../rules/TAB-MENSAL-2025-JAN-ABR.md) até 30/04/2025; [TAB-MENSAL-2025-MAI](../rules/TAB-MENSAL-2025-MAI.md) depois.
 4. **Desde 2026, abater o redutor**, medido pelo rendimento do passo 1, antes das deduções: [TAB-REDUTOR-MENSAL-2026](../rules/TAB-REDUTOR-MENSAL-2026.md).
 5. **Descontar o que já foi retido** no mês e verificar a dispensa de até R$ 10,00: [FONTE-MINIMO-10](../rules/FONTE-MINIMO-10.md).
 6. **Recolher** no prazo: [FONTE-PRAZO](../rules/FONTE-PRAZO.md).
