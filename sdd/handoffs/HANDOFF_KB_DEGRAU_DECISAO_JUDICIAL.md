@@ -51,7 +51,6 @@ Ordem das fatias: `bash sdd/bin/roadmap.sh fatias F93`.
 - regra, família ou tabela que volta a um texto já trazido não aparece de novo nas novidades; já era assim na v2.74.0.
 - repetir o comando com outro horário, depois de uma queda, pode guardar 2 vezes o texto que saiu; nenhum texto se perde.
 - a ficha do aluno que é link para fora da base é lida e mostrada; a gravação é recusada.
-- `TG40-7-SIGNIFICANCIA` diz que a Revisão NBC 31 reescreve os itens 8 e 20, e as 2 versões lidas da norma não a citam: conferir no texto da revisão, antes das outras ressalvas, porque pode valer para exercícios de 2027.
 - `TG52-20-AO-OPTAR`: na saída da norma, o comparativo em texto só cabe "se necessário para o entendimento" (item 15). O Roberto deixou para depois.
 - `TG40-25-VALOR-JUSTO`: "em certos casos" é quando o valor justo da participação discricionária não puder ser medido de forma confiável (item 29(c)).
 - ressalvas menores de regras das NBC TG 12, 25, 36 e 40, no campo `nota` de `sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-21-regras.json`: já eram assim antes da s4.
@@ -63,6 +62,11 @@ Ordem das fatias: `bash sdd/bin/roadmap.sh fatias F93`.
 - quem já tem as bases não recebe por item o alerta do adiamento, a linha "Última pesquisa" nem as linhas das NBC TG 12, 36 e 40 e da página de documentação da NFS-e: está no registro da v2.76.0.
 
 ✨ melhoria
+- próxima atualização da base NBC, de preferência antes do fechamento de 2027 (nenhuma regra está errada; vêm da leitura da Revisão NBC 31 em 2026-12-29):
+  1. `TG40-7-SIGNIFICANCIA`: trocar "reescreve os itens 8 e 20" por texto mais exato. Só muda a frase inicial de cada item ("divulgar" vira "apresentar" ou "divulgar nas notas"); as listas do que informar ficam iguais.
+  2. fonte `REVNBC31`: hoje aponta para o LegisWeb, em 6 bases `nbc-*`. O texto oficial abre no [CFC](https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf) e no [Diário Oficial de 22/12/2025](https://www.in.gov.br/web/dou/-/norma-brasileira-de-contabilidade-nbc-n-31-de-13-de-novembro-de-2025-676924051).
+  3. catálogo de `nbc-demonstracoes-contabeis`: fechar a lacuna sobre a [retificação de 25/02/2026](https://www.in.gov.br/web/dou/-/aviso-de-retificacao-nbc-31-688896216). Ela só corrige texto e não toca os itens 8 e 20; na NBC TG 40, troca um termo no item 19A.
+  4. regra nova para os itens 19A e 19B da NBC TG 40, que valem com a NBC TG 51 (exercícios iniciados a partir de 01/01/2027): nota sobre instrumentos com opção de venda classificados no patrimônio líquido. Caso raro; nenhuma regra os cita hoje.
 - as 2 regras da NBC TG 52 aparecem também na lista de micro e pequena empresa (o `@nbc-quadro-geral` vale para todo porte), como a `TG51-VIGENCIA`.
 - `sdd/kb/_index.yaml` guarda `updated:` antigo nas 8 bases; nenhum programa lê o campo.
 - exercitar o caminho novo do `trazer` com um ato verdadeiro: até aqui, só bases fictícias.
@@ -99,6 +103,7 @@ Curadoria: na fila (`sdd/curadoria/fila/KB_DEGRAU_DECISAO_JUDICIAL_s4/20261229T1
 
 ## Eventos
 
+- 2026-12-29 — dúvida da `TG40-7-SIGNIFICANCIA` resolvida: a regra está certa. A alteração 5 da Revisão NBC 31, lida no CFC e no Diário Oficial, muda os itens 8 e 20 da NBC TG 40 para quando a NBC TG 51 for aplicada; a cópia da norma no site do CFC ainda não traz a mudança. A base não mudou; o Roberto mandou anotar 4 ajustes para a próxima atualização da base NBC.
 - 2026-12-29 — Release da v2.76.0 no ar: testes da tag verdes em Linux, macOS e Windows; soma e atestado do pacote conferidos; os 2 revisores 1.4.0 dentro dele, iguais aos da tag.
 - 2026-12-29 — o Roberto dispensou a revisão externa das 2 sementes geradas e do anexo do desenho, julgou que a INV-005 não se aplica à s4 e autorizou uma execução do `test_python_resolver.Limpeza` sem a proteção do `rm`; passou.
 - 2026-12-29 — s4 construída: Verify Gate verde, avaliador de contexto fresco com PASS nos 14 critérios, revisão externa em 4 rodadas, US$ 3,40.
@@ -133,9 +138,8 @@ Leia primeiro: sdd/handoffs/HANDOFF_KB_DEGRAU_DECISAO_JUDICIAL.md, seção "Falt
 
 Tarefas:
 1. git fetch origin && git merge --ff-only origin/main.
-2. Leia a Revisão NBC 31 no site do CFC ou no Diário Oficial e diga se TG40-7-SIGNIFICANCIA está certa. Não mude a base sem a decisão do Roberto.
-3. Mostre ao Roberto cada item de "Falta" com a recomendação: corrigir agora numa fatia nova, mandar para a curadoria ou para outra frente (F87 s6 para as normas da reforma).
-4. Pergunte se a F93 se encerra. Só ele encerra.
+2. Mostre ao Roberto cada item de "Falta" com a recomendação: corrigir agora numa fatia nova, mandar para a curadoria ou para outra frente (F87 s6 para as normas da reforma). A TG40-7-SIGNIFICANCIA já foi conferida e está certa; os 4 ajustes da Revisão NBC 31 esperam a próxima atualização da base NBC.
+3. Pergunte se a F93 se encerra. Só ele encerra.
 Pronto quando cada item de "Falta" tiver destino decidido pelo Roberto.
 
 Não faça: gravar em sdd/kb/ sem decisão item por item; mexer na base do IRPF, que é da F103; publicar o sdd-starter.
