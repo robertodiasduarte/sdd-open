@@ -1,0 +1,7 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py   # Python 3.9.6
+..............................
+----------------------------------------------------------------------
+Ran 30 tests in 49.520s
+
+OK
+exit=0

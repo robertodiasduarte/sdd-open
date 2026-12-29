@@ -1,0 +1,15 @@
+DELTA LM-001 ajudou+1 · conf=2026-12-29 · evidencia=DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s4.md:247 · fp=e9ba884847,be381c84ce
+DELTA LM-012 ajudou+1 · conf=2026-12-29 · evidencia=DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s4.md:248 · fp=0ba00f5300,0fdc42a9e2
+DELTA LM-037 ajudou+1 · conf=2026-12-29 · evidencia=DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s4.md:249 · fp=696f4c2e48,28400f3fbb
+DELTA LM-061 ajudou+1 · conf=2026-12-29 · evidencia=DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s4.md:250 · fp=97fc2e5bc0,0cc0a2dc44
+CANDIDATO #1 → LM-101 · secao=Reviews / harness · sup=`sdd/kb/` `conferencia` `rules/` · evidencia=sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-21-regras.json · fp=3eb975666f
+   delta: ADD Reviews / harness :: sup: `sdd/kb/` `conferencia` `rules/` :: conferir uma regra só no que mudou deixa passar condição que faltava desde a origem; a releitura inteira achou 3 regras já publicadas incompletas. **Do instead:** quando a norma ganha texto novo, um agente fresco relê a regra inteira contra o item, e cada condição que faltava ganha teste. → ficha: — · promovido_para: —
+SUGESTAO mordeu? LM-050 — termo `documentos` em AVAL-mutacoes.log:17 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=0f797429f6,3896d81a1d,4c27e05490,b08f587e5b,b08f587e5b,0921ecf67d,0921ecf67d
+SUGESTAO mordeu? LM-095 — termo `semente` em AVAL-mutacoes.log:65 (achado sem LM explícito; confirmar a causa antes de virar delta) · fp=5d9a066d7f,8e5f186b86
+PROMOVER? LM-005 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=4 (ajudou=4 mordeu=0) candidatos=1 rejeitados=0 promocoes=4 sugestoes=2
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
