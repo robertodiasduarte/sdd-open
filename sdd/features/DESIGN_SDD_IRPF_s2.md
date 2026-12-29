@@ -78,9 +78,8 @@ lado de mostrar uma regra a mais.
 **Consequences:**
 - nenhuma mudança no `alcance.json` da RTC; a prova é a saída idêntica do `funil` antes e depois (Decision 10)
 - o relatório de `novidades` já mostra a família inteira, sem depender dos nomes
-- `SAIDA-SEM-COMUNICAR` (quem sai do país sem avisar segue residente por 12 meses) só aparece com `saida-definitiva` no escopo,
-  porque a família `SAIDA` é assim na base. Neste desenho, a pergunta de residência orienta: "se o sistema atende quem se muda do
-  Brasil, marque também saída definitiva". Mudar o `alcance.json` é decisão do Roberto e vai pela `sdd-kb`, antes da semente
+- `SAIDA-SEM-COMUNICAR` ganhou família própria no `alcance.json`: quem sai do país sem avisar segue residente por 12 meses, e a
+  regra aparece para `residente` e para `saida-definitiva` (decisão do Roberto, 2026-12-29, feita pela `sdd-kb` antes da semente)
 
 ---
 

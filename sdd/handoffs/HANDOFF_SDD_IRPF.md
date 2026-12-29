@@ -31,7 +31,7 @@
 
 ## Falta
 
-1. ✨ **Fechar o Design da s2** (`sdd/features/DESIGN_SDD_IRPF_s2.md`, escrito em 2026-12-29). Faltam a revisão externa, que o método exige e gasta crédito da OpenRouter, e a decisão do Roberto sobre `SAIDA-SEM-COMUNICAR`: dar a ela uma família própria no `alcance.json` da base (pela `sdd-kb`) ou só orientar na pergunta de residência, como está no desenho.
+1. ✨ **Fechar o Design da s2** (`sdd/features/DESIGN_SDD_IRPF_s2.md`, escrito em 2026-12-29). Falta fechar a revisão externa, que o método exige: tratar cada nota em `sdd/reviews/LEDGER_REVISAO_SDD_IRPF_s2.md`.
 2. ✨ **Roberto confere os 10 casos** da s2 (`sdd/anexos/F103/gabarito-s2.md`) antes do Build. As regras citadas foram conferidas na base em 2026-12-29; o caso da liminar passou de duas para três leituras.
 3. ✨ **Reconferir a liminar dos lucros de 2025 até 2027-03-01**, mesmo sem publicação nova. O site do STF recusa o acesso do agente: quem abre os andamentos é o Roberto.
 4. ✨ **Antes de publicar mudança na base:** refazer as 4 conferências de "O que ainda pode mudar", no `index.md`. As atuais, de 2026-12-29, valem até 2027-01-05.
@@ -88,6 +88,7 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_IRPF/`).
 - 2026-12-28 — A F93 publicou a v2.75.0; main trazida para a branch. Primeira pesquisa de atos: o Roberto escolheu 9 candidatos e aprovou a parte 1 (Cosit 244/2025, 149, 174 e 192/2026), com a troca de nome de `PAG-DENUNCIA-ESPONTANEA`.
 - 2026-12-29 — Revisão da versão final da base, com três rodadas de correção. Decisões do Roberto: limite de 17% para país com tributação favorecida e duas regras novas (criptoativos até junho de 2026; Pronon e Pronas em 2026).
 - 2026-12-29 — s1 publicada na main, sem PR e sem versão nova do pacote (OK do Roberto).
+- 2026-12-29 — Design da s2 escrito. O Roberto decidiu que `SAIDA-SEM-COMUNICAR` vale também para o projeto só de residente (mudança no `alcance.json`, ainda só na branch) e autorizou a revisão externa do Design.
 
 ## Recomendações
 

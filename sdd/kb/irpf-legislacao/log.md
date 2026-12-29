@@ -175,3 +175,9 @@
 - DED-PRONON-PRONAS-2026: a pessoa física não deduz desde 2026 (Lei 12.715, art. 4º, na redação da Lei 15.513/2026); a dúvida sai do índice
 - NRES-PAIS-FAVORECIDO: a IN RFB 2.265/2025 foi lida e confirma os 17%; a regra não muda
 - a base passa de 244 para 246 regras, nas mesmas 21 famílias; decisão de Roberto Dias Duarte
+
+## [2026-12-29] ingerir | Alcance da regra de quem sai do país sem comunicar
+
+- arquivos: alcance.json (1 família nova, dentro do prefixo SAIDA)
+- SAIDA-SEM-COMUNICAR: passa a valer também para o projeto marcado só como residente, porque quem sai sem avisar segue tributado como residente por 12 meses; o texto da regra não muda
+- as outras regras SAIDA continuam só para a saída definitiva; decisão de Roberto Dias Duarte
