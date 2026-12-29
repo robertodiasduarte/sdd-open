@@ -1,0 +1,12 @@
+DEC-10 da F103: os 7 limites do motor e o trazer com ficha real (2026-12-29)
+
+== limites 1, 2, 3, 4, 5 e 7 (função limites() de tests/test_f93_bases_s4.py)
+limites na semente do IRPF: []
+
+== trazer, numa base instalada com os dados reais (3 e 4: versão nova de uma ficha, sem e com nota do aluno)
+validador na base instalada: exit 0
+1) ficha que faltava, trazida sozinha: 58 de 58
+2) regra com os atos que cita, trazida de uma vez: 39 de 39
+3) {'caso': 'nova', 'aparece': True, 'avisa_edicao': False, 'trazer': 0, 'texto_novo': True, 'troca_no_log': True, 'nota_guardada': False, 'validador': 0, 'traceback': False}
+4) {'caso': 'edit', 'aparece': True, 'avisa_edicao': True, 'trazer': 0, 'texto_novo': True, 'troca_no_log': True, 'nota_guardada': True, 'validador': 0, 'traceback': False}
+rc=0

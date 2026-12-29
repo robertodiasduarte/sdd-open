@@ -1,12 +1,12 @@
 $ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at013
-# sabotagem: scripts/motor_revisao.py: «    if decisao in ("recusar", "adiar") and not motivo:» → «    if False:» (cópia de HEAD 0e3132cc)
+# sabotagem: scripts/motor_revisao.py: «    if decisao in ("recusar", "adiar") and not motivo:» → «    if False:» (cópia de HEAD ae153225)
 # sem a sabotagem: exit 0
-..FF.
+...FF.
 ======================================================================
 FAIL: test_at013_registro_incompleto_ou_ruim_nao_grava (test_f103_irpf_review.Decisoes.test_at013_registro_incompleto_ou_ruim_nao_grava) [recusa sem motivo]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.ErPlGg/copia/tests/test_f103_irpf_review.py", line 1049, in test_at013_registro_incompleto_ou_ruim_nao_grava
+  File "<tmp>", line 1172, in test_at013_registro_incompleto_ou_ruim_nao_grava
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 1 :   → a decisão ficou em sdd/reviews/IRPF_REVIEW_X.md
@@ -17,14 +17,14 @@ RESULTADO: DECISÃO GRAVADA — A1 · recusar
 FAIL: test_at013_registro_incompleto_ou_ruim_nao_grava (test_f103_irpf_review.Decisoes.test_at013_registro_incompleto_ou_ruim_nao_grava)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.ErPlGg/copia/tests/test_f103_irpf_review.py", line 1054, in test_at013_registro_incompleto_ou_ruim_nao_grava
+  File "<tmp>", line 1177, in test_at013_registro_incompleto_ou_ruim_nao_grava
     self.assertEqual(arvore(p), antes)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
 AssertionError: {'sdd[45249 chars]d': 'b8135147e23c9f79e4deb1afecbc3868ca6a152d0[20 chars]dfa'} != {'sdd[45249 chars]d': '233b7deb995abbafe7fd5b4b63b125970f2358340[20 chars]782'}
 Diff is 46535 characters long. Set self.maxDiff to None to see it.
 
 ----------------------------------------------------------------------
-Ran 4 tests in 4.580s
+Ran 5 tests in 4.120s
 
 FAILED (failures=2)
 [exit=1]
