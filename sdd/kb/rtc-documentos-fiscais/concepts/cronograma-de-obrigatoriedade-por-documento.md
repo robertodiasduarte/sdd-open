@@ -56,7 +56,7 @@ Regras: [DFE-OBRIG-2026-08-03](../rules/DFE-OBRIG-2026-08-03.md), [DFE-OBRIG-202
 
 - **Data de emissão × fato gerador.** O Ato vale pelo fato gerador; as regras de validação olham a data de emissão. Nota emitida depois por fato anterior segue o fato.
 - **Ato Conjunto 7 × Ato Técnico Conjunto 7.** O Ato Conjunto RFB/CGIBS 7, de 11/11/2026, é o do cronograma. O Ato Técnico Conjunto 7, de 28/09/2026, aprovou a NT 009 da NFS-e. Material de terceiros mistura os dois.
-- **"Pode omitir até 31/12/2026."** Circula em sites atribuída ao Ato 4. O texto do Ato 4 não diz isso, e nenhuma fonte oficial lida traz a data.
+- **"Pode omitir até 31/12/2026."** Circula em sites atribuída ao Ato 4. O texto do Ato 4 não diz isso. A data está nas perguntas frequentes da NFS-e (NFSE-FAQ-20261124, 15.1), e só quer dizer que a nota não é rejeitada: a falta do grupo continua sendo desconformidade, sujeita a sanção.
 
 ## Quando isto importa na prática
 

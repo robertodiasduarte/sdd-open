@@ -47,7 +47,7 @@ A versão de cada linha do passo 1 confere com o portal, e o ERP declara o mesmo
 
 - **Número de NT não identifica o tema fora da família:** a 2026.006 é split na NF-e e Confirmação do Embarque no BP-e; a 2026.004 é Imposto Seletivo (IT) na NF-e e valor líquido no CT-e.
 - **Data no nome do arquivo não prova vigência.** Vale o cronograma dentro da NT.
-- **Site de terceiro com data "oficial":** a "omissão permitida até 31/12/2026" da NFS-e não está em nenhuma fonte oficial lida.
+- **Site de terceiro com data "oficial":** procure a data no portal do órgão. A "omissão permitida até 31/12/2026" da NFS-e está nas perguntas frequentes oficiais, mas com outro sentido: a nota não é rejeitada, e a desconformidade continua.
 - **Cor no PDF:** texto riscado ou destacado indica o que mudou; a leitura da cor é sujeita a erro (ver registro de captura).
 
 ## Relacionados

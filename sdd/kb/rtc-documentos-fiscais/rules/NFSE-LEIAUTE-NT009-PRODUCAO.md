@@ -5,8 +5,9 @@ vigencia:
   de: 2026-12-08
   ate: null
 fonte:
-  id: NFSE-NOT-20261208-REL
-  localizador: texto da notícia; página Documentação Atual (NFSE-PAG-DOCATUAL)
+  id: NFSE-PAG-DOCATUAL
+  localizador: texto de abertura da página, na versão de 24/12/2026
+apoio: [NFSE-NOT-20261208-REL, NFSE-NT009-V1.02, NFSE-ANEXOVI-V1.04.02]
 status: confirmado
 conflito_com: []
 implementacao: null
@@ -19,8 +20,8 @@ codigo: null
 
 ## O que a regra diz
 
-Os releases 1, 2 e 3 da NT 009 foram implantados em produção em 08/12/2026, em endpoints novos (leiaute 1.02). Os endpoints 1.01 (NT 004 e NT 007) continuam em produção em paralelo, sem data de desligamento publicada.
+Dois endpoints de produção operam em paralelo: o leiaute 1.02 (NT 009) e o 1.01 (NT 004 e NT 007). A página não dá data de desligamento do 1.01.
 
 ## Como esta base aplica
 
-Na NT 009, CST e cClassTrib vêm antes de gIBSCBS, e o detalhamento do grupo depende do indicador ind_gIBSCBS da tabela; CST 400, 410 e 820 dispensam o detalhe.
+O dia 08/12/2026 vem da notícia dos releases 1, 2 e 3; a página oficial confirma os dois leiautes, sem a data. Na NT 009, CST e cClassTrib vêm antes de gIBSCBS, e o detalhamento do grupo depende do indicador ind_gIBSCBS da tabela; com CST 400, 410 e 820 o detalhe não pode ser informado (rejeição E0961).
