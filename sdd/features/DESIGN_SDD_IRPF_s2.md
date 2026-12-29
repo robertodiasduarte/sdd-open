@@ -135,6 +135,10 @@ ano coberto é o maior cuja regra existe na base do aluno (Pattern 3). Quando o 
 Sem nenhuma marcadora na base, o aviso é sempre exigido e diz que a cobertura não pôde ser conferida. Quando o período termina
 no último ano coberto, só o `funil` lembra que a declaração desse ano, entregue no seguinte, não está na base.
 
+**Base velha:** a segunda metade do AT-007 já existe no motor. `conferir_datas` calcula a idade pela linha `Data-base:` do
+`index.md` da base e exige o aviso acima do limite; o tema do imposto de renda só liga `data_base` e
+`aviso_base_velha_dias: 60`, como a RTC.
+
 **Rationale:** a regra existe ou não existe na base do aluno; é um fato que o programa confere sozinho.
 
 **Alternatives Rejected:**
@@ -209,7 +213,8 @@ não pode sumir com a revisão refeita.
 - **`fronteira --comparar`** escreve no relatório a linha `**CPF mantido:** <n> · <quem> · <quando> · <motivo>`, do mesmo modo
   que já escreve "Revisão anterior". O revisor não a escreve.
 - **`conferir`** reprova: CPF no DEFINE sem registro; relatório sem essa linha ou com ela diferente; CPF inteiro no relatório.
-- **`registrar`, `aplicar`, `decidir` e a guarda do histórico** recusam CPF inteiro em `--quem`, em `--motivo` ou no relatório.
+- **`registrar`, `decidir` e `manter-cpf`** recusam CPF inteiro nas opções da linha de comando (`erro_de_cpf`, no Pattern 5).
+  **`registrar`, `aplicar` e a guarda do histórico** recusam o relatório que traz um. Nos dois casos, nada é gravado.
 - **Saída:** `sair`, `uso` e as impressões das novidades passam por `mostrar()`, que mascara CPF quando o recurso está ligado.
 
 **Rationale:** a trava antes da foto torna mecânico o "avisar antes". O registro fora do relatório sobrevive ao descarte.
@@ -459,7 +464,7 @@ Varredura do `sdd/playbook.md` em 2026-12-29, pelas superfícies do manifest.
 
 | Landmine (⛔) | Fonte | Veredito | Como / Por quê |
 |---------------|-------|----------|----------------|
-| gate que só confere o texto passa com `if (true)` | LM-001 | ✔ tratado | os testes rodam o programa como o aluno; 9 sabotagens abaixo |
+| gate que só confere o texto passa com `if (true)` | LM-001 | ✔ tratado | os testes rodam o programa como o aluno; 10 sabotagens abaixo |
 | asserção que não avalia nada sai verde | LM-002 | ✔ tratado | cada teste novo roda antes contra o motor da main e precisa falhar |
 | revisão sobre diff vazio | LM-003 | ✔ tratado | commit antes de qualquer revisão externa |
 | 11 dígitos seguidos barrados no pacote | LM-012 | ✔ tratado | sha em grupos de 8; nenhum CPF em arquivo; o teste monta o número |
@@ -590,7 +595,7 @@ def aviso_de_cobertura(regras, escopo):
 # verticais, seguido de vírgula ou ponto. Recusadas: dentro de código sha ou palavra, de número maior, de valor com decimal
 RE_CPF = re.compile(
     r"(?:(?<![^\W_])|(?<=[cC][pP][fF]))(?<!\d[.,/\-])"
-    r"(\d{3})([. \u00a0]?)(\d{3})\2(\d{3})[.\-/ \u00a0\u2010-\u2013]?(\d{2})"
+    r"(\d{3})([. \u00a0]?)(\d{3})\2(\d{3})[.\-/ \u00a0\u2010-\u2013]?(?P<final>\d{2})"
     r"(?![^\W_])(?![.,/\-]\d)")
 
 
@@ -600,7 +605,7 @@ def cpfs(texto):
     for n, linha in enumerate(texto.splitlines(), 1):
         for m in RE_CPF.finditer(linha):
             if cpf_valido(re.sub(r"\D", "", m.group())):
-                achados.append((n, f"***.***.***-{m.group(4)}", m.group()))
+                achados.append((n, f"***.***.***-{m['final']}", m.group()))
     return achados
 
 
@@ -608,8 +613,17 @@ def mostrar(texto):
     """O texto que vai à tela: com `recursos.cpf`, todo CPF válido sai mascarado."""
     if not getattr(T, "cpf", False):
         return texto
-    return RE_CPF.sub(lambda m: f"***.***.***-{m.group(4)}"
+    return RE_CPF.sub(lambda m: f"***.***.***-{m['final']}"
                       if cpf_valido(re.sub(r"\D", "", m.group())) else m.group(), texto)
+
+
+def erro_de_cpf(campos):
+    """[erro] de cada opção da linha de comando que traz CPF: `registrar`, `decidir` e `manter-cpf` chamam com --quem,
+    --quando, --motivo e --leitura, junto com o `campo_ruim` e antes de abrir arquivo para escrita."""
+    if not getattr(T, "cpf", False):
+        return []
+    return [f"{nome} traz um CPF ({achado[1]}): escreva sem ele"
+            for nome, valor in campos.items() for achado in cpfs(valor or "")]
 ```
 
 ### Pattern 6: Registro do CPF mantido
@@ -673,7 +687,7 @@ N.A. — uma camada só (sem `layers:` no projeto).
 | Não regressão | AT-001 | `tests/test_f103_irpf_review.py`, `tests/test_f87_motor_comum.py`, testes congelados | `unittest` | 3 cópias iguais à fonte; funil da RTC igual regra a regra |
 | Aceitação | AT-002 (instalar) | `tests/test_f103_irpf_review.py` | `unittest` | base inteira, `validate_kb.py` em 0, 2ª vez com 0 mudanças, semente igual à base e sem `irpf-proprio` |
 | Aceitação | AT-003 e AT-004 (escopo e funil) | idem | `unittest` | cada falta sai 3 sem regra; vigência nas bordas de 1º/01 e 31/12; cada dimensão exclui e inclui; regra sem família marcada |
-| Aceitação | AT-005 e AT-014 (CPF) | idem | `unittest` | 18 formas aceitas e 11 recusadas; foto recusada; registro sobrevive ao descarte; varredura de todos os arquivos e saídas atrás do número |
+| Aceitação | AT-005 e AT-014 (CPF) | idem | `unittest` | 18 formas aceitas e 11 recusadas; foto recusada; registro sobrevive ao descarte; máscara igual a `***.***.***-` mais os 2 dígitos finais, em cada forma; CPF em `--quem` e `--motivo` recusado; varredura de todos os arquivos e saídas atrás do número |
 | Aceitação | AT-006 (relatório) | idem | `unittest` | uma fixture negativa por condição; provisória com e sem a frase |
 | Aceitação | AT-007 (cobertura) | idem | `unittest` | até 2026, 2027 e aberto; base sem `TAB-ANUAL-2026`; 60 e 61 dias |
 | Aceitação | AT-008 (alarme) | idem | `unittest` | cada termo e variação; 4 termos que não disparam; exceção da pessoa jurídica dos dois lados; país com IRRF |
@@ -692,6 +706,7 @@ código novo, que o Build escreve com esta forma, uma vez só no arquivo:
 | AT-001 | `scripts/gerar-motor-revisao.py` | `("sdd-irpf-review", "irpf_review.py")` | `("sdd-rtc-review", "rtc_review.py")` | a cópia da skill nova diverge e ninguém acusa |
 | AT-004 | `scripts/motor_revisao.py` | `return all(cruza(v, escopo[d]) for d, v in zip(T.dimensoes, fam[1:]))` | `return True` | o funil traz a regra de não residente para o residente |
 | AT-005 | `scripts/motor_revisao.py` | `if not getattr(T, "cpf", False):` | `if True:` | o CPF inteiro aparece na tela |
+| AT-005 (b) | `scripts/motor_revisao.py` | `(?P<final>\d{2})` | `(?P<final>\d)\d` | a máscara deixa de mostrar os 2 dígitos finais |
 | AT-006 | `scripts/motor_revisao.py` | `if situacao_da_ficha(raiz, r["base"], lid) == "provisoria" and FRASE_PROVISORIA not in sem_acento(texto):` | `if False:` | a liminar sem o aviso passa |
 | AT-007 | `scripts/motor_revisao.py` | `if escopo["ate"] is not None and int(escopo["ate"][:4]) <= ultimo:` | `if True:` | o período aberto passa sem o aviso |
 | AT-008 | `scripts/motor_revisao.py` | `and all(t in T.exc_comuns for t in termos)` | `and True` | o DEFINE com IRPJ e dividendos é descartado |
@@ -699,7 +714,7 @@ código novo, que o Build escreve com esta forma, uma vez só no arquivo:
 | AT-013 | `scripts/motor_revisao.py` | `    if decisao in ("recusar", "adiar") and not motivo:` | `    if False:` | a recusa sem motivo é gravada |
 | AT-014 | `scripts/motor_revisao.py` | `and r["completo"] and not agora - Counter(r["mascaras"]):` | `:` | o registro de um CPF vale para outro |
 
-O log das 9 fica em `sdd/reports/evidence/SDD_IRPF_s2/sabotagens.log`.
+O log das 10 fica em `sdd/reports/evidence/SDD_IRPF_s2/sabotagens.log`.
 
 ---
 
@@ -725,6 +740,7 @@ O log das 9 fica em `sdd/reports/evidence/SDD_IRPF_s2/sabotagens.log`.
 | `recursos.provisoria` (`tema.json`) | bool | false | liga a Decision 6 |
 | `cobertura.marcadoras` (`tema.json`) | objeto | vazio | ano → regra-marcadora (Decision 3) |
 | `alarme.excecao_motivo` e `jurisdicao_recusa` (`tema.json`) | objeto e lista | vazios | Decision 4 |
+| `recursos.aviso_base_velha_dias` (`tema.json`) | inteiro | 60 | já existe; dias a partir dos quais o aviso é exigido |
 | `IRPF_SEMENTE` (ambiente) | caminho | `semente/irpf-kb.json` | semente alternativa, só para teste |
 
 ---
@@ -772,6 +788,7 @@ A revisão externa deste DESIGN, se feita, fica em `sdd/reviews/LEDGER_REVISAO_S
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-29 | design-agent | 11 decisões; premissas A-001 e A-002 do DEFINE conferidas |
+| 1.1 | 2026-12-29 | design-agent | revisão D1: máscara do CPF pelo grupo certo, CPF nas opções da linha de comando, origem do aviso de base velha |
 
 ---
 
