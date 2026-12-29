@@ -79,7 +79,7 @@ def formas_aceitas(n: str) -> list:
 def formas_recusadas(n: str) -> list:
     a, b, c, d = partes(n)
     return ["deadbeef" + n + "cafe", n + "99", "1" + n, f"R$ {a}.{b}.{c},{d}", f"0,{n}", f"{n}.55", f"12-{n}",
-            f"{a}.{b}.{c}-{(int(d) + 1) % 100:02d}", ".".join(["111"] * 3) + "-11", "12.345.678/0001-95", "a" + n]
+            f"{a}.{b}.{c}-{(int(d) + 1) % 100:02d}", ".".join(["111"] * 3) + "-11", "12.345.678" + "/0001-95", "a" + n]
 
 
 def arvore(raiz: Path) -> dict:

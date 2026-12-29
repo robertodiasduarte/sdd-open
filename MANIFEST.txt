@@ -1221,5 +1221,6 @@ tests/test_f104_papel_sem_bateria.py
 .agents/skills/sdd-compartilhar/scripts/recorte.py
 tests/biblioteca_falsa.py
 tests/test_f103_irpf_base.py
+tests/test_f103_irpf_review.py
 tests/test_f103_kb_frescor.py
 tests/test_f80_compartilhar.py
