@@ -377,12 +377,14 @@ class Conjunto:
         if any(erros):
             sai(2, "REPROVADO", "corrija os casos e rode de novo; nenhum modelo foi chamado.",
                 "%d caso(s) sem prova" % sum(1 for e in erros if e))
-        if ignorada(self):
-            grava_json(os.path.join(self.runs, "prova.json"), {"conjunto": self.digest, "quando": agora()})
+        recibo = os.path.join(self.runs, "prova.json")
+        if ignorada(self, recibo):
+            grava_json(recibo, {"conjunto": self.digest, "quando": agora()})
 
 
-def ignorada(conj):
-    return git(conj.repo, "check-ignore", "-q", os.path.join(conj.runs, "sonda"))[0] == 0
+def ignorada(conj, *caminhos):
+    """O git ignora todos os caminhos? Um só liberado por exceção (`!…`) já levaria resposta para o repositório."""
+    return all(git(conj.repo, "check-ignore", "-q", x)[0] == 0 for x in caminhos)
 
 
 def cmd_casos(op, conj):
@@ -598,7 +600,7 @@ class Corrida:
         destino = self.med.resposta(self.id, caso, passada)
         if os.path.exists(destino):
             return
-        arq = os.path.join(tmp, "%s-%s-%d.md" % (re.sub(r"\W", "-", self.id), caso, passada))
+        arq = os.path.join(tmp, "%s-%s-%d.md" % (os.path.basename(os.path.dirname(destino)), caso, passada))
         dados = pedido.encode("utf-8")
         with open(arq, "wb") as h:
             h.write(dados)
@@ -651,12 +653,12 @@ def cmd_rodar(op, conj):
         uso("falta --modelo (por exemplo, openrouter:z-ai/glm-5.3-flash)")
     if op.paralelo < 1 or op.chamadas < 1:
         uso("--paralelo e --chamadas começam em 1")
-    if not ignorada(conj):
-        uso("a pasta %s não está ignorada pelo git: as respostas iriam para o repositório" % conj.runs,
-            "acrescente `sdd/evals/*/runs/` ao .gitignore e rode de novo.")
-    material = conj.conferir_todos()
-    e = revisao()
     med = Medida(conj, op.id or datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
+    material = conj.conferir_todos()
+    if not ignorada(conj, med.livro, *(med.resposta(m, c["id"], 1) for m in op.modelo for c in conj.casos)):
+        uso("a pasta %s não está ignorada pelo git: as respostas iriam para o repositório" % med.pasta,
+            "acrescente `sdd/evals/*/runs/` ao .gitignore, sem exceção para ela, e rode de novo.")
+    e = revisao()
     med.voando = set()
     prompt = sha(e["prompt_de"]("reviewer").encode("utf-8"))
     registro = med.abrir(prompt) or {"id": med.id, "criada": agora(), "conjunto": conj.digest, "prompt": prompt, "modelos": {}}
@@ -963,7 +965,7 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    for _canal in (sys.stdout, sys.stderr):   # no Windows, o pipe é cp1252 e o print troca \n por \r\n
+    for _canal in (sys.stdout, sys.stderr):
         try:
             _canal.reconfigure(encoding="utf-8", errors="replace", newline="\n")
         except (AttributeError, ValueError):

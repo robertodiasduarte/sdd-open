@@ -142,7 +142,7 @@ class Documentos(unittest.TestCase):
         # do gate para um commit. O arquivo é declarado no MANIFEST como qualquer outro (o publish-gate barra o resto).
         linhas = [ln for ln in ler(".gitignore").splitlines() if ln and not ln.startswith("#")]
         # F41 s3 (decisão C): as marcas de fase em sdd/traces/ vão para o git; continuam fora do pacote (export-ignore)
-        self.assertEqual(linhas, ["__pycache__/", "*.pyc", "sdd/reports/reviews/", "sdd/reports/evidence/*/bruto/"])
+        self.assertEqual(linhas, ["__pycache__/", "*.pyc", "sdd/reports/reviews/", "sdd/reports/evidence/*/bruto/", "sdd/evals/*/runs/"])
         self.assertIn(".gitignore", ler("MANIFEST.txt").splitlines())
 
     def test_contratos_e_manifest(self):

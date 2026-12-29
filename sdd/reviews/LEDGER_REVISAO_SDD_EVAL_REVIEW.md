@@ -9,6 +9,7 @@ Pergunta D4, resposta do mantenedor em 2026-12-29: seguir para o código. A vers
 programa já com as correções da D4 (R1 e N1).
 Rodada 1 sobre o código (commit 688e8d80): 3 achados, com o acordo do auditor, que trouxe 1.
 Rodada 2 (commit 5654bd09): 2 achados, com o acordo do auditor, que trouxe 2.
+Rodada 3 (commit cb71fa33): 2 achados, com o acordo do auditor, que trouxe 1.
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -37,9 +38,13 @@ Rodada 2 (commit 5654bd09): 2 achados, com o acordo do auditor, que trouxe 2.
 | R2 | MED | APLICADA | rodada=2 | a pasta das respostas leva um pedaço do sha256 do nome do modelo; teste: test_at005_modelos_de_nome_parecido_nao_dividem_respostas (vermelho em 5654bd09) | sim | EXTERNAL_REVIEW_20261229-172130 | — |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | `scripts/prova_revisor.py:582`: o envio só acontece depois que a linha `inicio` está inteira no disco, então o número perdido numa linha cortada é de uma chamada que nunca saiu; o caso em que um `inicio` enviado sumia era o do R1, já consertado | nao | EXTERNAL_REVIEW_20261229-172130 | — |
 | N2 | MED | REBATIDA_ESCOPO | rodada=2 | `sdd/features/DEFINE_SDD_EVAL_REVIEW.md:31`: ferramenta de um mantenedor no próprio computador; medida em disco de rede com duas execuções ao mesmo tempo está fora do uso | nao | EXTERNAL_REVIEW_20261229-172130 | — |
+| R1 | HIGH | APLICADA | rodada=3 | o arquivo temporário leva o mesmo nome único da pasta de respostas; teste: test_at005_modelos_de_nome_parecido_ao_mesmo_tempo (vermelho em cb71fa33) | sim | EXTERNAL_REVIEW_20261229-173207 | — |
+| R2 | MED | APLICADA | rodada=3 | a checagem do git olha o livro e cada resposta da medida, não só uma sonda; teste: test_at010_medida_liberada_por_excecao_recusa (vermelho em cb71fa33) | sim | EXTERNAL_REVIEW_20261229-173207 | — |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | `scripts/prova_revisor.py:680`: o pedido leva o mesmo texto que a procura leu, decodificado do mesmo jeito (`errors="replace"`); o que o modelo recebe é o que foi conferido | nao | EXTERNAL_REVIEW_20261229-173207 | — |
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
 revisor2: dispensado rodada=D3 — sem superfície de risco
 revisor2: dispensado rodada=D4 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco
 revisor2: dispensado rodada=2 — sem superfície de risco
+revisor2: dispensado rodada=3 — sem superfície de risco

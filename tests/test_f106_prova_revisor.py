@@ -445,6 +445,23 @@ class Rodar(Base):
         self.assertEqual(rc, 0, out)
         self.assertEqual(sorted(c["model"] for c in self.srv.pedidos), ["org-x/a"] * 9 + ["org/x-a"] * 9)
 
+    def test_at005_modelos_de_nome_parecido_ao_mesmo_tempo(self):
+        """As duas chamadas ficam abertas juntas: cada modelo guarda a resposta e o custo dele."""
+        self.escreve("sdd/evals/F/precos.tsv", "".join("openrouter\t%s\t1\t1\t1000\t100\thttps://exemplo\t2026-12-29\n" % m for m in ("org/x-a", "org-x/a")))
+        juntas = threading.Barrier(2)
+
+        def regra(corpo, n):
+            juntas.wait(30)
+            return resposta(texto(), "0.01" if corpo["model"] == "org/x-a" else "0.02")
+        self.serve(regra)
+        rc, out = self.prova("rodar", "--modelo", "openrouter:org/x-a", "--modelo", "openrouter:org-x/a", "--id", "m", "--ok-gasto", "--paralelo", "2")
+        self.assertEqual(rc, 0, out)
+        custos = {"openrouter:org/x-a": set(), "openrouter:org-x/a": set()}
+        for p in (self.runs / "m" / "respostas").rglob("*.json"):
+            r = json.loads(p.read_text(encoding="utf-8"))
+            custos[r["modelo"]].add(r["custo_usd"])
+        self.assertEqual(custos, {"openrouter:org/x-a": {"0.01"}, "openrouter:org-x/a": {"0.02"}})
+
     def test_at005_outro_conjunto_de_casos_recusa(self):
         self.serve(acerta)
         self.assertEqual(self.mede()[0], 0)
@@ -517,6 +534,14 @@ class Rodar(Base):
         self.assertIn("não está ignorada pelo git", out)
         self.assertEqual(self.srv.pedidos, [])
         self.assertFalse(self.runs.exists())
+
+    def test_at010_medida_liberada_por_excecao_recusa(self):
+        self.escreve(".gitignore", "__pycache__/\nsdd/evals/*/runs/*\n!sdd/evals/*/runs/m/\n")
+        self.serve(acerta)
+        rc, out = self.mede()
+        self.assertEqual(rc, 64, out)
+        self.assertIn("não está ignorada pelo git", out)
+        self.assertEqual(self.srv.pedidos, [])
 
     def test_at011_gasto_igual_ao_teto_cabe(self):
         self.precos("0", "1", "200000")
