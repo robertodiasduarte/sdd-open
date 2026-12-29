@@ -694,7 +694,7 @@ class Semente(Projeto):
                     ini -= 1
                 while fim < len(texto) and texto[fim] in "0123456789abcdef":
                     fim += 1
-                if fim - ini == 64 and rel.endswith("fontes/CATALOGO.md"):
+                if fim - ini == 64 and rel.endswith(("fontes/CATALOGO.md", "/log.md")):   # o log guarda a soma antiga (F93 s4)
                     continue
                 estranhos.append(f"{rel}: …{texto[max(0, m.start() - 30):m.end()]}")
         self.assertEqual(estranhos, [])
