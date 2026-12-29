@@ -153,6 +153,17 @@ lint: slot vazio
 
 ## Advisor Ledger
 
+**INV-005, formas que o `kb-frescor.py` lê** (cada linha tem teste em `tests/test_f103_kb_frescor.py`):
+
+| Dado | Passa | Recusa |
+|---|---|---|
+| data da conferência | `2027-03-05` | data impossível, `05/03/2027`, `20270305`, traço, vazio, futura, além do prazo |
+| pessoa | nome e sobrenome, inclusive parecido com marca (`Claudete Dias`, `Maria Pia`) | vazio, traço, `PENDENTE`, `A conferir`, `N/A`, `Equipe SDD`, nome de IA |
+| fonte | endereço `https://` completo | vazio, texto sem endereço, `http://`, `https://` sozinho |
+| resultado | `sem mudança`, `mudou: <o quê>` | vazio, traço, `ok`, `mudou`, `mudou:` sem texto, `sem mudanças relevantes` |
+| entrada do log | `## [data] lint` com o assunto e a pessoa | outra data, outra operação, sem o assunto, sem a pessoa |
+| `reconferir_em` da ficha | data de hoje ou futura, ou `null` | vencida, ilegível, sem valor, campo com outro nome |
+
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md`. 8 rodadas sobre o código (US$ 6,38 pagos; US$ 55,12 a preço de tabela, com a parte do `claude`, que sai da assinatura), 55 achados: 34 aplicados e 21 rebatidos
 com evidência. O decisor saiu PRONTO nas rodadas 3, 4, 5 e 8. Revisor `openrouter:openai/gpt-6.1-sol`, 2º revisor e desempate `claude`, auditor
 `openrouter:deepseek/deepseek-v4-flash`. As duas regras da rodada 7 foram lidas pela rodada 8, a da versão final.
