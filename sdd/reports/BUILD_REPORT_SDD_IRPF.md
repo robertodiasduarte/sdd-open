@@ -153,9 +153,9 @@ lint: slot vazio
 
 ## Advisor Ledger
 
-**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md`. 7 rodadas sobre o código (US$ 4,94 pagos; US$ 45,96 a preço de tabela, com a parte do `claude`, que sai da assinatura), 51 achados: 34 aplicados e 17 rebatidos
-com evidência. O decisor saiu PRONTO nas rodadas 3, 4 e 5. Revisor `openrouter:openai/gpt-6.1-sol`, 2º revisor e desempate `claude`, auditor
-`openrouter:deepseek/deepseek-v4-flash`. As duas regras da rodada 7 vieram depois dela: a release pede uma revisão da versão final.
+**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md`. 8 rodadas sobre o código (US$ 6,38 pagos; US$ 55,12 a preço de tabela, com a parte do `claude`, que sai da assinatura), 55 achados: 34 aplicados e 21 rebatidos
+com evidência. O decisor saiu PRONTO nas rodadas 3, 4, 5 e 8. Revisor `openrouter:openai/gpt-6.1-sol`, 2º revisor e desempate `claude`, auditor
+`openrouter:deepseek/deepseek-v4-flash`. As duas regras da rodada 7 foram lidas pela rodada 8, a da versão final.
 
 ---
 

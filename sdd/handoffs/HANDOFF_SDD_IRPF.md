@@ -19,15 +19,15 @@
 
 - **Brainstorm (2026-12-27):** uma base só, a da lei (`irpf-legislacao`); leituras do aluno em `irpf-proprio`; escopo por período, residência fiscal e rendimentos; vigência pelo ano-calendário do rendimento; 21 prefixos; 10 itens fora, com o motivo.
 - **Base da s1:** 246 regras (235 `confirmado`, 10 `premissa`, 1 `nao-confirmado`), 126 fontes, 58 fichas (38 soluções de consulta, 20 decisões de tribunal, atos da PGFN e súmulas do CARF), 20 tabelas e 13 casos de cálculo. Anos-calendário 2025 e 2026, e 2027 só no publicado. `PENDENTE DE REVISÃO` de propósito. O histórico está no `log.md` da base.
-- **Design e Build da s1 (2026-12-28):** `scripts/kb-frescor.py` recusa a publicação sem conferência de até 7 dias, com pessoa, fonte e log; o critério dos centavos está escrito; 70 testes da F103. Sete rodadas de revisão externa até 2026-12-29 (51 achados: 34 aplicados, 17 rebatidos) e uma releitura da base inteira.
+- **Design e Build da s1 (2026-12-28):** `scripts/kb-frescor.py` recusa a publicação sem conferência de até 7 dias, com pessoa, fonte e log; o critério dos centavos está escrito; 70 testes da F103. Oito rodadas de revisão externa até 2026-12-29 (55 achados: 34 aplicados, 21 rebatidos) e uma releitura da base inteira.
 - **Define da s2 (2026-12-28):** 14 ATs, governança com 2 lacunas aplicadas, revisões NBC e RTC dispensadas pelo Roberto. Proposta de 10 casos em `sdd/anexos/F103/gabarito-s2.md`.
 - **Fila:** 4 fatias, a dependência da F93 e as decisões da F103 estão na main. Conferir: `bash sdd/bin/roadmap.sh decisoes F103`.
 
 ## Falta
 
 1. **As quatro conferências** de "O que ainda pode mudar", no `index.md`: refeitas em 2026-12-29, com a confirmação do Roberto; valem até 05/01/2027. O site do STF recusa o acesso do agente: quem abre os andamentos é o Roberto. A pesquisa de atos está encerrada (duas rodadas, a última em 2026-12-29).
-2. **Publicar a s1 pela `sdd-release`.** No dia: as conferências do item 1 com menos de 7 dias; trazer a main; revisar a versão final, porque os últimos consertos vieram depois da 7ª rodada.
-3. **Design da s2**, sobre `sdd/features/DEFINE_SDD_IRPF_s2.md`, com a s3 da F93 e a s1 na main. O motor comum precisa aprender os filtros de residência e rendimentos (`familias_de`, `familia_da_regra` e `no_funil` leem só `regimes` e `documentos`).
+2. **Publicar a s1 pela `sdd-release`.** No dia: as conferências do item 1 com menos de 7 dias; trazer a main. A revisão da versão final é a 8ª rodada, sem achado grave válido; mudança em arquivo da base ou da main que toque o diff pede outra.
+3. **Design da s2**, sobre `sdd/features/DEFINE_SDD_IRPF_s2.md`, com a s3 da F93 e a s1 na main. O motor comum precisa aprender os filtros de residência e rendimentos (`familias_de`, `familia_da_regra` e `no_funil` leem só `regimes` e `documentos`). O projeto marcado só como residente precisa receber `SAIDA-SEM-COMUNICAR`: quem sai sem comunicar segue residente por 12 meses (achado da 8ª rodada).
 4. **Roberto confere os 10 casos** da s2 antes do Build, depois da base atualizada.
 
 ## Definition of Done

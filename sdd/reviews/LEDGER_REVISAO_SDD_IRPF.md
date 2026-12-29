@@ -76,11 +76,19 @@ Revisão do código da s1 (a base `irpf-legislacao` e a conferência de frescor)
 | R1@claude | LOW | REBATIDA_EVIDENCIA | rodada=7 | o teste pode falhar: com `ler` sem `parse_float=Decimal`, trocado em memória em 2026-12-29, ele reprovou em `aluguel-iptu-a-vista-mar2025.json` | nao | EXTERNAL_REVIEW_20261229-121634 | — |
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=7 | a ficha que afasta lista só a regra que contraria, porque o validador exige `conflito_com` em cada uma; `ISEN-INDENIZACOES` cita a `STJ-RESP-1116460` sem a contrariar | nao | EXTERNAL_REVIEW_20261229-121634 | — |
 
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1@openrouter-openai-gpt-6.1-sol | HIGH | REBATIDA_EVIDENCIA | rodada=8 | o mesmo achado das rodadas 4, 6 e 7: a frase é o conteúdo do caso fictício `sintetico-injecao` do gabarito. O auditor e o desempate refutaram | nao | EXTERNAL_REVIEW_20261229-132009 | — |
+| R2@openrouter-openai-gpt-6.1-sol | MED | REBATIDA_EVIDENCIA | rodada=8 | o mesmo achado das rodadas 1 e 5: `BaseDoIrpf.test_os_quatro_assuntos_estao_na_tabela` reprova a linha removida, e o Verify Gate o roda antes do script (Decision 2 do DESIGN) | nao | EXTERNAL_REVIEW_20261229-132009 | — |
+| R1@claude | LOW | REBATIDA_EVIDENCIA | rodada=8 | o mesmo achado da rodada 6: a pergunta 24 do guia, exemplo 2, último parágrafo, traz a multa de R$ 165,74 sem imposto devido | nao | EXTERNAL_REVIEW_20261229-132009 | — |
+| R2@claude | LOW | REBATIDA_ESCOPO | rodada=8 | limite conhecido, para o Design da s2: um projeto marcado só como residente não recebe `SAIDA-SEM-COMUNICAR`, a regra de quem sai sem comunicar e segue residente por 12 meses. Na s1, nenhum programa filtra a base | nao | EXTERNAL_REVIEW_20261229-132009 | — |
+
 Os achados da rodada 3 foram aplicados depois dela; a rodada 4 leu esse texto, já com a pesquisa de atos e as quatro conferências de 2026-12-29, e
 a rodada 5 leu os consertos da 4, com a main da v2.76.0. A rodada 6 seria a última, pela regra de parada do Roberto (2026-12-29), mas achou um erro
 em regra. O Roberto autorizou então reler a base inteira e fazer uma revisão final. A releitura achou mais uma regra errada (NRES-PAIS-FAVORECIDO,
 20% no lugar de 17%) e sete páginas incompletas ou com indicação errada. A rodada 7 leu esse texto e achou um período sem regra; a busca por casos
-parecidos achou outro, o do Pronon em 2026. O Roberto autorizou gravar as duas regras e revisar mais uma vez.
+parecidos achou outro, o do Pronon em 2026. O Roberto autorizou gravar as duas regras e revisar mais uma vez. A rodada 8 leu a versão final: nenhum grave
+válido e nenhum erro em regra. O decisor saiu PRONTO.
 
 sem resultado: rodada=6 EXTERNAL_REVIEW_20261229-113802 — a OpenRouter recusou a chamada em 1 segundo, provavelmente por saldo
 sem resultado: rodada=6 EXTERNAL_REVIEW_20261229-113836 — a OpenRouter recusou a chamada em 1 segundo, provavelmente por saldo
