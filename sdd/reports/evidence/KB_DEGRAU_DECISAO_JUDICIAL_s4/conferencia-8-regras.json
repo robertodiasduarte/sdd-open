@@ -1,0 +1,154 @@
+{
+  "regras": [
+    {
+      "regra": "NFE-UB12-10-PRODUCAO-SEM-REJEICAO",
+      "itens": [
+        "NT 2025.002-RTC v1.61, p. 5 a 8 (cronograma e Detalhamento do Cronograma)",
+        "NT 2025.002-RTC v1.61, p. 51 (RV UB12-10, exceções 1 e 2, observações 1 a 3)",
+        "Comunicado RFB/CGIBS de 06/08/2026",
+        "Ato Conjunto 4, art. 1º, I e §§ 1º a 4º",
+        "Ato Conjunto 7",
+        "Ato Conjunto 27, art. 1º (§ 1º do art. 1º do Ato 4)",
+        "Comunicado RFB/CGIBS de 23/12/2026, parte A",
+        "Regra DFE-OBRIG-SIMPLES-NACIONAL da base, citada no texto"
+      ],
+      "resultado": "confere",
+      "trechos": [
+        "Observação 2: implementação futura para produção.",
+        "Datas para CRT 3=Regime Normal:",
+        "Simples Nacional não optantes pelo regime regular da CBS e do IBS, a obrigatoriedade de emissão dos documentos iniciar-se-á em 1º de março de 2027.",
+        "não há obrigatoriedade de destacar CBS e IBS em seus documentos fiscais até 28/02/2027.",
+        "II - 1º de março de 2027, em relação às demais hipóteses previstas no caput."
+      ],
+      "nota": "3ª leitura. A frase do Simples agora está certa e limitada a quem não escolheu o regime regular; a data de 01/03/2027 vale tanto pelo Ato 7 (§ 1º, II) quanto pelo Ato 27, então a falta de citação ao Ato 27 não torna nenhuma frase errada. Ressalvas: a regra não diz a data de quem escolheu o regime regular; a NF-e de tributação monofásica tem data própria, 01/01/2027 (Ato 4, art. 1º, § 2º), e a de não contribuinte do ICMS, 01/12/2026 (§ 4º); a linha antiga da v1.51 está na p. 6, fora do localizador.",
+      "texto_sha": "f8f1684fec92a293",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "NFSE-LEIAUTE-NT009-PRODUCAO",
+      "itens": [
+        "Página Documentação Atual (Produção), texto de abertura",
+        "Notícia de 08/12/2026 (releases 1, 2 e 3)",
+        "NT 009 v1.02, item 2.16",
+        "Anexo VI v1.04.02, regras E0960 e E0961",
+        "FAQ 15.3"
+      ],
+      "resultado": "confere",
+      "trechos": [
+        "versões 1.01 (NT004+NT007) e 1.02 (NT009) do layout",
+        "as Releases 1, 2 e 3 da NT 009 foram implantadas na data de hoje, 08/12/2026, por volta das 20h",
+        "demais casos, tais informações não deverão ser preenchidas, em conformidade com as regras de validação estabelecidas pelo layout.",
+        "como nos CST 400 (isenção), 410 (imunidade e não incidência) e 820 (tributação em documento específico) —, ele não pode ser informado (erro E0961)"
+      ],
+      "nota": "3ª leitura. O Anexo VI entrou no apoio e traz a rejeição E0961. Ressalva: a data do título e da vigência vem só da notícia, como a regra avisa.",
+      "texto_sha": "c7c29e6793a9524a",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "NFSE-SEM-REJEICAO-IBSCBS-ADN",
+      "itens": [
+        "Notícia de 29/10/2026, itens 1 a 4",
+        "FAQ 15.1, 15.2, 15.4 e 20.4",
+        "Anexo VI v1.04.02, regra E0855",
+        "Comunicado RFB/CGIBS de 23/12/2026",
+        "Atos Conjuntos 4, 7 e 27"
+      ],
+      "resultado": "confere",
+      "trechos": [
+        "caso o grupo de IBS/CBS não seja informado, o documento fiscal não sofrerá rejeição técnica por esse motivo específico.",
+        "até 31/12/2026, a ausência do IBS/CBS não rejeita o documento fiscal",
+        "continuam sendo autorizados normalmente (até a data-limite de cada categoria, ver 15.1)"
+      ],
+      "nota": "3ª leitura. 'Não trata do limite de 31/12/2026' confere: o comunicado de 23/12/2026 não cita essa data nem fala de rejeição. A falta de citação ao Ato 27 não torna nenhuma frase errada, porque a regra não repete as datas por categoria. Ressalva: quem abrir a FAQ 15.1 verá datas por categoria já alteradas pelos Atos 7 e 27. Status premissa é coerente.",
+      "texto_sha": "64956d992a7b370a",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "NFSE-SIMPLES-EMISSOR-NACIONAL",
+      "itens": [
+        "Resolução CGSN 191/2026, arts. 1º a 3º (art. 59, §§ 1º a 1º-E)",
+        "Ato Conjunto 12, art. 28, caput e §§ 1º e 2º, I a IV",
+        "Notícia de 29/10/2026 (Simples Nacional)",
+        "FAQ 20.1 e 20.4"
+      ],
+      "resultado": "confere",
+      "trechos": [
+        "utilizará, obrigatoriamente, a Nota Fiscal de Serviço eletrônica (NFS-e) de padrão nacional, emitida pelo Emissor Nacional da NFS-e",
+        "I - a partir de 01 de novembro de 2026, em relação ao art. 1º; e",
+        "II - quando o emitente for Microempreendedor Individual – MEI;",
+        "III - quando o emitente for microempresa ou empresa de pequeno porte optante pelo Simples Nacional; e"
+      ],
+      "nota": "2ª leitura. Incisos corrigidos: III para ME e EPP; I, II e IV para operação não tributada, MEI e ajuste. Sem ressalva.",
+      "texto_sha": "9e81891a188ff539",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "SIMPLES-OPCAO-REGULAR",
+      "itens": [
+        "LC 214, art. 41, §§ 1º a 6º (texto atualizado da Câmara)",
+        "LC 214, art. 517 (LC 123, art. 13, §§ 9º a 11)",
+        "LC 214, art. 544, III e VI",
+        "Manual da opção, itens 1, 2, 3.2, 3.3 e 4.2",
+        "Comunicado RFB/CGIBS de 23/12/2026"
+      ],
+      "resultado": "confere",
+      "trechos": [
+        "§ 11. A faculdade a que se refere o § 9º produzirá efeitos a partir da data do início de atividade",
+        "devendo ser exercida nos meses de setembro e março imediatamente anteriores a cada semestre, na forma regulamentada pelo CGSN.",
+        "inicia em 01/09/2026 e termina em 30/10/2026.",
+        "03/11/2026 até o dia 20/12/2026, em caráter irretratável."
+      ],
+      "nota": "2ª leitura. A exceção de início de atividade, a autoria do manual e o adiamento da incidência e da cobrança conferem. Sem ressalva sobre o texto. A lei foi conferida no texto atualizado da Câmara dos Deputados, porque o Planalto não respondeu.",
+      "texto_sha": "8542718049ba0df8",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG40-30A-ENERGIA-DA-NATUREZA",
+      "itens": [
+        "NBC TG 40 (R3), itens 5B a 5D, 30A a 30C, 44NN, 44OO e 44PP",
+        "NBC TG 48, itens 2.3A, 2.3B, 2.8, 7.1.15, 7.2.51 a 7.2.53, B2.7 e B2.8"
+      ],
+      "resultado": "confere",
+      "trechos": [
+        "A entidade deve divulgar em uma única nota explicativa em suas demonstrações contábeis informações sobre contratos que cumpram com o critério estabelecido no item 5B.",
+        "estabelecidos no item 5C, a informação que divulga sobre termos e condições de instrumentos de hedge por categoria de risco.",
+        "período anual de reporte iniciado em, ou após, 1º de janeiro de 2026.",
+        "entidade não deve divulgar informação comparativa para as divulgações requeridas pelos itens 30A a 30C.",
+        "sido, e espera ser, um comprador líquido de energia elétrica pelo período do contrato."
+      ],
+      "nota": "3ª leitura. A dispensa do comparativo agora está limitada às divulgações dos itens 30A a 30C, como no item 44OO. Sem ressalva sobre o texto. Não conferido: a cópia da NBC TG 40 de 2025, que não estava na pasta.",
+      "texto_sha": "36f4e3fac121b4d0",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG52-20-AO-OPTAR",
+      "itens": [
+        "NBC TG 52, itens 1 a 6A, 13 a 20 e 276; Vigência"
+      ],
+      "resultado": "confere",
+      "trechos": [
+        "deve aplicar os requisitos das outras Normas do CFC, exceto os requisitos de divulgação.",
+        "deve fazer uma declaração explícita e sem ressalvas desse cumprimento nas notas explicativas.",
+        "ela deve aplicar todos os requisitos de divulgação dessas Normas Técnicas."
+      ],
+      "nota": "2ª leitura. Os itens 4(b) e 6 entraram certos e o localizador os cobre. Resta uma ressalva menor: o comparativo alcança também informação narrativa e descritiva quando necessário para o entendimento (itens 14 e 15).",
+      "texto_sha": "17ed7bbae785e203",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG52-7-QUEM-PODE-OPTAR",
+      "itens": [
+        "NBC TG 52, itens 2 e 7 a 12; Vigência"
+      ],
+      "resultado": "confere",
+      "trechos": [
+        "mantiver ativos em uma condição fiduciária para um grande grupo de agentes externos como uma de suas atividades principais",
+        "seus instrumentos de dívidas ou patrimoniais forem negociados em um mercado público",
+        "se o fazem por motivos incidentais a uma atividade principal"
+      ],
+      "nota": "2ª leitura. O critério do item 11 agora segue a norma: instrumentos próprios, emissão em andamento, uma das atividades principais e grande grupo de terceiros. O item 2 está no localizador. Sem ressalva.",
+      "texto_sha": "ebc983a015e7a8f4",
+      "conferida_em": "2026-12-29"
+    }
+  ]
+}

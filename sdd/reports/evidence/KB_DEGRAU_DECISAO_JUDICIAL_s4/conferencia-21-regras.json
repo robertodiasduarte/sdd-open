@@ -1,0 +1,324 @@
+{
+  "regras": [
+    {
+      "regra": "TG12-11-FORA",
+      "itens": [
+        "11",
+        "12"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "",
+      "texto_sha": "71523713905c3ebf",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG12-13-REVERSAO",
+      "itens": [
+        "13",
+        "14",
+        "15",
+        "28",
+        "34"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "A regra fala em toda compra ou venda a prazo; os itens 14 e 15 condicionam a haver componente de financiamento (no 14, \"componente de financiamento significativo\"). \"O registro fiscal continua pelo valor do documento (14)\": o item 14 trata também do registro contábil, com o valor do documento em conta de \"Receita Bruta\" e o financiamento em conta de dedução. Já era assim no texto antigo.",
+      "texto_sha": "eccf884982910223",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG12-26-QUANDO",
+      "itens": [
+        "4",
+        "6",
+        "8",
+        "22",
+        "26",
+        "27"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "Os itens 11 e 12 (tributo diferido e financiamento subsidiado) são exceções ao longo prazo e estão só na TG12-11-FORA; vale remeter a ela.",
+      "texto_sha": "35e97ea14f8d2d1e",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG25-45-VALOR-PRESENTE",
+      "itens": [
+        "NBC TG 12: 4",
+        "NBC TG 12: 26",
+        "NBC TG 12: 30",
+        "NBC TG 12: 32",
+        "NBC TG 12: 34"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "Conferido só o que se apoia na NBC TG 12; os itens 45 a 47 e 60 da NBC TG 25 não estão na pasta e não foram lidos. O item 32 diz o que a regra afirma. Falta dizer que o item 4 da NBC TG 12 faz a norma específica prevalecer, o que orienta a solução do conflito a favor da NBC TG 25. Já era assim no texto antigo.",
+      "texto_sha": "80305598577b8d78",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG36-19-POLITICAS",
+      "itens": [
+        "19",
+        "B87"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "",
+      "texto_sha": "9e91a27e26397704",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG36-20-PERIODO",
+      "itens": [
+        "20",
+        "B88"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "\"Comprou em outubro: só o último trimestre entra na DRE\" só vale se o controle foi obtido em 1º de outubro e o exercício termina em dezembro; o item B88 conta \"desde a data em que adquire o controle\". Já era assim no texto antigo.",
+      "texto_sha": "c6ccfcf589ee2cce",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG36-22-NAO-CONTROLADORES",
+      "itens": [
+        "22",
+        "B94"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "",
+      "texto_sha": "64525e26cc0b5a14",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG36-23-COMPRA-DE-MINORITARIO",
+      "itens": [
+        "23",
+        "B96"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "",
+      "texto_sha": "db199309ebe91caa",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG36-25-PERDA-DE-CONTROLE",
+      "itens": [
+        "25",
+        "B97",
+        "B98",
+        "B99",
+        "B99A"
+      ],
+      "mudou": "Itens 25(b) e B99A: a remissão passou da NBC TG 38 para a NBC TG 48 (o PDF imprime \"NBC TG 4838\", emenda sem apagar o número antigo). No 25(b) as redações anteriores continuam impressas. Não afeta a regra, que não cita nenhuma das duas.",
+      "resultado": "confere",
+      "nota": "O item B99A vale para coligada e também para empreendimento controlado em conjunto; a regra só cita coligada. A eliminação alcança ainda o ganho da remensuração da participação mantida, se ela virar coligada ou empreendimento controlado em conjunto. O localizador diz \"B97 a B99\", mas a regra usa o B99A. Já era assim no texto antigo.",
+      "texto_sha": "3021fa225885b770",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG36-31-ENTIDADE-DE-INVESTIMENTO",
+      "itens": [
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "B85E"
+      ],
+      "mudou": "Item 31: a remissão passou da NBC TG 38 para a NBC TG 48 (o PDF imprime \"NBC TG 4838\"); a redação anterior continua impressa. Não afeta a regra, que não cita nenhuma das duas.",
+      "resultado": "confere",
+      "nota": "",
+      "texto_sha": "3e3ea6574c295324",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG36-4-DISPENSA",
+      "itens": [
+        "4",
+        "4A",
+        "4B",
+        "4C",
+        "4D"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "Texto corrigido conferido por inteiro: traz agora a condição do item 4(a)(iii) e o \"além de permitido legalmente\". Ressalvas: \"sócios avisados\" é mais fraco que o item 4(a)(i), que diz \"foram consultados e não fizeram objeção\"; a controladora que é entidade de investimento não consolida se medir todas as controladas a valor justo (4B), o que só aparece na TG36-31; demonstrações consolidadas em IFRS da controladora acima também servem (4C).",
+      "texto_sha": "2509729cdad4d852",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG36-7-CONTROLE",
+      "itens": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "B26",
+        "B27",
+        "B28",
+        "B58",
+        "B74"
+      ],
+      "mudou": "Item 9: a remissão passou da NBC TG 38 para a NBC TG 48 (o PDF imprime \"NBC TG 4838\"). Fora do localizador, o item B74 (agente de fato) mudou para \"A parte pode ainda ser um agente de fato\", para períodos anuais iniciados em ou após 1º/1/2026 (C1B). Não afeta a regra.",
+      "resultado": "confere",
+      "nota": "\"Quem decide em nome de outro é agente e não controla\" está certo (18 e B58), mas saber se é agente depende dos fatores do B60, como remuneração e participação própria. A regra não trata do agente de fato (B73 a B75), cujos direitos o investidor soma aos seus.",
+      "texto_sha": "82363081466f0dee",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG36-B35-MAIORIA",
+      "itens": [
+        "B34",
+        "B35",
+        "B36",
+        "B37",
+        "B38",
+        "B39",
+        "B40",
+        "B41",
+        "B42",
+        "B43",
+        "B44",
+        "B45",
+        "B46",
+        "B47",
+        "B48",
+        "B49",
+        "B50"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "Votos potenciais só contam se forem substantivos (B47). Já era assim no texto antigo.",
+      "texto_sha": "e1faa2c44d3bdb37",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG36-B86-PROCEDIMENTOS",
+      "itens": [
+        "B86"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "",
+      "texto_sha": "52700af504144f62",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG36-B93-DATA",
+      "itens": [
+        "B92",
+        "B93"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "O limite de três meses da NBC TG 18 não foi conferido: a norma não está na pasta.",
+      "texto_sha": "f1e8c45f42f8688d",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG40-14-GARANTIA-E-ATRASO",
+      "itens": [
+        "14",
+        "18",
+        "19"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "O item 19, fora do localizador, exige a mesma informação do item 18 para outras cláusulas descumpridas que permitam cobrança antecipada, salvo se sanadas ou renegociadas até a data das demonstrações. Vale incluí-lo. A frase sobre o circulante vem de outra norma, não destes itens. Já era assim no texto antigo.",
+      "texto_sha": "2b865927aea0c730",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG40-25-VALOR-JUSTO",
+      "itens": [
+        "25",
+        "29",
+        "30"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "Texto corrigido conferido por inteiro: traz agora as dispensas do item 29(c) e (d). Ressalva: \"em certos casos\", no 29(c), quer dizer quando o valor justo da participação discricionária não puder ser mensurado de maneira confiável; nesse caso o item 30, fora do localizador, exige outras informações em nota.",
+      "texto_sha": "317666a0ace51a6c",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG40-31-RISCOS",
+      "itens": [
+        "31",
+        "32",
+        "33",
+        "34",
+        "39",
+        "40",
+        "41",
+        "B11D"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "A frase sobre fluxos sem desconto se apoia no item B11D, fora do localizador. O item 41 aceita outra análise de sensibilidade, como a de valor em risco, no lugar da do item 40.",
+      "texto_sha": "fbe29d08cdecd869",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG40-35F-PERDA-ESPERADA",
+      "itens": [
+        "35F",
+        "35G",
+        "35H",
+        "35I",
+        "35M",
+        "35N"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "Fora do modelo simplificado, o item 35M pede a exposição por graus de classificação de risco; a regra não diz isso. Já era assim no texto antigo.",
+      "texto_sha": "76ee779b18a485e8",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG40-42D-TRANSFERENCIA",
+      "itens": [
+        "42A",
+        "42B",
+        "42D"
+      ],
+      "mudou": "não",
+      "resultado": "confere",
+      "nota": "Faltam as restrições de uso (42D(c)), o quadro de valor justo quando a contraparte só tem recurso contra os ativos (42D(d)) e o envolvimento contínuo (42D(f)). A nota única cobre também ativos baixados com envolvimento contínuo (42A). Já era assim no texto antigo.",
+      "texto_sha": "bcdbf53e617a5ba2",
+      "conferida_em": "2026-12-29"
+    },
+    {
+      "regra": "TG40-7-SIGNIFICANCIA",
+      "itens": [
+        "6",
+        "7",
+        "8",
+        "20"
+      ],
+      "mudou": "Itens 6, 7, 8 e 20: não mudaram. Perto deles, a Revisão NBC 33 incluiu 11A(f), 11B(d) e 20B a 20D (termos contratuais que alteram o fluxo de caixa por evento contingente). Não torna a regra errada.",
+      "resultado": "confere",
+      "nota": "A frase \"A Revisão NBC 31 reescreve os itens 8 e 20\" não pôde ser confirmada: nenhuma das duas versões cita a Revisão NBC 31 nem a NBC TG 51. Conferir no texto da própria revisão. É urgente se confirmada: busca na web indica efeitos para exercícios iniciados em ou após 1º/1/2027 (fonte secundária). A regra também não menciona os novos itens 20B a 20D.",
+      "texto_sha": "b0290f7a00e07dd1",
+      "conferida_em": "2026-12-29"
+    }
+  ]
+}
