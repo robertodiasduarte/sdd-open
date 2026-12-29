@@ -27,6 +27,7 @@
 | Baixa de passivo em pagamento eletrônico | TG48-B3.3.8-PAGAMENTO-ELETRONICO |
 | Nota de ações em outros resultados abrangentes | TG40-11A-ACOES-ORA |
 | Nota de taxa ligada a evento, como meta ambiental | TG40-20C-EVENTO-CONTINGENTE |
+| Nota de contrato de energia que depende da natureza | TG40-30A-ENERGIA-DA-NATUREZA |
 
 ## Erros comuns
 
