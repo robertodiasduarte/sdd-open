@@ -12,14 +12,13 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import re
 import shutil
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
 
-from apoio import PYTHON, RAIZ, SEM_NOME_ESPECIAL, SEM_SYMLINK, Sandbox
+from apoio import PYTHON, RAIZ, SEM_ARGV_COM_QUEBRA, SEM_NOME_ESPECIAL, SEM_SYMLINK, Sandbox
 from test_f93_trazer_ficha import Cenario, ficha, linha, regra, sha
 
 SKILLS = RAIZ / ".agents" / "skills"
@@ -1040,9 +1039,10 @@ class Decisoes(Irpf):
                  ("sem hora", ("aplicar",), {"quando": "2026-12-29"}, "--quando"),
                  ("recusa sem motivo", ("recusar",), {}, "--motivo"), ("adiar sem motivo", ("adiar",), {}, "--motivo"),
                  ("motivo vazio", ("recusar", "--motivo", "—"), {}, "marcador de vazio")]
-        casos += [(f"quem com {n}", ("aplicar",), {"quem": v}, "--quem") for n, v in RUINS.items() if n != "quebra de linha" or os.name != "nt"]
+        casos += [(f"quem com {n}", ("aplicar",), {"quem": v}, "--quem") for n, v in RUINS.items()
+                  if n != "quebra de linha" or not SEM_ARGV_COM_QUEBRA[0]]
         casos += [(f"motivo com {n}", ("recusar", "--motivo", v), {}, "--motivo") for n, v in RUINS.items()
-                  if n != "quebra de linha" or os.name != "nt"]
+                  if n != "quebra de linha" or not SEM_ARGV_COM_QUEBRA[0]]
         for nome, args, kw, diz in casos:
             with self.subTest(nome):
                 rc, out = self.registrar("A1", *args, **kw)
@@ -1079,7 +1079,7 @@ class Decisoes(Irpf):
         d = self.define(f"Titular {N1}")
         antes = arvore(p)
         pares = [("sem quem", {"quem": ""}), ("sem quando", {"quando": ""}), ("sem motivo", {"motivo": ""})]
-        pares += [(n, {"motivo": v}) for n, v in RUINS.items() if n != "quebra de linha" or os.name != "nt"]
+        pares += [(n, {"motivo": v}) for n, v in RUINS.items() if n != "quebra de linha" or not SEM_ARGV_COM_QUEBRA[0]]
         for nome, kw in pares:
             with self.subTest(nome):
                 rc, out = self.manter(d, **kw)

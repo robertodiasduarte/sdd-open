@@ -175,8 +175,8 @@ def base_do_tema(nome):
 
 # ── CPF (recursos.cpf) ───────────────────────────────────────────────────────────────────────────────────────
 
-# formas aceitas: 000.000.000-00 · 00000000000 · 000 000 000 00 · 000 000 000-00 · 000000000-00 · 000.000.000/00 ·
-# 000.000.000.00 · espaço duro · hífens tipográficos (U+2010 a U+2013) · colado a "CPF" · entre parênteses, crases, barras
+# formas aceitas (A, B e C de 3 dígitos, D de 2; letras porque a trava de publicação barra 11 dígitos seguidos):
+# A.B.C-D · ABCD · A B C D · A B C-D · ABC-D · A.B.C/D · A.B.C.D · espaço duro · hífens tipográficos (U+2010 a U+2013) · colado a "CPF" · entre parênteses, crases, barras
 # verticais, seguido de vírgula ou ponto. Recusadas: dentro de código sha ou palavra, de número maior, de valor com decimal
 RE_CPF = re.compile(
     r"(?:(?<![^\W_])|(?<=[cC][pP][fF]))(?<!\d[.,\-])"
