@@ -26,7 +26,8 @@ EXIT_OK, EXIT_REPROVADO, EXIT_USO = 0, 1, 64
 SECAO = "O que ainda pode mudar"
 COLUNAS = ("assunto", "quando", "quem", "fonte", "resultado")
 VAZIOS = ("", "-", "–", "—", "pendente")
-RE_MARCADOR = re.compile(r"\b(pendente|confirmar|definir|preencher)\b", re.I)
+RE_MARCADOR = re.compile(r"\b(pendente|confirmar|definir|preencher|conferir|conferid[oa]s?|conferência|equipe|"
+                         r"ninguém|não|sem)\b", re.I)
 RE_NOME = re.compile(r"[^\W\d_][\w'’.-]*(\s+[^\W\d_][\w'’.-]*)+")  # ao menos duas palavras: nome e sobrenome
 RE_DATA = re.compile(r"\d{4}-\d{2}-\d{2}")
 RE_IA = re.compile(r"\b(ia|ai|agente|claude|codex|chatgpt|gpt|gemini|copilot|llm)\b", re.I)

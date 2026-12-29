@@ -7,7 +7,7 @@ test_regras_e_familias (test_f103_irpf_base.AT001Base.test_regras_e_familias) ..
 test_validate_kb (test_f103_irpf_base.AT001Base.test_validate_kb) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.160s
+Ran 3 tests in 0.192s
 
 OK
 [exit=0]

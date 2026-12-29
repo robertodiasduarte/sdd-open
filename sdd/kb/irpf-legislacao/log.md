@@ -157,7 +157,7 @@
 - Instrução da declaração do exercício 2027: sem mudança; confirmado por Roberto Dias Duarte
 - o agente de IA abriu as outras três fontes; Roberto Dias Duarte confirmou os resultados
 
-## [2026-12-29] lint | Duas regras acertadas pela revisão externa
+## [2026-12-29] ingerir | Duas regras acertadas pela revisão externa
 
 - TRAB-VERBAS-FORA: a verba não tributada não é retida nem tributada, mas é informada na declaração como isenta; o texto antigo a deixava fora da declaração
-- PAG-QUOTAS: imposto abaixo de R$ 100,00 é uma quota só; a conta do número máximo dava zero abaixo de R$ 50,00
+- PAG-QUOTAS: imposto abaixo de R$ 100,00 é uma quota só; a conta do número máximo dava zero abaixo de R$ 50,00; o título dizia Selic desde a segunda quota, e ela começa na terceira

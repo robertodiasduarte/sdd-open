@@ -47,5 +47,15 @@ Revisão do código da s1 (a base `irpf-legislacao` e a conferência de frescor)
 | R4@claude | LOW | APLICADA | rodada=4 | `sdd/kb/_index.yaml`: `updated: 2026-12-29` | nao | EXTERNAL_REVIEW_20261229-105008 | — |
 | R5@claude | LOW | REBATIDA_EVIDENCIA | rodada=4 | `MANIFEST.txt` não lista `sdd/anexos`: o arquivo fica no repositório, como os de outras frentes, e não vai no pacote; o DEFINE da s2 o cita | nao | EXTERNAL_REVIEW_20261229-105008 | — |
 
-Os achados da rodada 3 foram aplicados depois dela; a rodada 4 leu esse texto, já com a pesquisa de atos e as quatro conferências de 2026-12-29. Os
-achados da rodada 4 também vieram depois dela: a versão final passa por mais uma revisão, como o método exige.
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1@openrouter-openai-gpt-6.1-sol | MED | REBATIDA_EVIDENCIA | rodada=5 | o mesmo achado da rodada 1: `BaseDoIrpf.test_os_quatro_assuntos_estao_na_tabela` reprova a linha removida, e o Verify Gate roda esse teste antes do script, que é genérico (Decision 2 do DESIGN) | nao | EXTERNAL_REVIEW_20261229-111612 | — |
+| R2@openrouter-openai-gpt-6.1-sol | MED | REBATIDA_EVIDENCIA | rodada=5 | `sdd/kb/irpf-legislacao/RULE_MAP.md:101` é a linha de `EXT-TRUST`; as 244 regras estão no mapa, conferidas por programa em 2026-12-29 | nao | EXTERNAL_REVIEW_20261229-111612 | — |
+| R1@claude | MED | APLICADA | rodada=5 | teste: `Frescor.test_aviso_ou_equipe_no_lugar_da_pessoa_reprova` | sim | EXTERNAL_REVIEW_20261229-111612 | — |
+| R2@claude | LOW | APLICADA | rodada=5 | teste: `AT012Centavos.test_selic_das_quotas_comeca_na_terceira`; o corpo da regra já estava certo, o título e o conceito não | sim | EXTERNAL_REVIEW_20261229-111612 | — |
+| R3@claude | LOW | APLICADA | rodada=5 | `sdd/kb/irpf-legislacao/log.md`: a entrada das duas regras passou de `lint` a `ingerir` | nao | EXTERNAL_REVIEW_20261229-111612 | — |
+| R4@claude | LOW | APLICADA | rodada=5 | teste: `AT012Centavos.test_catalogo_cita_todo_registro_de_captura` | nao | EXTERNAL_REVIEW_20261229-111612 | — |
+
+Os achados da rodada 3 foram aplicados depois dela; a rodada 4 leu esse texto, já com a pesquisa de atos e as quatro conferências de 2026-12-29, e
+a rodada 5 leu os consertos da 4, com a main da v2.76.0. Regra de parada do Roberto (2026-12-29): a rodada 6 é a última; sem achado grave nem erro em
+regra, o que sobrar vira limite conhecido.

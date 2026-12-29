@@ -8,7 +8,7 @@ test_trecho_que_nao_nomeia_o_valor (test_f103_irpf_base.AT003AlcanceReprova.test
 test_valor_fora_da_lista (test_f103_irpf_base.AT003AlcanceReprova.test_valor_fora_da_lista) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.627s
+Ran 7 tests in 1.096s
 
 OK
 [exit=0]

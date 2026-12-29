@@ -1,6 +1,6 @@
 # Catálogo de fontes
 
-> Cada documento citado por uma regra, um conceito ou uma receita tem uma linha aqui. **A data do arquivo e o nome não provam vigência**: valem a versão, a data de captura e o SHA-256 registrados abaixo, conferidos na fonte oficial. Como cada fonte foi capturada está em [registro-captura-2026-12-27.txt](registro-captura-2026-12-27.txt).
+> Cada documento citado por uma regra, um conceito ou uma receita tem uma linha aqui. **A data do arquivo e o nome não provam vigência**: valem a versão, a data de captura e o SHA-256 registrados abaixo, conferidos na fonte oficial. Como cada fonte foi capturada está no registro do dia da captura: [registro-captura-2026-12-27.txt](registro-captura-2026-12-27.txt), [registro-captura-2026-12-28.txt](registro-captura-2026-12-28.txt) e [registro-captura-2026-12-29.txt](registro-captura-2026-12-29.txt).
 
 | ID | Documento | Degrau | Versão | Origem | Capturado em | Arquivo | SHA-256 |
 |---|---|---|---|---|---|---|---|

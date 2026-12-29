@@ -29,6 +29,6 @@ O imposto pago durante o ano é quase todo antecipação. A declaração refaz a
 |---|---|
 | Multa por atraso sobre o imposto **devido** | Multa sobre o saldo a pagar |
 | Prazo de 29/05/2026: só o exercício 2026 | Prazo da renda de 2026 |
-| Quotas sem multa, com Selic desde a segunda | Parcelamento de dívida |
+| Quotas sem multa, com 1% na segunda e Selic desde a terceira | Parcelamento de dívida |
 | Isento é declarado | Isento fica fora da declaração |
 | Bem financiado pelo valor já pago | Valor total do bem mais a dívida |

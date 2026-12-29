@@ -1,6 +1,6 @@
 ---
 regra: PAG-QUOTAS
-titulo: "Saldo do imposto: até 8 quotas, nenhuma abaixo de R$ 50,00, com Selic desde a segunda"
+titulo: "Saldo do imposto: até 8 quotas, nenhuma abaixo de R$ 50,00, com 1% na segunda e Selic desde a terceira"
 vigencia:
   de: 2025-01-01
   ate: null
@@ -15,7 +15,7 @@ severidade: null
 codigo: null
 ---
 
-# PAG-QUOTAS — Saldo do imposto: até 8 quotas, nenhuma abaixo de R$ 50,00, com Selic desde a segunda
+# PAG-QUOTAS — Saldo do imposto: até 8 quotas, nenhuma abaixo de R$ 50,00, com 1% na segunda e Selic desde a terceira
 
 ## O que a regra diz
 

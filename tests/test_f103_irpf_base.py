@@ -475,6 +475,17 @@ class AT012Centavos(unittest.TestCase):
             v = D(imposto)
             self.assertEqual(1 if v < 100 else min(8, int(v / 50)), esperado, imposto)
 
+    def test_selic_das_quotas_comeca_na_terceira(self):
+        """A segunda quota paga no prazo tem só 1% (Perguntas e Respostas 2026, pergunta 64)."""
+        for arq in [*(BASE / "rules").glob("*.md"), *(BASE / "concepts").glob("*.md"), *(BASE / "patterns").glob("*.md"),
+                    BASE / "RULE_MAP.md", BASE / "index.md"]:
+            self.assertNotRegex(arq.read_text(encoding="utf-8"), r"(?i)selic desde a segunda", arq.name)
+
+    def test_catalogo_cita_todo_registro_de_captura(self):
+        catalogo = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
+        for arq in (BASE / "fontes").glob("registro-captura-*.txt"):
+            self.assertIn(f"]({arq.name})", catalogo)
+
     def test_verba_nao_tributada_continua_informada(self):
         """Isento não paga imposto, mas é informado: nenhuma regra manda deixá-lo fora da declaração."""
         for arq in sorted((BASE / "rules").glob("*.md")):

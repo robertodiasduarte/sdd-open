@@ -1,6 +1,7 @@
 $ python3 -B -m unittest discover -s tests -p test_f103_kb_frescor.py -v
 test_os_quatro_assuntos_estao_na_tabela (test_f103_kb_frescor.BaseDoIrpf.test_os_quatro_assuntos_estao_na_tabela) ... ok
 test_assunto_repetido_reprova (test_f103_kb_frescor.Frescor.test_assunto_repetido_reprova) ... ok
+test_aviso_ou_equipe_no_lugar_da_pessoa_reprova (test_f103_kb_frescor.Frescor.test_aviso_ou_equipe_no_lugar_da_pessoa_reprova) ... ok
 test_conferencia_fora_do_log_reprova (test_f103_kb_frescor.Frescor.test_conferencia_fora_do_log_reprova) ... ok
 test_data_futura_reprova (test_f103_kb_frescor.Frescor.test_data_futura_reprova) ... ok
 test_data_impossivel_ou_fora_da_forma_reprova (test_f103_kb_frescor.Frescor.test_data_impossivel_ou_fora_da_forma_reprova) ... ok
@@ -25,7 +26,7 @@ test_um_assunto_esquecido_reprova_so_ele (test_f103_kb_frescor.Frescor.test_um_a
 test_um_dia_alem_do_limite_reprova (test_f103_kb_frescor.Frescor.test_um_dia_alem_do_limite_reprova) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 0.334s
+Ran 25 tests in 0.520s
 
 OK
 [exit=0]

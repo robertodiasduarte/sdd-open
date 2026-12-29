@@ -3,9 +3,9 @@ $ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_IRPF.md
    │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
    │ WARN: fontes/CATALOGO.md: SD-COSIT-9-2012: solucao-de-consulta without fontes/fichas/SD-COSIT-9-2012.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
    │ PASS: KB lint passed (13 concept(s), 7 pattern(s); normativo: 244 rule(s), 123 source(s), 20 table(s), 13 case(s))
-   │ ................................................................
+   │ ...................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 64 tests in 1.187s
+   │ Ran 67 tests in 1.368s
    │ 
    │ OK
    │ ✅ o que ainda pode mudar em irpf-legislacao foi conferido há 7 dias ou menos
@@ -13,15 +13,15 @@ $ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_IRPF.md
    │ → siga.
    │ .............................................................................................................................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 173 tests in 49.654s
+   │ Ran 173 tests in 54.211s
    │ 
    │ OK
    │ .............................................................................................................................
    │ ----------------------------------------------------------------------
-   │ Ran 125 tests in 61.228s
+   │ Ran 125 tests in 63.374s
    │ 
    │ OK
-   │ ✅ documentos do repositório: 8113 arquivo(s), nada achado.
+   │ ✅ documentos do repositório: 8186 arquivo(s), nada achado.
    │ RESULTADO: VERDE
    │ → siga.
 ✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).

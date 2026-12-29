@@ -20,10 +20,10 @@
 
 | Metric | Value |
 |--------|-------|
-| **Tasks Completed** | 10/10, mais 4 levas de consertos da revisão externa |
+| **Tasks Completed** | 10/10, mais 5 levas de consertos da revisão externa |
 | **Files Created** | 2 novos e 13 alterados, sem contar documentos e evidência |
 | **Build Time** | 1 dia (2026-12-28) |
-| **Tests Passing** | suíte de 5140 testes, 1 falha conhecida (2026-12-28); 64 da F103 e 1.271 ligados às bases (2026-12-29) |
+| **Tests Passing** | suíte de 5140 testes, 1 falha conhecida (2026-12-28); 67 da F103 e 1.304 ligados às bases (2026-12-29) |
 | **Agents Used** | 1, mais os revisores externos |
 
 ---
@@ -99,16 +99,16 @@ revisão do DESIGN: dispensável (2 arquivo(s) novo(s), sem superfície de segur
 
 | File | Lines | Agent | Verified | Notes |
 | ---- | ----- | ----- | -------- | ----- |
-| `tests/test_f103_kb_frescor.py` | 202 | (direct) | ✅ | novo |
-| `scripts/kb-frescor.py` | 196 | (direct) | ✅ | novo |
-| `tests/test_f103_irpf_base.py` | 535 | (direct) | ✅ | alterado |
+| `tests/test_f103_kb_frescor.py` | 207 | (direct) | ✅ | novo |
+| `scripts/kb-frescor.py` | 197 | (direct) | ✅ | novo |
+| `tests/test_f103_irpf_base.py` | 546 | (direct) | ✅ | alterado |
 | `sdd/kb/irpf-legislacao/index.md` | 130 | (direct) | ✅ | alterado |
 | `sdd/kb/irpf-legislacao/rules/PAG-QUOTAS.md` | 26 | (direct) | ✅ | alterado |
 | `sdd/kb/irpf-legislacao/patterns/calcular-irrf-mensal.md` | 41 | (direct) | ✅ | alterado |
 | `sdd/kb/irpf-legislacao/fontes/CATALOGO.md` | 129 | (direct) | ✅ | alterado |
 | `sdd/kb/irpf-legislacao/fontes/registro-captura-2026-12-28.txt` | 44 | (direct) | ✅ | alterado |
 | `sdd/kb/irpf-legislacao/log.md` | 163 | (direct) | ✅ | alterado |
-| `MANIFEST.txt` | 1178 | (direct) | ✅ | alterado |
+| `MANIFEST.txt` | 1179 | (direct) | ✅ | alterado |
 | `sdd/kb/irpf-legislacao/alcance.json` | 333 | (direct) | ✅ | alterado, fora do manifest |
 | `sdd/kb/irpf-legislacao/rules/DED-MENSAL-LISTA.md` | 26 | (direct) | ✅ | alterado, fora do manifest |
 | `sdd/kb/irpf-legislacao/rules/ISEN-65-ANOS.md` | 26 | (direct) | ✅ | alterado, fora do manifest |
@@ -127,8 +127,8 @@ lint: slot vazio
   `rm` dentro do Claude Code; o código dele não muda nesta fatia.
 - Os 29 arquivos ligados às bases (1.101 testes) rodaram sobre o texto final, verdes. Os demais rodaram durante os consertos da
   revisão, que só mudaram a base, o `kb-frescor.py` e os 2 testes da F103. O CI roda tudo de novo na release.
-- Em 2026-12-29, depois da pesquisa de atos e dos consertos da rodada 4: 30 arquivos ligados às bases, 1.271 testes, 2 pulados, nenhuma falha. A suíte
-  completa não rodou de novo: fica para a release.
+- Em 2026-12-29, com a main da v2.76.0 e os consertos da rodada 5: os arquivos ligados às bases, 1.304 testes, nenhuma falha. A suíte completa
+  roda de novo antes da release.
 - `publish-gate` em modo `ci`, na cópia do pacote: verde. No modo da publicação, fica para a release.
 - 2 sabotagens, as duas acusadas (`evidence/SDD_IRPF/AT-010.sabotagem.log` e `AT-012.sabotagem.log`).
 
@@ -150,9 +150,9 @@ lint: slot vazio
 
 ## Advisor Ledger
 
-**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md`. 4 rodadas sobre o código (US$ 2,70 pagos; US$ 24,80 a preço de tabela, com a parte do `claude`, que sai da assinatura), 31 achados: 25 aplicados e 6 rebatidos
-com evidência. O decisor saiu PRONTO nas rodadas 3 e 4. Revisor `openrouter:openai/gpt-6.1-sol`, 2º revisor e desempate `claude`, auditor
-`openrouter:deepseek/deepseek-v4-flash`. Os consertos da rodada 4 vieram depois dela: a release pede uma revisão da versão final.
+**Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md`. 5 rodadas sobre o código (US$ 3,45 pagos; US$ 29,54 a preço de tabela, com a parte do `claude`, que sai da assinatura), 37 achados: 29 aplicados e 8 rebatidos
+com evidência. O decisor saiu PRONTO nas rodadas 3, 4 e 5. Revisor `openrouter:openai/gpt-6.1-sol`, 2º revisor e desempate `claude`, auditor
+`openrouter:deepseek/deepseek-v4-flash`. Os consertos da rodada 5 vieram depois dela: a release pede uma revisão da versão final.
 
 ---
 

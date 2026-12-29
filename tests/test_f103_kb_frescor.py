@@ -85,6 +85,11 @@ class Frescor(unittest.TestCase):
             with self.subTest(quem=quem):
                 self.reprova("Liminar: falta a pessoa", linha(quem=quem))
 
+    def test_aviso_ou_equipe_no_lugar_da_pessoa_reprova(self):
+        for quem in ("A conferir", "Não conferido", "Sem conferência", "Equipe SDD", "Ninguém ainda"):
+            with self.subTest(quem):
+                self.assertFalse(self.mod.e_pessoa(quem))
+
     def test_nome_de_pessoa_parecido_com_marca_passa(self):
         for quem in ("Maria Pia", "Claudete Dias", "Cláudia Iara"):
             with self.subTest(quem=quem):
