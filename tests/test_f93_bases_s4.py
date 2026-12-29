@@ -218,10 +218,17 @@ def faltas_do_log(base: str, antes: str, depois: str, ids: set) -> list:
     return fora
 
 
-def faltas_das_fontes(base: str, antes: dict, depois: dict) -> list:
-    """Registro de captura intocado, valores antigos guardados no log e a leitura de cada fonte nova ou relida."""
-    fora = [f"{base}: {k} mudou" for k, v in antes.items()
+def capturas_mudadas(base: str, antes: dict, depois: dict) -> list:
+    """Registro de captura publicado não muda nunca: vale também depois que outra fatia mexer na base."""
+    return [f"{base}: {k} mudou" for k, v in antes.items()
             if re.fullmatch(r"fontes/registro-captura-.*\.txt", k) and depois.get(k) != v]
+
+
+def faltas_das_fontes(base: str, antes: dict, depois: dict, so_capturas: bool = False) -> list:
+    """Captura intocada, valores antigos guardados no log e a leitura de cada fonte nova ou relida."""
+    fora = capturas_mudadas(base, antes, depois)
+    if so_capturas:
+        return fora
     a, d = catalogo(antes["fontes/CATALOGO.md"]), catalogo(depois["fontes/CATALOGO.md"])
     novo_log = depois["log.md"][len(antes["log.md"].rstrip("\n")):]
     leituras = "\n".join(v for k, v in depois.items() if k == "fontes/CATALOGO.md" or (k.startswith("fontes/registro-") and k not in antes))
@@ -467,7 +474,8 @@ class Bases(Sandbox):
     def instala(self, t: str, destino: Path) -> None:
         """O aluno com a base da v2.75.0: a semente da tag, instalada pelo revisor de hoje."""
         velha = self.tmp / f"{t}-velha.json"
-        velha.write_text(semente_da_tag(t), encoding="utf-8", newline="\n")
+        with open(velha, "w", encoding="utf-8", newline="\n") as f:   # Path.write_text só tem newline no Python 3.10
+            f.write(semente_da_tag(t))
         destino.mkdir()
         rc, out = self.rev(t, "instalar", destino, sem=velha)
         self.assertEqual(rc, 0, out)
@@ -651,10 +659,8 @@ class Bases(Sandbox):
 
     def test_f93s4_at013_prova_das_fontes(self):
         for base in MUDAM + PARADAS:
-            if outra_fatia_mudou(base):
-                continue
             with self.subTest(base):
-                self.assertEqual(faltas_das_fontes(base, antiga(base), atual(base)), [])
+                self.assertEqual(faltas_das_fontes(base, antiga(base), atual(base), outra_fatia_mudou(base)), [])
         for (base, fid), sha in RELIDAS.items():
             if not outra_fatia_mudou(base):
                 self.assertTrue(catalogo(atual(base)["fontes/CATALOGO.md"])[fid][7].startswith(sha), fid)
@@ -684,6 +690,8 @@ class Bases(Sandbox):
         for falta, ruim in casos.items():
             with self.subTest(falta):
                 self.assertEqual(faltas_das_fontes("b", velha, ruim), [falta])
+                # outra fatia mexeu depois: só a captura continua valendo
+                self.assertEqual(faltas_das_fontes("b", velha, ruim, True), [falta] if falta.endswith(".txt mudou") else [])
 
     # ── AT-014 ────────────────────────────────────────────────────────────────────────────────────────────────
 
