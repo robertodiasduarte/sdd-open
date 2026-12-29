@@ -60,20 +60,23 @@ NBC TG 52, publicada em 21/12/2026, ainda aparece como minuta, e três normas ap
 
 ## Mudanças decididas
 
-Decisões de Roberto Dias Duarte em 2026-12-28, uma por linha.
+Decisões de Roberto Dias Duarte em 2026-12-28, uma por linha; R9 a R11 e o texto da R4, em 2026-12-29.
 
 ### Regras
 
 | # | Base | Regra | Hoje | Depois |
 |---|---|---|---|---|
 | R1 | rtc-documentos-fiscais | `NFSE-SIMPLES-EMISSOR-NACIONAL` | confirmado; fonte `NFSE-NOT-20261029-SN` | confirmado; fonte `RES-CGSN-191-2026`, art. 1º (art. 59, § 1º, da Resolução CGSN 140/2018) e art. 3º, I; apoio `ATO-CONJ-12-2026`, `NFSE-NOT-20261029-SN` e `NFSE-FAQ-20261124`; o texto ganha a vedação para operação sujeita só ao ICMS (§ 1º-B) |
-| R2 | rtc-documentos-fiscais | `NFSE-LEIAUTE-NT009-PRODUCAO` | confirmado; fonte `NFSE-NOT-20261208-REL` | confirmado; fonte `NFSE-PAG-DOCATUAL`; apoio `NFSE-NOT-20261208-REL`; o texto diz que o dia 08/12/2026 vem da notícia |
+| R2 | rtc-documentos-fiscais | `NFSE-LEIAUTE-NT009-PRODUCAO` | confirmado; fonte `NFSE-NOT-20261208-REL` | confirmado; fonte `NFSE-PAG-DOCATUAL`; apoio `NFSE-NOT-20261208-REL` e `NFSE-NT009-V1.02`; o texto diz que o dia 08/12/2026 vem da notícia e que, com CST 400, 410 e 820, o detalhe não pode ser informado |
 | R3 | rtc-documentos-fiscais | `NFSE-SEM-REJEICAO-IBSCBS-ADN` | premissa; nega fonte oficial para "31/12/2026" | premissa, mesma fonte e mesmo conflito, `ate: null`; apoio `NFSE-FAQ-20261124`; o texto traz a data, o aviso de desconformidade e sanção e o pedido de nova conferência a partir de 01/01/2027 |
-| R4 | rtc-documentos-fiscais | `NFE-UB12-10-PRODUCAO-SEM-REJEICAO` | confirmado, sem apoio | só entra o apoio `RFB-CGIBS-20260806-VALIDACOES` |
-| R5 | rtc-legislacao | `SIMPLES-OPCAO-REGULAR` | confirmado; diz que o prazo de 2026 não foi conferido | confirmado, mesma fonte; apoio `RFB-MANUAL-SN-REGULAR-20260901`; opção de 01/09 a 30/10/2026, cancelamento de 03/11 a 20/12/2026, e o aviso de que o manual é anterior ao adiamento para 01/03/2027 |
-| R6 | nbc-quadro-geral | `TG52-7-QUEM-PODE-OPTAR` (nova) | — | confirmado; fonte `NBCTG52`, itens 7 e 9 a 12; vale de 2027-01-01 |
-| R7 | nbc-quadro-geral | `TG52-20-AO-OPTAR` (nova) | — | confirmado; fonte `NBCTG52`, itens 2, 5, 6A, 13 a 15 e 20; vale de 2027-01-01; avisa que a lista de notas exigidas não está na base |
-| R8 | nbc-instrumentos-financeiros | `TG40-30A-ENERGIA-DA-NATUREZA` (nova) | — | confirmado; fonte `NBCTG40R3`, itens 5B a 5D, 30A a 30C e 44OO; vale de 2026-01-01 |
+| R4 | rtc-documentos-fiscais | `NFE-UB12-10-PRODUCAO-SEM-REJEICAO` | confirmado, sem apoio | entram o apoio `RFB-CGIBS-20260806-VALIDACOES` e o alcance: as datas da nota técnica são do Regime Normal, e o Simples tem a dele (`DFE-OBRIG-SIMPLES-NACIONAL`) |
+| R5 | rtc-legislacao | `SIMPLES-OPCAO-REGULAR` | confirmado; diz que o prazo de 2026 não foi conferido | confirmado, mesma fonte; apoio `RFB-MANUAL-SN-REGULAR-20260901`; opção de 01/09 a 30/10/2026, cancelamento de 03/11 a 20/12/2026, o caso da empresa em início de atividade e o aviso de que o manual é anterior ao adiamento para 01/03/2027 |
+| R6 | nbc-quadro-geral | `TG52-7-QUEM-PODE-OPTAR` (nova) | — | confirmado; fonte `NBCTG52`, itens 2, 7 e 9 a 12; vale de 2027-01-01 |
+| R7 | nbc-quadro-geral | `TG52-20-AO-OPTAR` (nova) | — | confirmado; fonte `NBCTG52`, itens 2, 4 a 6A, 13 a 15 e 20; vale de 2027-01-01; avisa que a lista de notas exigidas não está na base |
+| R8 | nbc-instrumentos-financeiros | `TG40-30A-ENERGIA-DA-NATUREZA` (nova) | — | confirmado; fonte `NBCTG40R3`, itens 5B a 5D, 30A a 30C e 44OO; apoio `NBCTG48`; vale de 2026-01-01 |
+| R9 | nbc-grupos-e-investimentos | `TG36-4-DISPENSA` | faltam a permissão legal e a condição do registro em regulador | mesma fonte e status; o texto ganha as duas (item 4(a)) |
+| R10 | nbc-grupos-e-investimentos | `TG36-31-ENTIDADE-DE-INVESTIMENTO` | a exceção segue a redação de 2014 | mesma fonte e status; a exceção vale só para a controlada que não é, ela mesma, entidade de investimento (itens 32 e B85E) |
+| R11 | nbc-instrumentos-financeiros | `TG40-25-VALOR-JUSTO` | só cita uma das dispensas | mesma fonte e status; entram as dispensas do item 29(c) e (d), como o passivo de arrendamento |
 
 ### Tipo no catálogo, de `ato-tecnico` para `orientacao-oficial`
 
@@ -94,6 +97,7 @@ A legenda de degraus dos 2 catálogos RTC, que hoje põe notícia em `ato-tecnic
 | `RFB-CGIBS-20260806-VALIDACOES` | orientacao-oficial | rtc-documentos-fiscais | esclarecimento da Receita e do CGIBS, 06/08/2026 |
 | `AGU-NOT-20261221` | orientacao-oficial | as 2 RTC | notícia da AGU sobre a homologação do acordo, 21/12/2026 |
 | `RFB-MANUAL-SN-REGULAR-20260901` | ato-tecnico (manual, DEC-3) | rtc-legislacao | manual da opção pelo regime regular no Simples Nacional |
+| `NFSE-PAG-DOCATUAL` | sem mudança | rtc-documentos-fiscais | mesma linha, na versão de 24/12/2026, que é a que sustenta a R2 |
 | `NBCTG52` | ato-normativo | nbc-quadro-geral | NBC TG 52, de 10/12/2026, DOU de 21/12/2026 |
 | `NBCTG12R1`, `NBCTG36R3`, `NBCTG40R3` | sem mudança | nbc-receitas-e-passivos, nbc-grupos-e-investimentos, nbc-instrumentos-financeiros | mesma linha, com origem no CFC, SHA-256 e data de leitura novos |
 
@@ -130,12 +134,12 @@ A legenda de degraus dos 2 catálogos RTC, que hoje põe notícia em `ato-tecnic
 | AT-003 | Ubiquitous | O alerta do `index.md` das 2 bases RTC **shall** citar `AGU-NOT-20261221`, os números das ações, a homologação de 21/12/2026 e 01/03/2027, e **shall** dizer que a decisão não foi lida e que falta o referendo; os textos de rtc-documentos-fiscais **shall** não negar fonte oficial para 31/12/2026, menos o `log.md` e os registros de captura já publicados, que ficam como estão | test |
 | AT-004 | Unwanted | **If** o texto de um ato não foi lido em site oficial, **then** a base **shall** não ter ficha, linha de catálogo nem regra apoiada nele: a decisão das ADIs 8.053 e 8.071 **shall** aparecer só como lacuna | test |
 | AT-005 | Ubiquitous | As regras R6 e R7 **shall** trazer as 3 condições do item 7, o que é prestação pública de contas, a declaração em nota, o comparativo, a exigência legal que continua (item 6A), o aviso do que não está coberto, e a `fonte`, o status e a vigência da tabela; `em-consulta.md` **shall** não listar o CPC 52, e `correspondencia.md` **shall** ligá-lo à NBC TG 52 | test |
-| AT-006 | Ubiquitous | A regra R8 **shall** ter a `fonte`, o status e a vigência da tabela e dizer a quem se aplica e os 3 grupos de informação do item 30A; as linhas das NBC TG 12, 36 e 40 **shall** apontar para o CFC com o SHA-256 do arquivo lido; a da NBC TG 40 **shall** manter o aviso das Revisões 13 e 22; as 21 regras que citam as três normas (20 como fonte e a `TG25-45-VALOR-PRESENTE` em `conflito_com`) **shall** ter a conferência contra o texto novo registrada na evidência | test |
+| AT-006 | Ubiquitous | A regra R8 **shall** ter a `fonte`, o status e a vigência da tabela e dizer a quem se aplica e os 3 grupos de informação do item 30A; as linhas das NBC TG 12, 36 e 40 **shall** apontar para o CFC com o SHA-256 do arquivo lido; a da NBC TG 40 **shall** manter o aviso das Revisões 13 e 22; as 21 regras que citam as três normas (20 como fonte e a `TG25-45-VALOR-PRESENTE` em `conflito_com`) **shall** ter a conferência contra o texto novo registrada na evidência, e as três que ela reprovou (R9 a R11) **shall** sair corrigidas e conferidas de novo | test |
 | AT-007 | Ubiquitous | As 8 bases que mudam **shall** ter a linha "Última pesquisa" com o texto aprovado em 2026-12-28, com os 5 tipos de ato, cada um coberto ou lacuna; as 3 bases que não mudam **shall** não ter a linha | test |
 | AT-008 | Event-driven | **When** o aluno com as bases da v2.75.0 traz os itens novos, em 8 ordens diferentes, a base dele **shall** passar no `validate_kb.py` depois de cada decisão, sem recusa e sem item sobrando, nos 2 revisores | test |
 | AT-009 | Unwanted | **If** o aluno editou uma regra ou uma linha de catálogo que a s4 muda, **then** a atualização da skill **shall** não trocar o texto dele sem a decisão dele, e o texto que sair **shall** ficar guardado | test |
 | AT-010 | Unwanted | **If** uma semente traz ato com arquivo guardado, id fora de letras sem acento, números, `.`, `_` e `-`, ficha com BOM ou espaço depois do `---`, caractere de controle no id, regra que cita ato fora do catálogo, ou par de regras em que um id é o começo do outro até um ponto, **then** o teste **shall** reprovar e dizer o limite e o item | test |
-| AT-011 | Non-regression | The system **shall continue to** aprovar as 11 bases no validador, manter o status das 475 regras e o conflito aberto das 14 do adiamento, e manter byte a byte as regras fora de R1 a R8, as 3 bases NBC sem mudança, `scripts/motor_revisao.py` e `.agents/skills/sdd-kb/`; cada semente **shall** ser igual às bases | test |
+| AT-011 | Non-regression | The system **shall continue to** aprovar as 11 bases no validador, manter o status das 475 regras e o conflito aberto das 14 do adiamento, e manter byte a byte as regras fora de R1 a R11, as 3 bases NBC sem mudança, `scripts/motor_revisao.py` e `.agents/skills/sdd-kb/`; cada semente **shall** ser igual às bases | test |
 | AT-012 | Ubiquitous | Cada base mudada **shall** ter entrada `ingerir` no `log.md` com o antes, o depois, a fonte, a data, quem decidiu e o **motivo** de cada mudança de regra ou de catálogo; o `log.md` das 11 bases **shall** começar pelo conteúdo exato que tinha na v2.75.0; **If** falta o motivo ou uma entrada antiga mudou, **then** o teste **shall** reprovar e dizer a base e a entrada; e cada arquivo editado na lista "Alterado desde a última revisão"; nenhuma entrada `revisar` **shall** ser criada, e `PENDENTE DE REVISÃO` **shall** continuar | test |
 | AT-013 | Unwanted | **If** um `fontes/registro-captura-*.txt` publicado na v2.75.0 muda, ou uma linha de catálogo perde a origem, a data ou o SHA-256 anteriores sem que os três fiquem no `log.md`, ou uma fonte nova ou relida entra sem SHA-256, data de leitura, método e a indicação de cópia permanente (o endereço, ou que não existe), **then** o teste **shall** reprovar e dizer o arquivo ou o id | test |
 | AT-014 | Event-driven | **When** o texto das 8 regras fica pronto, um agente em contexto fresco **shall** ler cada uma contra o texto oficial da fonte e gravar, por regra, o item lido e o resultado; **If** uma regra diverge do texto, falta na conferência ou muda depois dela, **then** o teste **shall** reprovar | test |
@@ -165,6 +169,17 @@ base da v2.75.0, trouxe 11 itens em 8 ordens: 88 decisões, 0 reprovações, 0 r
 ---
 
 ## Clarifications
+
+### Session 2026-12-29 (desenho)
+
+- [x] (dados) A conferência das 21 regras achou 3 incompletas, já publicadas → Roberto Dias Duarte mandou corrigir as três nesta
+  fatia (R9 a R11)
+- [x] (dados) A R4 não dizia que as datas da nota técnica são do Regime Normal → Roberto Dias Duarte mandou acrescentar; fonte,
+  status e vigência não mudam
+- [x] (dados) Decidido pelo agente: a página `NFSE-PAG-DOCATUAL` foi relida, porque a frase que sustenta a R2 só está provada na
+  versão de 24/12/2026. Desfazer: voltar a linha do catálogo e a R2 ao texto da v2.75.0
+- [x] (dados) Decidido pelo agente: apoio e localizador de R2, R6, R7 e R8 completados conforme a conferência. Desfazer: tirar os
+  itens acrescentados
 
 ### Session 2026-12-28
 
@@ -322,6 +337,7 @@ None - ready for Design.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-28 | define-agent | Initial version (fatia s4 da F93), com as decisões de conteúdo de Roberto Dias Duarte |
 | 1.1 | 2026-12-29 | define-agent | Governança: G04 no AT-012 e G08 no AT-013, com a exceção no AT-003; vigência, status e fonte de R6 a R8 cobrados; 21ª regra no AT-006; NBC e RTC dispensadas por Roberto Dias Duarte, com o AT-014 no lugar. Clarity 14/15 antes e depois |
+| 1.2 | 2026-12-29 | design-agent | Conferência contra o texto oficial: R9 a R11 novas e alcance da R4, por decisão de Roberto Dias Duarte; localizadores e apoios de R2, R6, R7 e R8; `NFSE-PAG-DOCATUAL` relida |
 
 ---
 
