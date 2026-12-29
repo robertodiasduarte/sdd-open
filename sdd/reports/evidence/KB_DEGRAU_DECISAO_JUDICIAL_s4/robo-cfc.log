@@ -1,0 +1,5 @@
+Conferência das bases NBC com o site do CFC, com internet, em 2026-12-29, depois das mudanças da s4.
+Comando: python3 -I scripts/nbc_cfc.py conferir .
+
+RESULTADO: NADA A AVISAR — 52 igual(is) · 0 mudou/mudaram · 0 nova(s) · 0 não conferida(s) · 58 sem arquivo estável
+[exit=0]
