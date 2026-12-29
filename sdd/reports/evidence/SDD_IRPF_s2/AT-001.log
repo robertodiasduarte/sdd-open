@@ -1,7 +1,7 @@
 $ python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at001
 ...
 ----------------------------------------------------------------------
-Ran 3 tests in 2.208s
+Ran 3 tests in 0.704s
 
 OK
 [exit=0]
