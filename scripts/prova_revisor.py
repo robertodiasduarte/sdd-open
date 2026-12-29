@@ -441,11 +441,16 @@ class Medida:
         return m
 
     def resposta(self, modelo, caso, passada):
-        return os.path.join(self.pasta, "respostas", re.sub(r"[^A-Za-z0-9._-]", "-", modelo), "%s-%d.json" % (caso, passada))
+        pasta = "%s-%s" % (re.sub(r"[^A-Za-z0-9._-]", "-", modelo), sha(modelo.encode("utf-8"))[:8])   # x/a-b e x-a/b não se misturam
+        return os.path.join(self.pasta, "respostas", pasta, "%s-%d.json" % (caso, passada))
 
     def anota(self, **linha):
-        with open(self.livro, "a", encoding="utf-8", newline="\n") as h:
-            h.write(json.dumps(linha, ensure_ascii=False) + "\n")
+        with open(self.livro, "ab+") as h:
+            if h.seek(0, os.SEEK_END):
+                h.seek(-1, os.SEEK_END)
+                if h.read(1) != b"\n":   # linha cortada por uma queda: fecha-a, para esta não grudar nela
+                    h.write(b"\n")
+            h.write((json.dumps(linha, ensure_ascii=False) + "\n").encode("utf-8"))
             h.flush()
             os.fsync(h.fileno())
 
@@ -696,6 +701,8 @@ def cmd_rodar(op, conj):
         uso("a medida %s já está rodando, ou caiu no meio" % med.id, "se nenhuma outra está rodando, apague %s e rode de novo." % posse)
     tmp = tempfile.mkdtemp(prefix="sdd-prova-")
     try:
+        gravado = med.abrir(prompt) or registro   # outra execução pode ter registrado um modelo antes desta pegar a trava
+        registro["modelos"] = dict(registro["modelos"], **gravado["modelos"])
         grava_json(os.path.join(med.pasta, "medida.json"), registro)
         e["VAZIA"] = os.path.join(tmp, "vazia")   # o modelo roda numa pasta vazia, como na revisão
         os.makedirs(e["VAZIA"])

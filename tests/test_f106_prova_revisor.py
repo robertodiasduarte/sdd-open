@@ -433,6 +433,17 @@ class Rodar(Base):
         rc, out = self.mede("--teto", "0.45")
         self.assertIn("já gasto: US$ 0.3000", out)
         self.assertEqual(len(self.srv.pedidos), 1, out)
+        rc, out = self.mede()   # com saldo, segue: o lançamento novo não gruda na linha cortada
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(len(self.srv.pedidos), 9, out)
+        self.assertIn("custo: US$ 1.1000", out)   # 9 × 0,10 e a perdida pelo máximo, 0,20
+
+    def test_at005_modelos_de_nome_parecido_nao_dividem_respostas(self):
+        self.escreve("sdd/evals/F/precos.tsv", "".join("openrouter\t%s\t1\t1\t1000\t100\thttps://exemplo\t2026-12-29\n" % m for m in ("org/x-a", "org-x/a")))
+        self.serve(acerta)
+        rc, out = self.prova("rodar", "--modelo", "openrouter:org/x-a", "--modelo", "openrouter:org-x/a", "--id", "m", "--ok-gasto")
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(sorted(c["model"] for c in self.srv.pedidos), ["org-x/a"] * 9 + ["org/x-a"] * 9)
 
     def test_at005_outro_conjunto_de_casos_recusa(self):
         self.serve(acerta)

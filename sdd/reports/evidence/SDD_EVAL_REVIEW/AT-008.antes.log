@@ -4,13 +4,13 @@ FFFFFF
 FAIL: test_at008_a_leitura_da_pessoa_prevalece (test_f106_prova_revisor.Placar.test_at008_a_leitura_da_pessoa_prevalece)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 128, in setUp
     self.grava_casos()
     ~~~~~~~~~~~~~~~~^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 158, in grava_casos
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/prova_revisor.py': [Errno 2] No such file or directory
 
 
 ======================================================================
@@ -18,52 +18,52 @@ FAIL: test_at008_duvidoso_decide_quando_a_pessoa_nega_o_provavel (test_f106_prov
 1ª passada certa; 2ª com provável errado e duvidoso certo; 3ª sem nada: achado em 2 de 3.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 128, in setUp
     self.grava_casos()
     ~~~~~~~~~~~~~~~~^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 158, in grava_casos
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/prova_revisor.py': [Errno 2] No such file or directory
 
 
 ======================================================================
 FAIL: test_at008_folha_incompleta_sai_parcial (test_f106_prova_revisor.Placar.test_at008_folha_incompleta_sai_parcial)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 128, in setUp
     self.grava_casos()
     ~~~~~~~~~~~~~~~~^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 158, in grava_casos
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/prova_revisor.py': [Errno 2] No such file or directory
 
 
 ======================================================================
 FAIL: test_at008_folha_sem_um_item_recusa (test_f106_prova_revisor.Placar.test_at008_folha_sem_um_item_recusa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 128, in setUp
     self.grava_casos()
     ~~~~~~~~~~~~~~~~^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 158, in grava_casos
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/prova_revisor.py': [Errno 2] No such file or directory
 
 
 ======================================================================
 FAIL: test_at008_placar (test_f106_prova_revisor.Placar.test_at008_placar)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 128, in setUp
     self.grava_casos()
     ~~~~~~~~~~~~~~~~^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 158, in grava_casos
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/prova_revisor.py': [Errno 2] No such file or directory
 
 
 ======================================================================
@@ -71,17 +71,17 @@ FAIL: test_at008_resposta_que_chega_depois_da_folha_recusa (test_f106_prova_revi
 A folha saiu com a medida pela metade: o que veio depois não foi lido, e o placar não pode dizer PRONTO.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 128, in setUp
     self.grava_casos()
     ~~~~~~~~~~~~~~~~^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 158, in grava_casos
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/prova_revisor.py': [Errno 2] No such file or directory
 
 
 ----------------------------------------------------------------------
-Ran 6 tests in 2.225s
+Ran 6 tests in 3.733s
 
 FAILED (failures=6)
 [exit=1]

@@ -8,6 +8,7 @@ Rodada D4 (além do teto de 3, com o OK do mantenedor em 2026-12-29) sobre a ver
 Pergunta D4, resposta do mantenedor em 2026-12-29: seguir para o código. A versão 1.4 do DESIGN não foi relida; a revisão do código lê o
 programa já com as correções da D4 (R1 e N1).
 Rodada 1 sobre o código (commit 688e8d80): 3 achados, com o acordo do auditor, que trouxe 1.
+Rodada 2 (commit 5654bd09): 2 achados, com o acordo do auditor, que trouxe 2.
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -32,8 +33,13 @@ Rodada 1 sobre o código (commit 688e8d80): 3 achados, com o acordo do auditor, 
 | R2 | MED | APLICADA | rodada=1 | `decimal()` só aceita de 0 a 1 milhão e até 50 casas, com precisão 100 também nas threads; teste: test_at011_teto_invalido_nao_chama; só acontecia com um teto que ninguém usa | nao | EXTERNAL_REVIEW_20261229-171420 | — |
 | R3 | MED | APLICADA | rodada=1 | coluna Fora do gabarito no placar; teste: test_at008_placar; o número faltava, nenhum saía errado | nao | EXTERNAL_REVIEW_20261229-171420 | — |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | `scripts/prova_revisor.py:758`: `respostas()` devolve toda passada de todo caso, com None na que falta, então a contagem de cada caso sempre existe; o teste test_at008_resposta_que_chega_depois_da_folha_recusa pede o placar com casos sem resposta e ele sai | nao | EXTERNAL_REVIEW_20261229-171420 | — |
+| R1 | HIGH | APLICADA | rodada=2 | `anota()` fecha a linha cortada antes de gravar a próxima; teste: test_at005_queda_no_meio_conta_a_chamada_perdida (vermelho em 5654bd09) | sim | EXTERNAL_REVIEW_20261229-172130 | — |
+| R2 | MED | APLICADA | rodada=2 | a pasta das respostas leva um pedaço do sha256 do nome do modelo; teste: test_at005_modelos_de_nome_parecido_nao_dividem_respostas (vermelho em 5654bd09) | sim | EXTERNAL_REVIEW_20261229-172130 | — |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | `scripts/prova_revisor.py:582`: o envio só acontece depois que a linha `inicio` está inteira no disco, então o número perdido numa linha cortada é de uma chamada que nunca saiu; o caso em que um `inicio` enviado sumia era o do R1, já consertado | nao | EXTERNAL_REVIEW_20261229-172130 | — |
+| N2 | MED | REBATIDA_ESCOPO | rodada=2 | `sdd/features/DEFINE_SDD_EVAL_REVIEW.md:31`: ferramenta de um mantenedor no próprio computador; medida em disco de rede com duas execuções ao mesmo tempo está fora do uso | nao | EXTERNAL_REVIEW_20261229-172130 | — |
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
 revisor2: dispensado rodada=D3 — sem superfície de risco
 revisor2: dispensado rodada=D4 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco
+revisor2: dispensado rodada=2 — sem superfície de risco
