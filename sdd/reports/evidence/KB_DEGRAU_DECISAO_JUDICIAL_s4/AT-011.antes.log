@@ -1,0 +1,8 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k at011_bases_validas
+# clone do commit final com as bases e os revisores da v2.75.0
+.
+----------------------------------------------------------------------
+Ran 1 test in 1.523s
+
+OK
+[exit=0]

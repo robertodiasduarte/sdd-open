@@ -1,0 +1,41 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k test_f93s4_at005_
+# clone do commit final com as bases e os revisores da v2.75.0
+FFF
+======================================================================
+FAIL: test_f93s4_at005_regras_da_nbc_tg_52 (test_f93_bases_s4.Bases.test_f93s4_at005_regras_da_nbc_tg_52) [TG52-7-QUEM-PODE-OPTAR]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 413, in test_f93s4_at005_regras_da_nbc_tg_52
+    self.confere_regra(rid)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 310, in confere_regra
+    self.assertTrue(texto, f"falta a regra {rid}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '' is not true : falta a regra TG52-7-QUEM-PODE-OPTAR
+
+======================================================================
+FAIL: test_f93s4_at005_regras_da_nbc_tg_52 (test_f93_bases_s4.Bases.test_f93s4_at005_regras_da_nbc_tg_52) [TG52-20-AO-OPTAR]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 413, in test_f93s4_at005_regras_da_nbc_tg_52
+    self.confere_regra(rid)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 310, in confere_regra
+    self.assertTrue(texto, f"falta a regra {rid}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '' is not true : falta a regra TG52-20-AO-OPTAR
+
+======================================================================
+FAIL: test_f93s4_at005_tg_52_deixa_de_ser_minuta (test_f93_bases_s4.Bases.test_f93s4_at005_tg_52_deixa_de_ser_minuta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 418, in test_f93s4_at005_tg_52_deixa_de_ser_minuta
+    self.assertNotIn("CPC 52", arq["reference/em-consulta.md"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CPC 52' unexpectedly found in '# Normas em consulta pública\n\n> **Fonte:** páginas de audiência do CPC, lidas em 2026-12-17.\n> **Vale para:** a situação publicada em 2026-12-17.\n\n**Nada aqui é norma.** São minutas: não use para fechar demonstrações. O prazo para contribuir já terminou em todas, e o texto final não foi localizado.\n\n| Minuta | Assunto | Prazo | Página |\n|---|---|---|---|\n| Revisão CPC 30 | altera CPC 18 e CPC 36 | 03/11/2026 | [185](https://www.cpc.org.br/CPC/Audiencias-e-Consultas/CPC/Audiencia?Id=185) |\n| CPC 52 | divulgações reduzidas para controlada
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.032s
+
+FAILED (failures=3)
+[exit=1]

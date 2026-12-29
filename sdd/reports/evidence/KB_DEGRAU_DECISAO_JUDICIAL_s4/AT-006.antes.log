@@ -1,0 +1,104 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k test_f93s4_at006_
+# clone do commit final com as bases e os revisores da v2.75.0
+FFFFFFFF
+======================================================================
+FAIL: test_f93s4_at006_as_21_regras_conferidas_no_texto_novo (test_f93_bases_s4.Bases.test_f93s4_at006_as_21_regras_conferidas_no_texto_novo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 467, in test_f93s4_at006_as_21_regras_conferidas_no_texto_novo
+    self.confere_prova("conferencia-21-regras.json", esperadas)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 455, in confere_prova
+    self.assertEqual(faltas_da_prova(lidas, esperadas), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['TG36-31-ENTIDADE-DE-INVESTIMENTO: mudou [118 chars]cia'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'TG36-31-ENTIDADE-DE-INVESTIMENTO: mudou depois da conferência'
+
++ []
+- ['TG36-31-ENTIDADE-DE-INVESTIMENTO: mudou depois da conferência',
+-  'TG36-4-DISPENSA: mudou depois da conferência',
+-  'TG40-25-VALOR-JUSTO: mudou depois da conferência']
+
+======================================================================
+FAIL: test_f93s4_at006_as_tres_normas_apontam_para_o_cfc (test_f93_bases_s4.Bases.test_f93s4_at006_as_tres_normas_apontam_para_o_cfc) [NBCTG12R1]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 440, in test_f93s4_at006_as_tres_normas_apontam_para_o_cfc
+    self.assertTrue(c[4].startswith("https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG"), c[4])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : https://web.archive.org/web/20250610043311/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG12(R1).pdf
+
+======================================================================
+FAIL: test_f93s4_at006_as_tres_normas_apontam_para_o_cfc (test_f93_bases_s4.Bases.test_f93s4_at006_as_tres_normas_apontam_para_o_cfc) [NBCTG36R3]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 440, in test_f93s4_at006_as_tres_normas_apontam_para_o_cfc
+    self.assertTrue(c[4].startswith("https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG"), c[4])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : https://web.archive.org/web/20250620054406/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG36(R3).pdf
+
+======================================================================
+FAIL: test_f93s4_at006_as_tres_normas_apontam_para_o_cfc (test_f93_bases_s4.Bases.test_f93s4_at006_as_tres_normas_apontam_para_o_cfc) [NBCTG40R3]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 440, in test_f93s4_at006_as_tres_normas_apontam_para_o_cfc
+    self.assertTrue(c[4].startswith("https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG"), c[4])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : https://web.archive.org/web/20250526211806/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG40(R3).pdf
+
+======================================================================
+FAIL: test_f93s4_at006_as_tres_regras_corrigidas (test_f93_bases_s4.Bases.test_f93s4_at006_as_tres_regras_corrigidas) [TG36-31-ENTIDADE-DE-INVESTIMENTO]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 433, in test_f93s4_at006_as_tres_regras_corrigidas
+    self.confere_regra(rid)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 315, in confere_regra
+    self.assertIn(t, fm["fonte"]["localizador"], rid)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'B85E' not found in 'itens 27 a 33' : TG36-31-ENTIDADE-DE-INVESTIMENTO
+
+======================================================================
+FAIL: test_f93s4_at006_as_tres_regras_corrigidas (test_f93_bases_s4.Bases.test_f93s4_at006_as_tres_regras_corrigidas) [TG36-4-DISPENSA]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 433, in test_f93s4_at006_as_tres_regras_corrigidas
+    self.confere_regra(rid)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 317, in confere_regra
+    self.assertIn(t, corpo(texto), rid)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'salvo a entidade de investimento' not found in '# TG36-4-DISPENSA — A controladora consolida, salvo dispensa expressa ## O que a regra diz Toda controladora apresenta demonstrações consolidadas. A dispensa existe para a controladora que é, ela própria, controlada, se todas as condições forem atendidas: sócios avisados e sem objeção, sem títulos em mercado público, e controladora acima que publique demonstrações consolidadas no Brasil. ## Como esta base aplica A empresa acima precisa estar sujeita à regulamentação brasileira (item 4D). Tamanho pequeno ou controlada irrelevante 
+
+======================================================================
+FAIL: test_f93s4_at006_as_tres_regras_corrigidas (test_f93_bases_s4.Bases.test_f93s4_at006_as_tres_regras_corrigidas) [TG40-25-VALOR-JUSTO]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 433, in test_f93s4_at006_as_tres_regras_corrigidas
+    self.confere_regra(rid)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 317, in confere_regra
+    self.assertIn(t, corpo(texto), rid)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'passivo de arrendamento' not found in '# TG40-25-VALOR-JUSTO — O valor justo é divulgado mesmo para o que está no custo ## O que a regra diz Divulga-se o valor justo de cada classe, comparável ao contábil. É dispensado quando o contábil é aproximação razoável, como em clientes e fornecedores de curto prazo. ## Como esta base aplica Empréstimo longo com taxa fixa é o caso típico em que a nota é necessária.' : TG40-25-VALOR-JUSTO
+
+======================================================================
+FAIL: test_f93s4_at006_regra_de_energia (test_f93_bases_s4.Bases.test_f93s4_at006_regra_de_energia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 427, in test_f93s4_at006_regra_de_energia
+    self.confere_regra("TG40-30A-ENERGIA-DA-NATUREZA")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 310, in confere_regra
+    self.assertTrue(texto, f"falta a regra {rid}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '' is not true : falta a regra TG40-30A-ENERGIA-DA-NATUREZA
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.056s
+
+FAILED (failures=8)
+[exit=1]

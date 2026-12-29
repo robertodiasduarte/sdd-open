@@ -1,0 +1,26 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k test_f93s4_at004_
+# clone do commit final com as bases e os revisores da v2.75.0
+FF
+======================================================================
+FAIL: test_f93s4_at004_ato_nao_lido_so_como_lacuna (test_f93_bases_s4.Bases.test_f93s4_at004_ato_nao_lido_so_como_lacuna) [rtc-documentos-fiscais]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 405, in test_f93s4_at004_ato_nao_lido_so_como_lacuna
+    self.assertIn("decisões judiciais: lacuna, o STF não abriu, ADIs 8.053 e 8.071", arq["index.md"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'decisões judiciais: lacuna, o STF não abriu, ADIs 8.053 e 8.071' not found in '# Documentos fiscais eletrônicos na reforma tributária do consumo\n\n> **Do que trata:** como IBS, CBS e Imposto Seletivo entram nos documentos fiscais eletrônicos. Cobre o leiaute da NF-e e da NFC-e (NT 2025.002 v1.61), as tabelas de CST, cClassTrib e crédito presumido (IT 2025.002 v1.71), as regras de validação e os códigos de rejeição com as datas de cada etapa, os eventos (NT 2026.011), o Imposto Seletivo no documento (NT 2026.013), a vinculação ao pagamento (NT 2026.006), o Simples Nacional (NT
+
+======================================================================
+FAIL: test_f93s4_at004_ato_nao_lido_so_como_lacuna (test_f93_bases_s4.Bases.test_f93s4_at004_ato_nao_lido_so_como_lacuna) [rtc-legislacao]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 405, in test_f93s4_at004_ato_nao_lido_so_como_lacuna
+    self.assertIn("decisões judiciais: lacuna, o STF não abriu, ADIs 8.053 e 8.071", arq["index.md"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'decisões judiciais: lacuna, o STF não abriu, ADIs 8.053 e 8.071' not found in '# Reforma tributária do consumo: CBS, IBS e Imposto Seletivo\n\n> **Do que trata:** a legislação da reforma tributária do consumo. Cobre a EC 132/2023 e a EC 143/2026, a LC 214/2025 e as LCs 227, 235, 239 e 242 de 2026, a Lei 15.588/2026 (Imposto Seletivo, que reproduz a MP 1.399), a Resolução do Senado 61/2026, os Regulamentos da CBS (Dec. 12.955, 13.075, 13.133 e 13.194) e do IBS (Res. CGIBS 6, 13 e 23), os Atos Conjuntos RFB/CGIBS e os atos técnicos da Receita sobre apuração e RAD. Inclui a trans
+
+----------------------------------------------------------------------
+Ran 1 test in 0.123s
+
+FAILED (failures=2)
+[exit=1]

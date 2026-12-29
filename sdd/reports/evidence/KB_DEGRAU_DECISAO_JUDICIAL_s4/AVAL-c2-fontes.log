@@ -1,0 +1,70 @@
+$ python3 -I fontes.py <textos>   # frases que sustentam R1 a R11, procuradas no texto oficial
+# baixados agora (HTTP 200): Resolucao CGSN 191, NBC TG 52, FAQ e Documentacao Atual da NFS-e, CGIBS, AGU e manual do Simples (PDF)
+# servidor do CFC: conexao recusada (curl 35, reset) para as NBC TG 12, 36 e 40; nao insisti
+# NBC TG 12, 36, 40 e 48, Ato 12 e NT 2025.002: copia local que ja estava na maquina, com a soma do catalogo:
+46be3150314ece2f  manual.pdf
+c7820c70bb513323  cfc12.pdf
+fea88706e977b933  cfc36.pdf
+a7f406f194871ae9  cfc40.pdf
+029179407b00347a  cfc48.pdf
+ACHEI  RES-CGSN-191-2026 :: utilizará, obrigatoriamente, a Nota Fiscal de Serviço eletrônica (NFS-e) de padrão nacional, emitida pelo Emissor Nacional
+ACHEI  RES-CGSN-191-2026 :: § 1º-B É vedada a emissão
+ACHEI  RES-CGSN-191-2026 :: sujeitas apenas à incidência do ICMS
+ACHEI  RES-CGSN-191-2026 :: I - a partir de 01 de novembro de 2026, em relação ao art. 1º
+ACHEI  Ato Conjunto 12, art. 28, § 2º :: operações não tributadas pelo Imposto sobre Serviços
+ACHEI  Ato Conjunto 12, art. 28, § 2º :: Microempreendedor Individual
+ACHEI  Ato Conjunto 12, art. 28, § 2º :: optante pelo Simples Nacional; e
+ACHEI  Ato Conjunto 12, art. 28, § 2º :: registrar ajustes a débito ou a crédito
+ACHEI  NFSE-PAG-DOCATUAL :: Modificado em 24/12/2026
+ACHEI  NFSE-PAG-DOCATUAL :: de forma paralela, dois endpoints de Produção
+ACHEI  NFSE-PAG-DOCATUAL :: 1.01 (NT004+NT007) e 1.02 (NT009)
+ACHEI  NFSE-FAQ-20261124 :: Modificado em 24/11/2026
+ACHEI  NFSE-FAQ-20261124 :: até 31/12/2026, a ausência do IBS/CBS não rejeita o documento fiscal
+ACHEI  NFSE-FAQ-20261124 :: desconformidade
+ACHEI  NFSE-FAQ-20261124 :: até a data-limite de cada categoria, ver 15.1
+ACHEI  NFSE-FAQ-20261124 :: 400 (isenção), 410 (imunidade e não incidência) e 820
+ACHEI  NFSE-FAQ-20261124 :: não pode ser informado (erro E0961)
+ACHEI  NFSE-FAQ-20261124 :: é proibida a emissão de NFS-e para operações sujeitas apenas a ICMS
+ACHEI  RFB-CGIBS-20260806-VALIDACOES :: refere-se exclusivamente ao adiamento do início das validações
+ACHEI  RFB-CGIBS-20260806-VALIDACOES :: não houve suspensão da obrigatoriedade
+ACHEI  NT 2025.002 v1.61 :: Datas para CRT 3=Regime Normal
+ACHEI  NT 2025.002 v1.61 :: implementação futura para produção
+ACHEI  NT 2025.002 v1.61 :: exigido por regra de validação, porém permanece
+ACHEI  RFB-MANUAL-SN-REGULAR-20260901 :: Publicado em 01 de setembro de 2026
+ACHEI  RFB-MANUAL-SN-REGULAR-20260901 :: Versão de 07/10/2026
+ACHEI  RFB-MANUAL-SN-REGULAR-20260901 :: 01/09/2026 e termina em 30/10/2026
+ACHEI  RFB-MANUAL-SN-REGULAR-20260901 :: 03/11/2026 até o dia 20/12/2026, em caráter irretratável
+ACHEI  AGU-NOT-20261221 :: Publicado em 21/12/2026
+ACHEI  AGU-NOT-20261221 :: 8.053 e 8.071
+ACHEI  AGU-NOT-20261221 :: eficácia imediata, alcance nacional e efeitos vinculantes
+ACHEI  AGU-NOT-20261221 :: 1º de março de 2027 como data excepcional e improrrogável
+ACHEI  AGU-NOT-20261221 :: submetida a referendo do Plenário
+ACHEI  NBC TG 52 :: (a) for uma controlada
+ACHEI  NBC TG 52 :: (b) não tiver obrigações de prestação pública
+ACHEI  NBC TG 52 :: consolidadas disponíveis para uso público
+ACHEI  NBC TG 52 :: condição fiduciária para um grande grupo de agentes externos como uma de suas atividades principais
+ACHEI  NBC TG 52 :: declaração explícita e sem ressalvas
+ACHEI  NBC TG 52 :: informações comparativas para informações narrativas e descritivas se isso for necessário
+ACHEI  NBC TG 52 :: 6A. A aplicação desta Norma não dispensa
+ACHEI  NBC TG 52 :: iniciados em ou após 1º de janeiro de 2027
+ACHEI  NBC TG 52 :: NBC TG 22 - Informações por Segmento, NBC TG 50 - Contratos de Seguro ou NBC TG 41
+ACHEI  NBC TG 36 (R3) :: além de permitido legalmente
+ACHEI  NBC TG 36 (R3) :: foram consultados e não fizeram objeção
+ACHEI  NBC TG 36 (R3) :: processo de arquivamento
+ACHEI  NBC TG 36 (R3) :: em que as controladas são consolidadas ou são mensuradas ao valor justo
+ACHEI  NBC TG 36 (R3) :: 4B. A controladora que é entidade de investimento não deve apresentar
+ACHEI  NBC TG 36 (R3) :: sujeita à regulamentação brasileira
+ACHEI  NBC TG 36 (R3) :: não é, por si mesma, entidade de investimento
+ACHEI  NBC TG 40 (R3) :: 5B O item 30A se aplica somente
+ACHEI  NBC TG 40 (R3) :: em uma única nota explicativa
+ACHEI  NBC TG 40 (R3) :: (i) variabilidade no montante subjacente
+ACHEI  NBC TG 40 (R3) :: compromissos não reconhecidos
+ACHEI  NBC TG 40 (R3) :: oneroso
+ACHEI  NBC TG 40 (R3) :: não foi utilizada quando de sua entrega
+ACHEI  NBC TG 40 (R3) :: (d) para passivos de arrendamento
+ACHEI  NBC TG 40 (R3) :: 44OO A Revisão NBC nº 33
+ACHEI  NBC TG 48 :: 7.1.15 A Revisão NBC nº 33
+ACHEI  NBC TG 48 :: iniciado em, ou após, 1º de janeiro de 2026
+ACHEI  NBC TG 48 :: comprador líquido de energia elétrica
+faltas: 0
+exit=0

@@ -1,0 +1,8 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k test_f93s4_at012_
+# clone do commit 2394ae10
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.176s
+
+OK
+[exit=0]

@@ -1,0 +1,38 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k test_f93s4_at014_
+# clone do commit final com as bases e os revisores da v2.75.0
+F.
+======================================================================
+FAIL: test_f93s4_at014_as_oito_regras_conferidas_no_texto_oficial (test_f93_bases_s4.Bases.test_f93s4_at014_as_oito_regras_conferidas_no_texto_oficial)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 707, in test_f93s4_at014_as_oito_regras_conferidas_no_texto_oficial
+    self.confere_prova("conferencia-8-regras.json",
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       {r: regras(atual(v[0])).get(r, "") if v[0] in ficam else None for r, v in REGRAS.items()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        if r not in CORRIGIDAS})
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 455, in confere_prova
+    self.assertEqual(faltas_da_prova(lidas, esperadas), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['NFE-UB12-10-PRODUCAO-SEM-REJEICAO: mudou[421 chars]cia'] != []
+
+First list contains 8 additional elements.
+First extra element 0:
+'NFE-UB12-10-PRODUCAO-SEM-REJEICAO: mudou depois da conferência'
+
++ []
+- ['NFE-UB12-10-PRODUCAO-SEM-REJEICAO: mudou depois da conferência',
+-  'NFSE-LEIAUTE-NT009-PRODUCAO: mudou depois da conferência',
+-  'NFSE-SEM-REJEICAO-IBSCBS-ADN: mudou depois da conferência',
+-  'NFSE-SIMPLES-EMISSOR-NACIONAL: mudou depois da conferência',
+-  'SIMPLES-OPCAO-REGULAR: mudou depois da conferência',
+-  'TG40-30A-ENERGIA-DA-NATUREZA: mudou depois da conferência',
+-  'TG52-20-AO-OPTAR: mudou depois da conferência',
+-  'TG52-7-QUEM-PODE-OPTAR: mudou depois da conferência']
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.042s
+
+FAILED (failures=1)
+[exit=1]

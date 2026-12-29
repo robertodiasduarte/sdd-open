@@ -1,0 +1,42 @@
+$ python3 -B mut.py <clone-de-mutacao>   # um erro de cada vez; o teste do projeto tem de acusar
+ACUSOU  at001 | R1 volta a citar a noticia | Ran 2 | AssertionError: Tuples differ: ('NFSE-NOT-20261029-SN', ['ATO-CONJ-12-2026[77 chars]None) != ('RES-CGSN-191-2026', ['ATO-CONJ-12-2026', [74 chars]None)
+ACUSOU  at001 | R5 perde o prazo de cancelamento | Ran 2 | AssertionError: '03/11 a 20/12/2026' not found in '# SIMPLES-OPCAO-REGULAR — Optante do Simples pode apurar IBS e CBS no regime regular, com opção semestral ## O que a regra diz O optante do Simples pode apurar
+ACUSOU  at001 | R3 vira confirmado | Ran 2 | AssertionError: Tuples differ: ('NFS[18 chars]AUTE', ['NFSE-FAQ-20261124'], 'confirmado', '2026-10-29', None) != ('NFS[18 chars]AUTE', ['NFSE-FAQ-20261124'], 'premissa', '2026-10-29', None)
+ACUSOU  at002 | noticia de API volta a ato-tecnico | Ran 2 | AssertionError: Items in the second set but not the first:
+ACUSOU  at002 | legenda volta a por noticia em ato-tecnico | Ran 2 | AssertionError: 'notícia' unexpectedly found in '`ato-tecnico` (nota técnica, manual oficial, documentação técnica e notícia)'
+ACUSOU  at003 | alerta sem a AGU | Ran 3 | AssertionError: 'AGU-NOT-20261221' not found in '> **Do que trata:** a legislação da reforma tributária do consumo. Cobre a EC 132/2023 e a EC 143/2026, a LC 214/2025 e as LCs 227, 235, 239 e 242 de 2026, a Lei
+ACUSOU  at003 | padrao nega a data de novo | Ran 3 | AssertionError: <re.Match object; span=(27, 52), match='não está em fonte oficial'> is not None : patterns/localizar-nota-tecnica-vigente.md: - A omissão até 31/12/2026 não está em fonte oficial.
+ACUSOU  at004 | linha da decisao do STF no catalogo | Ran 1 | AssertionError: 'decisao-judicial' unexpectedly found in 'decisao-judicial' : ADI-8053
+ACUSOU  at005 | CPC 52 volta a consulta | Ran 2 | AssertionError: 'CPC 52' unexpectedly found in '# Normas em consulta pública\n\n> **Fonte:** páginas de audiência do CPC, lidas em 2026-12-17.\n> **Vale para:** a situação publicada em 2026-12-17, sem a minuta 
+ACUSOU  at005 | R7 perde o aviso da lista | Ran 2 | AssertionError: 'não traz a lista' not found in '# TG52-20-AO-OPTAR — Quem opta pela NBC TG 52 declara em nota e traz o comparativo ## O que a regra diz A entidade segue as outras normas do CFC, menos as divulg
+ACUSOU  at006 | NBC TG 40 perde o aviso 13 e 22 | Ran 4 | AssertionError: 'sem as Revisões NBC 13 e 22' not found in 'NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33'
+ACUSOU  at006 | uma das 21 some da conferencia | Ran 4 | AssertionError: Lists differ: ['TG25-45-VALOR-PRESENTE: falta na conferência'] != []
+ACUSOU  at006 | R9 volta a avisados | Ran 4 | AssertionError: Lists differ: ['TG36-4-DISPENSA: mudou depois da conferência'] != []
+ACUSOU  at007 | base parada ganha a linha | Ran 1 | AssertionError: Lists differ: ['> **Última pesquisa:** 2026-12-28 (x)'] != []
+ACUSOU  at007 | linha aprovada muda | Ran 1 | AssertionError: Lists differ: ['> *[165 chars]ais: coberta; decisões administrativas: lacuna[66 chars]al)'] != ['> *[165 chars]ais: lacuna, não procuradas; decisões administ[81 chars]al)']
+ACUSOU  at010 | limite 1 na semente real | Ran 2 | AssertionError: Lists differ: [(1, 'rtc-legislacao: PR-1 tem arquivo guardado')] != []
+ACUSOU  at010 | limite 2 na semente real | Ran 2 | AssertionError: Lists differ: [(2, 'rtc-legislacao: PRÉ-1 fora da forma de id')] != []
+ACUSOU  at010 | limite 3 na semente real | Ran 2 | AssertionError: Lists differ: [(3, 'nbc-quadro-geral: a ficha DEC-1 não começa com ---')] != []
+ACUSOU  at010 | limite 4 na semente real | Ran 2 | AssertionError: Lists differ: [(4, "rtc-legislacao: 'PR\\x1b1' tem caractere de controle")] != []
+ACUSOU  at010 | limite 5 na semente real | Ran 2 | AssertionError: Lists differ: [(5, 'rtc-legislacao: SIMPLES-OPCAO-REGULAR cita SC-9, fora do catálogo')] != []
+ACUSOU  at010 | limite 7 na semente real | Ran 2 | AssertionError: Lists differ: [(7, 'nbc-quadro-geral: TG52-20-AO-OPTAR é o começo de TG52-20-AO-OPTAR.1')] != []
+ACUSOU  at011 | regra fora da lista muda 1 letra | Ran 3 | AssertionError: 1 != 0 :   → <pasta>/mut/.agents/skills/sdd-rtc-review/semente/rtc-kb.json não é a cópia de sdd/kb/rtc-legislacao ou sdd/kb/rtc-documentos-fisc
+ACUSOU  at011 | semente diferente da base | Ran 3 | AssertionError: 1 != 0 :   → <pasta>/mut/.agents/skills/sdd-rtc-review/semente/rtc-kb.json não é a cópia de sdd/kb/rtc-legislacao ou sdd/kb/rtc-documentos-fisc
+ACUSOU  at011 | base parada muda | Ran 3 | AssertionError: 1 != 0 :   → <pasta>/mut/.agents/skills/sdd-nbc-review/semente/nbc-kb.json não é a cópia de sdd/kb/nbc-* → rode nbc_review.py semente <raiz-ope
+ACUSOU  at012 | falta o motivo | Ran 3 | AssertionError: Lists differ: ['nbc-grupos-e-investimentos: TG36-31-ENTIDADE-DE-INVESTIMENTO: falta motivo'] != []
+ACUSOU  at012 | entrada antiga muda | Ran 3 | AssertionError: Lists differ: ['nbc-agronegocio: entrada antiga mudou: #[50 chars]ita'] != []
+ACUSOU  at012 | entrada revisar nova | Ran 3 | AssertionError: Lists differ: ['nbc-grupos-e-investimentos: entrada revi[34 chars]| x'] != []
+ACUSOU  at012 | arquivo editado fora da lista | Ran 3 | AssertionError: '- concepts/apuracao-assistida-e-rad.md — 2026-12-29 (ingerir)' not found in '\n\n- rules/TRANS-CBS-2027.md — 2026-12-23 (ingerir)\n- rules/TRANS-CBS-REF-2027.md — 2026-12-23 (ingerir)\n- rules/
+ACUSOU  at013 | captura publicada muda | Ran 2 | AssertionError: Lists differ: ['rtc-documentos-fiscais: fontes/registro-captura-2026-12-19.txt mudou'] != []
+ACUSOU  at013 | SHA antigo sai do log | Ran 2 | AssertionError: Lists differ: ['nbc-grupos-e-investimentos: NBCTG36R3: SHA-256 anterior fora do log'] != []
+ACUSOU  at013 | fonte nova sem metodo | Ran 2 | AssertionError: Lists differ: ['rtc-legislacao: RFB-MANUAL-SN-REGULAR-20260901: sem método'] != []
+ACUSOU  at013 | fonte nova sem copia permanente | Ran 2 | AssertionError: Lists differ: ['nbc-quadro-geral: NBCTG52: sem cópia permanente'] != []
+ACUSOU  at013 | captura muda depois de outra fatia mexer na base | Ran 2 | AssertionError: Lists differ: ['rtc-documentos-fiscais: fontes/registro-captura-2026-12-19.txt mudou'] != []
+ACUSOU  at014 | regra muda depois da conferencia | Ran 2 | AssertionError: Lists differ: ['TG52-7-QUEM-PODE-OPTAR: mudou depois da conferência'] != []
+ACUSOU  at014 | regra falta na conferencia | Ran 2 | AssertionError: Lists differ: ['NFE-UB12-10-PRODUCAO-SEM-REJEICAO: falta na conferência'] != []
+ACUSOU  at014 | resultado diverge | Ran 2 | AssertionError: Lists differ: ['NFSE-SEM-REJEICAO-IBSCBS-ADN: diverge'] != []
+ACUSOU  at011 | regra fora da lista muda, com semente regerada | Ran 3 | AssertionError: Items in the first set but not the second:
+ACUSOU  at011 | status de regra antiga muda, com semente regerada | Ran 3 | AssertionError: 'WARN: index.md: PENDENTE DE REVISÃO — do [388 chars]r`\n' != ''
+ACUSOU  at008_oito_ordens_nas_bases_nbc | as 2 regras da NBC TG 52 com link uma para a outra | Ran 1 | AssertionError: Lists differ: ["ordem 1: nbc-quadro-geral reprovada depo[2292 chars]`\n"] != []
+39 mutacoes, 0 sem acusacao
+exit=0

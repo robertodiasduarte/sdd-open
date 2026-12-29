@@ -1,0 +1,124 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k test_f93s4_at001_
+# clone do commit final com as bases e os revisores da v2.75.0
+FFFFF.
+======================================================================
+FAIL: test_f93s4_at001_as_cinco_regras_rtc (test_f93_bases_s4.Bases.test_f93s4_at001_as_cinco_regras_rtc) [NFSE-SIMPLES-EMISSOR-NACIONAL]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 324, in test_f93s4_at001_as_cinco_regras_rtc
+    self.confere_regra(rid)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 312, in confere_regra
+    self.assertEqual((fm["fonte"]["id"], lista(fm.get("apoio")), fm["status"], fm["vigencia"]["de"], fm["vigencia"].get("ate")),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     (fonte, apoio, status, de, None), rid)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('NFSE-NOT-20261029-SN', [], 'confirmado', [14 chars]None) != ('RES-CGSN-191-2026', ['ATO-CONJ-12-2026', [74 chars]None)
+
+First differing element 0:
+'NFSE-NOT-20261029-SN'
+'RES-CGSN-191-2026'
+
+- ('NFSE-NOT-20261029-SN', [], 'confirmado', '2026-11-01', None)
++ ('RES-CGSN-191-2026',
++  ['ATO-CONJ-12-2026', 'NFSE-NOT-20261029-SN', 'NFSE-FAQ-20261124'],
++  'confirmado',
++  '2026-11-01',
++  None) : NFSE-SIMPLES-EMISSOR-NACIONAL
+
+======================================================================
+FAIL: test_f93s4_at001_as_cinco_regras_rtc (test_f93_bases_s4.Bases.test_f93s4_at001_as_cinco_regras_rtc) [NFSE-LEIAUTE-NT009-PRODUCAO]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 324, in test_f93s4_at001_as_cinco_regras_rtc
+    self.confere_regra(rid)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 312, in confere_regra
+    self.assertEqual((fm["fonte"]["id"], lista(fm.get("apoio")), fm["status"], fm["vigencia"]["de"], fm["vigencia"].get("ate")),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     (fonte, apoio, status, de, None), rid)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('NFSE-NOT-20261208-REL', [], 'confirmado', '2026-12-08', None) != ('NFSE-PAG-DOCATUAL', ['NFSE-NOT-20261208-REL', [74 chars]None)
+
+First differing element 0:
+'NFSE-NOT-20261208-REL'
+'NFSE-PAG-DOCATUAL'
+
+- ('NFSE-NOT-20261208-REL', [], 'confirmado', '2026-12-08', None)
++ ('NFSE-PAG-DOCATUAL',
++  ['NFSE-NOT-20261208-REL', 'NFSE-NT009-V1.02', 'NFSE-ANEXOVI-V1.04.02'],
++  'confirmado',
++  '2026-12-08',
++  None) : NFSE-LEIAUTE-NT009-PRODUCAO
+
+======================================================================
+FAIL: test_f93s4_at001_as_cinco_regras_rtc (test_f93_bases_s4.Bases.test_f93s4_at001_as_cinco_regras_rtc) [NFSE-SEM-REJEICAO-IBSCBS-ADN]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 324, in test_f93s4_at001_as_cinco_regras_rtc
+    self.confere_regra(rid)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 312, in confere_regra
+    self.assertEqual((fm["fonte"]["id"], lista(fm.get("apoio")), fm["status"], fm["vigencia"]["de"], fm["vigencia"].get("ate")),
+[… corte …]
++ ('NFSE-NOT-20261029-LEIAUTE',
++  ['NFSE-FAQ-20261124'],
++  'premissa',
++  '2026-10-29',
++  None) : NFSE-SEM-REJEICAO-IBSCBS-ADN
+
+======================================================================
+FAIL: test_f93s4_at001_as_cinco_regras_rtc (test_f93_bases_s4.Bases.test_f93s4_at001_as_cinco_regras_rtc) [NFE-UB12-10-PRODUCAO-SEM-REJEICAO]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 324, in test_f93s4_at001_as_cinco_regras_rtc
+    self.confere_regra(rid)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 312, in confere_regra
+    self.assertEqual((fm["fonte"]["id"], lista(fm.get("apoio")), fm["status"], fm["vigencia"]["de"], fm["vigencia"].get("ate")),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     (fonte, apoio, status, de, None), rid)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('NT-[13 chars]1', [], 'confirmado', '2026-01-01', None) != ('NT-[13 chars]1', ['RFB-CGIBS-20260806-VALIDACOES'], 'confir[21 chars]None)
+
+First differing element 1:
+[]
+['RFB-CGIBS-20260806-VALIDACOES']
+
+- ('NT-2025.002-V1.61', [], 'confirmado', '2026-01-01', None)
++ ('NT-2025.002-V1.61',
++  ['RFB-CGIBS-20260806-VALIDACOES'],
++  'confirmado',
++  '2026-01-01',
++  None) : NFE-UB12-10-PRODUCAO-SEM-REJEICAO
+
+======================================================================
+FAIL: test_f93s4_at001_as_cinco_regras_rtc (test_f93_bases_s4.Bases.test_f93s4_at001_as_cinco_regras_rtc) [SIMPLES-OPCAO-REGULAR]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 324, in test_f93s4_at001_as_cinco_regras_rtc
+    self.confere_regra(rid)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 312, in confere_regra
+    self.assertEqual((fm["fonte"]["id"], lista(fm.get("apoio")), fm["status"], fm["vigencia"]["de"], fm["vigencia"].get("ate")),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     (fonte, apoio, status, de, None), rid)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('LC2[16 chars]A', [], 'confirmado', '2027-01-01', None) != ('LC2[16 chars]A', ['RFB-MANUAL-SN-REGULAR-20260901'], 'confi[22 chars]None)
+
+First differing element 1:
+[]
+['RFB-MANUAL-SN-REGULAR-20260901']
+
+- ('LC214-2025-COMPILADA', [], 'confirmado', '2027-01-01', None)
++ ('LC214-2025-COMPILADA',
++  ['RFB-MANUAL-SN-REGULAR-20260901'],
++  'confirmado',
++  '2027-01-01',
++  None) : SIMPLES-OPCAO-REGULAR
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.078s
+
+FAILED (failures=5)
+[exit=1]
