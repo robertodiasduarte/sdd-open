@@ -1,0 +1,19 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at010
+..F
+======================================================================
+FAIL: test_at010_um_item_por_vez_sem_tocar_na_propria (test_f103_irpf_review.Novidades.test_at010_um_item_por_vez_sem_tocar_na_propria)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 784, in test_at010_um_item_por_vez_sem_tocar_na_propria
+    self.valida()
+    ~~~~~~~~~~~^^
+  File "<repo>/tests/test_f93_trazer_ficha.py", line 146, in valida
+    self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : FAIL: tabelas/2026-01-01/faixas.json: vigencia.de None differs from the folder 2026-01-01 — the folder is the start date
+
+----------------------------------------------------------------------
+Ran 3 tests in 10.726s
+
+FAILED (failures=1)
+[exit=1]

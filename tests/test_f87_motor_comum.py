@@ -1,8 +1,8 @@
 """F87 s2 — motor comum das revisões: prova de AT-001 e AT-002 do DEFINE_SDD_RTC_s2.
 
 O motor tem um arquivo-fonte só (`scripts/motor_revisao.py`). O gerador (`scripts/gerar-motor-revisao.py`) copia o
-motor, byte a byte, para dentro das skills `sdd-nbc-review` e `sdd-rtc-review` e grava o sha256 dele na entrada de cada
-uma (`MOTOR_SHA256`, em grupos de 8 hex: o publish-gate barra 11 dígitos seguidos). A entrada confere o sha antes de
+motor, byte a byte, para dentro das skills de revisão (`SKILLS`, abaixo) e grava o sha256 dele na entrada de cada uma
+(`MOTOR_SHA256`, em grupos de 8 hex: o publish-gate barra 11 dígitos seguidos). A entrada confere o sha antes de
 carregar o motor. Os testes rodam o gerador e as entradas por subprocesso, numa cópia da árvore, sem trocar função
 por dentro.
 
@@ -21,7 +21,7 @@ from apoio import BASH, PYTHON, RAIZ, Sandbox
 
 FONTE = RAIZ / "scripts" / "motor_revisao.py"
 GERADOR = RAIZ / "scripts" / "gerar-motor-revisao.py"
-SKILLS = {"sdd-nbc-review": "nbc_review.py", "sdd-rtc-review": "rtc_review.py"}
+SKILLS = {"sdd-nbc-review": "nbc_review.py", "sdd-rtc-review": "rtc_review.py", "sdd-irpf-review": "irpf_review.py"}
 F79 = ("tests/test_f79_nbc_review.py", "tests/test_f79_nbc_s2.py")
 
 
@@ -35,7 +35,7 @@ def sha_na_entrada(entrada: Path) -> str:
 
 
 class Arvore(Sandbox):
-    """Cópia do que o gerador lê e escreve: a fonte, o gerador e as pastas scripts/ das duas skills."""
+    """Cópia do que o gerador lê e escreve: a fonte, o gerador e as pastas scripts/ das skills de revisão."""
 
     def setUp(self):
         super().setUp()
@@ -65,7 +65,7 @@ class Arvore(Sandbox):
 
 
 class Divergencia(Arvore):
-    def test_at001_o_motor_do_repositorio_esta_igual_nas_duas_skills(self):
+    def test_at001_o_motor_do_repositorio_esta_igual_em_todas_as_skills(self):
         rc, out, err = self.roda([PYTHON, "-B", GERADOR, "--conferir"], cwd=RAIZ)
         self.assertEqual(rc, 0, out + err)
         fonte = FONTE.read_bytes()
@@ -82,12 +82,12 @@ class Divergencia(Arvore):
                 rc, out = self.gerador("--conferir")
                 self.assertEqual(rc, 1, out)
                 self.assertIn(skill, out)
-                outra = [s for s in SKILLS if s != skill][0]
-                self.assertNotIn(f"{outra}", out.split("RESULTADO")[0].replace(skill, ""), out)
+                for outra in [s for s in SKILLS if s != skill]:
+                    self.assertNotIn(outra, out.split("RESULTADO")[0].replace(skill, ""), out)
                 self.copia(skill).write_bytes(original)
                 self.assertEqual(self.gerador("--conferir")[0], 0)
 
-    def test_at001_fonte_mudada_sem_rodar_o_gerador_reprova_as_duas(self):
+    def test_at001_fonte_mudada_sem_rodar_o_gerador_reprova_todas(self):
         with open(self.r / "scripts" / FONTE.name, "a", encoding="utf-8") as f:
             f.write("\n# mudança na fonte\n")
         rc, out = self.gerador("--conferir")

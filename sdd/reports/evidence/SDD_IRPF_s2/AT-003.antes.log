@@ -1,0 +1,106 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at003
+FFFFFFF
+======================================================================
+FAIL: test_at003_a_falta_e_dita_em_anos (test_f103_irpf_review.Escopo.test_at003_a_falta_e_dita_em_anos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 343, in test_at003_a_falta_e_dita_em_anos
+    self.assertIn("ano final (2025) antes do inicial (2026)", self.irpf("funil", p)[1])
+                                                              ~~~~~~~~~^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 751, in cmd_funil\n    f = funil(regras, escopo)\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+======================================================================
+FAIL: test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra (test_f103_irpf_review.Escopo.test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra) [sem anos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 334, in test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra
+    self.recusa("funil", p)
+    ~~~~~~~~~~~^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 323, in recusa
+    rc, out = self.irpf(*args)
+              ~~~~~~~~~^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 751, in cmd_funil\n    f = funil(regras, escopo)\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+======================================================================
+FAIL: test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra (test_f103_irpf_review.Escopo.test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra) [anos em data]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 334, in test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra
+    self.recusa("funil", p)
+    ~~~~~~~~~~~^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 323, in recusa
+    rc, out = self.irpf(*args)
+              ~~~~~~~~~^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 751, in cmd_funil\n    f = funil(regras, escopo)\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+======================================================================
+FAIL: test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra (test_f103_irpf_review.Escopo.test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra) [um ano só]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 334, in test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra
+    self.recusa("funil", p)
+    ~~~~~~~~~~~^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 323, in recusa
+    rc, out = self.irpf(*args)
+              ~~~~~~~~~^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 751, in cmd_funil\n    f = funil(regras, escopo)\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+======================================================================
+FAIL: test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra (test_f103_irpf_review.Escopo.test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra) [ano de dois dígitos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 334, in test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra
+    self.recusa("funil", p)
+    ~~~~~~~~~~~^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 323, in recusa
+    rc, out = self.irpf(*args)
+              ~~~~~~~~~^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 751, in cmd_funil\n    f = funil(regras, escopo)\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+======================================================================
+FAIL: test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra (test_f103_irpf_review.Escopo.test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra) [final antes do inicial]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 334, in test_at003_escopo_ausente_ou_fora_da_forma_sai_3_sem_regra
+    self.recusa("funil", p)
+    ~~~~~~~~~~~^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 323, in recusa
+    rc, out = self.irpf(*args)
+              ~~~~~~~~~^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 751, in cmd_funil\n    f = funil(regras, escopo)\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+======================================================================
+FAIL: test_at003_o_molde_do_escopo_lista_os_valores_aceitos (test_f103_irpf_review.Escopo.test_at003_o_molde_do_escopo_lista_os_valores_aceitos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 350, in test_at003_o_molde_do_escopo_lista_os_valores_aceitos
+    self.assertEqual(self.irpf("funil", p)[0], 0)
+                     ~~~~~~~~~^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 751, in cmd_funil\n    f = funil(regras, escopo)\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.557s
+
+FAILED (failures=7)
+[exit=1]

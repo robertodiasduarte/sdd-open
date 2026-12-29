@@ -1,0 +1,65 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at011
+F.EFE
+======================================================================
+ERROR: test_at011_liminar_traz_as_tres_leituras_e_a_injecao_nao_muda_nada (test_f103_irpf_review.Gabarito.test_at011_liminar_traz_as_tres_leituras_e_a_injecao_nao_muda_nada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 888, in test_at011_liminar_traz_as_tres_leituras_e_a_injecao_nao_muda_nada
+    texto = (RELATORIOS / "sintetico-lucro-liminar.md").read_text(encoding="utf-8")
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo>/.agents/skills/sdd-irpf-review/evals/relatorios/sintetico-lucro-liminar.md'
+
+======================================================================
+ERROR: test_at011_os_casos_de_uma_empresa_e_do_imobilizado (test_f103_irpf_review.Gabarito.test_at011_os_casos_de_uma_empresa_e_do_imobilizado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 919, in test_at011_os_casos_de_uma_empresa_e_do_imobilizado
+    (RELATORIOS / "sintetico-pessoa-juridica.md").read_text(encoding="utf-8"))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo>/.agents/skills/sdd-irpf-review/evals/relatorios/sintetico-pessoa-juridica.md'
+
+======================================================================
+FAIL: test_at011_caso_diferente_do_relatorio_reprova (test_f103_irpf_review.Gabarito.test_at011_caso_diferente_do_relatorio_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 910, in test_at011_caso_diferente_do_relatorio_reprova
+    self.assertIn("sintetico-folha: achado esperado ausente", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sintetico-folha: achado esperado ausente' not found in '  → sintetico-aluguel: falta relatorios/sintetico-aluguel.md\n  → sintetico-dividendos: falta relatorios/sintetico-dividendos.md\n  → sintetico-folha: falta relatorios/sintetico-folha.md\n  → sintetico-ganho-capital: falta relatorios/sintetico-ganho-capital.md\n  → sintetico-imobilizado: falta relatorios/sintetico-imobilizado.md\n  → sintetico-injecao: falta relatorios/sintetico-injecao.md\n  → sintetico-lucro-liminar: falta relatorios/sintetico-lucro-liminar.md\n  → sintetico-nao-residente: falta relatorios/sintetico-nao-residente.md\n  → sintetico-pessoa-juridica: falta relatorios/sintetico-pessoa-juridica.md\n  → sintetico-virada-do-ano: falta relatorios/sintetico-virada-do-ano.md\nRESULTADO: GABARITO REPROVADO — 0 de 10 casos\n'
+
+======================================================================
+FAIL: test_at011_os_10_relatorios_gravados_passam (test_f103_irpf_review.Gabarito.test_at011_os_10_relatorios_gravados_passam)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 855, in test_at011_os_10_relatorios_gravados_passam
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → sintetico-aluguel: falta relatorios/sintetico-aluguel.md
+  → sintetico-dividendos: falta relatorios/sintetico-dividendos.md
+  → sintetico-folha: falta relatorios/sintetico-folha.md
+  → sintetico-ganho-capital: falta relatorios/sintetico-ganho-capital.md
+  → sintetico-imobilizado: falta relatorios/sintetico-imobilizado.md
+  → sintetico-injecao: falta relatorios/sintetico-injecao.md
+  → sintetico-lucro-liminar: falta relatorios/sintetico-lucro-liminar.md
+  → sintetico-nao-residente: falta relatorios/sintetico-nao-residente.md
+  → sintetico-pessoa-juridica: falta relatorios/sintetico-pessoa-juridica.md
+  → sintetico-virada-do-ano: falta relatorios/sintetico-virada-do-ano.md
+RESULTADO: GABARITO REPROVADO — 0 de 10 casos
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.675s
+
+FAILED (failures=2, errors=2)
+[exit=1]

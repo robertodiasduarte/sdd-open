@@ -1,0 +1,493 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at005
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=13)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=15)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=17)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 419, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_mantido_registra_quem_quando_e_motivo_no_relatorio (test_f103_irpf_review.CpfNoDefine.test_at005_mantido_registra_quem_quando_e_motivo_no_relatorio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 458, in test_at005_mantido_registra_quem_quando_e_motivo_no_relatorio
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: manter-cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [quem]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 500, in test_at005_nenhum_comando_aceita_cpf
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 1 : uso: verbo desconhecido: manter-cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [motivo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 500, in test_at005_nenhum_comando_aceita_cpf
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → a decisão ficou em sdd/reviews/IRPF_REVIEW_X.md
+RESULTADO: DECISÃO GRAVADA — A1 · recusar
+
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [nome do DEFINE]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 500, in test_at005_nenhum_comando_aceita_cpf
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 1 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [pasta]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 500, in test_at005_nenhum_comando_aceita_cpf
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 3 != 1 :   → sdd/IRPF_ESCOPO.md não existe
+  → faça as 3 perguntas (anos-calendário, que é o ano em que a pessoa recebeu, e não o ano da entrega; residência; rendimentos), grave sdd/IRPF_ESCOPO.md e rode de novo
+RESULTADO: ESCOPO AUSENTE
+
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [item]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 501, in test_at005_nenhum_comando_aceita_cpf
+    self.assertIn("CPF NO COMANDO", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CPF NO COMANDO' not found in '  → <CPF fictício> não está na lista das novidades desta semente\n  → → rode irpf_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [verbo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 500, in test_at005_nenhum_comando_aceita_cpf
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 1 : uso: verbo desconhecido: <CPF fictício> (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 504, in test_at005_nenhum_comando_aceita_cpf
+    self.assertEqual(arvore(self.p), antes)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'sdd[45345 chars]d': 'ede53994904c6ae53e83dd87986223a77e03f5b2d[20 chars]638'} != {'sdd[45345 chars]d': '233b7deb995abbafe7fd5b4b63b125970f2358340[20 chars]782'}
+Diff is 46634 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_at005_o_que_parece_e_nao_e (test_f103_irpf_review.CpfNoDefine.test_at005_o_que_parece_e_nao_e) (forma=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 429, in test_at005_o_que_parece_e_nao_e
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_o_que_parece_e_nao_e (test_f103_irpf_review.CpfNoDefine.test_at005_o_que_parece_e_nao_e) (forma=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 429, in test_at005_o_que_parece_e_nao_e
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_o_que_parece_e_nao_e (test_f103_irpf_review.CpfNoDefine.test_at005_o_que_parece_e_nao_e) (forma=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 429, in test_at005_o_que_parece_e_nao_e
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_o_que_parece_e_nao_e (test_f103_irpf_review.CpfNoDefine.test_at005_o_que_parece_e_nao_e) (forma=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 429, in test_at005_o_que_parece_e_nao_e
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_o_que_parece_e_nao_e (test_f103_irpf_review.CpfNoDefine.test_at005_o_que_parece_e_nao_e) (forma=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 429, in test_at005_o_que_parece_e_nao_e
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_o_que_parece_e_nao_e (test_f103_irpf_review.CpfNoDefine.test_at005_o_que_parece_e_nao_e) (forma=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 429, in test_at005_o_que_parece_e_nao_e
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_o_que_parece_e_nao_e (test_f103_irpf_review.CpfNoDefine.test_at005_o_que_parece_e_nao_e) (forma=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 429, in test_at005_o_que_parece_e_nao_e
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_o_que_parece_e_nao_e (test_f103_irpf_review.CpfNoDefine.test_at005_o_que_parece_e_nao_e) (forma=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 429, in test_at005_o_que_parece_e_nao_e
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_o_que_parece_e_nao_e (test_f103_irpf_review.CpfNoDefine.test_at005_o_que_parece_e_nao_e) (forma=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 429, in test_at005_o_que_parece_e_nao_e
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_o_que_parece_e_nao_e (test_f103_irpf_review.CpfNoDefine.test_at005_o_que_parece_e_nao_e) (forma=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 429, in test_at005_o_que_parece_e_nao_e
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_o_que_parece_e_nao_e (test_f103_irpf_review.CpfNoDefine.test_at005_o_que_parece_e_nao_e) (forma=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 429, in test_at005_o_que_parece_e_nao_e
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_pasta_com_cpf_por_tras_de_link_recusa_a_foto (test_f103_irpf_review.CpfNoDefine.test_at005_pasta_com_cpf_por_tras_de_link_recusa_a_foto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 514, in test_at005_pasta_com_cpf_por_tras_de_link_recusa_a_foto
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 1 : uso: irpf_review.py fronteira --snapshot <raiz> <arquivo-estado> [<relatorio>] | --comparar <raiz> <arquivo-estado> <relatorio> --selo <selo>
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_quantidade_e_linha_de_cada_um (test_f103_irpf_review.CpfNoDefine.test_at005_quantidade_e_linha_de_cada_um)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 435, in test_at005_quantidade_e_linha_de_cada_um
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: verbo desconhecido: cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_sem_decisao_nao_ha_foto_nem_revisor (test_f103_irpf_review.CpfNoDefine.test_at005_sem_decisao_nao_ha_foto_nem_revisor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 444, in test_at005_sem_decisao_nao_ha_foto_nem_revisor
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 1 : uso: irpf_review.py fronteira --snapshot <raiz> <arquivo-estado> [<relatorio>] | --comparar <raiz> <arquivo-estado> <relatorio> --selo <selo>
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at005_trocado_por_ficticio_segue_sem_registro (test_f103_irpf_review.CpfNoDefine.test_at005_trocado_por_ficticio_segue_sem_registro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 477, in test_at005_trocado_por_ficticio_segue_sem_registro
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 0 : uso: irpf_review.py fronteira --snapshot <raiz> <arquivo-estado> [<relatorio>] | --comparar <raiz> <arquivo-estado> <relatorio> --selo <selo>
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 7.452s
+
+FAILED (failures=41)
+[exit=1]

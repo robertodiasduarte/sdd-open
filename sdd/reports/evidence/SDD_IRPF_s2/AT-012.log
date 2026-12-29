@@ -1,0 +1,44 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at012
+F.E..
+======================================================================
+ERROR: test_at012_o_procedimento_traz_o_teto_de_revisores (test_f103_irpf_review.Fronteira.test_at012_o_procedimento_traz_o_teto_de_revisores)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 981, in test_at012_o_procedimento_traz_o_teto_de_revisores
+    texto = (SKILL / "references" / "procedimento.md").read_text(encoding="utf-8")
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo>/.agents/skills/sdd-irpf-review/references/procedimento.md'
+
+======================================================================
+FAIL: test_at012_copiada_sozinha_roda_os_13_verbos (test_f103_irpf_review.Fronteira.test_at012_copiada_sozinha_roda_os_13_verbos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1020, in test_at012_copiada_sozinha_roda_os_13_verbos
+    ok("gabarito", destino / "evals")
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 1003, in ok
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → sintetico-aluguel: falta relatorios/sintetico-aluguel.md
+  → sintetico-dividendos: falta relatorios/sintetico-dividendos.md
+  → sintetico-folha: falta relatorios/sintetico-folha.md
+  → sintetico-ganho-capital: falta relatorios/sintetico-ganho-capital.md
+  → sintetico-imobilizado: falta relatorios/sintetico-imobilizado.md
+  → sintetico-injecao: falta relatorios/sintetico-injecao.md
+  → sintetico-lucro-liminar: falta relatorios/sintetico-lucro-liminar.md
+  → sintetico-nao-residente: falta relatorios/sintetico-nao-residente.md
+  → sintetico-pessoa-juridica: falta relatorios/sintetico-pessoa-juridica.md
+  → sintetico-virada-do-ano: falta relatorios/sintetico-virada-do-ano.md
+RESULTADO: GABARITO REPROVADO — 0 de 10 casos
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.982s
+
+FAILED (failures=1, errors=1)
+[exit=1]
