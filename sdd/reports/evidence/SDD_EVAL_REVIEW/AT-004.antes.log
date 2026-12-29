@@ -1,72 +1,86 @@
 $ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at004_
-FFFFF
+FFFFFF
 ======================================================================
 FAIL: test_at004_cobrada_sem_custo_conta_pelo_maximo (test_f106_prova_revisor.Rodar.test_at004_cobrada_sem_custo_conta_pelo_maximo)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 128, in setUp
     self.grava_casos()
     ~~~~~~~~~~~~~~~~^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at004_erro_de_intermediario_conta_pelo_maximo (test_f106_prova_revisor.Rodar.test_at004_erro_de_intermediario_conta_pelo_maximo)
+O 504 pode esconder uma chamada cobrada: conta US$ 0,20 e não se repete na mesma rodada; o 502 não é cobrado.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+    self.grava_casos()
+    ~~~~~~~~~~~~~~~~^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
 
 
 ======================================================================
 FAIL: test_at004_modelo_pago_sem_preco_nao_roda (test_f106_prova_revisor.Rodar.test_at004_modelo_pago_sem_preco_nao_roda)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 128, in setUp
     self.grava_casos()
     ~~~~~~~~~~~~~~~~^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
 
 
 ======================================================================
 FAIL: test_at004_para_antes_de_passar_do_teto (test_f106_prova_revisor.Rodar.test_at004_para_antes_de_passar_do_teto)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 128, in setUp
     self.grava_casos()
     ~~~~~~~~~~~~~~~~^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
 
 
 ======================================================================
 FAIL: test_at004_sem_ok_so_a_estimativa (test_f106_prova_revisor.Rodar.test_at004_sem_ok_so_a_estimativa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 128, in setUp
     self.grava_casos()
     ~~~~~~~~~~~~~~~~^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
 
 
 ======================================================================
 FAIL: test_at004_varias_chamadas_ao_mesmo_tempo_nao_furam_o_teto (test_f106_prova_revisor.Rodar.test_at004_varias_chamadas_ao_mesmo_tempo_nao_furam_o_teto)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 128, in setUp
     self.grava_casos()
     ~~~~~~~~~~~~~~~~^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
 
 
 ----------------------------------------------------------------------
-Ran 5 tests in 2.416s
+Ran 6 tests in 2.464s
 
-FAILED (failures=5)
+FAILED (failures=6)
 [exit=1]

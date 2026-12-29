@@ -41,7 +41,7 @@ import tempfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+from decimal import ROUND_HALF_UP, Decimal, DefaultContext, InvalidOperation, setcontext
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ADVERSARIAL = os.path.join(RAIZ, "sdd", "bin", "adversarial-review.sh")
@@ -54,6 +54,9 @@ AMOSTRA = 10
 TENTATIVAS = 3
 PENDENTES_SEGUIDAS = 3
 MILHAO = Decimal(1000000)
+VALOR_MAX, CASAS_MAX = Decimal(1000000), 50   # em dólares; fora disso não é preço nem teto, e a conta caberia mal na precisão
+DefaultContext.prec = 100   # vale também para as threads: nenhuma soma de valores aceitos é arredondada
+setcontext(DefaultContext)
 ORIGENS = ("real", "plantado", "limpo")
 # erros que o OpenRouter documenta e não cobra (docs/guides/features/zero-completion-insurance, 2026-12-29); outro 5xx, como o 504
 # de um intermediário, pode esconder uma chamada que terminou e foi cobrada
@@ -120,14 +123,14 @@ def le_json(caminho):
 
 # ── dinheiro: só decimal exato ───────────────────────────────────────────────────────────────────
 def decimal(v):
-    """O valor em Decimal finito e não negativo, ou None. Um float nunca entra na conta."""
+    """O valor em Decimal de 0 a VALOR_MAX, ou None. Um float nunca entra na conta."""
     if isinstance(v, (bool, float)) or v is None:
         return None
     try:
         d = Decimal(v)
     except (InvalidOperation, TypeError, ValueError):
         return None
-    return d if d.is_finite() and d >= 0 else None
+    return d if d.is_finite() and 0 <= d <= VALOR_MAX and d.as_tuple().exponent >= -CASAS_MAX else None
 
 
 def usd(d):
@@ -756,6 +759,11 @@ def respostas(med, modelos, conj):
     return out
 
 
+def lidas(todas):
+    """As respostas que já vieram: a folha vale só para elas."""
+    return ["%s %s %d" % x[:3] for x in todas if x[3] is not None]
+
+
 def trecho(texto, marca):
     """O parágrafo do achado na resposta (da linha que o abre até o próximo achado), até 1.500 caracteres."""
     corpo = texto.split("<<<VERDICTS", 1)[0].splitlines()
@@ -788,7 +796,8 @@ def cmd_corrigir(op, conj):
     if os.path.exists(folha):
         uso("a folha já existe, e pode ter respostas suas: %s" % folha, "para refazer, apague a folha e rode de novo.")
     ler, reserva, decididos, total, sem = [], [], {"provavel": [], "outro": []}, 0, 0
-    for modelo, cid, p, r in respostas(med, registro["modelos"], conj):
+    todas = respostas(med, registro["modelos"], conj)
+    for modelo, cid, p, r in todas:
         if r is None:
             sem += 1
             continue
@@ -802,7 +811,8 @@ def cmd_corrigir(op, conj):
             elif caso["esperado"]["defeitos"]:
                 decididos["provavel" if marca == "provavel" else "outro"].append(dict(item, motivo="amostra"))
     if sem:
-        print("⚠️ faltam %d respostas: a folha vale só para o que já veio" % sem)
+        print("⚠️ faltam %d respostas: a folha vale só para o que já veio. Resposta que chegar depois invalida a folha; se puder, "
+              "complete a medida antes de ler" % sem)
     a, b = decididos["provavel"], decididos["outro"]
     na = min(len(a), max(AMOSTRA // 2, AMOSTRA - len(b)))
     provaveis = sorte.sample(a, na)
@@ -831,7 +841,8 @@ def cmd_corrigir(op, conj):
             t = trecho(x["texto"], x["dado"]["achado"])
             l += [">", cita(t)] if t else []
             l += ["", "Resposta:", ""]
-    grava_json(os.path.join(med.pasta, "chave.json"), {"itens": chave, "dispensados": dispensados, "achados": total})
+    grava_json(os.path.join(med.pasta, "chave.json"), {
+        "itens": chave, "dispensados": dispensados, "achados": total, "respostas": lidas(todas)})
     grava(folha, "\n".join(l))
     print("%d achados lidos · %d para você ler (%d duvidosos e %d de amostra) · %d duvidosos fora da folha, porque a passada já tem "
           "um acerto provável" % (total, n, len(ler), n - len(ler), dispensados))
@@ -859,7 +870,8 @@ def cmd_placar(op, conj):
     folha, arq_chave = os.path.join(med.pasta, "folha.md"), os.path.join(med.pasta, "chave.json")
     if not os.path.isfile(folha) or not os.path.isfile(arq_chave):
         uso("a medida %s ainda não tem folha" % med.id, "rode `corrigir --id %s` antes." % med.id)
-    dito, chave = ler_folha(folha), le_json(arq_chave)["itens"]
+    dito, registro_chave = ler_folha(folha), le_json(arq_chave)
+    chave = registro_chave["itens"]
     if set(dito) != set(chave):
         uso("a folha não tem os mesmos itens da chave: algum título `### Item` foi apagado ou é de outra medida",
             "recupere a folha, ou apague-a e rode `corrigir --id %s` de novo." % med.id)
@@ -868,15 +880,19 @@ def cmd_placar(op, conj):
     amostra = [(k["marca"], dito.get(n)) for n, k in chave.items() if k["motivo"] == "amostra" and dito.get(n)]
     concorda = sum(1 for marca, v in amostra if v == ("sim" if marca == "provavel" else "nao"))
     todas = respostas(med, registro["modelos"], conj)
+    novas = set(lidas(todas)) - set(registro_chave["respostas"])
+    if novas:
+        uso("chegaram %d respostas depois da folha, e os achados delas não estão nela" % len(novas),
+            "guarde uma cópia de %s com as suas respostas, apague a folha e rode `corrigir --id %s` de novo." % (folha, med.id))
     faltam = sum(1 for x in todas if x[3] is None)
     parcial = bool(sem or faltam)
     l = ["# Placar%s — medida %s" % (" PARCIAL" if parcial else "", med.id), ""]
     if parcial:
         l += ["Falta: %d itens da folha sem resposta e %d chamadas por fazer. Os números abaixo ainda mudam." % (len(sem), faltam), ""]
-    l += ["| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Falhas | Custo |", "|---|---|---|---|---|---|---|"]
+    l += ["| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |", "|---|---|---|---|---|---|---|---|"]
     livro = med.lancamentos().values()
     for m, info in registro["modelos"].items():
-        achou, alarmes, falhas, feitas = {}, 0, 0, 0
+        achou, alarmes, fora, falhas, feitas = {}, 0, 0, 0, 0
         for modelo, cid, p, r in todas:
             if modelo != m:
                 continue
@@ -888,17 +904,20 @@ def cmd_placar(op, conj):
             achou[cid] = achou.get(cid, 0) + any(acertos)
             if caso["origem"] == "limpo":
                 alarmes += len(r["achados"]) if r else 0
+            elif r:
+                fora += sum(1 for i, a in enumerate(r["achados"]) if marcar(caso, a) == "fora" and not acertos[i])
         conta = {o: (sum(1 for c in conj.casos if c["origem"] == o and achou[c["id"]] >= MAIORIA),
                      sum(1 for c in conj.casos if c["origem"] == o)) for o in ("real", "plantado")}
         meus = [x for x in livro if x["modelo"] == m]
         incerto = any(x.get("informado") is None and Decimal(x["contado"]) > 0 for x in meus)
         custo = "assinatura" if info["cobranca"] == "assinatura" else ("até " if incerto else "") + usd(med.gasto(m))
-        l.append("| %s | %d de %d | %d de %d | %d de %d | %d | %d de %d | %s |" % (
+        l.append("| %s | %d de %d | %d de %d | %d de %d | %d | %d | %d de %d | %s |" % (
             (m,) + conta["real"] + conta["plantado"] + tuple(x + y for x, y in zip(conta["real"], conta["plantado"])) +
-            (alarmes, falhas, feitas, custo)))
+            (alarmes, fora, falhas, feitas, custo)))
     defeitos = sum(1 for c in conj.casos if c["origem"] != "limpo")
     l += ["", "- Defeito achado: aparece em %d das %d passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta "
           "como passada que não achou." % (MAIORIA, PASSADAS),
+          "- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.",
           "- Este placar não escolhe modelo: %d defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte." % defeitos,
           "- Leitura humana e programa concordam em %d de %d da amostra." % (concorda, len(amostra))]
     if amostra and concorda * 10 < len(amostra) * 9:

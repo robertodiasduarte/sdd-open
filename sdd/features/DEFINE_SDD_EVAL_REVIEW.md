@@ -159,7 +159,7 @@ mentira (sem rede). A prova dos casos usa o histórico do git, então roda no ga
 
 | Aspect | Value | Notes |
 |--------|-------|-------|
-| **Deployment Location** | `scripts/prova_revisor.py`; `sdd/evals/SDD_EVAL_REVIEW/`; `tests/test_f106_prova_revisor.py`; `.gitignore` | ferramenta do mantenedor, fora do MANIFEST |
+| **Deployment Location** | `scripts/prova_revisor.py`; `sdd/evals/SDD_EVAL_REVIEW/`; `tests/test_f106_prova_revisor.py`; `.gitignore` | ferramenta do mantenedor: declarada no `MANIFEST.txt`, e o `init` não a copia |
 | **KB Domains** | nenhum | — |
 | **IaC Impact** | None | só texto e Python |
 | **LLM Prompts** | false | usa o prompt v2 do revisor sem mudar; nenhum prompt novo |

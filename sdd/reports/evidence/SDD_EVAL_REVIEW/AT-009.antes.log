@@ -4,17 +4,17 @@ F
 FAIL: test_at009_assinatura_para_pelo_numero_de_chamadas (test_f106_prova_revisor.Rodar.test_at009_assinatura_para_pelo_numero_de_chamadas)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 128, in setUp
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 128, in setUp
     self.grava_casos()
     ~~~~~~~~~~~~~~~~^^
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/tests/test_f106_prova_revisor.py", line 158, in grava_casos
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.EmRzpSvJEI/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/tmp.1wY8XJMujG/r/scripts/prova_revisor.py': [Errno 2] No such file or directory
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.531s
+Ran 1 test in 0.392s
 
 FAILED (failures=1)
 [exit=1]

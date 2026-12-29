@@ -40,7 +40,7 @@ casos não montam.
 
    Parou no meio? O mesmo comando faz só o que falta.
 
-4. Separe os achados e responda a folha. Ela não diz qual modelo escreveu cada item:
+4. Com a medida completa, separe os achados e responda a folha. Resposta que chega depois invalida a folha. Ela não diz qual modelo escreveu cada item:
 
    ```bash
    python3 scripts/prova_revisor.py corrigir --id piloto
@@ -58,6 +58,7 @@ casos não montam.
 
 - **Achado**: o defeito aparece em pelo menos 2 das 3 passadas do mesmo modelo.
 - **Achados nos limpos**: quanto o modelo apontou onde nenhum defeito é conhecido. Um deles pode ser um defeito de verdade que ninguém viu.
+- **Fora do gabarito**: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem conta como alarme falso.
 - **Falhas**: resposta vazia, fora do formato ou além do tempo. Contam contra o modelo, como contariam na revisão.
 - **`até US$ …`**: alguma chamada não informou o custo e entrou pelo máximo possível.
 - **Concordância**: em 10 itens que o programa já tinha decidido, quantas vezes você concordou. Abaixo de 9, a regra de correção muda antes

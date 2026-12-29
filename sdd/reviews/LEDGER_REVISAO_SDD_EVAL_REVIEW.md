@@ -7,6 +7,7 @@ Rodada D3 sobre a versão 1.2: 2 achados; o auditor concordou com 1, refutou 1 c
 Rodada D4 (além do teto de 3, com o OK do mantenedor em 2026-12-29) sobre a versão 1.3: 1 achado, com o acordo do auditor, que trouxe 1.
 Pergunta D4, resposta do mantenedor em 2026-12-29: seguir para o código. A versão 1.4 do DESIGN não foi relida; a revisão do código lê o
 programa já com as correções da D4 (R1 e N1).
+Rodada 1 sobre o código (commit 688e8d80): 3 achados, com o acordo do auditor, que trouxe 1.
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -27,7 +28,12 @@ programa já com as correções da D4 (R1 e N1).
 | N1 | MED | APLICADA | rodada=D3 | DESIGN Decision 3: a procura usa o gabarito de todos os casos do conjunto — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261229-165715 | — |
 | R1 | HIGH | APLICADA | rodada=D4 | DESIGN Decision 5: só os erros documentados sem cobrança contam zero; outro 5xx conta pelo máximo — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261229-170544 | premissa-sem-prova |
 | N1 | HIGH | APLICADA | rodada=D4 | DESIGN Decision 4, Rationale: conferir o saldo e gravar a reserva na mesma trava — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261229-170544 | — |
+| R1 | HIGH | APLICADA | rodada=1 | a chave guarda as respostas que a folha cobre, e o placar recusa quando chegou outra; teste: test_at008_resposta_que_chega_depois_da_folha_recusa | sim | EXTERNAL_REVIEW_20261229-171420 | — |
+| R2 | MED | APLICADA | rodada=1 | `decimal()` só aceita de 0 a 1 milhão e até 50 casas, com precisão 100 também nas threads; teste: test_at011_teto_invalido_nao_chama; só acontecia com um teto que ninguém usa | nao | EXTERNAL_REVIEW_20261229-171420 | — |
+| R3 | MED | APLICADA | rodada=1 | coluna Fora do gabarito no placar; teste: test_at008_placar; o número faltava, nenhum saía errado | nao | EXTERNAL_REVIEW_20261229-171420 | — |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | `scripts/prova_revisor.py:758`: `respostas()` devolve toda passada de todo caso, com None na que falta, então a contagem de cada caso sempre existe; o teste test_at008_resposta_que_chega_depois_da_folha_recusa pede o placar com casos sem resposta e ele sai | nao | EXTERNAL_REVIEW_20261229-171420 | — |
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
 revisor2: dispensado rodada=D3 — sem superfície de risco
 revisor2: dispensado rodada=D4 — sem superfície de risco
+revisor2: dispensado rodada=1 — sem superfície de risco

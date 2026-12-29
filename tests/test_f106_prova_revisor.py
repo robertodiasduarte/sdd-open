@@ -522,7 +522,7 @@ class Rodar(Base):
 
     def test_at011_teto_invalido_nao_chama(self):
         self.serve(acerta)
-        for teto in ("NaN", "-1", "abc", "Infinity", ""):
+        for teto in ("NaN", "-1", "abc", "Infinity", "", "1e30", "1e-60"):
             rc, out = self.mede("--teto=" + teto)
             self.assertEqual(rc, 64, out)
             self.assertIn("--teto inválido", out)
@@ -543,6 +543,13 @@ class Rodar(Base):
         self.assertIn("custo: menos de US$ 0.0001", out)
         gravados = [x["informado"] for x in self.livro() if x["evento"] == "fim"][:3]
         self.assertEqual([re.sub(r"^1E-5$|^0\.00001$", "ok", x) for x in gravados], ["ok"] * 3)
+
+    def test_at011_soma_nao_arredonda(self):
+        """Nas threads em que a conta acontece, dois valores aceitos somam exato: a precisão padrão (28 dígitos) cortaria o fim."""
+        codigo = ("import sys, threading; sys.path.insert(0, sys.argv[1]); import prova_revisor as p; "
+                  "f = lambda: print(p.decimal(sys.argv[2]) + p.decimal(sys.argv[3])); t = threading.Thread(target=f); t.start(); t.join()")
+        rc, out, err = self.roda([PYTHON, "-B", "-c", codigo, PROVA.parent, "999999", "0.000000000000000000000000000001"], self.r, self.env)
+        self.assertEqual(out.strip(), "999999.000000000000000000000000000001", err)
 
     def test_a_chave_nunca_aparece(self):
         self.serve(acerta)
@@ -622,7 +629,7 @@ class Placar(ComRespostas):
         self.assertEqual(rc, 0, out)
         for m in (A, B):
             linha = next(l for l in out.splitlines() if l.startswith("| %s |" % m))
-            self.assertRegex(linha, r"\| 1 de 1 \| 1 de 1 \| 2 de 2 \| 3 \| 0 de 9 \| US\$ 0\.0900 \|$")
+            self.assertRegex(linha, r"\| 1 de 1 \| 1 de 1 \| 2 de 2 \| 3 \| 3 \| 0 de 9 \| US\$ 0\.0900 \|$")
         self.assertIn("concordam em 10 de 10 da amostra", out)
         self.assertIn("2 defeitos não separam dois modelos", out)
         self.assertNotIn("a regra de correção precisa mudar", out)
@@ -661,6 +668,20 @@ class Placar(ComRespostas):
         self.assertIn("Falta: 11 itens da folha sem resposta e 0 chamadas por fazer", out)
         self.assertIn("Placar PARCIAL", out)
         self.assertEqual(len(chave), 21)
+
+    def test_at008_resposta_que_chega_depois_da_folha_recusa(self):
+        """A folha saiu com a medida pela metade: o que veio depois não foi lido, e o placar não pode dizer PRONTO."""
+        self.serve(lambda c, n: (402, "{}") if n == 4 else self.regra(c, n))
+        self.assertEqual(self.mede()[0], 4)
+        rc, out = self.prova("corrigir", "--id", "m")
+        self.assertIn("Resposta que chegar depois invalida a folha", out)
+        self.responde_folha(lambda k: "sim")
+        self.assertEqual(self.prova("placar", "--id", "m")[0], 3)   # faltam chamadas: parcial
+        self.serve(self.regra)
+        self.assertEqual(self.mede()[0], 0)
+        rc, out = self.prova("placar", "--id", "m")
+        self.assertEqual(rc, 64, out)
+        self.assertIn("chegaram 6 respostas depois da folha", out)
 
     def test_at008_folha_sem_um_item_recusa(self):
         self.corrige()
