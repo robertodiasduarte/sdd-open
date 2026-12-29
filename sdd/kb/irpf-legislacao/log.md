@@ -120,3 +120,13 @@
 - conflito fechado: denúncia espontânea e IN 1.500, art. 106; a multa vale para o imposto já declarado, e a exceção, para o não declarado
 - conflito ampliado: LUCRO-SIMPLES-2026 agora declara a SC-COSIT-244-2025, e continua `premissa`
 - dúvida nova no índice: o efeito da LC 236/2026 sobre o imposto já declarado e pago em atraso
+
+## [2026-12-29] ingerir | Três soluções da Cosit e duas súmulas do CARF: pensão paga, despesa médica e 13º
+
+- arquivos: fontes/CATALOGO.md, cinco fichas em fontes/fichas/, rules/DED-PENSAO-PAGA.md, rules/DED-SAUDE.md, rules/TRAB-13.md, rules/ISEN-RESCISAO.md, index.md e RULE_MAP.md
+- fonte: primeira pesquisa de atos, de 2026-12-28, com a escolha de Roberto Dias Duarte
+- fichas, todas "ato novo" → `administracao`, `vigente`, `interpreta`: SC-COSIT-131-2026, SC-COSIT-188-2026 e SC-COSIT-203-2026; motivo: solução da Cosit obriga a Receita (IN RFB 2.058/2021, art. 33, I)
+- fichas, todas "ato novo" → `administracao`, `vigente`, `interpreta`: CARF-SUMULA-214 e CARF-SUMULA-221; motivo: a página do CARF as marca como vinculantes pela Portaria MF 1.785/2026, que não foi lida
+- regra restringida: DED-PENSAO-PAGA dava a entender que todo acordo homologado permite deduzir; agora traz três pagamentos que não são dedutíveis e o ano da dedução dos atrasados
+- casos acrescentados: despesa médica paga pelo cônjuge dependente, em DED-SAUDE; 13º sobre o aviso prévio indenizado, em TRAB-13 e ISEN-RESCISAO
+- status: as quatro regras continuam `confirmado`, com a mesma `fonte`; os atos entram em `apoio`

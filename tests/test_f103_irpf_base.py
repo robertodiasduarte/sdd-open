@@ -369,7 +369,7 @@ class AT009Fichas(unittest.TestCase):
         cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
         sol = set(re.findall(r"(?m)^\| ([A-Z0-9-]+) \|[^|]*\| solucao-de-consulta \|", cat))
         fichas = {f.stem: f.read_text(encoding="utf-8") for f in (BASE / "fontes" / "fichas").glob("*.md")}
-        self.assertEqual(len(sol), 30)
+        self.assertEqual(len(sol), 33)
         self.assertEqual(sol - set(fichas), self.SEM_FICHA)
         for nome, t in fichas.items():
             with self.subTest(ficha=nome):
@@ -406,7 +406,7 @@ class AT009Decisoes(unittest.TestCase):
     def _fichas(self):
         cat = (BASE / "fontes" / "CATALOGO.md").read_text(encoding="utf-8")
         ids = re.findall(r"(?m)^\| ([A-Z0-9-]+) \|[^|]*\| decisao-(?:judicial|administrativa) \|", cat)
-        self.assertEqual(len(ids), 18)
+        self.assertEqual(len(ids), 20)
         return {i: (BASE / "fontes" / "fichas" / f"{i}.md").read_text(encoding="utf-8") for i in ids}
 
     def test_regra_segue_a_forca_da_ficha(self):

@@ -7,6 +7,7 @@ vigencia:
 fonte:
   id: IN1500-2014
   localizador: art. 13
+apoio: [SC-COSIT-188-2026]
 status: confirmado
 conflito_com: []
 implementacao: null
@@ -23,4 +24,4 @@ O 13º é tributado integralmente, com a tabela do mês de quitação, exclusiva
 
 ## Como esta base aplica
 
-Quitação é dezembro, o mês da rescisão ou o do pagamento acumulado. Diferença paga depois recalcula o total com a tabela do mês de quitação e desconta o já retido (§ 3º). O 13º não entra na base da declaração anual, e o imposto dele não é compensado nela.
+Quitação é dezembro, o mês da rescisão ou o do pagamento acumulado. O 13º proporcional ao período do aviso prévio indenizado tem natureza salarial e integra o 13º da rescisão (Solução de Consulta Cosit 188/2026). Diferença paga depois recalcula o total com a tabela do mês de quitação e desconta o já retido (§ 3º). O 13º não entra na base da declaração anual, e o imposto dele não é compensado nela.
