@@ -1,0 +1,11 @@
+DELTA LM-058 ajudou+1 · conf=2026-12-29 · evidencia=DESIGN_SDD_IRPF.md:220 · fp=792475ab51,874e4f5830
+DELTA LM-062 ajudou+1 · conf=2026-12-29 · evidencia=DESIGN_SDD_IRPF.md:221 · fp=5afb017690,0a4b07cb21
+CANDIDATO #1 → LM-101 · secao=Reviews / harness · sup=`sabotagem.sh` `sdd/kb` · evidencia=sdd/features/DESIGN_SDD_IRPF.md (revisão 1.1) · fp=a90a57cd9b
+   delta: ADD Reviews / harness :: sup: `sabotagem.sh` `sdd/kb` :: a cópia do `sabotagem.sh` é a do `git archive`, que não leva `sdd/kb`: teste que lê a base falha nela sem a sabotagem e sai INCONCLUSIVO. **Do instead:** no `--cmd`, escolher com `-k` só os testes que não leem a base, e escrever isso no DESIGN. → ficha: — · promovido_para: —
+PROMOVER? LM-005 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=2 (ajudou=2 mordeu=0) candidatos=1 rejeitados=0 promocoes=4 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

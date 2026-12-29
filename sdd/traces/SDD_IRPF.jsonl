@@ -16,3 +16,5 @@
 {"ts":"2026-12-29T16:19:26Z","feature":"SDD_IRPF","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_IRPF.md"}
 {"ts":"2026-12-29T16:28:38Z","feature":"SDD_IRPF","src":"fase","evento":"inicio","fase":"release"}
 {"ts":"2026-12-29T16:30:56Z","feature":"SDD_IRPF","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_IRPF.md"}
+{"ts":"2026-12-29T17:03:29Z","feature":"SDD_IRPF","src":"curator","kind":"colher","exit":0,"deltas":2,"ajudou":2,"mordeu":0,"candidatos":1,"rejeitados":0,"promocoes":4,"sugestoes":0}
+{"ts":"2026-12-29T17:03:59Z","feature":"SDD_IRPF","src":"fase","evento":"fim","fase":"release"}
