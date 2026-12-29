@@ -4,6 +4,7 @@ Revisão do DESIGN da skill `sdd-irpf-review`. Revisor `openrouter:openai/gpt-6.
 
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
+revisor2: dispensado rodada=D3 — sem superfície de risco
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -12,3 +13,4 @@ revisor2: dispensado rodada=D2 — sem superfície de risco
 | N2 | HIGH | APLICADA | rodada=D1 | `DESIGN_SDD_IRPF_s2.md`, Decision 5 já pedia a recusa em `--quem` e `--motivo`, sem o código; entrou `erro_de_cpf` no Pattern 5, com o caso na Testing Strategy | nao | EXTERNAL_REVIEW_20261229-154800 | — |
 | R1 | HIGH | APLICADA | rodada=D2 | `DESIGN_SDD_IRPF_s2.md`, Decision 5 e Pattern 5: a recusa de CPF cobria só algumas opções; agora `main()` confere todos os argumentos, com nome de arquivo e de pasta, e o estado da fronteira guarda os nomes mascarados. Prova dos trechos verde; sabotagem AT-005 (c) nova | nao | EXTERNAL_REVIEW_20261229-155529 | contradiz-contexto |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=D2 | `DESIGN_SDD_IRPF_s2.md`, Pattern 3: `T.marcadoras` vazio é tema sem o recurso (NBC e RTC). Base do aluno sem marcadora cai em `ultimo is None` e devolve o aviso de cobertura desconhecida, caso que a prova dos trechos exercita. Entrou um comentário no código | nao | EXTERNAL_REVIEW_20261229-155529 | — |
+| R1 | HIGH | APLICADA | rodada=D3 | `DESIGN_SDD_IRPF_s2.md`, Pattern 5: a correção da D2 comparava só os nomes mascarados, e a troca entre dois CPFs de mesmo final passava. Agora o nome leva um código do texto inteiro, com sal por foto. Reproduzido antes e percebido depois; sabotagem AT-012 (b) nova. O auditor discordou da gravidade, não do cenário. O Roberto autorizou a correção e 1 rodada extra em 2026-12-29 (D4) | nao | EXTERNAL_REVIEW_20261229-160039 | contradiz-contexto |

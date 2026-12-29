@@ -203,7 +203,8 @@ não pode sumir com a revisão refeita.
 
 - **Detector próprio** (Pattern 5), linha a linha, com a lista escrita das formas e um teste por forma. O
   `documentos_validos` do gabarito fica como está.
-- **Máscara:** só os 2 dígitos finais (`***.***.***-09`). Nada de código sha do CPF: com 11 dígitos, ele se descobre por tentativa.
+- **Máscara:** só os 2 dígitos finais (`***.***.***-09`). Nenhum código calculado do CPF vai para arquivo do projeto: com 11 dígitos, ele se descobre por
+  tentativa. A exceção é o estado temporário da fronteira, abaixo.
 - **Verbo `cpf <define>`:** quantidade, linha e máscara de cada um; termina em `CPF NO DEFINE — n` ou `SEM CPF`. Não grava.
 - **Verbo `manter-cpf <define> --quem --quando --motivo [--raiz]`:** acrescenta uma linha a `sdd/IRPF_CPF_MANTIDO.md` com
   quando, DEFINE, quantidade com máscaras, quem e motivo. Mesma validação do `registrar`. O arquivo só cresce.
@@ -216,7 +217,9 @@ não pode sumir com a revisão refeita.
 - **`conferir`** reprova: CPF no DEFINE sem registro; relatório sem essa linha ou com ela diferente; CPF inteiro no relatório.
 - **Nenhum comando aceita CPF nos argumentos** (`CPF NO COMANDO`, sai 1): `main()` confere todos antes do verbo, tanto `--quem` e
   `--motivo` quanto o nome do DEFINE, do relatório ou da pasta. Assim, nenhum caminho gravado traz o número.
-- **O estado da fronteira** guarda os nomes de arquivo do projeto já mascarados (`sem_cpf_nos_nomes`), na foto e na comparação.
+- **O estado da fronteira**, arquivo temporário fora do projeto, guarda o nome mascarado mais um código do nome inteiro, com sal
+  sorteado em cada foto (`sem_cpf_nos_nomes`, no Pattern 5). A troca entre dois CPFs de mesmo final aparece como apagado e criado.
+  A raiz ou a pasta de skill com CPF no caminho é recusada, porque esses dois vão por extenso no estado.
 - **`registrar`, `aplicar` e a guarda do histórico** recusam o relatório que traz CPF inteiro. Nada é gravado.
 - **Saída:** `sair`, `uso` e as impressões das novidades passam por `mostrar()`, que mascara CPF quando o recurso está ligado.
 
@@ -228,6 +231,8 @@ não pode sumir com a revisão refeita.
 3. Guardar o registro só no relatório — some quando a revisão é descartada (AT-014).
 
 **Consequences:**
+- quem tiver o arquivo de estado pode descobrir por tentativa um CPF que estava em nome de arquivo; aceito pelo Roberto em
+  2026-12-29, porque o estado é temporário e fica fora do projeto
 - dois CPFs com os mesmos 2 dígitos finais se confundem no registro: 1 chance em 100 numa troca posterior; a quantidade ajuda
 - um código de 11 dígitos que por acaso passe na conta do CPF pede uma decisão a mais, e a pessoa escreve isso no motivo
 - CPF partido em duas linhas não é achado; fica escrito como limite na skill
@@ -467,7 +472,7 @@ Varredura do `sdd/playbook.md` em 2026-12-29, pelas superfícies do manifest.
 
 | Landmine (⛔) | Fonte | Veredito | Como / Por quê |
 |---------------|-------|----------|----------------|
-| gate que só confere o texto passa com `if (true)` | LM-001 | ✔ tratado | os testes rodam o programa como o aluno; 11 sabotagens abaixo |
+| gate que só confere o texto passa com `if (true)` | LM-001 | ✔ tratado | os testes rodam o programa como o aluno; 12 sabotagens abaixo |
 | asserção que não avalia nada sai verde | LM-002 | ✔ tratado | cada teste novo roda antes contra o motor da main e precisa falhar |
 | revisão sobre diff vazio | LM-003 | ✔ tratado | commit antes de qualquer revisão externa |
 | 11 dígitos seguidos barrados no pacote | LM-012 | ✔ tratado | sha em grupos de 8; nenhum CPF em arquivo; o teste monta o número |
@@ -597,6 +602,7 @@ def aviso_de_cobertura(regras, escopo):
 ### Pattern 5: Detector e máscara do CPF
 
 ```python
+# importações novas no motor: `import secrets` e `from collections import Counter`
 # formas aceitas: 000.000.000-00 · 00000000000 · 000 000 000 00 · 000 000 000-00 · 000000000-00 · 000.000.000/00 ·
 # 000.000.000.00 · espaço duro · hífens tipográficos (U+2010 a U+2013) · colado a "CPF" · entre parênteses, crases, barras
 # verticais, seguido de vírgula ou ponto. Recusadas: dentro de código sha ou palavra, de número maior, de valor com decimal
@@ -626,21 +632,26 @@ def mostrar(texto):
 
 def erro_de_cpf(args):
     """Um erro por argumento com CPF. main() chama com todos os argumentos, antes do verbo: opção, nome de arquivo e
-    pasta. O `--snapshot` chama de novo com a raiz por extenso, que ele grava no estado."""
+    pasta. O `--snapshot` chama de novo com a raiz e as pastas de skill por extenso, que ele grava no estado."""
     if not getattr(T, "cpf", False):
         return []
     return [f"o comando traz um CPF ({mostrar(a)}): escreva sem ele, ou troque o nome do arquivo ou da pasta"
             for a in args if cpfs(a)]
 
 
-def sem_cpf_nos_nomes(inv):
-    """O inventário da fronteira com os nomes mascarados; nomes que ficam iguais ganham um número, na ordem."""
-    saida, vezes = {}, Counter()
-    for rel in sorted(inv):
-        nome = mostrar(rel)
-        vezes[nome] += nome != rel
-        saida[nome if nome == rel else f"{nome} ({vezes[nome]})"] = mostrar(str(inv[rel]))
-    return saida
+def etiquetar(texto, sal):
+    """O texto mascarado e, se havia CPF, um código do texto inteiro: textos diferentes nunca ficam iguais na comparação."""
+    limpo = mostrar(texto)
+    if limpo == texto:
+        return texto
+    codigo = hashlib.sha256((sal + texto).encode("utf-8", "surrogateescape")).hexdigest()[:16]
+    return f"{limpo} [{codigo}]"
+
+
+def sem_cpf_nos_nomes(inv, sal):
+    """O inventário da fronteira sem CPF inteiro, no nome e no destino de link. `--snapshot` sorteia o sal com
+    `secrets.token_hex(16)` e o guarda no estado; `--comparar` lê o mesmo sal. Sem `recursos.cpf`, nada muda no estado."""
+    return {etiquetar(rel, sal): etiquetar(str(v), sal) for rel, v in inv.items()}
 ```
 
 ### Pattern 6: Registro do CPF mantido
@@ -704,7 +715,7 @@ N.A. — uma camada só (sem `layers:` no projeto).
 | Não regressão | AT-001 | `tests/test_f103_irpf_review.py`, `tests/test_f87_motor_comum.py`, testes congelados | `unittest` | 3 cópias iguais à fonte; funil da RTC igual regra a regra |
 | Aceitação | AT-002 (instalar) | `tests/test_f103_irpf_review.py` | `unittest` | base inteira, `validate_kb.py` em 0, 2ª vez com 0 mudanças, semente igual à base e sem `irpf-proprio` |
 | Aceitação | AT-003 e AT-004 (escopo e funil) | idem | `unittest` | cada falta sai 3 sem regra; vigência nas bordas de 1º/01 e 31/12; cada dimensão exclui e inclui; regra sem família marcada |
-| Aceitação | AT-005 e AT-014 (CPF) | idem | `unittest` | 18 formas aceitas e 11 recusadas; foto recusada; registro sobrevive ao descarte; máscara igual a `***.***.***-` mais os 2 dígitos finais, em cada forma; CPF em `--quem`, `--motivo` e no nome do DEFINE recusado; arquivo do projeto com CPF no nome sai mascarado no estado; varredura de todos os arquivos e saídas atrás do número |
+| Aceitação | AT-005 e AT-014 (CPF) | idem | `unittest` | 18 formas aceitas e 11 recusadas; foto recusada; registro sobrevive ao descarte; máscara igual a `***.***.***-` mais os 2 dígitos finais, em cada forma; CPF em `--quem`, `--motivo` e no nome do DEFINE recusado; arquivo do projeto com CPF no nome sai mascarado no estado; troca por outro CPF de mesmo final e mesmo conteúdo sai como apagado e criado, no nome e no destino de link; varredura de todos os arquivos e saídas atrás do número |
 | Aceitação | AT-006 (relatório) | idem | `unittest` | uma fixture negativa por condição; provisória com e sem a frase |
 | Aceitação | AT-007 (cobertura) | idem | `unittest` | desde 2024, até 2026, 2027 e aberto; base sem `TAB-ANUAL-2026`; 60 e 61 dias |
 | Aceitação | AT-008 (alarme) | idem | `unittest` | cada termo e variação; 4 termos que não disparam; exceção da pessoa jurídica dos dois lados; país com IRRF |
@@ -729,10 +740,11 @@ código novo, que o Build escreve com esta forma, uma vez só no arquivo:
 | AT-007 | `scripts/motor_revisao.py` | `if escopo["ate"] is None or int(escopo["ate"][:4]) > ultimo:` | `if False:` | o período aberto passa sem o aviso |
 | AT-008 | `scripts/motor_revisao.py` | `and all(t in T.exc_comuns for t in termos)` | `and True` | o DEFINE com IRPJ e dividendos é descartado |
 | AT-012 | `scripts/motor_revisao.py` | `            if a.get(rel) == d.get(rel):` | `            if a.get(rel) == d.get(rel) or rel.startswith("sdd/kb/"):` | o revisor que grava na base não é acusado |
+| AT-012 (b) | `scripts/motor_revisao.py` | `return f"{limpo} [{codigo}]"` | `return limpo` | a troca entre dois CPFs de mesmo final passa sem aviso |
 | AT-013 | `scripts/motor_revisao.py` | `    if decisao in ("recusar", "adiar") and not motivo:` | `    if False:` | a recusa sem motivo é gravada |
 | AT-014 | `scripts/motor_revisao.py` | `and r["completo"] and not agora - Counter(r["mascaras"]):` | `:` | o registro de um CPF vale para outro |
 
-O log das 11 fica em `sdd/reports/evidence/SDD_IRPF_s2/sabotagens.log`.
+O log das 12 fica em `sdd/reports/evidence/SDD_IRPF_s2/sabotagens.log`.
 
 ---
 
@@ -809,6 +821,7 @@ A revisão externa deste DESIGN, se feita, fica em `sdd/reviews/LEDGER_REVISAO_S
 | 1.0 | 2026-12-29 | design-agent | 11 decisões; premissas A-001 e A-002 do DEFINE conferidas |
 | 1.1 | 2026-12-29 | design-agent | revisão D1: máscara do CPF pelo grupo certo, CPF nas opções da linha de comando, origem do aviso de base velha |
 | 1.2 | 2026-12-29 | design-agent | revisão D2: CPF recusado em qualquer argumento e mascarado no estado da fronteira; aviso também para período antes de 2025 |
+| 1.3 | 2026-12-29 | design-agent | revisão D3: código com sal ao lado do nome mascarado, para a fronteira perceber a troca entre CPFs de mesmo final |
 
 ---
 
