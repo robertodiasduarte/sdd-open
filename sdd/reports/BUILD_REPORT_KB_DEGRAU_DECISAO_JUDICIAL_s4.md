@@ -133,7 +133,7 @@ Tipos, landmines, drift e smoke também saíram como pulados: o `sdd/config.yaml
 
 - Verify Gate do piloto sobre o código final: exit 0, 495 testes, em `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/DRIVE-gate-r4.log`. As 3 execuções anteriores também saíram 0.
 - Suíte inteira em cópia limpa do commit f6e41f1c, com o mesmo código do commit final: 5308 testes, 1 falha, 12 pulados (`evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/SUITE.log`).
-- A falha é o `test_python_resolver.Limpeza`, que a proteção do `rm` do Claude Code faz reprovar; esta fatia não mexe nesse código. Rodar sozinho e sem a proteção depende de nova autorização do Roberto, a pedir antes da publicação.
+- A falha é o `test_python_resolver.Limpeza`, que a proteção do `rm` do Claude Code faz reprovar; esta fatia não mexe nesse código. Sozinho e sem a proteção, com autorização do Roberto em 2026-12-29, passou (`evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/LIMPEZA-sem-guarda.log`).
 - As 8 regras novas ou mudadas e as 21 que citam as NBC TG 12, 36 e 40 foram lidas contra o texto oficial por agentes de contexto fresco: `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-8-regras.json` e `evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-21-regras.json`. Mudar uma regra depois disso reprova o teste.
 - As 2 sementes são iguais às bases (`evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/sementes-conferidas.log`). O robô do CFC não tem mais aviso: 52 fontes iguais (`evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/robo-cfc.log`).
 - `scripts/motor_revisao.py`, os textos da `sdd-kb` e as 3 bases NBC fora da lista não mudaram.

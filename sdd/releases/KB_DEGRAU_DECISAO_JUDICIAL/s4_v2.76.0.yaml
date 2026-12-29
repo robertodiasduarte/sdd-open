@@ -1,0 +1,30 @@
+feature_id: KB_DEGRAU_DECISAO_JUDICIAL
+feature_codigo: F93.1
+slice_id: s4
+versao: 2.76.0
+data: 2026-12-29
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-014 com teste (30 em test_f93_bases_s4), cada um com o antes gravado contra as bases da v2.75.0; Verify Gate exit 0 no código final (495 testes); 2 avaliações em contexto fresco com PASS nos 14 critérios, a última com 39 erros plantados e todos acusados; as 8 regras da lista e as 21 que citam as NBC TG 12, 36 e 40 lidas contra o texto oficial por agentes de contexto fresco; revisão externa em 4 rodadas, sem achado pendente; as 11 bases aprovadas no validate_kb.py e as 2 sementes iguais às bases; sdd-nbc-review 1.4.0 (382 regras) e sdd-rtc-review 1.4.0 (96 regras)"
+descricao: "as bases RTC deixam de ter regra confirmada apoiada só em notícia: o emissor nacional do Simples cita a Resolução CGSN 191/2026, e o leiaute 1.02 da NFS-e, a página oficial de documentação; 9 notícias e comunicados viram orientação oficial; a opção do Simples pelo regime regular traz os prazos de 2026; o alerta do adiamento cita a AGU e diz que a decisão do STF não foi lida. As bases NBC ganham 2 regras da NBC TG 52 (quem pode optar e o que fazer ao optar) e 1 da nota de contratos de energia; a dispensa de consolidar, a entidade de investimento e o valor justo em nota saem com as condições que faltavam; as NBC TG 12, 36 e 40 apontam para o texto atual do CFC. O aluno decide item por item, pelos revisores 1.4.0. Não chegam por item a quem já instalou as bases: o alerta do adiamento, a linha Última pesquisa e as linhas de catálogo das NBC TG 12, 36 e 40 e da página de documentação da NFS-e"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.76.0 no mesmo commit)
+trilha: completa
+review_externo: "dispensado — só para as 2 sementes, geradas das bases e conferidas como iguais a elas, e para o anexo do desenho, que não vai para o aluno; os outros arquivos foram revisados em 4 rodadas, sem achado pendente (sdd/reports/reviews/EXTERNAL_REVIEW_20261229-103227); escolha do Roberto em 2026-12-29"
+revisao_design: "dispensável — 2 arquivo(s) novo(s), sem superfície de segurança no manifest"
+avisos:
+  - "quem já instalou as bases não recebe por item: o alerta do adiamento, a linha Última pesquisa e as linhas de catálogo das NBC TG 12, 36 e 40 e da página de documentação da NFS-e; para tê-los, acertar a base com a sdd-kb"
+  - "a decisão do STF nas ADIs 8.053 e 8.071 não foi lida, porque o site não abriu: ela aparece só como lacuna, e o Plenário ainda pode mudá-la"
+  - "TG40-7-SIGNIFICANCIA, já publicada antes desta versão, cita uma mudança da Revisão NBC 31 que não aparece nas 2 versões lidas da NBC TG 40: conferir no texto da revisão"
+  - "ressalvas menores de redação em regras NBC, na ficha da frente e em conferencia-21-regras.json; o Roberto deixou para depois a da saída da NBC TG 52"
+  - "limite 6 do motor: só pode ocorrer quando uma versão futura mudar um ato já publicado; corrigir antes disso"
+  - "INV-005: o Roberto julgou em 2026-12-29 que não se aplica, porque a fatia não muda programa do aluno, e as expressões novas só leem arquivos próprios, nos testes"
+  - "a 4ª rodada da revisão externa passou do limite do método com a liberação do Roberto em 2026-12-29"
+  - "revisões NBC e RTC da spec dispensadas pelo Roberto em 2026-12-29: elas comparam com as bases que a fatia corrige; no lugar, cada regra foi lida contra o texto oficial por agente de contexto fresco"
+  - "as bases continuam PENDENTE DE REVISÃO, de propósito"
+  - "raio de impacto por um leitor independente: nenhum consumidor quebra; falta citar o prazo excepcional de 2026 da opção do Simples no quick-reference.md da base rtc-legislacao, e as 2 regras da NBC TG 52 aparecem também na lista de micro e pequena empresa"
+  - "o sdd-starter publicado não foi alterado, e a publicação dele fica pendente"
+  - "modelo sem preço em sdd/precos: claude-opus-5-6; o custo da sessão sai n/d"
+  - "suíte inteira no commit f6e41f1c, com o mesmo código: 5308 testes, 1 falha, que não é do código: o test_python_resolver.Limpeza falha dentro do Claude Code pela proteção do rm e passou sozinho, sem ela só nesse comando, com autorização do Roberto em 2026-12-29"
+  - "sem Windows neste computador: ele roda na CI da tag, antes de a Release sair"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o sdd/config.yaml desta pasta é local e só liga o encadeamento)"
