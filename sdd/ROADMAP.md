@@ -489,7 +489,7 @@ corte: v2.31.1
 - esforco: formiga
 
 ## F93 Jurisprudência, CARF, soluções de consulta e FAQ oficial nas bases normativas
-- features: KB_DEGRAU_DECISAO_JUDICIAL, KB_DEGRAU_DECISAO_JUDICIAL_s2, KB_DEGRAU_DECISAO_JUDICIAL_s3
+- features: KB_DEGRAU_DECISAO_JUDICIAL, KB_DEGRAU_DECISAO_JUDICIAL_s2, KB_DEGRAU_DECISAO_JUDICIAL_s3, KB_DEGRAU_DECISAO_JUDICIAL_s4
 - proxima: decidir com o Roberto o destino das sobras e se a frente se encerra, pelo prompt de retomada da ficha HANDOFF_KB_DEGRAU_DECISAO_JUDICIAL; as 4 fatias saíram (v2.76.0). A base IRPF é atualizada na F103
 - por que: a sdd-kb só cataloga norma: decisão judicial, CARF e FAQ não têm tipo, solução de consulta superada passa por certa, decisão provisória fica como confirmado (caso real: STF, ADI 8.053 e 8.071, catalogada como constituicao) e nenhum passo da skill pesquisa os atos
 - prioridade: alta
