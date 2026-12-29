@@ -572,7 +572,8 @@ corte: v2.31.1
 
 ## F107 Acertos das bases NBC, da sdd-kb e do Starter
 - features: KB_ACERTOS
-- proxima: /sdd-new-session e /sdd-define da s1: ajustes das bases NBC, de preferência antes do fechamento de 2027
+- proxima: /sdd-define da s1: ajustes das bases NBC, de preferência antes do fechamento de 2027
 - por que: a F93 deixou acertos pequenos já conferidos; sem uma frente, eles se perdem e o Starter continua com as versões antigas
 - prioridade: baixa
 - esforco: girafa
+- branch: kb-acertos
