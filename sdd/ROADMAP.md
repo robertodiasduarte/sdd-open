@@ -562,3 +562,9 @@ corte: v2.31.1
 - apetite: 2 h
 - prioridade: alta
 - esforco: formiga
+
+## F106 Eval dos revisores externos (sdd-eval-review)
+- features: SDD_EVAL_REVIEW
+- proxima: /sdd-brainstorm: conjunto de casos e prova do papel de revisor; decidir o que compartilhar com a F90
+- por que: trocar o modelo de um revisor hoje depende de teste à mão: em 10 diffs, os modelos baratos quase não reencontraram os defeitos conhecidos, e nada no método mede isso
+- esforco: elefante
