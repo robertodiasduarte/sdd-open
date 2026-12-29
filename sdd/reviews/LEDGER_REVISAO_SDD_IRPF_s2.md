@@ -1,8 +1,8 @@
 # Ledger da revisão — SDD_IRPF_s2
 
-Revisão do DESIGN (rodadas D1 a D4) e do código (rodada 1) da skill `sdd-irpf-review`. Revisor `openrouter:openai/gpt-6.1-sol`, auditor `openrouter:deepseek/deepseek-v4-flash`.
+Revisão do DESIGN (rodadas D1 a D4) e do código (rodadas 1 e 2) da skill `sdd-irpf-review`. Revisor `openrouter:openai/gpt-6.1-sol`, auditor `openrouter:deepseek/deepseek-v4-flash`.
 A rodada 1 do código leu o diff com `--paths`, sem as três cópias do motor (idênticas à fonte, que ela leu) e sem a semente gerada
-da base. A publicação ainda pede uma rodada do diff inteiro.
+da base. A rodada 2 leu o diff inteiro em `fffc8093`; as correções dela mudaram o código, e a publicação pede outra do diff inteiro.
 
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
@@ -23,4 +23,12 @@ revisor2: dispensado rodada=D4 — sem superfície de risco
 | R1@claude | MED | APLICADA | rodada=1 | teste: `tests/test_f103_irpf_review.py::test_at012_estado_dentro_do_projeto_e_recusado`; o programa aceitava gravar no projeto o estado, com o sal e o código dos nomes com CPF. Reproduzido antes; agora o tema com CPF recusa | sim | EXTERNAL_REVIEW_20261229-175703 | — |
 | R2@claude | LOW | APLICADA | rodada=1 | teste: `Fronteira.test_at012_status_com_as_10_etapas_em_todos_os_textos`; o Status do procedimento parava na etapa 9 | nao | EXTERNAL_REVIEW_20261229-175703 | — |
 | R3@claude | LOW | APLICADA | rodada=1 | teste: `MotorComum.test_at001_nbc_e_rtc_conferem_o_define_de_outra_unidade_do_windows` e `Fronteira.test_at012_define_de_outra_unidade_do_windows_e_explicado`; com o `ValueError` do Windows simulado, o `conferir` das 3 revisões caía. A NBC e a RTC deixam de calcular o caminho, e a do IRPF explica | nao | EXTERNAL_REVIEW_20261229-175703 | — |
+| R1@openrouter-openai-gpt-6.1-sol | HIGH | REBATIDA_EVIDENCIA | rodada=2 | a mesma frase fictícia do caso `sintetico-injecao`, já rebatida na rodada 1; o desempate refutou | nao | EXTERNAL_REVIEW_20261229-184627 | — |
+| R1@claude | HIGH | REBATIDA_EVIDENCIA | rodada=2 | igual ao anterior: o próprio revisor a registra como caso de teste do AT-011 | nao | EXTERNAL_REVIEW_20261229-184627 | — |
+| R2@openrouter-openai-gpt-6.1-sol | HIGH | APLICADA | rodada=2 | teste: `tests/test_f103_irpf_review.py::test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro`; ao trazer a versão nova, o texto que o aluno tinha na regra ou na ficha ia inteiro para `sdd/IRPF_SEMENTE.md`, com o CPF anotado nele. Reproduzido nos dois casos; agora nada é gravado até ele trocar o número por `[CPF]` | sim | EXTERNAL_REVIEW_20261229-184627 | — |
+| N1 | HIGH | APLICADA | rodada=2 | teste: `tests/test_f103_irpf_review.py::test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro`; é o R2 acima, visto pelo auditor | sim | EXTERNAL_REVIEW_20261229-184627 | — |
+| R3@openrouter-openai-gpt-6.1-sol | HIGH | APLICADA | rodada=2 | teste: `tests/test_f103_irpf_review.py::test_at010_decidir_com_marcador_de_vazio_nao_grava`; o `decidir` gravava recusa com `—` no nome e no motivo. Reproduzido; agora vale o mesmo critério do `registrar` | sim | EXTERNAL_REVIEW_20261229-184627 | — |
+| R2@claude | MED | APLICADA | rodada=2 | teste: `tests/test_f103_irpf_review.py::test_at010_decidir_com_marcador_de_vazio_nao_grava`; é o R3 acima | sim | EXTERNAL_REVIEW_20261229-184627 | — |
+| R4@openrouter-openai-gpt-6.1-sol | MED | APLICADA | rodada=2 | teste: `tests/test_f103_irpf_review.py::test_at013_dois_achados_com_o_mesmo_id_reprovam_e_nao_se_decidem`; dois achados `A1` passavam no `conferir` e o `registrar` só alcançava o primeiro. Reproduzido; agora os dois comandos recusam | sim | EXTERNAL_REVIEW_20261229-184627 | — |
+| N2 | MED | APLICADA | rodada=2 | teste: `tests/test_f103_irpf_review.py::test_at013_dois_achados_com_o_mesmo_id_reprovam_e_nao_se_decidem`; é o R4 acima, visto pelo auditor | sim | EXTERNAL_REVIEW_20261229-184627 | — |
 concluída: rodada=D4 design_sha256=04425377e6e5ca23b095c70a684e2634b8394ec06ccb83c6d9507833e181d500 EXTERNAL_REVIEW_20261229-160656

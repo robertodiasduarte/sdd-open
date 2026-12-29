@@ -214,7 +214,8 @@
     "conferido": true,
     "vigia_tudo": true,
     "cpf": true,
-    "provisoria": true
+    "provisoria": true,
+    "trilha_rigida": true
   },
   "verbos": [
     "instalar",

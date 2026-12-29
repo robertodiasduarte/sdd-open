@@ -251,6 +251,7 @@ O script reprova, listando cada caso, quando:
 - falta a linha `Anos cobertos` que o `funil` mostrou, ou ela difere;
 - a leitura de uma decisão provisória não diz que ela "ainda não é definitiva";
 - o relatório traz um CPF inteiro, ou o DEFINE traz CPF sem registro de quem o manteve;
+- dois achados têm o mesmo número (`A1` duas vezes): a decisão só alcançaria o primeiro;
 - alguma decisão não está `pendente`.
 
 Reprovou ⇒ se ainda não houve repetição nesta revisão (nem aqui, nem no passo 6), despache o revisor de novo, passando só
@@ -471,7 +472,7 @@ python3 .agents/skills/sdd-irpf-review/scripts/irpf_review.py decidir . <item> t
   ou `<base>/fontes/fichas/<código>.md`.
   Lista, curinga (`*`, `?`, vírgula, espaço) ou "todas" ⇒ `DECISÃO NÃO GRAVADA`, `uma decisão por item`.
 - `--quem` é o nome que o aluno usou nas decisões dos achados; `--quando` é a data e a hora de agora, em UTC. Nome e
-  motivo sem barra vertical nem quebra de linha, até 200 caracteres.
+  motivo sem barra vertical nem quebra de linha, até 200 caracteres; `—`, `-` ou `n/a` valem como vazio.
 - Toda decisão, inclusive o trazer, grava uma linha em `sdd/IRPF_SEMENTE.md` (o registro nasce do molde
   `assets/IRPF_SEMENTE_TEMPLATE.md`), sem mudar as anteriores. Se o registro não puder ser gravado (pasta, link, sem
   permissão), nada é gravado.
@@ -482,6 +483,8 @@ python3 .agents/skills/sdd-irpf-review/scripts/irpf_review.py decidir . <item> t
 - `JÁ DECIDIDA` (exit 0) ⇒ `ℹ️ esta versão de <item> já foi decidida em <DD/MM/AAAA> (<decisão>); nada foi gravado.`
 - `DECISÃO NÃO GRAVADA` (exit 1) ⇒ nada foi gravado; diga a causa em palavras (o motivo que faltou, o nome, o id da
   lista, o `alcance.json` dele com erro) e rode de novo.
+- `o texto que sairia de <item> traz um CPF inteiro` (exit 1, nada gravado) ⇒ o aluno anotou um CPF na regra ou na ficha
+  dele, e o registro guardaria uma cópia. Peça que ele escreva `[CPF]` no lugar do número, naquele arquivo, e rode de novo.
 - `DECISÃO INTERROMPIDA` (exit 1) ⇒ a gravação falhou no meio; resolvida a causa, rode **o mesmo comando**: o trazer
   continua de onde parou e o registro ganha a linha uma vez só. Dois `decidir` ao mesmo tempo não gravam juntos: o
   segundo sai com `outro decidir está gravando nesta base agora`.

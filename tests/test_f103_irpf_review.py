@@ -19,6 +19,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from apoio import PYTHON, RAIZ, SEM_ARGV_COM_QUEBRA, SEM_NOME_ESPECIAL, SEM_SYMLINK, Sandbox
+from test_f93_bases_s4 import limites
 from test_f93_trazer_ficha import Cenario, ficha, linha, regra, sha
 
 SKILLS = RAIZ / ".agents" / "skills"
@@ -879,6 +880,46 @@ class Novidades(Cenario, Sandbox):
                                  f"DEC-1 (ficha {sha(f0)} → {sha(self.le('fontes/fichas/DEC-1.md'))}; "
                                  f"linha do catálogo {sha(l0)} → {sha(self.catalogo()['DEC-1'])})")
 
+    def test_at010_a_semente_nao_cai_nos_limites_do_motor(self):
+        """DEC-10: os limites que o motor ainda não trata, procurados na semente que o contador recebe."""
+        self.assertEqual(limites(json.loads((SKILL / "semente" / "irpf-kb.json").read_text(encoding="utf-8"))), [])
+
+    def test_at010_decidir_com_marcador_de_vazio_nao_grava(self):
+        self.com_ato_instalado()
+        self.regras["R-2"] = regra("R-2", fonte="LEI-2", corpo="Texto novo da R-2.")
+        self.publica()
+        antes = arvore(self.p)
+        for vazio in ("—", "-", "...", "n/a"):
+            for opcao, args in (("--quem", ("--quem", vazio, "--motivo", "motivo fictício")),
+                                ("--motivo", ("--quem", QUEM, "--motivo", vazio))):
+                with self.subTest(f"{opcao} {vazio}"):
+                    rc, out = self.rev("decidir", self.p, "R-2", "recusar", *args, "--quando", QUANDO)
+                    self.assertEqual(rc, 1, out)
+                    self.assertIn("DECISÃO NÃO GRAVADA", out)
+                    self.assertIn(f"{opcao} '{vazio}' é marcador de vazio", out)
+        self.assertEqual(arvore(self.p), antes)
+
+    def test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro(self):
+        self.com_ato_instalado()
+        self.so_o_texto_do_ato_muda()
+        self.regras["R-2"] = regra("R-2", fonte="LEI-2", corpo="Texto novo da R-2.")
+        self.publica()
+        for iid, rel in (("R-2", "rules/R-2.md"), (self.iid("DEC-1"), "fontes/fichas/DEC-1.md")):
+            with self.subTest(iid):
+                f = self.kb / rel
+                limpo = f.read_text(encoding="utf-8") + "\nNota do escritório sobre o titular "
+                f.write_text(limpo + N1 + ".\n", encoding="utf-8")
+                antes = arvore(self.p)
+                rc, out = self.decidir(iid, "trazer")
+                self.assertEqual(rc, 1, out)
+                self.assertIn("DECISÃO NÃO GRAVADA", out)
+                self.assertIn(mascara(N1), out)
+                self.assertNotIn(N1, out)
+                self.assertEqual(arvore(self.p), antes)
+                f.write_text(limpo + "[CPF].\n", encoding="utf-8")
+                self.traz(iid)
+                self.assertIn("Nota do escritório sobre o titular [CPF].", self.registro())
+
 
 # ── AT-011 · gabarito ────────────────────────────────────────────────────────────────────────────────────────
 
@@ -1134,6 +1175,22 @@ class Decisoes(Irpf):
         rc, out = self.registrar("A1,A2", "aplicar")
         self.assertEqual(rc, 1, out)
         self.assertEqual(arvore(p), antes)
+
+    def test_at013_dois_achados_com_o_mesmo_id_reprovam_e_nao_se_decidem(self):
+        """O registrar só alcança o primeiro: o segundo ficaria sem decisão, com a fase final aprovada."""
+        p = self.projeto()
+        d = self.define(ats=2)
+        a = achado(1, "AT-001", "divergente", "correção", "LUCRO-RETENCAO-2026")
+        dois = [a, a.replace("AT-001", "AT-002")]
+        ats = [(x, "divergente", "LUCRO-RETENCAO-2026", "A1") for x in ("AT-001", "AT-002")]
+        self.reprova(d, self.texto(dois, ats), "2 achados com o id A1")
+        antes = arvore(p)
+        rc, out = self.registrar("A1", "aplicar")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("2 achados com o id A1", out)
+        self.assertEqual(arvore(p), antes)
+        ats[1] = ats[1][:3] + ("A2",)
+        self.aprova(d, self.texto([a, dois[1].replace("### A1", "### A2")], ats))
 
     def test_at013_troca_pede_motivo_e_guarda_a_anterior(self):
         p = self.projeto()

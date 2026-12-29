@@ -1,0 +1,145 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k marcador_de_vazio -k texto_que_sai -k mesmo_id   (motor de fffc8093, testes novos)
+FFFFFFFFFFFF
+======================================================================
+FAIL: test_at013_dois_achados_com_o_mesmo_id_reprovam_e_nao_se_decidem (test_f103_irpf_review.Decisoes.test_at013_dois_achados_com_o_mesmo_id_reprovam_e_nao_se_decidem)
+O registrar só alcança o primeiro: o segundo ficaria sem decisão, com a fase final aprovada.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1186, in test_at013_dois_achados_com_o_mesmo_id_reprovam_e_nao_se_decidem
+    self.reprova(d, self.texto(dois, ats), "2 achados com o id A1")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 212, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado REVISADO · 2 achado(s) · 2 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--quem —]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 897, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → R-2 recusada: não volta enquanto o texto da semente for o mesmo; a sua base não foi alterada
+  → o motivo ficou em sdd/IRPF_SEMENTE.md
+RESULTADO: RECUSA REGISTRADA — R-2
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--motivo —]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 897, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ℹ️ esta versão de R-2 já foi decidida em 29/12/2026 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--quem -]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 897, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ℹ️ esta versão de R-2 já foi decidida em 29/12/2026 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--motivo -]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 897, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ℹ️ esta versão de R-2 já foi decidida em 29/12/2026 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--quem ...]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 897, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ℹ️ esta versão de R-2 já foi decidida em 29/12/2026 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--motivo ...]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 897, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ℹ️ esta versão de R-2 já foi decidida em 29/12/2026 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--quem n/a]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 897, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ℹ️ esta versão de R-2 já foi decidida em 29/12/2026 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--motivo n/a]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 897, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ℹ️ esta versão de R-2 já foi decidida em 29/12/2026 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 900, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(arvore(self.p), antes)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'sdd/IRPF_SEMENTE.md': '7930403b9e1117f4562719[1432 chars]fa7'} != {'sdd/kb/_index.yaml': '95821687d4c90d780980fc0[1341 chars]fa7'}
+Diff is 1629 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro (test_f103_irpf_review.Novidades.test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro) [R-2]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 914, in test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ✅ R-2 trazida para irpf-legislacao; log e índice anotados.
+  → a decisão ficou em sdd/IRPF_SEMENTE.md
+RESULTADO: REGRA TRAZIDA — R-2
+
+
+======================================================================
+FAIL: test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro (test_f103_irpf_review.Novidades.test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro) [irpf-legislacao/fontes/fichas/DEC-1.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 914, in test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ✅ irpf-legislacao/fontes/fichas/DEC-1.md trazida para irpf-legislacao; log e índice anotados.
+  → a decisão ficou em sdd/IRPF_SEMENTE.md
+RESULTADO: FICHA DO ATO TRAZIDA — irpf-legislacao/fontes/fichas/DEC-1.md
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.539s
+
+FAILED (failures=12)
+[exit=1]

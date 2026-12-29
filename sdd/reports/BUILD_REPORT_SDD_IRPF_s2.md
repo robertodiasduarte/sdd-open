@@ -22,9 +22,9 @@
 |--------|-------|
 | **Tasks Completed** | 44/44 |
 | **Files Created** | 20 itens novos e 24 alterados no manifest, mais 4 alterados fora dele |
-| **Lines of Code** | `scripts/motor_revisao.py`: 1 file changed, 524 insertions(+), 84 deletions(-); `tests/test_f103_irpf_review.py`: 1204 linhas |
+| **Lines of Code** | `scripts/motor_revisao.py`: 1 file changed, 549 insertions(+), 84 deletions(-); `tests/test_f103_irpf_review.py`: 1343 linhas |
 | **Build Time** | 1 dia (2026-12-29) |
-| **Tests Passing** | Verify Gate exit 0, com 785 testes em 171 unidades; os 14 critérios verdes um a um |
+| **Tests Passing** | Verify Gate exit 0, com 789 testes em 171 unidades; os 14 critérios verdes um a um |
 | **Agents Used** | 11 revisores novos, só para os casos do gabarito |
 
 ---
@@ -147,6 +147,8 @@ mordeu_antes: —
 | 9 | `scripts/motor_revisao.py`, `fronteira --snapshot` | o DESIGN confiava no procedimento para manter o estado fora do projeto | achado da revisão externa do código | no tema com CPF, o programa recusa o estado dentro do projeto |
 | 10 | `references/procedimento.md`, passos 5 a 7 | as repetições por relatório ausente e por reprovação podiam somar 3 revisores | achado da revisão externa do código | uma repetição só, somados os dois passos (como na NBC) |
 | 11 | `scripts/motor_revisao.py`, `contexto_de` | no Windows, com o DEFINE noutra unidade, o `conferir` caía, também na NBC e na RTC | defeito do Build, achado da revisão externa do código | só o tema com CPF calcula o caminho, e ele explica o problema; provado por simulação, não num Windows |
+| 12 | `scripts/motor_revisao.py`, `decidir` | o texto do aluno que sai da base ia ao registro com o CPF que ele tivesse anotado | achado da revisão do diff inteiro; o AT-005 e o AT-014 já proibiam o número em arquivo gravado pela skill | no tema com CPF, nada é gravado até ele escrever `[CPF]` no lugar do número |
+| 13 | `scripts/motor_revisao.py`, `decidir`, `conferir` e `registrar` | `—` valia como nome e motivo, e dois achados podiam ter o mesmo número | achado da revisão do diff inteiro, contra o AT-013 | recurso `trilha_rigida` no `tema.json`, ligado só no IRPF para não mudar a NBC e a RTC (AT-001) |
 
 A premissa da Decision 9 (os 10 casos conferidos antes do Build) foi atendida pelo Roberto em 2026-12-29.
 
@@ -156,16 +158,16 @@ A premissa da Decision 9 (os 10 casos conferidos antes do Build) foi atendida pe
 
 | File | Lines | Agent | Verified | Notes |
 | ---- | ----- | ----- | -------- | ----- |
-| `scripts/motor_revisao.py` | 4655 | (direct) | ✅ | alterado |
+| `scripts/motor_revisao.py` | 4680 | (direct) | ✅ | alterado |
 | `scripts/gerar-motor-revisao.py` | 117 | (direct) | ✅ | alterado |
-| `.agents/skills/sdd-irpf-review/scripts/tema.json` | 256 | (direct) | ✅ | novo |
+| `.agents/skills/sdd-irpf-review/scripts/tema.json` | 257 | (direct) | ✅ | novo |
 | `.agents/skills/sdd-irpf-review/scripts/irpf_review.py` | 149 | (direct) | ✅ | novo |
-| `.agents/skills/sdd-irpf-review/scripts/motor_revisao.py` | 4655 | (direct) | ✅ | novo |
-| `.agents/skills/sdd-nbc-review/scripts/motor_revisao.py` | 4655 | (direct) | ✅ | alterado |
+| `.agents/skills/sdd-irpf-review/scripts/motor_revisao.py` | 4680 | (direct) | ✅ | novo |
+| `.agents/skills/sdd-nbc-review/scripts/motor_revisao.py` | 4680 | (direct) | ✅ | alterado |
 | `.agents/skills/sdd-nbc-review/scripts/nbc_review.py` | 138 | (direct) | ✅ | alterado |
 | `.agents/skills/sdd-nbc-review/SKILL.md` | 191 | (direct) | ✅ | alterado |
 | `.agents/skills/sdd-nbc-review/manifest.json` | 52 | (direct) | ✅ | alterado |
-| `.agents/skills/sdd-rtc-review/scripts/motor_revisao.py` | 4655 | (direct) | ✅ | alterado |
+| `.agents/skills/sdd-rtc-review/scripts/motor_revisao.py` | 4680 | (direct) | ✅ | alterado |
 | `.agents/skills/sdd-rtc-review/scripts/rtc_review.py` | 142 | (direct) | ✅ | alterado |
 | `.agents/skills/sdd-rtc-review/SKILL.md` | 198 | (direct) | ✅ | alterado |
 | `.agents/skills/sdd-rtc-review/manifest.json` | 56 | (direct) | ✅ | alterado |
@@ -175,7 +177,7 @@ A premissa da Decision 9 (os 10 casos conferidos antes do Build) foi atendida pe
 | `.agents/skills/sdd-irpf-review/assets/IRPF_PROPRIO_TEMPLATE.md` | 16 | (direct) | ✅ | novo |
 | `.agents/skills/sdd-irpf-review/assets/IRPF_SEMENTE_TEMPLATE.md` | 37 | (direct) | ✅ | novo |
 | `.agents/skills/sdd-irpf-review/assets/IRPF_CPF_MANTIDO_TEMPLATE.md` | 12 | (direct) | ✅ | novo |
-| `.agents/skills/sdd-irpf-review/references/procedimento.md` | 525 | (direct) | ✅ | novo |
+| `.agents/skills/sdd-irpf-review/references/procedimento.md` | 533 | (direct) | ✅ | novo |
 | `.agents/skills/sdd-irpf-review/references/revisor.md` | 152 | (direct) | ✅ | novo |
 | `.agents/skills/sdd-irpf-review/references/como-falar.md` | 238 | (direct) | ✅ | novo |
 | `.agents/skills/sdd-irpf-review/SKILL.md` | 218 | (direct) | ✅ | novo |
@@ -185,7 +187,7 @@ A premissa da Decision 9 (os 10 casos conferidos antes do Build) foi atendida pe
 | `.agents/skills/sdd-irpf-review/evals/casos/` | 411 | (direct) | ✅ | novo, 20 arquivos |
 | `.agents/skills/sdd-irpf-review/evals/gabarito.json` | 169 | (direct) | ✅ | novo |
 | `.agents/skills/sdd-irpf-review/evals/relatorios/` | 588 | (direct) | ✅ | novo, 10 arquivos |
-| `tests/test_f103_irpf_review.py` | 1204 | (direct) | ✅ | novo |
+| `tests/test_f103_irpf_review.py` | 1343 | (direct) | ✅ | novo |
 | `tests/test_f87_motor_comum.py` | 330 | (direct) | ✅ | alterado |
 | `tests/test_docs.py` | 469 | (direct) | ✅ | alterado |
 | `tests/test_skill_lint.py` | 224 | (direct) | ✅ | alterado |
@@ -215,12 +217,18 @@ Tipos, landmines, drift e smoke também estão sem comando configurado neste rep
 
 ### Testes
 
-- Verify Gate sobre o código final: exit 0, 785 testes, com as correções da revisão externa, 10 de 10 casos no gabarito e `publish-gate` verde sobre o pacote (`evidence/SDD_IRPF_s2/GATE.log`).
+- Verify Gate sobre o código final: exit 0, 789 testes, com as correções das duas revisões externas, 10 de 10 casos no gabarito e `publish-gate` verde sobre o pacote (`evidence/SDD_IRPF_s2/GATE.log`).
 - Suíte inteira: 5519 testes, com 9 das 1352 unidades vermelhas (`evidence/SDD_IRPF_s2/SUITE.log`). Rodou durante o Build, antes dos últimos consertos, e não foi repetida inteira. Das 9, 7 foram consertadas (o `sintetico-aluguel` e os itens 3, 4, 7 e 8 do drift) e passaram ao repetir. O `test_f55_assinatura_instalacao` passou do teto de 120 s com a máquina carregada e passou depois, sem mudança de código ligada a ele. O `test_python_resolver.Limpeza` reprova só na sessão do agente, pela proteção contra apagar arquivos, e não foi repetido.
 - NBC e RTC: 62 comandos com o motor da main e com o novo, com a mesma saída, o mesmo código e os mesmos arquivos (`evidence/SDD_IRPF_s2/caracterizacao.txt`). O número da versão, que aparece só na tela de novidades, foi igualado dos dois lados.
 - 12 sabotagens em 9 critérios, todas acusadas (`evidence/SDD_IRPF_s2/AT-nnn.sabotagem.log`). Os AT-002, AT-003, AT-009, AT-010 e AT-011 não têm sabotagem.
 - Gabarito: 10 de 10 casos. Cada relatório veio de um revisor novo, num projeto isolado sem o gabarito, e a conferência de fronteira mostrou que ele só gravou o próprio relatório. No `sintetico-aluguel` houve um segundo revisor, com o mesmo veredito; ficou o relatório do primeiro.
 - `prompt-drift-scan.sh` em cada arquivo novo da skill e no teste: nada achado.
+
+### DEC-10 da F103: os 7 limites do motor e o trazer com ficha real
+
+- Limites 1 a 5 e 7: nenhum caso na semente do IRPF (126 fontes, 58 fichas, 246 regras). O teste `test_at010_a_semente_nao_cai_nos_limites_do_motor` passa a conferir isso a cada mudança. O limite 6 foi corrigido no motor nesta fatia (`test_at010_retomada_*`).
+- Trazer com dados reais, numa base instalada: as 58 fichas e as 39 regras com atos citados vieram uma a uma, com o `validate_kb.py` em 0 e o antes e o depois no log (`evidence/SDD_IRPF_s2/DEC-10.txt`).
+- `SD-COSIT-9-2012` continua sem ficha, por decisão do Roberto de 2026-12-28, repetida em 2026-12-29. Ela só apoia `PREMIO-DESEMPENHO`, e o validador avisa.
 
 ### O que fica para depois
 
@@ -231,6 +239,8 @@ Tipos, landmines, drift e smoke também estão sem comando configurado neste rep
 | disparo automático no fim da `sdd-define` | fatia s3 |
 | regras da declaração do exercício 2027 | fatia s4 |
 | a `sdd-rtc-review` tem os mesmos dois defeitos de texto: o limite de revisores sem somar as repetições e o Status sem a etapa 10 | já existiam antes desta fatia; correção à parte |
+| a `sdd-rtc-review` também aceita `—` como nome e motivo no `decidir`, e achado com número repetido | já existia; basta ligar `trilha_rigida` no `tema.json` dela, numa correção à parte |
+| 13 das 58 fichas da base não são citadas por nenhuma regra. Se uma ficha nova assim entrar numa versão futura, o `novidades` não a mostra a quem já instalou | escolha da F93 s3 (AT-007 dela); não afeta quem instala agora |
 
 ---
 
@@ -271,7 +281,7 @@ Tipos, landmines, drift e smoke também estão sem comando configurado neste rep
 **Contrato de aceite (passo 1.5 da `sdd-build`):** N.A. (1 camada)
 **Veredito do avaliador (C1):** N.A. (1 camada)
 
-A revisão externa do código ainda não rodou: ela tem custo e depende do OK do Roberto.
+A revisão externa do código está no ledger: rodada 1 em parte do diff e rodada 2 no diff inteiro.
 
 ---
 
@@ -309,7 +319,8 @@ O `Antes` roda os testes contra o motor da main. O AT-001 já estava verde nele:
 - [x] Todo `true` com evidência lida
 - [x] Avaliador de contexto fresco: N.A. (1 camada)
 - [x] Revisão externa do código, rodada 1: 5 achados, 4 aplicados e 1 rebatido (`reviews/LEDGER_REVISAO_SDD_IRPF_s2.md`)
-- [ ] Revisão externa do diff inteiro, na versão final: antes da publicação, com o OK do Roberto
+- [x] Revisão externa do diff inteiro, rodada 2: 8 linhas no ledger, que são 4 problemas; 3 aplicados e 1 rebatido
+- [ ] Revisão externa do diff inteiro sobre as correções da rodada 2: antes da publicação
 
 ---
 

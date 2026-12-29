@@ -9,7 +9,7 @@
 | **Feature** | SDD_IRPF |
 | **Código** | F103 |
 | **Objetivo** | o aluno contador ter, no fim do Define, uma revisão dos requisitos contra as regras do imposto de renda da pessoa física e da retenção feita por quem paga a ela, com achados que ele decide um a um |
-| **Status** | 🚢 s1 (a base) publicada na main em 2026-12-29. s2 (a skill): Define, Design e Build prontos em 2026-12-29, só na branch; a 1ª revisão externa do código foi tratada; faltam a do diff inteiro e a publicação |
+| **Status** | 🚢 s1 (a base) publicada na main em 2026-12-29. s2 (a skill): Define, Design e Build prontos em 2026-12-29, só na branch; duas revisões externas do código tratadas; faltam a do diff inteiro sobre as últimas correções e a publicação |
 | **Última sessão** | 2026-12-29 |
 | **Branch / pasta** | `kb-irpf` · worktree `kb-irpf` (segue em uso para a s2) |
 | **Artefatos** | `sdd/features/BRAINSTORM_SDD_IRPF.md` · `sdd/kb/irpf-legislacao/` · `tests/test_f103_irpf_base.py` · `sdd/features/DEFINE_SDD_IRPF.md` · `sdd/features/DESIGN_SDD_IRPF.md` · `scripts/kb-frescor.py` · `sdd/reports/BUILD_REPORT_SDD_IRPF.md` · `sdd/reviews/GOVERNANCA_REVIEW_SDD_IRPF.md` · `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md` · `.agents/skills/sdd-irpf-review/` · `sdd/reports/BUILD_REPORT_SDD_IRPF_s2.md` |
@@ -32,7 +32,7 @@
 
 ## Falta
 
-1. ✨ **Revisão externa do diff inteiro da s2**, pela OpenRouter: tem custo (cerca de US$ 2) e pede o OK do Roberto. A rodada 1 leu o código sem as cópias do motor e sem a semente (5 achados, 4 aplicados), e a trava de publicação só aceita a do diff inteiro na versão final.
+1. ✨ **Revisão externa do diff inteiro da s2**, pela OpenRouter: tem custo (cerca de US$ 2,60) e pede o OK do Roberto se passar do total autorizado. A rodada 2, de 2026-12-29, leu o diff inteiro e custou US$ 2,55 dos US$ 5 autorizados; as correções dela mudaram o código, e a trava só aceita a revisão da versão final.
 2. ✨ **Publicar a s2** pela `sdd-release`, com o OK dele. A skill muda o pacote: sai versão nova. Não edite o DESIGN da s2 sem necessidade: a revisão dele vale para o texto atual.
 3. ✨ **Reconferir a liminar dos lucros de 2025 até 2027-03-01**, mesmo sem publicação nova. O site do STF recusa o acesso do agente: quem abre os andamentos é o Roberto.
 4. ✨ **Antes de publicar mudança na base:** refazer as 4 conferências de "O que ainda pode mudar", no `index.md`. As atuais, de 2026-12-29, valem até 2027-01-05.
@@ -94,6 +94,8 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_IRPF/`).
 - 2026-12-29 — Design da s2 escrito. O Roberto decidiu que `SAIDA-SEM-COMUNICAR` vale também para o projeto só de residente (mudança no `alcance.json`, ainda só na branch) e autorizou a revisão externa do Design.
 - 2026-12-29 — O Roberto conferiu os 10 casos e autorizou o Build da s2. No `sintetico-aluguel`, dois revisores deram divergente onde o gabarito pedia incompleto, e ele corrigiu o esperado.
 - 2026-12-29 — Rodada 1 da revisão externa do código. O Roberto mandou corrigir os 4 achados que procedem.
+- 2026-12-29 — O Roberto autorizou o caminho até a publicação da s2: revisão externa do diff inteiro até US$ 5 e Release só com as quatro travas verdes ao mesmo tempo. A `SD-COSIT-9-2012` continua sem ficha, como ele decidiu em 2026-12-28; nessa parte, a DEC-10 deixa de valer.
+- 2026-12-29 — DEC-10 tratada: nenhum dos 7 limites do motor aparece na base, e o trazer funcionou com as 58 fichas reais. Rodada 2 da revisão do código, no diff inteiro: 3 problemas corrigidos.
 
 ## Recomendações
 

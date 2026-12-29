@@ -139,6 +139,7 @@ def configurar(tema, skill, entrada):
     T.aceita_sem_tipo = bool(r.get("aceita_sem_tipo"))
     T.cpf = bool(r.get("cpf"))
     T.provisoria = bool(r.get("provisoria"))
+    T.trilha_rigida = bool(r.get("trilha_rigida"))   # marcador de vazio não é nome; id de achado não se repete
     if T.cpf and not T.registro_cpf:
         falta("nomes.registro_cpf")
     T.marcadoras = dict((tema.get("cobertura") or {}).get("marcadoras") or {})
@@ -1264,10 +1265,18 @@ def conferir_datas(d, datas, hoje, fase):
     return prob
 
 
+def ids_repetidos(achados):
+    """Um problema por id que aparece em mais de um achado: o `registrar` só alcança o primeiro."""
+    ids = [a["id"] for a in achados]
+    return [f"{ids.count(i)} achados com o id {i}: cada achado tem o seu número, e a decisão vai a um só"
+            for i in sorted({i for i in ids if ids.count(i) > 1})] if T.trilha_rigida else []
+
+
 def conferir(relatorio_txt, define_txt, bases, regras, pendentes, escopo, fase, contexto=None):
     """Devolve (problemas, dados do relatório). `contexto` (recursos novos): {datas, hoje, interps, relatorio}."""
     contexto = contexto or {}
     d, prob = ler_relatorio(relatorio_txt)
+    prob += ids_repetidos(d["achados"])
     funil_ids = set(funil(regras, escopo))
     res = d["resultado"]
 
@@ -4063,6 +4072,12 @@ def gravar_decisao(raiz, reg_txt, linhas_reg, blocos, escritas, rid):
     reg = reg_txt
     # o texto que saiu já guardado por uma tentativa que caiu depois de guardá-lo não entra 2 vezes
     blocos = [b for b in blocos if not (reg and b.strip("\n") in reg)]
+    # o que a pessoa escreveu na base dela pode trazer CPF: o registro nunca ganha uma cópia do número
+    com_cpf = [f"o texto que sairia de {b.splitlines()[0][4:].split(' — ')[0]} traz um CPF inteiro ({m})"
+               for b in blocos for _, m in cpfs(b)] if T.cpf else []
+    if com_cpf:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", com_cpf + [
+            "→ no arquivo da sua base, escreva [CPF] no lugar do número e rode de novo; nada foi gravado"])
     template = os.path.join(T.skill, *T.registro_template.split("/")) if T.registro_template else None
     if reg is None:
         reg = ler(template) if template and os.path.isfile(template) else registro_padrao()
@@ -4127,6 +4142,8 @@ def cmd_decidir(args):
             continue
         if campo_ruim(v):
             erros.append(f"{nome} com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres")
+    if T.trilha_rigida:
+        erros += [e for e in limpar_textos({"--quem": quem, "--motivo": motivo})[0] if e not in erros]
     quem, motivo = (quem or "").strip(), (motivo or "").strip()
     if not quem:
         erros.append("falta --quem <nome de quem decide>")
@@ -4454,6 +4471,9 @@ def cmd_registrar(args):
     if T.cpf and cpfs(rel_txt):
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", cpf_no_relatorio(rel_txt) + ["nada foi gravado"])
     d, _ = ler_relatorio(rel_txt)
+    repetidos = ids_repetidos(d["achados"])
+    if repetidos:
+        sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", repetidos + ["nada foi gravado"])
     achado = next((a for a in d["achados"] if a["id"] == achado_id), None)
     if achado is None:
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"o relatório não tem o achado {achado_id}", "nada foi gravado"])
