@@ -9,7 +9,7 @@
 | **Feature** | SDD_IRPF |
 | **Código** | F103 |
 | **Objetivo** | o aluno contador ter, no fim do Define, uma revisão dos requisitos contra as regras do imposto de renda da pessoa física e da retenção feita por quem paga a ela, com achados que ele decide um a um |
-| **Status** | 🚢 s1 (a base) publicada na main em 2026-12-29. s2 (a skill): Define pronto, Design é o próximo passo |
+| **Status** | 🚢 s1 (a base) publicada na main em 2026-12-29. s2 (a skill): Define pronto, Design escrito e ainda sem revisão externa |
 | **Última sessão** | 2026-12-29 |
 | **Branch / pasta** | `kb-irpf` · worktree `kb-irpf` (segue em uso para a s2) |
 | **Artefatos** | `sdd/features/BRAINSTORM_SDD_IRPF.md` · `sdd/kb/irpf-legislacao/` · `tests/test_f103_irpf_base.py` · `sdd/features/DEFINE_SDD_IRPF.md` · `sdd/features/DESIGN_SDD_IRPF.md` · `scripts/kb-frescor.py` · `sdd/reports/BUILD_REPORT_SDD_IRPF.md` · `sdd/reviews/GOVERNANCA_REVIEW_SDD_IRPF.md` · `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md` |
@@ -31,8 +31,8 @@
 
 ## Falta
 
-1. ✨ **Design da s2**, sobre `sdd/features/DEFINE_SDD_IRPF_s2.md`. O motor comum precisa aprender os filtros de residência e rendimentos: `familias_de`, `familia_da_regra` e `no_funil` leem só `regimes` e `documentos`, e sem isso tratam tudo como "todos" sem avisar. O projeto marcado só como residente precisa receber `SAIDA-SEM-COMUNICAR`: quem sai sem comunicar segue residente por 12 meses. Tratar também o limite 6 da DEC-8 da F93 (atualização interrompida na base do aluno).
-2. ✨ **Roberto confere os 10 casos** da s2 (`sdd/anexos/F103/gabarito-s2.md`) antes do Build. A base mudou depois da proposta: confira antes se as regras citadas neles continuam iguais.
+1. ✨ **Fechar o Design da s2** (`sdd/features/DESIGN_SDD_IRPF_s2.md`, escrito em 2026-12-29). Faltam a revisão externa, que o método exige e gasta crédito da OpenRouter, e a decisão do Roberto sobre `SAIDA-SEM-COMUNICAR`: dar a ela uma família própria no `alcance.json` da base (pela `sdd-kb`) ou só orientar na pergunta de residência, como está no desenho.
+2. ✨ **Roberto confere os 10 casos** da s2 (`sdd/anexos/F103/gabarito-s2.md`) antes do Build. As regras citadas foram conferidas na base em 2026-12-29; o caso da liminar passou de duas para três leituras.
 3. ✨ **Reconferir a liminar dos lucros de 2025 até 2027-03-01**, mesmo sem publicação nova. O site do STF recusa o acesso do agente: quem abre os andamentos é o Roberto.
 4. ✨ **Antes de publicar mudança na base:** refazer as 4 conferências de "O que ainda pode mudar", no `index.md`. As atuais, de 2026-12-29, valem até 2027-01-05.
 
@@ -43,6 +43,7 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_IRPF/`).
 - [x] Base escrita, com fichas, registrada no `_index.yaml` e `validate_kb.py` PASS
 - [x] Define, Design e Build da s1, com o Verify Gate verde em 2026-12-28
 - [x] Define da s2
+- [ ] Design da s2 revisado
 - [x] Base passada pelo modo Pesquisar (DEC-7 da F93), em duas rodadas, até 2026-12-29
 - [x] s1 publicada em 2026-12-29
 - [ ] s2, s3 e s4 publicadas
@@ -99,7 +100,7 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_IRPF/`).
 ```text
 Retomar a feature SDD_IRPF (F103, o revisor do IRPF no DEFINE) no SDD Open. Responda em português.
 
-Contexto: a s1, a base normativa sdd/kb/irpf-legislacao (246 regras, 58 fichas), está na main desde 2026-12-29. A s2 é a skill sdd-irpf-review: Define pronto, Design por fazer.
+Contexto: a s1, a base normativa sdd/kb/irpf-legislacao (246 regras, 58 fichas), está na main desde 2026-12-29. A s2 é a skill sdd-irpf-review: Define pronto, Design escrito em 2026-12-29, sem revisão externa.
 Pasta: a worktree kb-irpf · branch kb-irpf. Abra a sessão dentro dela.
 Leia primeiro: sdd/handoffs/HANDOFF_SDD_IRPF.md, sdd/features/DEFINE_SDD_IRPF_s2.md, .agents/skills/sdd-design/SKILL.md e .agents/skills/sdd-rtc-review/SKILL.md.
 
@@ -108,9 +109,9 @@ Setup:
 2. git merge origin/main
 
 Tarefas:
-1. Conferir se as regras citadas em sdd/anexos/F103/gabarito-s2.md continuam iguais na base, e corrigir a proposta se não.
-2. Fazer o Design da s2: /sdd-design sdd/features/DEFINE_SDD_IRPF_s2.md, com os pontos do item 1 de "Falta".
-3. Antes do Build, o Roberto confere os 10 casos do gabarito.
+1. Ler sdd/features/DESIGN_SDD_IRPF_s2.md e perguntar ao Roberto o que falta no item 1 de "Falta" da ficha.
+2. Com o OK dele, rodar a revisão externa do DESIGN e tratar cada nota no ledger.
+3. Antes do Build, o Roberto confere os 10 casos de sdd/anexos/F103/gabarito-s2.md.
 
 Não faça: push, tag, Release ou mudança na fila sem o OK do Roberto; editar as bases NBC e RTC; duplicar o motor (a fonte é scripts/motor_revisao.py); versionar o PROMPT_KB_IRPF.md; usar dado real em exemplo; gravar entrada "revisar" no log da base.
 Landmines: exercício 2026 = ano-calendário 2025; toda regra só entra depois de lida na fonte oficial; reconferir a liminar dos lucros de 2025 até 2027-03-01.
@@ -122,6 +123,7 @@ Landmines: exercício 2026 = ano-calendário 2025; toda regra só entra depois d
 
 ### s2 (a skill) — 2026-12-28
 
+- Design escrito em 2026-12-29: 11 decisões, 44 itens no manifest e 9 sabotagens.
 - Define fechado, com 14 ATs. As dependências (s3 da F93 e s1 na main) estão atendidas desde 2026-12-29.
 
 ### s1 (base) — 2026-12-27
