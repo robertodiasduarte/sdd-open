@@ -26,7 +26,7 @@ PAPEL = re.compile(rb"sdd/(ROADMAP|TESE)\.md"
                    rb"|sdd/(frentes|contas|fatias|decisoes|apontamentos|investigacoes|anexos)/(.+/)?"
                    rb"(?!(?i:DEFINE_))[^/\n]+\.md")   # a bateria mede todo DEFINE_*.md debaixo de sdd/
 # Um teste lê: mudar um destes muda o resultado da bateria. A caixa não conta: no macOS e no Windows seria o mesmo arquivo.
-LIDO_POR_TESTE = {b"sdd/anexos/F87/gabarito-positivos-s2.md"}
+LIDO_POR_TESTE = {b"sdd/anexos/F87/gabarito-positivos-s2.md", b"sdd/anexos/F103/gabarito-s2.md"}
 COMMIT = re.compile(r"[0-9a-f]{40}")
 REGISTRO = re.compile(rb":[0-7]{6} ([0-7]{6}) [0-9a-f]+ [0-9a-f]+ ([A-Z])[0-9]*")
 

@@ -1,19 +1,7 @@
 $ python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at006
-...F
-======================================================================
-FAIL: test_at006_relatorio_certo_passa_e_cada_defeito_reprova (test_f103_irpf_review.Relatorio.test_at006_relatorio_certo_passa_e_cada_defeito_reprova) [AT sem veredito]
+....
 ----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<repo>/tests/test_f103_irpf_review.py", line 543, in test_at006_relatorio_certo_passa_e_cada_defeito_reprova
-    self.reprova(d, texto, *trechos)
-    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "<repo>/tests/test_f103_irpf_review.py", line 198, in reprova
-    self.assertIn(t, out)
-    ~~~~~~~~~~~~~^^^^^^^^
-AssertionError: 'AT-001' not found in '  → falta a seção ## Vereditos por AT\nRESULTADO: REPROVADO — 1 problema(s) (fase revisor)\n'
+Ran 4 tests in 8.482s
 
-----------------------------------------------------------------------
-Ran 4 tests in 5.539s
-
-FAILED (failures=1)
-[exit=1]
+OK
+[exit=0]
