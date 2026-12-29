@@ -132,6 +132,7 @@ ano coberto é o maior cuja regra existe na base do aluno (Pattern 3). Quando o 
 - `conferir` exige no relatório a linha exata: `**Anos cobertos:** a base cobre por inteiro até 2026; de 2027 só tem o que já
   foi publicado, e a declaração do exercício 2027 não está nela.` Os anos são calculados.
 
+Período que começa antes do primeiro ano coberto (2025) exige a frase "a base não cobre os anos antes de 2025", na mesma linha.
 Sem nenhuma marcadora na base, o aviso é sempre exigido e diz que a cobertura não pôde ser conferida. Quando o período termina
 no último ano coberto, só o `funil` lembra que a declaração desse ano, entregue no seguinte, não está na base.
 
@@ -210,11 +211,13 @@ não pode sumir com a revisão refeita.
   no texto pede registro novo.
 - **`fronteira --snapshot` exige `--define <define>`** e, com CPF sem registro, sai `CPF SEM DECISÃO` sem gravar a foto. Sem
   foto não há revisor. O caminho do DEFINE vai no estado.
-- **`fronteira --comparar`** escreve no relatório a linha `**CPF mantido:** <n> · <quem> · <quando> · <motivo>`, do mesmo modo
+- **`fronteira --comparar`** copia do registro para o relatório a linha `**CPF mantido:** <n> · <quem> · <quando> · <motivo>`, do mesmo modo
   que já escreve "Revisão anterior". O revisor não a escreve.
 - **`conferir`** reprova: CPF no DEFINE sem registro; relatório sem essa linha ou com ela diferente; CPF inteiro no relatório.
-- **`registrar`, `decidir` e `manter-cpf`** recusam CPF inteiro nas opções da linha de comando (`erro_de_cpf`, no Pattern 5).
-  **`registrar`, `aplicar` e a guarda do histórico** recusam o relatório que traz um. Nos dois casos, nada é gravado.
+- **Nenhum comando aceita CPF nos argumentos** (`CPF NO COMANDO`, sai 1): `main()` confere todos antes do verbo, tanto `--quem` e
+  `--motivo` quanto o nome do DEFINE, do relatório ou da pasta. Assim, nenhum caminho gravado traz o número.
+- **O estado da fronteira** guarda os nomes de arquivo do projeto já mascarados (`sem_cpf_nos_nomes`), na foto e na comparação.
+- **`registrar`, `aplicar` e a guarda do histórico** recusam o relatório que traz CPF inteiro. Nada é gravado.
 - **Saída:** `sair`, `uso` e as impressões das novidades passam por `mostrar()`, que mascara CPF quando o recurso está ligado.
 
 **Rationale:** a trava antes da foto torna mecânico o "avisar antes". O registro fora do relatório sobrevive ao descarte.
@@ -464,7 +467,7 @@ Varredura do `sdd/playbook.md` em 2026-12-29, pelas superfícies do manifest.
 
 | Landmine (⛔) | Fonte | Veredito | Como / Por quê |
 |---------------|-------|----------|----------------|
-| gate que só confere o texto passa com `if (true)` | LM-001 | ✔ tratado | os testes rodam o programa como o aluno; 10 sabotagens abaixo |
+| gate que só confere o texto passa com `if (true)` | LM-001 | ✔ tratado | os testes rodam o programa como o aluno; 11 sabotagens abaixo |
 | asserção que não avalia nada sai verde | LM-002 | ✔ tratado | cada teste novo roda antes contra o motor da main e precisa falhar |
 | revisão sobre diff vazio | LM-003 | ✔ tratado | commit antes de qualquer revisão externa |
 | 11 dígitos seguidos barrados no pacote | LM-012 | ✔ tratado | sha em grupos de 8; nenhum CPF em arquivo; o teste monta o número |
@@ -545,15 +548,19 @@ def ultimo_ano_coberto(regras):
 
 
 def aviso_de_cobertura(regras, escopo):
-    """A linha que o relatório precisa trazer, ou None quando o período cabe no que a base cobre."""
-    if not T.marcadoras:
+    """O texto que o relatório precisa trazer, ou None quando o período cabe no que a base cobre."""
+    if not T.marcadoras:   # tema sem o recurso (NBC e RTC); base sem nenhuma marcadora é o caso de baixo
         return None
     ultimo = ultimo_ano_coberto(regras)
     if ultimo is None:
         return T.textos["cobertura_desconhecida"]
-    if escopo["ate"] is not None and int(escopo["ate"][:4]) <= ultimo:
-        return None
-    return T.textos["cobertura"].format(ultimo=ultimo, seguinte=ultimo + 1)
+    primeiro = min(int(a) for a, rid in T.marcadoras.items() if rid in regras)
+    partes = []
+    if int(escopo["de"][:4]) < primeiro:
+        partes.append(T.textos["cobertura_antes"].format(primeiro=primeiro))
+    if escopo["ate"] is None or int(escopo["ate"][:4]) > ultimo:
+        partes.append(T.textos["cobertura"].format(ultimo=ultimo, seguinte=ultimo + 1))
+    return " ".join(partes) or None
 ```
 
 ### Pattern 4: Alarme e exceção da pessoa jurídica (`tema.json`)
@@ -617,13 +624,23 @@ def mostrar(texto):
                       if cpf_valido(re.sub(r"\D", "", m.group())) else m.group(), texto)
 
 
-def erro_de_cpf(campos):
-    """[erro] de cada opção da linha de comando que traz CPF: `registrar`, `decidir` e `manter-cpf` chamam com --quem,
-    --quando, --motivo e --leitura, junto com o `campo_ruim` e antes de abrir arquivo para escrita."""
+def erro_de_cpf(args):
+    """Um erro por argumento com CPF. main() chama com todos os argumentos, antes do verbo: opção, nome de arquivo e
+    pasta. O `--snapshot` chama de novo com a raiz por extenso, que ele grava no estado."""
     if not getattr(T, "cpf", False):
         return []
-    return [f"{nome} traz um CPF ({achado[1]}): escreva sem ele"
-            for nome, valor in campos.items() for achado in cpfs(valor or "")]
+    return [f"o comando traz um CPF ({mostrar(a)}): escreva sem ele, ou troque o nome do arquivo ou da pasta"
+            for a in args if cpfs(a)]
+
+
+def sem_cpf_nos_nomes(inv):
+    """O inventário da fronteira com os nomes mascarados; nomes que ficam iguais ganham um número, na ordem."""
+    saida, vezes = {}, Counter()
+    for rel in sorted(inv):
+        nome = mostrar(rel)
+        vezes[nome] += nome != rel
+        saida[nome if nome == rel else f"{nome} ({vezes[nome]})"] = mostrar(str(inv[rel]))
+    return saida
 ```
 
 ### Pattern 6: Registro do CPF mantido
@@ -687,9 +704,9 @@ N.A. — uma camada só (sem `layers:` no projeto).
 | Não regressão | AT-001 | `tests/test_f103_irpf_review.py`, `tests/test_f87_motor_comum.py`, testes congelados | `unittest` | 3 cópias iguais à fonte; funil da RTC igual regra a regra |
 | Aceitação | AT-002 (instalar) | `tests/test_f103_irpf_review.py` | `unittest` | base inteira, `validate_kb.py` em 0, 2ª vez com 0 mudanças, semente igual à base e sem `irpf-proprio` |
 | Aceitação | AT-003 e AT-004 (escopo e funil) | idem | `unittest` | cada falta sai 3 sem regra; vigência nas bordas de 1º/01 e 31/12; cada dimensão exclui e inclui; regra sem família marcada |
-| Aceitação | AT-005 e AT-014 (CPF) | idem | `unittest` | 18 formas aceitas e 11 recusadas; foto recusada; registro sobrevive ao descarte; máscara igual a `***.***.***-` mais os 2 dígitos finais, em cada forma; CPF em `--quem` e `--motivo` recusado; varredura de todos os arquivos e saídas atrás do número |
+| Aceitação | AT-005 e AT-014 (CPF) | idem | `unittest` | 18 formas aceitas e 11 recusadas; foto recusada; registro sobrevive ao descarte; máscara igual a `***.***.***-` mais os 2 dígitos finais, em cada forma; CPF em `--quem`, `--motivo` e no nome do DEFINE recusado; arquivo do projeto com CPF no nome sai mascarado no estado; varredura de todos os arquivos e saídas atrás do número |
 | Aceitação | AT-006 (relatório) | idem | `unittest` | uma fixture negativa por condição; provisória com e sem a frase |
-| Aceitação | AT-007 (cobertura) | idem | `unittest` | até 2026, 2027 e aberto; base sem `TAB-ANUAL-2026`; 60 e 61 dias |
+| Aceitação | AT-007 (cobertura) | idem | `unittest` | desde 2024, até 2026, 2027 e aberto; base sem `TAB-ANUAL-2026`; 60 e 61 dias |
 | Aceitação | AT-008 (alarme) | idem | `unittest` | cada termo e variação; 4 termos que não disparam; exceção da pessoa jurídica dos dois lados; país com IRRF |
 | Aceitação | AT-009 e AT-010 (escolha e novidades) | idem | `unittest` | escolha reusada e vencida; sem motivo, nada gravado; um item por vez; retomada com a skill atualizada (Decision 8) |
 | Eval | AT-011 | `irpf_review.py gabarito evals` | motor | 10 de 10; `gabarito.json` igual ao anexo; "PENDENTE" reprova |
@@ -707,14 +724,15 @@ código novo, que o Build escreve com esta forma, uma vez só no arquivo:
 | AT-004 | `scripts/motor_revisao.py` | `return all(cruza(v, escopo[d]) for d, v in zip(T.dimensoes, fam[1:]))` | `return True` | o funil traz a regra de não residente para o residente |
 | AT-005 | `scripts/motor_revisao.py` | `if not getattr(T, "cpf", False):` | `if True:` | o CPF inteiro aparece na tela |
 | AT-005 (b) | `scripts/motor_revisao.py` | `(?P<final>\d{2})` | `(?P<final>\d)\d` | a máscara deixa de mostrar os 2 dígitos finais |
+| AT-005 (c) | `scripts/motor_revisao.py` | `for a in args if cpfs(a)]` | `for a in args if False]` | o nome do DEFINE leva o CPF ao registro |
 | AT-006 | `scripts/motor_revisao.py` | `if situacao_da_ficha(raiz, r["base"], lid) == "provisoria" and FRASE_PROVISORIA not in sem_acento(texto):` | `if False:` | a liminar sem o aviso passa |
-| AT-007 | `scripts/motor_revisao.py` | `if escopo["ate"] is not None and int(escopo["ate"][:4]) <= ultimo:` | `if True:` | o período aberto passa sem o aviso |
+| AT-007 | `scripts/motor_revisao.py` | `if escopo["ate"] is None or int(escopo["ate"][:4]) > ultimo:` | `if False:` | o período aberto passa sem o aviso |
 | AT-008 | `scripts/motor_revisao.py` | `and all(t in T.exc_comuns for t in termos)` | `and True` | o DEFINE com IRPJ e dividendos é descartado |
 | AT-012 | `scripts/motor_revisao.py` | `            if a.get(rel) == d.get(rel):` | `            if a.get(rel) == d.get(rel) or rel.startswith("sdd/kb/"):` | o revisor que grava na base não é acusado |
 | AT-013 | `scripts/motor_revisao.py` | `    if decisao in ("recusar", "adiar") and not motivo:` | `    if False:` | a recusa sem motivo é gravada |
 | AT-014 | `scripts/motor_revisao.py` | `and r["completo"] and not agora - Counter(r["mascaras"]):` | `:` | o registro de um CPF vale para outro |
 
-O log das 10 fica em `sdd/reports/evidence/SDD_IRPF_s2/sabotagens.log`.
+O log das 11 fica em `sdd/reports/evidence/SDD_IRPF_s2/sabotagens.log`.
 
 ---
 
@@ -725,6 +743,7 @@ O log das 10 fica em `sdd/reports/evidence/SDD_IRPF_s2/sabotagens.log`.
 | escopo ausente, ano invertido ou valor fora da lista | sai 3, lista as faltas e a pergunta; nenhuma regra na tela | Sim, com o escopo corrigido |
 | CPF sem decisão na foto | `CPF SEM DECISÃO`, sai 1, foto não gravada | Sim, depois de trocar ou de `manter-cpf` |
 | `IRPF_CPF_MANTIDO.md` com linha incompleta ou alterada à mão | a linha não vale; `conferir` diz o campo que falta | Sim, com registro novo |
+| CPF em argumento do comando | `CPF NO COMANDO`, sai 1, nada gravado; diz qual argumento, mascarado | Sim, sem o número |
 | CPF inteiro no relatório | `conferir` reprova com a linha e a máscara; a skill descarta o relatório e chama um revisor novo | 1 vez |
 | ficha do ato ausente ou ilegível | a cobrança da frase não se aplica; a conferência das leituras continua | Não |
 | base sem regra-marcadora | aviso de cobertura desconhecida exigido | Não |
@@ -789,6 +808,7 @@ A revisão externa deste DESIGN, se feita, fica em `sdd/reviews/LEDGER_REVISAO_S
 |---------|------|--------|---------|
 | 1.0 | 2026-12-29 | design-agent | 11 decisões; premissas A-001 e A-002 do DEFINE conferidas |
 | 1.1 | 2026-12-29 | design-agent | revisão D1: máscara do CPF pelo grupo certo, CPF nas opções da linha de comando, origem do aviso de base velha |
+| 1.2 | 2026-12-29 | design-agent | revisão D2: CPF recusado em qualquer argumento e mascarado no estado da fronteira; aviso também para período antes de 2025 |
 
 ---
 

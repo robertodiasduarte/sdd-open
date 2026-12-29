@@ -9,7 +9,7 @@
 | **Feature** | SDD_IRPF |
 | **Código** | F103 |
 | **Objetivo** | o aluno contador ter, no fim do Define, uma revisão dos requisitos contra as regras do imposto de renda da pessoa física e da retenção feita por quem paga a ela, com achados que ele decide um a um |
-| **Status** | 🚢 s1 (a base) publicada na main em 2026-12-29. s2 (a skill): Define pronto, Design escrito, com a revisão externa na 1ª rodada |
+| **Status** | 🚢 s1 (a base) publicada na main em 2026-12-29. s2 (a skill): Define pronto, Design escrito, com duas rodadas da revisão externa tratadas |
 | **Última sessão** | 2026-12-29 |
 | **Branch / pasta** | `kb-irpf` · worktree `kb-irpf` (segue em uso para a s2) |
 | **Artefatos** | `sdd/features/BRAINSTORM_SDD_IRPF.md` · `sdd/kb/irpf-legislacao/` · `tests/test_f103_irpf_base.py` · `sdd/features/DEFINE_SDD_IRPF.md` · `sdd/features/DESIGN_SDD_IRPF.md` · `scripts/kb-frescor.py` · `sdd/reports/BUILD_REPORT_SDD_IRPF.md` · `sdd/reviews/GOVERNANCA_REVIEW_SDD_IRPF.md` · `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md` |
@@ -31,7 +31,7 @@
 
 ## Falta
 
-1. ✨ **Fechar o Design da s2** (`sdd/features/DESIGN_SDD_IRPF_s2.md`, escrito em 2026-12-29). A 1ª rodada da revisão externa teve 3 achados: 2 aplicados e 1 rebatido (`sdd/reviews/LEDGER_REVISAO_SDD_IRPF_s2.md`). Falta a rodada D2, que o método pede porque o texto mudou; gasta crédito da OpenRouter e pede o OK do Roberto.
+1. ✨ **Fechar o Design da s2** (`sdd/features/DESIGN_SDD_IRPF_s2.md`, escrito em 2026-12-29). As duas rodadas da revisão externa tiveram 5 achados: 3 aplicados e 2 rebatidos (`sdd/reviews/LEDGER_REVISAO_SDD_IRPF_s2.md`). Falta a rodada D3, a última das 3, que o método pede porque a D2 corrigiu um achado grave; gasta crédito da OpenRouter e pede o OK do Roberto.
 2. ✨ **Roberto confere os 10 casos** da s2 (`sdd/anexos/F103/gabarito-s2.md`) antes do Build. As regras citadas foram conferidas na base em 2026-12-29; o caso da liminar passou de duas para três leituras.
 3. ✨ **Reconferir a liminar dos lucros de 2025 até 2027-03-01**, mesmo sem publicação nova. O site do STF recusa o acesso do agente: quem abre os andamentos é o Roberto.
 4. ✨ **Antes de publicar mudança na base:** refazer as 4 conferências de "O que ainda pode mudar", no `index.md`. As atuais, de 2026-12-29, valem até 2027-01-05.
@@ -101,7 +101,7 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_IRPF/`).
 ```text
 Retomar a feature SDD_IRPF (F103, o revisor do IRPF no DEFINE) no SDD Open. Responda em português.
 
-Contexto: a s1, a base normativa sdd/kb/irpf-legislacao (246 regras, 58 fichas), está na main desde 2026-12-29. A s2 é a skill sdd-irpf-review: Define pronto, Design escrito em 2026-12-29, com a revisão externa na 1ª rodada.
+Contexto: a s1, a base normativa sdd/kb/irpf-legislacao (246 regras, 58 fichas), está na main desde 2026-12-29. A s2 é a skill sdd-irpf-review: Define pronto, Design escrito em 2026-12-29, com duas rodadas da revisão externa tratadas.
 Pasta: a worktree kb-irpf · branch kb-irpf. Abra a sessão dentro dela.
 Leia primeiro: sdd/handoffs/HANDOFF_SDD_IRPF.md, sdd/features/DEFINE_SDD_IRPF_s2.md, .agents/skills/sdd-design/SKILL.md e .agents/skills/sdd-rtc-review/SKILL.md.
 
@@ -111,7 +111,7 @@ Setup:
 
 Tarefas:
 1. Ler sdd/features/DESIGN_SDD_IRPF_s2.md e perguntar ao Roberto o que falta no item 1 de "Falta" da ficha.
-2. Com o OK dele, rodar a rodada D2 da revisão externa do DESIGN e tratar cada nota no ledger.
+2. Com o OK dele, rodar a rodada D3 (a última) da revisão externa do DESIGN e tratar cada nota no ledger.
 3. Antes do Build, o Roberto confere os 10 casos de sdd/anexos/F103/gabarito-s2.md.
 
 Não faça: push, tag, Release ou mudança na fila sem o OK do Roberto; editar as bases NBC e RTC; duplicar o motor (a fonte é scripts/motor_revisao.py); versionar o PROMPT_KB_IRPF.md; usar dado real em exemplo; gravar entrada "revisar" no log da base.
