@@ -112,8 +112,9 @@ com as variáveis de cada caso. Função que falta para o programa com o nome de
 - o DEFINE da F14 conta o defeito do caso no histórico de revisões — origem: codigo `sdd/features/DEFINE_F14_DRIVE.md:223` · estado: conferida
 
 **Choice:** `caminhos` nunca inclui `tests/`; o contexto é o DEFINE da frente cortado antes de `## Revision History`; `casos` reprova o
-material que contém o nome do teste, o id do caso, o título ou qualquer frase da explicação de um defeito do gabarito, pontuado ou
-conhecido, sem diferença de maiúsculas, espaços e quebras de linha.
+material que contém o nome do teste, o id do caso, o título de um defeito do gabarito (pontuado ou conhecido) ou qualquer frase da
+explicação do pontuado, sem diferença de maiúsculas, espaços e quebras de linha. O conhecido só tem título, arquivo e regiões: ele não
+vale nota, então não precisa de explicação. A procura usa o gabarito de todos os casos do conjunto, não só o do próprio caso.
 
 **Rationale:** o mesmo corte vale para todos os casos, então não depende de olhar cada documento.
 
@@ -403,7 +404,7 @@ N.A. — uma camada: ferramenta de linha de comando.
 
 | Test Type | Scope | Files | Tools | Coverage Goal |
 |-----------|-------|-------|-------|---------------|
-| Integração | AT-001 a AT-011 pela linha de comando, num repositório de mentira com 3 casos | `tests/test_f106_prova_revisor.py` | unittest, servidor HTTP local | todos os ATs |
+| Integração | AT-001 a AT-011 pela linha de comando, num repositório de mentira com 3 casos (o programa não fixa o tamanho do conjunto; quem confere os 12 é o teste do AT-001) | `tests/test_f106_prova_revisor.py` | unittest, servidor HTTP local | todos os ATs |
 | Igualdade | o pedido da prova é o do `adversarial-review.sh`, byte a byte, fora a marca | `tests/test_f106_prova_revisor.py` | stub da revisão atual | AT-003 |
 | Prova real | 12 casos do histórico | `cases.jsonl` | `casos --provar` no Verify Gate | AT-001 |
 
@@ -482,6 +483,7 @@ N.A. — o andamento sai no terminal e em `medida.json`; ninguém acompanha mét
 | 1.0 | 2026-12-29 | design-agent | Initial version |
 | 1.1 | 2026-12-29 | design-agent | revisão D1: livro de chamadas e queda no meio (R1), limite por chamadas (R2), amostra que completa 10 (R3) |
 | 1.2 | 2026-12-29 | design-agent | revisão D2: a explicação do gabarito também não pode estar no material (R1); duvidosos junto do provável que está na amostra (R2); `MANIFEST.txt` no manifest |
+| 1.3 | 2026-12-29 | design-agent | revisão D3: a explicação só existe no defeito pontuado (R1); a procura usa o gabarito de todos os casos (N1) |
 
 ---
 
