@@ -1,0 +1,49 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k test_f93s4_at008_
+# clone do commit final com as bases e os revisores da v2.75.0
+FF
+======================================================================
+FAIL: test_f93s4_at008_oito_ordens_nas_bases_nbc (test_f93_bases_s4.Bases.test_f93s4_at008_oito_ordens_nas_bases_nbc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 541, in test_f93s4_at008_oito_ordens_nas_bases_nbc
+    self.oito_ordens("nbc", NOVAS | CORRIGIDAS | {"OTCFC1"})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 528, in oito_ordens
+    self.assertEqual({x.rsplit("/", 1)[-1].replace(".md", "") for x in todos}, esperados)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'OTCFC1'
+'TG52-20-AO-OPTAR'
+'TG40-25-VALOR-JUSTO'
+'TG36-4-DISPENSA'
+'TG52-7-QUEM-PODE-OPTAR'
+'TG40-30A-ENERGIA-DA-NATUREZA'
+'TG36-31-ENTIDADE-DE-INVESTIMENTO'
+
+======================================================================
+FAIL: test_f93s4_at008_oito_ordens_nas_bases_rtc (test_f93_bases_s4.Bases.test_f93s4_at008_oito_ordens_nas_bases_rtc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 538, in test_f93s4_at008_oito_ordens_nas_bases_rtc
+    self.oito_ordens("rtc", sozinhos | {r for r, v in REGRAS.items() if tema(v[0]) == "rtc"})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<copia>/tests/test_f93_bases_s4.py", line 528, in oito_ordens
+    self.assertEqual({x.rsplit("/", 1)[-1].replace(".md", "") for x in todos}, esperados)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'COM-RFB-CGIBS-20261223-ADIAMENTO'
+'RFB-NOTICIA-APIS-2026-12'
+'NFSE-SEM-REJEICAO-IBSCBS-ADN'
+'NFSE-SIMPLES-EMISSOR-NACIONAL'
+'RFB-NOTICIA-RAD-2026-11'
+'NFSE-LEIAUTE-NT009-PRODUCAO'
+'MF-NOTICIA-RAD-2026-11'
+'RFB-NOTICIA-APIS-2026-11'
+'SIMPLES-OPCAO-REGULAR'
+'NFE-UB12-10-PRODUCAO-SEM-REJEICAO'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.819s
+
+FAILED (failures=2)
+[exit=1]

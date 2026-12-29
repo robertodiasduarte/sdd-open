@@ -5,8 +5,9 @@
 > **Data-base:** 2026-12-17
 > **Última revisão:** 2026-12-17
 > **Revisado por:** PENDENTE DE REVISÃO
+> **Última pesquisa:** 2026-12-28 (normas: CFC e Diário Oficial desde 17/12/2026, mais NBC TG 12, 36 e 40; soluções de consulta: lacuna, não procuradas; decisões judiciais: lacuna, não procuradas; decisões administrativas: lacuna, não procuradas; orientação oficial: coberta, CFC no Diário Oficial)
 
-Em 17/12/2026 foram lidas as listas do CFC e do CPC, a NBC TG 51 e as Revisões NBC 23, 31 e 33. A ITG 1000 e as NBC TG 1001 e 1002 da pasta são idênticas às cópias do CFC. As demais NBC TG completas só foram conferidas pela lista.
+Em 17/12/2026 foram lidas as listas do CFC e do CPC, a NBC TG 51 e as Revisões NBC 23, 31 e 33. A ITG 1000 e as NBC TG 1001 e 1002 da pasta são idênticas às cópias do CFC. As demais NBC TG completas só foram conferidas pela lista. Em 28/12/2026 foi lida a NBC TG 52, publicada em 21/12/2026.
 
 ## Comece por aqui
 
@@ -43,16 +44,18 @@ Para decidir a norma de um cliente, leia [quick-reference.md](quick-reference.md
 ## Alterado desde a última revisão
 
 - rules/TG03-RETIFICACAO.md — 2026-12-17 (ingerir)
-- index.md — 2026-12-17 (ingerir)
 - rules/TG51-VIGENCIA.md — 2026-12-17 (ingerir)
 - rules/REV29-VIGENCIA-2026.md — 2026-12-17 (ingerir)
 - rules/REVNBC23-TG1000.md — 2026-12-17 (ingerir)
-- reference/em-consulta.md — 2026-12-17 (ingerir)
-- reference/correspondencia.md — 2026-12-17 (ingerir)
 - concepts/cpc-e-nbc.md — 2026-12-17 (ingerir)
 - patterns/conferir-versao-vigente.md — 2026-12-17 (ingerir)
-- quick-reference.md — 2026-12-17 (ingerir)
-- fontes/CATALOGO.md — 2026-12-17 (ingerir)
+- index.md — 2026-12-29 (ingerir)
+- rules/TG52-7-QUEM-PODE-OPTAR.md — 2026-12-29 (ingerir)
+- rules/TG52-20-AO-OPTAR.md — 2026-12-29 (ingerir)
+- fontes/CATALOGO.md — 2026-12-29 (ingerir)
+- reference/em-consulta.md — 2026-12-29 (ingerir)
+- reference/correspondencia.md — 2026-12-29 (ingerir)
+- quick-reference.md — 2026-12-29 (ingerir)
 
 ## O que este domínio NÃO cobre
 

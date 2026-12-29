@@ -24,3 +24,5 @@
 | TG1002-P4-RETORNO | 2023-01-01 → sem termo final | NBC TG 1002, de 18/11/2021 · Introdução, P4 e P5 · ato-normativo | confirmado | — | — | — | — | — |
 | TG1002-P8-INTEGRAL | 2023-01-01 → sem termo final | NBC TG 1002, de 18/11/2021 · Introdução, P8 · ato-normativo | confirmado | — | — | — | — | — |
 | TG51-VIGENCIA | 2027-01-01 → sem termo final | NBC TG 51 — Apresentação e Divulgação nas Demonstrações Contábeis · Apêndice C, itens C1 a C3 e C8; cláusula de vigência · ato-normativo | confirmado | CRCRS-TG51 | — | — | — | — |
+| TG52-20-AO-OPTAR | 2027-01-01 → sem termo final | NBC TG 52 — Divulgações para Controladas sem Obrigações de Prestação Pública de Contas (CPC 52, IFRS 19) · itens 2, 4 a 6A, 13 a 15 e 20; vigência · ato-normativo | confirmado | — | — | — | — | — |
+| TG52-7-QUEM-PODE-OPTAR | 2027-01-01 → sem termo final | NBC TG 52 — Divulgações para Controladas sem Obrigações de Prestação Pública de Contas (CPC 52, IFRS 19) · itens 2, 7 e 9 a 12; vigência · ato-normativo | confirmado | — | — | — | — | — |

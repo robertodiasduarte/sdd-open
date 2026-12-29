@@ -1,0 +1,14 @@
+$ python3 -B aluno.py <clone> <pasta> edita   # roteiro proprio do avaliador, AT-009
+rtc-legislacao | sem decisao, todos os arquivos iguais: True | avisou que o aluno mudou: ['você mudou esta regra', 'você mudou a linha dele no catálogo'] | base valida so com a edicao do aluno, antes de decidir: True
+   SIMPLES-OPCAO-REGULAR recusar rc 0 | texto do aluno ficou: True | base valida: True
+   RFB-NOTICIA-APIS-2026-12 recusar rc 0 | texto do aluno ficou: True | base valida: True
+   SIMPLES-OPCAO-REGULAR trazer rc 0 | saiu da base: True | guardado em: ['sdd/RTC_SEMENTE.md'] | base valida: True
+   RFB-NOTICIA-APIS-2026-12 trazer rc 0 | saiu da base: True | guardado em: ['sdd/RTC_SEMENTE.md'] | base valida: True
+nbc-grupos-e-investimentos | sem decisao, todos os arquivos iguais: True | avisou que o aluno mudou: ['você mudou esta regra'] | base valida so com a edicao do aluno, antes de decidir: True
+   TG36-4-DISPENSA recusar rc 0 | texto do aluno ficou: True | base valida: True
+   TG36-4-DISPENSA trazer rc 0 | saiu da base: True | guardado em: ['sdd/NBC_SEMENTE.md'] | base valida: True
+nbc-demonstracoes-contabeis | sem decisao, todos os arquivos iguais: True | avisou que o aluno mudou: ['você mudou a linha dele no catálogo'] | base valida so com a edicao do aluno, antes de decidir: False
+   OTCFC1 recusar rc 0 | texto do aluno ficou: True | base valida: False
+   OTCFC1 trazer rc 0 | saiu da base: True | guardado em: ['sdd/NBC_SEMENTE.md'] | base valida: True
+exit=0
+# OTCFC1: a base ja reprova so com a edicao feita aqui (o RULE_MAP repete o titulo da fonte); a recusa nao causa a reprovacao

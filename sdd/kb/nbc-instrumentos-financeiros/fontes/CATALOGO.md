@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|
 | NBCTG48 | NBC TG 48 — Instrumentos Financeiros, cópia com a Revisão NBC 33 | ato-normativo | exercícios desde 01/01/2018 | https://web.archive.org/web/20261030054624/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG48.pdf | 2026-12-17 | — | 029179407b00347a1b0c125bb17ff8705e870552b5cf2c899bc0d76240d0990a |
 | NBCTG39R5 | NBC TG 39 (R5) — Instrumentos Financeiros: Apresentação | ato-normativo | efeitos desde 01/01/2018 | https://web.archive.org/web/20250526211817/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG39(R5).pdf | 2026-12-17 | — | 8f84d397731a29e1a9eb81410c915f9835fbeb571a183f84b7833f9aefff28b2 |
-| NBCTG40R3 | NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia sem as Revisões NBC 13, 22 e 33 | ato-normativo | efeitos desde 01/01/2018 | https://web.archive.org/web/20250526211806/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG40(R3).pdf | 2026-12-17 | — | 5fcae94833aac6ef4e6f091fd6ddb453a39e651f5686af1f1e64e4670eb30a39 |
+| NBCTG40R3 | NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33 e sem as Revisões NBC 13 e 22 | ato-normativo | efeitos desde 01/01/2018 | https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG40(R3).pdf | 2026-12-29 | — | a7f406f194871ae9a64f564c58766be312facf4dea504fc514a78840ffbbbc58 |
 | NBCTG46R2 | NBC TG 46 (R2) — Mensuração do Valor Justo | ato-normativo | efeitos desde 01/01/2018 | https://web.archive.org/web/20250526212135/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG46(R2).pdf | 2026-12-17 | — | 41d6db22f8245e2dd78ee61e0e82f5870698a0f13337f7d32303f50748944912 |
 | NBCTG47 | NBC TG 47 — Receita de Contrato com Cliente | ato-normativo | exercícios desde 01/01/2018 | https://web.archive.org/web/20250526212011/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG47.pdf | 2026-12-17 | — | a7839cf3bc45415fd426fae03c4e3cb2834bf82cc080fb64156f29868064cfc8 |
 | REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
@@ -21,7 +21,13 @@ As cópias em `web.archive.org` são arquivos do servidor do CFC guardados pelo 
 ## Limites das cópias
 
 - A NBC TG 48 já traz a Revisão NBC 33. Ela cita o item B3.1.2A (baixa de passivo na data de liquidação), mas o texto desse item não foi localizado na cópia nem na Revisão.
-- A NBC TG 40 e a NBC TG 39 foram lidas em cópias de 2025. A Revisão NBC 31 altera as duas para quando a NBC TG 51 for aplicada (2027).
+- A NBC TG 39 foi lida em cópia de 2025; a NBC TG 40, em arquivo baixado do CFC em 2026-12-29. A Revisão NBC 31 altera as duas para quando a NBC TG 51 for aplicada (2027).
+
+## Leitura de 2026-12-29
+
+- `NBCTG40R3`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em 2026-12-28 e de novo em 2026-12-29, com o mesmo SHA-256; cópia permanente: não existe deste arquivo; a do texto anterior está em https://web.archive.org/web/20250526211806/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG40(R3).pdf (SHA-256 5fcae94833aac6ef4e6f091fd6ddb453a39e651f5686af1f1e64e4670eb30a39)
+
+Comparada com a cópia anterior, a NBC TG 40 ganhou os itens 5B a 5D, 11A(f), 11B(d), 20B a 20D e 30A a 30C e mudou os itens 11A(c) e B38. Ela não mostra marca das Revisões NBC 13 e 22. As regras que a citam foram conferidas no texto novo.
 
 ## Comparação com o CPC
 
@@ -30,6 +36,6 @@ Os principais itens citados das NBC TG 39, 40, 46 e 48 foram comparados, por pro
 ## O que não foi lido
 
 - A Revisão NBC 24: sem cópia acessível em 2026-12-17. Não se sabe se altera estas normas.
-- O detalhe da contabilidade de hedge (capítulo 6 da NBC TG 48) e os contratos de energia incluídos pela Revisão NBC 33.
+- O detalhe da contabilidade de hedge (capítulo 6 da NBC TG 48), inclusive o de contratos de energia. Desses contratos, a base só tem a nota explicativa (TG40-30A-ENERGIA-DA-NATUREZA).
 - Os exemplos ilustrativos das normas.
 - As leis tributárias sobre perda no recebimento de créditos, e as regras do Banco Central, da CVM e da Susep.

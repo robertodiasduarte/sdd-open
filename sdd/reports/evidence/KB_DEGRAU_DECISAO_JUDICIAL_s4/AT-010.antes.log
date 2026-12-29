@@ -1,0 +1,8 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k test_f93s4_at010_
+# arquivos da v2.75.0: a conferência dos limites ainda não existia, e nenhum teste roda
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+NO TESTS RAN
+[exit=5]

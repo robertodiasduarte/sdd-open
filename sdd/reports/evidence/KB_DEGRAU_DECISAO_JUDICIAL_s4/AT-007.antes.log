@@ -1,0 +1,124 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k test_f93s4_at007_
+# clone do commit final com as bases e os revisores da v2.75.0
+FFFFFFFF
+======================================================================
+FAIL: test_f93s4_at007_ultima_pesquisa (test_f93_bases_s4.Bases.test_f93s4_at007_ultima_pesquisa) [rtc-documentos-fiscais]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 475, in test_f93s4_at007_ultima_pesquisa
+    self.assertEqual(achadas, [PESQUISA[tema(base)]] if base in MUDAM else [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['> **Última pesquisa:** 2026-12-28 (norma[289 chars]ta)']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'> **Última pesquisa:** 2026-12-28 (normas: lacuna, só a Resolução CGSN 191 foi lida; soluções de consulta: Diário Oficial, nada sobre CBS; lacuna: IBS no CGIBS e site de normas da Receita; decisões judiciais: lacuna, o STF não abriu, ADIs 8.053 e 8.071; decisões administrativas: lacuna, não procuradas; orientação oficial: coberta)'
+
+- []
++ ['> **Última pesquisa:** 2026-12-28 (normas: lacuna, só a Resolução CGSN 191 '
++  'foi lida; soluções de consulta: Diário Oficial, nada sobre CBS; lacuna: IBS '
++  'no CGIBS e site de normas da Receita; decisões judiciais: lacuna, o STF não '
++  'abriu, ADIs 8.053 e 8.071; decisões administrativas: lacuna, não procuradas; '
++  'orientação oficial: coberta)']
+
+======================================================================
+FAIL: test_f93s4_at007_ultima_pesquisa (test_f93_bases_s4.Bases.test_f93s4_at007_ultima_pesquisa) [rtc-legislacao]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 475, in test_f93s4_at007_ultima_pesquisa
+    self.assertEqual(achadas, [PESQUISA[tema(base)]] if base in MUDAM else [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['> **Última pesquisa:** 2026-12-28 (norma[289 chars]ta)']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'> **Última pesquisa:** 2026-12-28 (normas: lacuna, só a Resolução CGSN 191 foi lida; soluções de consulta: Diário Oficial, nada sobre CBS; lacuna: IBS no CGIBS e site de normas da Receita; decisões judiciais: lacuna, o STF não abriu, ADIs 8.053 e 8.071; decisões administrativas: lacuna, não procuradas; orientação oficial: coberta)'
+
+- []
++ ['> **Última pesquisa:** 2026-12-28 (normas: lacuna, só a Resolução CGSN 191 '
++  'foi lida; soluções de consulta: Diário Oficial, nada sobre CBS; lacuna: IBS '
++  'no CGIBS e site de normas da Receita; decisões judiciais: lacuna, o STF não '
++  'abriu, ADIs 8.053 e 8.071; decisões administrativas: lacuna, não procuradas; '
++  'orientação oficial: coberta)']
+
+======================================================================
+FAIL: test_f93s4_at007_ultima_pesquisa (test_f93_bases_s4.Bases.test_f93s4_at007_ultima_pesquisa) [nbc-quadro-geral]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 475, in test_f93s4_at007_ultima_pesquisa
+    self.assertEqual(achadas, [PESQUISA[tema(base)]] if base in MUDAM else [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['> **Última pesquisa:** 2026-12-28 (norma[255 chars]al)']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'> **Última pesquisa:** 2026-12-28 (normas: CFC e Diário Oficial desde 17/12/2026, mais NBC TG 12, 36 e 40; soluções de consulta: lacuna, não procuradas; decisões judiciais: lacuna, não procuradas; decisões administrativas: lacuna, não procuradas; orientação oficial: coberta, CFC no Diário Oficial)'
+
+- []
++ ['> **Última pesquisa:** 2026-12-28 (normas: CFC e Diário Oficial desde '
++  '17/12/2026, mais NBC TG 12, 36 e 40; soluções de consulta: lacuna, não '
++  'procuradas; decisões judiciais: lacuna, não procuradas; decisões '
++  'administrativas: lacuna, não procuradas; orientação oficial: coberta, CFC no '
++  'Diário Oficial)']
+[… corte …]
+  File "<copia>/tests/test_f93_bases_s4.py", line 475, in test_f93s4_at007_ultima_pesquisa
+    self.assertEqual(achadas, [PESQUISA[tema(base)]] if base in MUDAM else [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['> **Última pesquisa:** 2026-12-28 (norma[255 chars]al)']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'> **Última pesquisa:** 2026-12-28 (normas: CFC e Diário Oficial desde 17/12/2026, mais NBC TG 12, 36 e 40; soluções de consulta: lacuna, não procuradas; decisões judiciais: lacuna, não procuradas; decisões administrativas: lacuna, não procuradas; orientação oficial: coberta, CFC no Diário Oficial)'
+
+- []
++ ['> **Última pesquisa:** 2026-12-28 (normas: CFC e Diário Oficial desde '
++  '17/12/2026, mais NBC TG 12, 36 e 40; soluções de consulta: lacuna, não '
++  'procuradas; decisões judiciais: lacuna, não procuradas; decisões '
++  'administrativas: lacuna, não procuradas; orientação oficial: coberta, CFC no '
++  'Diário Oficial)']
+
+======================================================================
+FAIL: test_f93s4_at007_ultima_pesquisa (test_f93_bases_s4.Bases.test_f93s4_at007_ultima_pesquisa) [nbc-demonstracoes-contabeis]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 475, in test_f93s4_at007_ultima_pesquisa
+    self.assertEqual(achadas, [PESQUISA[tema(base)]] if base in MUDAM else [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['> **Última pesquisa:** 2026-12-28 (norma[255 chars]al)']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'> **Última pesquisa:** 2026-12-28 (normas: CFC e Diário Oficial desde 17/12/2026, mais NBC TG 12, 36 e 40; soluções de consulta: lacuna, não procuradas; decisões judiciais: lacuna, não procuradas; decisões administrativas: lacuna, não procuradas; orientação oficial: coberta, CFC no Diário Oficial)'
+
+- []
++ ['> **Última pesquisa:** 2026-12-28 (normas: CFC e Diário Oficial desde '
++  '17/12/2026, mais NBC TG 12, 36 e 40; soluções de consulta: lacuna, não '
++  'procuradas; decisões judiciais: lacuna, não procuradas; decisões '
++  'administrativas: lacuna, não procuradas; orientação oficial: coberta, CFC no '
++  'Diário Oficial)']
+
+======================================================================
+FAIL: test_f93s4_at007_ultima_pesquisa (test_f93_bases_s4.Bases.test_f93s4_at007_ultima_pesquisa) [nbc-pequenas-e-micro]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 475, in test_f93s4_at007_ultima_pesquisa
+    self.assertEqual(achadas, [PESQUISA[tema(base)]] if base in MUDAM else [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['> **Última pesquisa:** 2026-12-28 (norma[255 chars]al)']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'> **Última pesquisa:** 2026-12-28 (normas: CFC e Diário Oficial desde 17/12/2026, mais NBC TG 12, 36 e 40; soluções de consulta: lacuna, não procuradas; decisões judiciais: lacuna, não procuradas; decisões administrativas: lacuna, não procuradas; orientação oficial: coberta, CFC no Diário Oficial)'
+
+- []
++ ['> **Última pesquisa:** 2026-12-28 (normas: CFC e Diário Oficial desde '
++  '17/12/2026, mais NBC TG 12, 36 e 40; soluções de consulta: lacuna, não '
++  'procuradas; decisões judiciais: lacuna, não procuradas; decisões '
++  'administrativas: lacuna, não procuradas; orientação oficial: coberta, CFC no '
++  'Diário Oficial)']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.088s
+
+FAILED (failures=8)
+[exit=1]

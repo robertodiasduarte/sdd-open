@@ -1,0 +1,35 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k test_f93s4_at003_
+# clone do commit final com as bases e os revisores da v2.75.0
+.FFF
+======================================================================
+FAIL: test_f93s4_at003_alerta_do_adiamento_cita_a_agu (test_f93_bases_s4.Bases.test_f93s4_at003_alerta_do_adiamento_cita_a_agu) [rtc-documentos-fiscais]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 375, in test_f93s4_at003_alerta_do_adiamento_cita_a_agu
+    self.assertIn(t, alerta)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'AGU-NOT-20261221' not found in '> **Do que trata:** como IBS, CBS e Imposto Seletivo entram nos documentos fiscais eletrônicos. Cobre o leiaute da NF-e e da NFC-e (NT 2025.002 v1.61), as tabelas de CST, cClassTrib e crédito presumido (IT 2025.002 v1.71), as regras de validação e os códigos de rejeição com as datas de cada etapa, os eventos (NT 2026.011), o Imposto Seletivo no documento (NT 2026.013), a vinculação ao pagamento (NT 2026.006), o Simples Nacional (NT 2026.005), o cronograma por modelo (Atos Conjuntos 4 e 7), as regras de emissão do Ato Conjunto 12, o CT-e, o BP-e 
+
+======================================================================
+FAIL: test_f93s4_at003_alerta_do_adiamento_cita_a_agu (test_f93_bases_s4.Bases.test_f93s4_at003_alerta_do_adiamento_cita_a_agu) [rtc-legislacao]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 375, in test_f93s4_at003_alerta_do_adiamento_cita_a_agu
+    self.assertIn(t, alerta)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'AGU-NOT-20261221' not found in '> **Do que trata:** a legislação da reforma tributária do consumo. Cobre a EC 132/2023 e a EC 143/2026, a LC 214/2025 e as LCs 227, 235, 239 e 242 de 2026, a Lei 15.588/2026 (Imposto Seletivo, que reproduz a MP 1.399), a Resolução do Senado 61/2026, os Regulamentos da CBS (Dec. 12.955, 13.075, 13.133 e 13.194) e do IBS (Res. CGIBS 6, 13 e 23), os Atos Conjuntos RFB/CGIBS e os atos técnicos da Receita sobre apuração e RAD. Inclui a transição de 2026 a 2033.\n> **Para quem:** contador ou consultor que precisa saber qual regra vale em uma data, com
+
+======================================================================
+FAIL: test_f93s4_at003_ninguem_nega_a_data_da_nfse (test_f93_bases_s4.Bases.test_f93s4_at003_ninguem_nega_a_data_da_nfse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 384, in test_f93s4_at003_ninguem_nega_a_data_da_nfse
+    self.assertIsNone(RE_NEGA.search(l), f"{arq}: {l[:200]}")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <re.Match object; span=(106, 144), match='nenhuma fonte oficial lida traz a data'> is not None : concepts/cronograma-de-obrigatoriedade-por-documento.md: - **"Pode omitir até 31/12/2026."** Circula em sites atribuída ao Ato 4. O texto do Ato 4 não diz isso, e nenhuma fonte oficial lida traz a data.
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.146s
+
+FAILED (failures=3)
+[exit=1]

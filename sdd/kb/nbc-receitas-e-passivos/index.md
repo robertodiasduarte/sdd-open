@@ -5,6 +5,7 @@
 > **Data-base:** 2026-12-17
 > **Última revisão:** 2026-12-17
 > **Revisado por:** PENDENTE DE REVISÃO
+> **Última pesquisa:** 2026-12-28 (normas: CFC e Diário Oficial desde 17/12/2026, mais NBC TG 12, 36 e 40; soluções de consulta: lacuna, não procuradas; decisões judiciais: lacuna, não procuradas; decisões administrativas: lacuna, não procuradas; orientação oficial: coberta, CFC no Diário Oficial)
 
 As normas foram lidas em cópias do CFC, com os limites descritos no [catálogo](fontes/CATALOGO.md).
 
@@ -43,8 +44,9 @@ Para fechar o ano, vá às receitas. Para uma dúvida pontual, [quick-reference.
 
 ## Alterado desde a última revisão
 
-- index.md — 2026-12-17 (ingerir)
 - patterns/contabilizar-subvencao.md — 2026-12-18 (ingerir)
+- index.md — 2026-12-29 (ingerir)
+- fontes/CATALOGO.md — 2026-12-29 (ingerir)
 
 ## O que este domínio NÃO cobre
 

@@ -5,6 +5,7 @@
 > **Data-base:** 2026-12-17
 > **Última revisão:** 2026-12-17
 > **Revisado por:** PENDENTE DE REVISÃO
+> **Última pesquisa:** 2026-12-28 (normas: CFC e Diário Oficial desde 17/12/2026, mais NBC TG 12, 36 e 40; soluções de consulta: lacuna, não procuradas; decisões judiciais: lacuna, não procuradas; decisões administrativas: lacuna, não procuradas; orientação oficial: coberta, CFC no Diário Oficial)
 
 As normas foram lidas em cópias do CFC, com os limites descritos no [catálogo](fontes/CATALOGO.md).
 
@@ -43,12 +44,16 @@ Para fechar o ano, comece por [calcular a perda de clientes](patterns/calcular-p
 
 ## Alterado desde a última revisão
 
-- index.md — 2026-12-17 (ingerir)
+- index.md — 2026-12-29 (ingerir)
+- rules/TG40-30A-ENERGIA-DA-NATUREZA.md — 2026-12-29 (ingerir)
+- fontes/CATALOGO.md — 2026-12-29 (ingerir)
+- quick-reference.md — 2026-12-29 (ingerir)
+- rules/TG40-25-VALOR-JUSTO.md — 2026-12-29 (ingerir)
 
 ## O que este domínio NÃO cobre
 
 - NBC TG 1000, 1001 e 1002: veja [pequenas e microempresas](../nbc-pequenas-e-micro/index.md).
-- Contabilidade de hedge além da visão geral, e contratos de energia.
+- Contabilidade de hedge além da visão geral, e contratos de energia, salvo a nota explicativa dos que dependem da natureza ([TG40-30A-ENERGIA-DA-NATUREZA](rules/TG40-30A-ENERGIA-DA-NATUREZA.md)).
 - Bancos, seguradoras e fundos, que têm regras de regulador.
 - Investimentos em controladas, coligadas e empreendimentos em conjunto, e efeito cambial: veja [grupos e investimentos](../nbc-grupos-e-investimentos/index.md).
 - Arrendamentos e juros capitalizados: veja [ativos](../nbc-ativos/index.md).

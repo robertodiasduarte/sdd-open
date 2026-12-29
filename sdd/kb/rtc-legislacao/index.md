@@ -5,11 +5,12 @@
 > **Data-base:** 2026-12-19
 > **Última revisão:** 2026-12-19
 > **Revisado por:** PENDENTE DE REVISÃO
+> **Última pesquisa:** 2026-12-28 (normas: lacuna, só a Resolução CGSN 191 foi lida; soluções de consulta: Diário Oficial, nada sobre CBS; lacuna: IBS no CGIBS e site de normas da Receita; decisões judiciais: lacuna, o STF não abriu, ADIs 8.053 e 8.071; decisões administrativas: lacuna, não procuradas; orientação oficial: coberta)
 > **Curadoria:** as regras desta base são a interpretação primária de uma curadoria prévia das fontes oficiais, feita para o SDD Open; não são revisão de um contador nem aconselhamento tributário. Quem usa a base é o contador: revise cada regra, ajuste-a à sua interpretação (as suas leituras ficam na rtc-proprio) e troque PENDENTE DE REVISÃO pelo seu nome.
 
-> ⚠️ **Alerta de vigência (2026-12-23).** O comunicado conjunto RFB/CGIBS de 23/12/2026 cumpre o acordo de composição judicial nas ações diretas de inconstitucionalidade sobre o início da reforma, homologado pelo ministro relator com eficácia imediata e submetido a referendo do Plenário do STF. Pelo comunicado: a incidência e a cobrança da CBS, do IBS e do IS começam em **01/03/2027**; PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027; o cronograma de emissão de documentos fiscais fica mantido (Ato Conjunto 4, com os Atos 7 e 27); a partir de 01/01/2027, os documentos destacam as alíquotas reais (CBS 10,4% e IBS 0,1%, aplicando-se eventuais redutores) como teste, sem incidência ou recolhimento, até 28/02/2027; o Simples Nacional não optante pelo regime regular da CBS e do IBS não precisa destacar CBS e IBS até 28/02/2027; o destaque do IS só é obrigatório a partir de 01/03/2027; e o Programa de Conformidade de 2026 (Ato Conjunto 5) vai até 28/02/2027, sem responsabilização por erros, desde que cumpridos os seus requisitos. Os atos normativos e técnicos serão ajustados "nos próximos dias". As datas de 2027 desta base seguem as fontes normativas até esses atos saírem; as regras afetadas estão em Conflitos entre fontes. Fonte: COM-RFB-CGIBS-20261223-ADIAMENTO. O número das ações (ADIs 8.053 e 8.071) e a data da homologação (21/12/2026) não estão no comunicado: vêm das notícias, fonte secundária.
+> ⚠️ **Alerta de vigência (2026-12-23).** O comunicado conjunto RFB/CGIBS de 23/12/2026 cumpre o acordo de composição judicial nas ações diretas de inconstitucionalidade sobre o início da reforma, homologado pelo ministro relator com eficácia imediata e submetido a referendo do Plenário do STF. Pelo comunicado: a incidência e a cobrança da CBS, do IBS e do IS começam em **01/03/2027**; PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027; o cronograma de emissão de documentos fiscais fica mantido (Ato Conjunto 4, com os Atos 7 e 27); a partir de 01/01/2027, os documentos destacam as alíquotas reais (CBS 10,4% e IBS 0,1%, aplicando-se eventuais redutores) como teste, sem incidência ou recolhimento, até 28/02/2027; o Simples Nacional não optante pelo regime regular da CBS e do IBS não precisa destacar CBS e IBS até 28/02/2027; o destaque do IS só é obrigatório a partir de 01/03/2027; e o Programa de Conformidade de 2026 (Ato Conjunto 5) vai até 28/02/2027, sem responsabilização por erros, desde que cumpridos os seus requisitos. Os atos normativos e técnicos serão ajustados "nos próximos dias". As datas de 2027 desta base seguem as fontes normativas até esses atos saírem; as regras afetadas estão em Conflitos entre fontes. Fonte: COM-RFB-CGIBS-20261223-ADIAMENTO. O número das ações (ADIs 8.053 e 8.071), a data da homologação (21/12/2026) e os efeitos (eficácia imediata, alcance nacional e efeitos vinculantes) não estão no comunicado: estão na notícia da AGU, que também dá 01/03/2027 como data excepcional e improrrogável. Fonte: AGU-NOT-20261221.
 >
-> **Atualização (2026-12-24).** O referendo do Plenário saiu do plenário virtual: com o placar em 3 a 0 para confirmar o acordo, o ministro Flávio Dino pediu destaque, e o julgamento vai ao plenário presencial, sem data marcada. Segundo as notícias, a homologação continua valendo até lá, mas o Plenário ainda pode mudá-la. Fonte secundária (notícias de 22 e 23/12/2026); a decisão não foi lida em fonte primária.
+> **Atualização (2026-12-24).** O referendo do Plenário saiu do plenário virtual: com o placar em 3 a 0 para confirmar o acordo, o ministro Flávio Dino pediu destaque, e o julgamento vai ao plenário presencial, sem data marcada. Segundo as notícias, a homologação continua valendo até lá, mas o Plenário ainda pode mudá-la. O placar e o destaque vêm de fonte secundária (notícias de 22 e 23/12/2026); a decisão não foi lida: o sítio do STF não abriu em 28/12/2026.
 
 ## Comece por aqui
 
@@ -74,7 +75,7 @@ Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base ad
 - **Feriado distrital.** O Dec. 13.194 inclui feriados distritais na contagem do dia útil; a Res. 23 não menciona.
 - **Lubrificantes.** Estão no regime de combustíveis pela CF, mas não estão na lista do art. 172 da LC.
 - **Cooperativas.** A janela de opção foi estendida em 02/12/2026, depois de a janela de 2026 já ter fechado.
-- **Simples Nacional.** A janela de setembro de 2026 para optar pelo regime regular cai antes do efeito em 01/01/2027. Produtor rural PJ no Simples tem condição no regulamento que a LC não traz.
+- **Simples Nacional.** A janela para optar pelo regime regular no 1º semestre de 2027 foi de 01/09 a 30/10/2026, segundo o manual do CGSN: cai antes do efeito em 01/01/2027 e vai além do mês de setembro que está na lei. Produtor rural PJ no Simples tem condição no regulamento que a LC não traz.
 - **ZFM e ALC, créditos presumidos de IBS.** A Res. 6 conta a caducidade do internamento (a LC conta da apropriação) e nega o crédito em transferências entre estabelecimentos, restrição que a LC não traz.
 - **Exportação.** O regulamento exige que o documento do serviço vinculado referencie o da exportação, e que a comercial exportadora tenha regularidade em todos os entes onde tem estabelecimento. A LC só pede a regularidade no domicílio.
 - **Anexos de bens de capital** têm numeração diferente na CBS e no IBS. O **pagamento posterior de OEA e RTS** depende de ato conjunto.
@@ -94,8 +95,12 @@ Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base ad
 - rules/CASHBACK-CBS-2027.md — 2026-12-23 (ingerir)
 - rules/RECOLHIMENTO-TRANSITORIO-2027.md — 2026-12-23 (ingerir)
 - rules/DFE-PF-NANO-TAC-2027.md — 2026-12-24 (ingerir)
-- index.md — 2026-12-23 (ingerir)
-- fontes/CATALOGO.md — 2026-12-23 (ingerir)
+- index.md — 2026-12-29 (ingerir)
+- fontes/CATALOGO.md — 2026-12-29 (ingerir)
+- rules/SIMPLES-OPCAO-REGULAR.md — 2026-12-29 (ingerir)
+- patterns/orientar-simples-nacional-regime-regular.md — 2026-12-29 (ingerir)
+- concepts/apuracao-assistida-e-rad.md — 2026-12-29 (ingerir)
+- fontes/registro-captura-2026-12-29.txt — 2026-12-29 (ingerir)
 
 ## O que este domínio NÃO cobre
 

@@ -9,11 +9,11 @@
 | **Feature** | KB_DEGRAU_DECISAO_JUDICIAL |
 | **Código** | F93 |
 | **Objetivo** | quem mantém uma base normativa cataloga decisão judicial, decisão do CARF e solução de consulta, sabe quem cada ato obriga, pesquisa atos novos em site oficial e não consegue tratar como confirmado o que só tem apoio de decisão provisória ou sem efeito geral |
-| **Status** | 🚢 s3 publicada na v2.75.0 (`sdd-nbc-review` e `sdd-rtc-review` 1.3.0): os revisores levam a ficha do ato e as fontes de apoio para a base do aluno. Falta a s4: corrigir as bases RTC e atualizar a NBC. As bases NBC, RTC e IRPF ainda não foram atualizadas com a `sdd-kb` nova |
-| **Última sessão** | 2026-12-28 |
+| **Status** | 🚢 s3 publicada na v2.75.0 (`sdd-nbc-review` e `sdd-rtc-review` 1.3.0): os revisores levam a ficha do ato e as fontes de apoio para a base do aluno. s4 construída nesta branch, sem push: 11 regras e as fontes das bases RTC e NBC, com os 2 revisores 1.4.0; falta o OK do Roberto para publicar. A base IRPF é da F103 |
+| **Última sessão** | 2026-12-29 |
 | **Branch / pasta** | `kb-atos-interpretativos` · a worktree dessa branch (`git worktree list`) |
-| **Artefatos** | `sdd/anexos/F93/plano-atos-interpretativos.md` (o plano das 4 fatias) · da s3: `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/features/DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/reports/BUILD_REPORT_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/reviews/LEDGER_REVISAO_KB_DEGRAU_DECISAO_JUDICIAL_s3.md` · da s2: `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/features/DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/reports/BUILD_REPORT_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/reviews/LEDGER_REVISAO_KB_DEGRAU_DECISAO_JUDICIAL_s2.md` · da s1: os mesmos nomes, sem `_s2` |
-| **Verify Gate** | 🟢 0 — `bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, 570 testes, 2026-12-28 |
+| **Artefatos** | `sdd/anexos/F93/plano-atos-interpretativos.md` (o plano das 4 fatias) · da s4: `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s4.md`, `sdd/features/DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s4.md`, `sdd/reports/BUILD_REPORT_KB_DEGRAU_DECISAO_JUDICIAL_s4.md`, `sdd/reviews/LEDGER_REVISAO_KB_DEGRAU_DECISAO_JUDICIAL_s4.md`, `sdd/reviews/GOVERNANCA_REVIEW_KB_DEGRAU_DECISAO_JUDICIAL_s4.md` · da s3: `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/features/DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/reports/BUILD_REPORT_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, `sdd/reviews/LEDGER_REVISAO_KB_DEGRAU_DECISAO_JUDICIAL_s3.md` · da s2: `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/features/DESIGN_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/reports/BUILD_REPORT_KB_DEGRAU_DECISAO_JUDICIAL_s2.md`, `sdd/reviews/LEDGER_REVISAO_KB_DEGRAU_DECISAO_JUDICIAL_s2.md` · da s1: os mesmos nomes, sem `_s2` |
+| **Verify Gate** | 🟢 0 — `bash sdd/bin/verify-gate.sh sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s4.md`, 495 testes, 2026-12-29 |
 
 ## Publicado
 
@@ -25,14 +25,14 @@
 
 ## ⚠️ Atualizar as bases NBC, RTC e IRPF com a sdd-kb nova
 
-Decisão do Roberto em 2026-12-27. A `sdd-kb` 2.5.0 é a ferramenta; as três bases ainda estão como antes dela. A s3 saiu na v2.75.0, então o
-motor já leva a ficha do ato e a fonte de `apoio`: **o caminho está livre**.
+Decisão do Roberto em 2026-12-27. A `sdd-kb` 2.5.0 é a ferramenta; RTC e NBC já passaram por ela na s4, que
+espera o OK para publicar; **a do IRPF ainda não**, e o caminho está livre desde a v2.75.0.
 
 | Base | O que fazer | Onde |
 |---|---|---|
-| RTC (`sdd/kb/rtc-*`) | corrigir as regras apoiadas na decisão do STF ou só em notícia e pesquisar atos novos | s4 desta frente |
+| RTC (`sdd/kb/rtc-*`) | feito na s4: regras apoiadas só em notícia corrigidas, atos novos pesquisados | s4 desta frente, sem publicar |
 | IRPF | rever as 11 regras com a ficha do ato e pesquisar atos novos | F103, branch `kb-irpf` |
-| NBC (`sdd/kb/nbc-*`) | pesquisar atos novos e atualizar | s4 desta frente, incluída pelo Roberto em 2026-12-28 |
+| NBC (`sdd/kb/nbc-*`) | feito na s4: NBC TG 52, contratos de energia e as 3 normas relidas | s4 desta frente, sem publicar |
 
 O Roberto escolhe o que entra, ato por ato. Gravou numa base `nbc-*` ou `rtc-*`, inclusive só a linha "Última pesquisa": regere a semente do
 revisor e confira com `semente --conferir`; sem isso, `test_f79_nbc_review`, `test_f79_nbc_s2` e `test_f87_rtc_review` reprovam.
@@ -41,8 +41,8 @@ revisor e confira com `semente --conferir`; sem isso, `test_f79_nbc_review`, `te
 
 Ordem das fatias: `bash sdd/bin/roadmap.sh fatias F93`.
 
-1. **Levar a s4, correção das bases RTC e atualização da base NBC, só até o DEFINE**, com a lista de mudanças item por item: ela muda conteúdo que o Roberto decide.
-2. **Antes de publicar o primeiro ato numa base mãe, corrigir ou evitar os 7 limites conhecidos** do motor: a tabela do `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`, seção "Limites conhecidos", diz o que fazer com cada um.
+1. **Publicar a s4**, só com o OK do Roberto, pela `sdd-release`. O aviso da release precisa listar o que o aluno não recebe por item: o alerta do adiamento, a linha "Última pesquisa" e as linhas das NBC TG 12, 36 e 40 e da página de documentação da NFS-e.
+2. **Antes de uma versão futura mudar de novo um ato já publicado, corrigir o limite 6 do motor.** Os outros 6 a s4 evita pelo conteúdo, com teste: tabela "Limites conhecidos" do `sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md`.
 3. **Atualizar a base IRPF** com a `sdd-kb` nova, na F103.
 
 🐛 bug fix
@@ -50,7 +50,11 @@ Ordem das fatias: `bash sdd/bin/roadmap.sh fatias F93`.
 - regra, família ou tabela que volta a um texto já trazido não aparece de novo nas novidades; já era assim na v2.74.0.
 - repetir o comando com outro horário, depois de uma queda, pode guardar 2 vezes o texto que saiu; nenhum texto se perde.
 - a ficha do aluno que é link para fora da base é lida e mostrada; a gravação é recusada.
-- a legenda de `sdd/kb/rtc-legislacao/fontes/CATALOGO.md` ainda lista os 9 tipos antigos e põe notícia oficial em `ato-tecnico` (é da s4).
+- `TG40-7-SIGNIFICANCIA` diz que a Revisão NBC 31 reescreve os itens 8 e 20, e as 2 versões lidas da norma não a citam: conferir no texto da revisão, antes das outras ressalvas, porque pode valer para exercícios de 2027.
+- `TG52-20-AO-OPTAR`: na saída da norma, o comparativo em texto só cabe "se necessário para o entendimento" (item 15). O Roberto deixou para depois.
+- `TG40-25-VALOR-JUSTO`: "em certos casos" é quando o valor justo da participação discricionária não puder ser medido de forma confiável (item 29(c)).
+- ressalvas menores de regras das NBC TG 12, 25, 36 e 40, no campo `nota` de `sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s4/conferencia-21-regras.json`: já eram assim antes da s4.
+- `NFE-UB12-10-PRODUCAO-SEM-REJEICAO` não traz a data da NF-e monofásica nem a do não contribuinte do ICMS; `DFE-OBRIG-SIMPLES-NACIONAL` espera o Ato Conjunto 27 (as duas para a F87 s6).
 - conferir na nota técnica o `finNFe` do exemplo normativo da `sdd-kb`: ele diz 2 ou 4, e várias respostas de teste disseram que ajuste é 3 (candidata a outra frente).
 
 ✨ melhoria
@@ -71,7 +75,7 @@ Curadoria: na fila (`sdd/curadoria/fila/KB_DEGRAU_DECISAO_JUDICIAL_s3/20261228T2
 - [x] A `sdd-kb` cataloga os atos com ficha e reprova status acima do teto (s1).
 - [x] A pessoa pede uma pesquisa e recebe a lista de candidatos antes de qualquer gravação (s2).
 - [x] O `trazer` dos revisores NBC e RTC leva a ficha e o `apoio` (s3).
-- [ ] As bases de `sdd/kb/` têm cada linha da lista da s4 decidida pelo Roberto.
+- [x] As bases de `sdd/kb/` têm cada linha da lista da s4 decidida pelo Roberto.
 - [ ] As bases NBC e RTC passaram pela `sdd-kb` nova (s4); a do IRPF, na F103.
 
 ## ⛔ Landmines desta feature
@@ -88,12 +92,15 @@ Curadoria: na fila (`sdd/curadoria/fila/KB_DEGRAU_DECISAO_JUDICIAL_s3/20261228T2
 
 ## Eventos
 
+- 2026-12-29 — s4 construída: Verify Gate verde, avaliador de contexto fresco com PASS nos 14 critérios, revisão externa em 4 rodadas, US$ 3,40.
+- 2026-12-29 — o Roberto mandou corrigir 3 regras NBC que já estavam publicadas incompletas (`TG36-4-DISPENSA`, `TG36-31-ENTIDADE-DE-INVESTIMENTO`, `TG40-25-VALOR-JUSTO`), completar a NBC TG 52 e liberou a 4ª rodada da revisão.
 - 2026-12-28 — Release da v2.75.0 no ar: testes da tag verdes em Linux, macOS e Windows; soma e atestado do pacote conferidos; os 2 revisores 1.3.0 dentro dele, iguais aos da tag.
 - 2026-12-28 — o Roberto mandou escrever a lista e os testes de formas da INV-005 sem mexer no motor; os 7 testes saíram sem leitura externa, por escolha dele.
 - 2026-12-28 — o Roberto aceitou publicar a s3 com os limites raros anotados (regra de parada do 4º ciclo de avaliação).
 - 2026-12-28 — o Roberto liberou 5 rodadas de revisão externa e 2 ciclos de avaliação além do limite do método e mandou pôr a proteção geral: conferir uma cópia da base com o validador antes de gravar algo ligado a um ato.
 - 2026-12-28 — o Roberto decidiu que cada troca de ficha ou de linha do catálogo registra o antes, o depois, quem decidiu e quando.
 - 2026-12-28 — Release da v2.74.0 no ar: testes da tag verdes em Linux, macOS e Windows; soma do pacote conferida e `sdd-kb` 2.5.0 dentro dele, igual à da tag.
+- 2026-12-29 — DEFINE da s4 pronto, 14 critérios. Condição para o futuro: antes de uma versão mudar de novo um ato já publicado, corrigir o limite 6 do motor.
 - 2026-12-28 — mudança de escopo: o Roberto incluiu na s4 a atualização da base NBC com a `sdd-kb` nova.
 - 2026-12-28 — o Roberto autorizou uma execução do `test_python_resolver.Limpeza` sem a proteção do `rm`; passou.
 - 2026-12-27 — o Roberto decidiu que as bases NBC, RTC e IRPF serão atualizadas com a `sdd-kb` nova, depois dela publicada.
@@ -109,29 +116,34 @@ Curadoria: na fila (`sdd/curadoria/fila/KB_DEGRAU_DECISAO_JUDICIAL_s3/20261228T2
 ## Prompt de retomada
 
 ```text
-Conduza a s4 da F93 no SDD Open (correção das bases RTC e atualização da base NBC), só até o DEFINE pronto, com a lista de mudanças item por item para o Roberto decidir. Responda em português.
+Publique a s4 da F93 no SDD Open (bases RTC corrigidas e base NBC atualizada). Responda em português.
 
-Contexto: a F93 faz a sdd-kb catalogar e pesquisar decisão judicial, decisão do CARF e solução de consulta. A s1 saiu na v2.73.0 (ficha do ato, campo apoio e teto de status), a s2 na v2.74.0 (modo Pesquisar, sdd-kb 2.5.0) e a s3 na v2.75.0 (os revisores NBC e RTC levam a ficha e as fontes de apoio para a base do aluno). A s4 é a primeira que muda conteúdo publicado em sdd/kb/.
 Pasta: a worktree da branch kb-atos-interpretativos (ache com git worktree list). Confira com pwd e git status -sb; se a sessão nasceu em outra pasta, pare e avise.
-Leia primeiro: sdd/handoffs/HANDOFF_KB_DEGRAU_DECISAO_JUDICIAL.md; sdd/anexos/F93/plano-atos-interpretativos.md, seções 4 (fatia 4), 5, 7 e 8; sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md, seção "Limites conhecidos"; .agents/skills/sdd-kb/references/pesquisar.md e manutencao.md.
-Estado do gate da s3: bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s3.md saiu 0 em 2026-12-28.
+Leia primeiro: sdd/handoffs/HANDOFF_KB_DEGRAU_DECISAO_JUDICIAL.md; sdd/reports/BUILD_REPORT_KB_DEGRAU_DECISAO_JUDICIAL_s4.md; .agents/skills/sdd-release/SKILL.md.
+Estado: construída e avaliada, em commits locais, sem push. sdd-nbc-review e sdd-rtc-review 1.4.0.
 
 Tarefas:
-1. git fetch origin && git merge origin/main. Confira a s3: gh release view v2.75.0, e bash sdd/bin/roadmap.sh fatias F93.
-2. Levante, sem gravar em sdd/kb/, cada linha de rtc-legislacao e rtc-documentos-fiscais apoiada na decisão do STF ou só em notícia. Para cada uma: o que está escrito, o ato que a sustenta e a mudança proposta. Pronto quando toda regra citada tiver uma linha na lista.
-3. Peça o sim do Roberto para o recorte e use o modo Pesquisar da sdd-kb nas bases NBC e RTC. Pronto com a lista de candidatos separada em encontrado, procurado e não encontrado, e não consegui acessar.
-4. Diga, para cada um dos 7 limites conhecidos do motor, se a s4 o corrige ou o evita.
-5. Siga .agents/skills/sdd-define/SKILL.md com a feature KB_DEGRAU_DECISAO_JUDICIAL_s4. Pronto quando bash sdd/bin/verify-gate.sh --checar aceitar a spec. Pare e leve a lista ao Roberto, uma linha por vez, com prós, contras e recomendação.
+1. Confirme com o Roberto o OK para publicar. Sem ele, pare.
+2. git fetch origin && git merge origin/main. Se sdd/kb/ mudou na main, pare e mostre. Rode de novo bash sdd/bin/verify-gate.sh sdd/features/DEFINE_KB_DEGRAU_DECISAO_JUDICIAL_s4.md.
+3. Siga a sdd-release. No aviso, liste o que o aluno não recebe por item (seção "Falta", item 1).
+4. Confira a execução da tag nos 3 sistemas, baixe a Release e confira a soma e a versão dos 2 revisores.
+5. Atualize esta ficha e a fila. Não encerre a F93 sem o Roberto pedir.
+Pronto quando a Release existir, com a soma conferida.
 
-Depois das decisões: gravou numa base nbc-* ou rtc-*, regere a semente do revisor e confira com semente --conferir.
-Decidido pelo Roberto, não pergunte de novo: bash sdd/bin/roadmap.sh decisoes F93.
-Não faça: gravar em sdd/kb/ antes das decisões; trocar tipo de fonte em lote; mudar os textos da sdd-kb sem refazer as 18 execuções da s2; mexer na base do IRPF, que é da F103; publicar o sdd-starter; encerrar a F93.
-Landmines: número de 11 dígitos e CPF ou CNPJ fictício são barrados na publicação; push de sdd/kb/ na main pode disparar workflow, confira antes; test_python_resolver.Limpeza falha dentro do Claude Code, peça autorização ao Roberto; git add só por nome, sem git stash.
+Não faça: mudar conteúdo de sdd/kb/; mexer no motor dos revisores ou nos textos da sdd-kb; mexer na base do IRPF, que é da F103; trazer as normas novas da reforma, que são da F87 s6; publicar o sdd-starter.
+Landmines: mudar uma regra depois da conferência reprova o Verify Gate; número de 11 dígitos e CPF ou CNPJ fictício são barrados na publicação; test_python_resolver.Limpeza falha dentro do Claude Code, peça autorização ao Roberto; git add só por nome, sem git stash.
 ```
 
 ---
 
 ## Histórico de slices
+
+### s4, bases RTC e NBC — 2026-12-29 (construída, sem publicar)
+
+- RTC: nenhuma regra confirmada se apoia só em notícia; 9 linhas viram `orientacao-oficial`; o alerta do adiamento cita a AGU e diz que a decisão do STF não foi lida.
+- NBC: 2 regras da NBC TG 52, 1 dos contratos de energia, 3 corrigidas e o texto atual das NBC TG 12, 36 e 40.
+- As 8 regras da lista e as 21 que citam as 3 normas foram lidas contra o texto oficial por agentes de contexto fresco.
+- Os 7 limites da s3 são evitados pelo conteúdo, sem mexer no motor; o limite 6 fica como condição para o futuro.
 
 ### s3, motor dos revisores NBC e RTC — 2026-12-28
 

@@ -1,0 +1,17 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k test_f93s4_at009_
+# clone do commit final com as bases e os revisores da v2.75.0
+F
+======================================================================
+FAIL: test_f93s4_at009_o_texto_do_aluno_so_sai_com_a_decisao_dele (test_f93_bases_s4.Bases.test_f93s4_at009_o_texto_do_aluno_so_sai_com_a_decisao_dele)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 556, in test_f93s4_at009_o_texto_do_aluno_so_sai_com_a_decisao_dele
+    self.assertIn("você mudou este ato", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'você mudou este ato' not found in 'ℹ️ a semente da sdd-rtc-review 1.3.0 traz 1 item(ns) para decidir (1 regra(s) · 0 família(s) · 0 tabela(s)); a sua base não foi alterada.\n\nregra 1 de 1 · rtc-documentos-fiscais · NFSE-SIMPLES-EMISSOR-NACIONAL — ME e EPP do Simples Nacional emitem NFS-e só pelo Emissor Nacional para competências a partir de 01/11/2026\n  Norma: Notícia oficial do CGNFS-e, de 29/10/2026: Simples Nacional emite NFS-e só no Emissor Nacional · texto da notícia; Ato Conjunto 12, art. 28, § 2º, III\n  Vale: de 01/11/2026, sem data final\n  Tipo: mudada\n  Editada 
+
+----------------------------------------------------------------------
+Ran 1 test in 0.342s
+
+FAILED (failures=1)
+[exit=1]

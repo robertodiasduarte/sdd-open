@@ -1,0 +1,8 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k at011_bases_validas
+# clone do commit 2394ae10
+.
+----------------------------------------------------------------------
+Ran 1 test in 1.518s
+
+OK
+[exit=0]

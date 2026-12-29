@@ -1,0 +1,96 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k test_f93s4_at012_
+# clone do commit final com as bases e os revisores da v2.75.0
+.FFFFFFFF.
+======================================================================
+FAIL: test_f93s4_at012_log_de_cada_mudanca (test_f93_bases_s4.Bases.test_f93s4_at012_log_de_cada_mudanca) [rtc-documentos-fiscais]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 642, in test_f93s4_at012_log_de_cada_mudanca
+    self.assertTrue([e for e in entradas(atual(base)["log.md"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if e.startswith(f"## [{DIA}] ingerir | {MARCA}")], "sem a entrada da s4")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : sem a entrada da s4
+
+======================================================================
+FAIL: test_f93s4_at012_log_de_cada_mudanca (test_f93_bases_s4.Bases.test_f93s4_at012_log_de_cada_mudanca) [rtc-legislacao]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 642, in test_f93s4_at012_log_de_cada_mudanca
+    self.assertTrue([e for e in entradas(atual(base)["log.md"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if e.startswith(f"## [{DIA}] ingerir | {MARCA}")], "sem a entrada da s4")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : sem a entrada da s4
+
+======================================================================
+FAIL: test_f93s4_at012_log_de_cada_mudanca (test_f93_bases_s4.Bases.test_f93s4_at012_log_de_cada_mudanca) [nbc-quadro-geral]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 642, in test_f93s4_at012_log_de_cada_mudanca
+    self.assertTrue([e for e in entradas(atual(base)["log.md"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if e.startswith(f"## [{DIA}] ingerir | {MARCA}")], "sem a entrada da s4")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : sem a entrada da s4
+
+======================================================================
+FAIL: test_f93s4_at012_log_de_cada_mudanca (test_f93_bases_s4.Bases.test_f93s4_at012_log_de_cada_mudanca) [nbc-instrumentos-financeiros]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 642, in test_f93s4_at012_log_de_cada_mudanca
+    self.assertTrue([e for e in entradas(atual(base)["log.md"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if e.startswith(f"## [{DIA}] ingerir | {MARCA}")], "sem a entrada da s4")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : sem a entrada da s4
+
+======================================================================
+FAIL: test_f93s4_at012_log_de_cada_mudanca (test_f93_bases_s4.Bases.test_f93s4_at012_log_de_cada_mudanca) [nbc-grupos-e-investimentos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 642, in test_f93s4_at012_log_de_cada_mudanca
+    self.assertTrue([e for e in entradas(atual(base)["log.md"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if e.startswith(f"## [{DIA}] ingerir | {MARCA}")], "sem a entrada da s4")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : sem a entrada da s4
+
+======================================================================
+FAIL: test_f93s4_at012_log_de_cada_mudanca (test_f93_bases_s4.Bases.test_f93s4_at012_log_de_cada_mudanca) [nbc-receitas-e-passivos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 642, in test_f93s4_at012_log_de_cada_mudanca
+    self.assertTrue([e for e in entradas(atual(base)["log.md"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if e.startswith(f"## [{DIA}] ingerir | {MARCA}")], "sem a entrada da s4")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : sem a entrada da s4
+
+======================================================================
+FAIL: test_f93s4_at012_log_de_cada_mudanca (test_f93_bases_s4.Bases.test_f93s4_at012_log_de_cada_mudanca) [nbc-demonstracoes-contabeis]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 642, in test_f93s4_at012_log_de_cada_mudanca
+    self.assertTrue([e for e in entradas(atual(base)["log.md"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if e.startswith(f"## [{DIA}] ingerir | {MARCA}")], "sem a entrada da s4")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : sem a entrada da s4
+
+======================================================================
+FAIL: test_f93s4_at012_log_de_cada_mudanca (test_f93_bases_s4.Bases.test_f93s4_at012_log_de_cada_mudanca) [nbc-pequenas-e-micro]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 642, in test_f93s4_at012_log_de_cada_mudanca
+    self.assertTrue([e for e in entradas(atual(base)["log.md"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if e.startswith(f"## [{DIA}] ingerir | {MARCA}")], "sem a entrada da s4")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : sem a entrada da s4
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.152s
+
+FAILED (failures=8)
+[exit=1]

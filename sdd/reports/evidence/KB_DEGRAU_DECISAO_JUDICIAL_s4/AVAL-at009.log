@@ -1,0 +1,22 @@
+$ python3 at009.py (sonda propria; rodadas anteriores descartadas por erro de uso da CLI na sonda)
+OK    nbc-grupos-e-investimentos novidades nao grava 
+OK    recusar TG36-4-DISPENSA rc=0 na base=True guardado fora=False
+OK    nbc-grupos-e-investimentos valida depois de recusar 
+OK    nbc-grupos-e-investimentos novidades nao grava 
+OK    trazer TG36-4-DISPENSA rc=0 na base=False guardado fora=True
+OK    nbc-grupos-e-investimentos valida depois de trazer 
+OK    nbc-pequenas-e-micro novidades nao grava 
+OK    recusar nbc-pequenas-e-micro/fontes/fichas/OTCFC1.md rc=0 na base=True guardado fora=False
+OK    nbc-pequenas-e-micro valida depois de recusar 
+OK    nbc-pequenas-e-micro novidades nao grava 
+OK    trazer nbc-pequenas-e-micro/fontes/fichas/OTCFC1.md rc=0 na base=False guardado fora=True
+OK    nbc-pequenas-e-micro valida depois de trazer 
+OK    rtc-legislacao novidades nao grava 
+OK    recusar SIMPLES-OPCAO-REGULAR rc=0 na base=True guardado fora=False
+OK    recusar rtc-legislacao/fontes/fichas/RFB-NOTICIA-RAD-2026-11.md rc=0 na base=True guardado fora=False
+OK    rtc-legislacao valida depois de recusar 
+OK    rtc-legislacao novidades nao grava 
+OK    trazer SIMPLES-OPCAO-REGULAR rc=0 na base=False guardado fora=True
+OK    trazer rtc-legislacao/fontes/fichas/RFB-NOTICIA-RAD-2026-11.md rc=0 na base=False guardado fora=True
+OK    rtc-legislacao valida depois de trazer 
+exit=0

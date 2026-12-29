@@ -22,8 +22,15 @@
 | REVNBC23 | Revisão NBC 23, de 07/12/2023 (Revisão CPC 25) | ato-normativo | altera a NBC TG 1000 (R1) | https://web.archive.org/web/20250622161159/https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC23.pdf | 2026-12-17 | — | b12db894c8009244f81cb44ccef1d1ff07940e7eb0163ea20115ca992c67af8e |
 | REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
 | REVNBC33 | Revisão NBC 33 (Revisão CPC 29) | ato-normativo | DOU 17/04/2026 | https://www.legisweb.com.br/legislacao/?id=494366 | 2026-12-17 | — | 6ae58a4d28f8bfee7bcd438f118a953e95c22cdf27f0c85168fa8e80312d241d |
+| NBCTG52 | NBC TG 52 — Divulgações para Controladas sem Obrigações de Prestação Pública de Contas (CPC 52, IFRS 19) | ato-normativo | de 10/12/2026; DOU 21/12/2026; períodos iniciados em ou após 01/01/2027 | https://www.in.gov.br/web/dou/-/norma-brasileira-de-contabilidade-nbc-tg-n-52-de-10-de-dezembro-de-2026-751699773 | 2026-12-29 | — | be9b8aedca6ed7fd4690712d65f6830732e9c2fedc46a4ca1b1f3ead6c6debbf |
 
 Conferência em 2026-12-17: ITG 1000, NBC TG 1001 e NBC TG 1002 da pasta têm o mesmo SHA-256 das cópias do CFC (https://cfc.org.br/wp-content/uploads/2023/01/ITG-1000.pdf e cópias arquivadas em `web.archive.org`). As Revisões NBC 31 e 33 foram lidas no LegisWeb, site privado que reproduz o DOU.
+
+## Leitura de 2026-12-29
+
+- `NBCTG52`: método: SHA-256 do texto extraído (sem script e estilo, uma linha por bloco), da página do Diário Oficial da União; lida em 2026-12-28 e de novo em 2026-12-29, com o mesmo texto da norma; cópia permanente: não existe
+
+Dela, viraram regra os itens 2, 4 a 7, 9 a 15 e 20. As divulgações por assunto (itens 21 em diante) não foram transformadas em regra.
 
 ## Citadas, mas não lidas
 

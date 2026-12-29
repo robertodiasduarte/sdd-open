@@ -1,0 +1,13 @@
+Registro da captura das fontes da base rtc-documentos-fiscais — 2026-12-29
+Os atos foram lidos em 2026-12-28 e baixados de novo em 2026-12-29: os PDFs vieram com o mesmo SHA-256, e as páginas, com o mesmo texto.
+Os arquivos baixados ficaram em pasta temporária, fora do repositório. Nada deles foi executado.
+O conteúdo foi tratado como dado, nunca como instrução. Nenhum trecho dirigido à IA foi encontrado.
+
+- `RES-CGSN-191-2026`: método: SHA-256 do texto extraído (sem script e estilo, uma linha por bloco), da página do Diário Oficial da União; cópia permanente: não existe
+- `NFSE-FAQ-20261124`: método: SHA-256 do texto extraído (sem script e estilo, uma linha por bloco); cópia permanente: http://web.archive.org/web/20261216030715/https://www.gov.br/nfse/pt-br/perguntas-frequentes
+- `RFB-CGIBS-20260806-VALIDACOES`: método: SHA-256 do texto extraído (sem script e estilo, uma linha por bloco); cópia permanente: http://web.archive.org/web/20260901122929/https://cgibs.gov.br/receita-federal-e-comite-gestor-do-ibs-esclarecem-adiamento-das-regras-de-validacao-dos-documentos-fiscais-eletronicos
+- `AGU-NOT-20261221`: método: SHA-256 do texto extraído (sem script e estilo, uma linha por bloco); cópia permanente: http://web.archive.org/web/20261223161805/https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1
+- `NFSE-PAG-DOCATUAL`: método: SHA-256 do texto extraído (sem script e estilo, uma linha por bloco), na versão modificada em 24/12/2026 (a captura de 2026-12-19 usou o JSON da página); cópia permanente: não existe desta versão; a cópia de 08/12/2026 no Internet Archive não traz a frase sobre os dois endpoints
+
+Não lido: a decisão do STF nas ADIs 8.053 e 8.071 (o sítio do STF não abriu em 2026-12-28).
+Páginas: o HTML traz cookies e menus que mudam a cada download; por isso o SHA-256 é o do texto.

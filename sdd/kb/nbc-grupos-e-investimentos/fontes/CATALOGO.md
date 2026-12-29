@@ -5,7 +5,7 @@
 | ID | Documento | Degrau | Versão | Origem | Capturado em | Arquivo | SHA-256 |
 |---|---|---|---|---|---|---|---|
 | NBCTG18R4 | NBC TG 18 (R4) — Investimento em Coligada e em Empreendimento Controlado em Conjunto | ato-normativo | exercícios desde 01/01/2025 | https://web.archive.org/web/20250526212501/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG18(R4).pdf | 2026-12-17 | — | 55c630c3090a140df5a7077e82af37309dd1158d7398e2b67c6327f6cf6bca9e |
-| NBCTG36R3 | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia sem a Revisão NBC 33 | ato-normativo | exercícios desde 01/01/2016 | https://web.archive.org/web/20250620054406/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG36(R3).pdf | 2026-12-17 | — | 64367e603fbf90ac94c5e52f9f1080e5bd6933691264e81806134220772cfd37 |
+| NBCTG36R3 | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 | ato-normativo | exercícios desde 01/01/2016 | https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG36(R3).pdf | 2026-12-29 | — | fea88706e977b9330a84b22bc9ac44aeb524a63ba4c83ef56caf090a5121729e |
 | NBCTG15R4 | NBC TG 15 (R4) — Combinação de Negócios, cópia com as Revisões NBC 01 e 04 | ato-normativo | efeitos desde 01/01/2018 | https://web.archive.org/web/20240705014328/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG15(R4).pdf | 2026-12-17 | — | 0975165d4c6fc9e132ff7405a8d0502c8c42bbae389804c2d91f3db82ba9e855 |
 | NBCTG02R3 | NBC TG 02 (R3) — Efeitos das Mudanças nas Taxas de Câmbio, cópia com a Revisão NBC 26 | ato-normativo | efeitos desde 01/01/2018 | https://web.archive.org/web/20250526211538/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG02(R3).pdf | 2026-12-17 | — | 0214bf476a6b6f1c7691f49fbfb7e0f0e51ab1fcc337a583008d356cd7d1da34 |
 | NBCTG19R2 | NBC TG 19 (R2) — Negócios em Conjunto | ato-normativo | exercícios desde 01/01/2016 | https://web.archive.org/web/20240809121627/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG19(R2).pdf | 2026-12-17 | — | da06305281c72a5963470d184253061e514d33d887b2161b2c75609031523924 |
@@ -27,11 +27,17 @@ As cópias em `web.archive.org` são arquivos do servidor do CFC guardados pelo 
 
 ## Limites das cópias
 
-- As cópias das NBC TG 15, 19, 35 e 45 são de 2024; as das NBC TG 02, 18 e 36, de 2025. Mudança posterior fora das Revisões 31 e 33 não seria percebida.
+- As cópias das NBC TG 15, 19, 35 e 45 são de 2024; as das NBC TG 02 e 18, de 2025; a da NBC TG 36 foi baixada do CFC em 2026-12-29. Mudança posterior fora das Revisões 31 e 33 não seria percebida.
 - A NBC TG 15 não traz a data de efeito da Revisão NBC 04, que mudou a definição de negócio.
-- A Revisão NBC 33 altera os itens 9, 25(b), 31, B74, B85L, B91 e B99A da NBC TG 36. Ela só indica data de efeito para o item B74.
+- A Revisão NBC 33 altera os itens 9, 25(b), 31, B74, B85L, B91 e B99A da NBC TG 36. Ela só indica data de efeito para o item B74. A cópia lida em 2026-12-29 já traz essas mudanças.
 - A Revisão NBC 31 altera as NBC TG 02, 15, 18 e 45 para quando a NBC TG 51 for aplicada (2027).
-- As NBC TG 35 e 36 ainda citam a NBC TG 38, substituída pela NBC TG 48.
+- A NBC TG 35 ainda cita a NBC TG 38, substituída pela NBC TG 48. Na NBC TG 36, os itens que a Revisão NBC 33 alterou já citam a 48.
+
+## Leitura de 2026-12-29
+
+- `NBCTG36R3`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em 2026-12-28 e de novo em 2026-12-29, com o mesmo SHA-256; cópia permanente: não existe deste arquivo; a do texto anterior está em https://web.archive.org/web/20250620054406/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG36(R3).pdf (SHA-256 64367e603fbf90ac94c5e52f9f1080e5bd6933691264e81806134220772cfd37)
+
+Comparada com a cópia anterior, a NBC TG 36 mudou na remissão da NBC TG 38 para a NBC TG 48 (itens 9, 25(b), 31, B85L, B91 e B99A) e no agente de fato (item B74). As regras que a citam foram conferidas no texto novo.
 
 ## Comparação com o CPC
 

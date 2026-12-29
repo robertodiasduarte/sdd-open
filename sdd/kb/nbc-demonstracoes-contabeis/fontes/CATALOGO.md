@@ -23,7 +23,7 @@
 | REVNBC22 | Revisão NBC 22, de 07/12/2023 (Revisão CPC 24) | ato-normativo | DOU 09/01/2024 | https://www.legisweb.com.br/legislacao/?id=454620 | 2026-12-17 | — | acde5fdcc797ed5e8b3d3980781ef0ef0e6521e5ba24ef63780cc13d9354c05f |
 | REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
 | REVNBC33 | Revisão NBC 33 (Revisão CPC 29) | ato-normativo | DOU 17/04/2026 | https://www.legisweb.com.br/legislacao/?id=494366 | 2026-12-17 | — | 6ae58a4d28f8bfee7bcd438f118a953e95c22cdf27f0c85168fa8e80312d241d |
-| OTCFC1 | Orientação Técnica CFC 1 — IBS, CBS e o período de teste de 2026 (não vinculante) | ato-tecnico | publicada em 20/07/2026 | https://www.legisweb.com.br/legislacao/?id=498349 | 2026-12-17 | — | c34d73cbc47a503388d339e1851f61147f9aa48776c66fa497380fef8ece3267 |
+| OTCFC1 | Orientação Técnica CFC 1 — IBS, CBS e o período de teste de 2026 (não vinculante) | orientacao-oficial | publicada em 20/07/2026 | https://www.legisweb.com.br/legislacao/?id=498349 | 2026-12-17 | — | c34d73cbc47a503388d339e1851f61147f9aa48776c66fa497380fef8ece3267 |
 
 As cópias em `web.archive.org` são arquivos do servidor do CFC guardados pelo Internet Archive, porque o servidor de documentos do CFC recusa conexão. As Revisões NBC 13, 19, 22, 31 e 33 e a Orientação Técnica foram lidas no LegisWeb, site privado que reproduz o DOU.
 

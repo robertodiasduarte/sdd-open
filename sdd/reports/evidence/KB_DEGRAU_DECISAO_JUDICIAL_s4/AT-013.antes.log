@@ -1,0 +1,17 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k test_f93s4_at013_
+# clone do commit final com as bases e os revisores da v2.75.0
+.F
+======================================================================
+FAIL: test_f93s4_at013_prova_das_fontes (test_f93_bases_s4.Bases.test_f93s4_at013_prova_das_fontes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 673, in test_f93s4_at013_prova_das_fontes
+    self.assertTrue(catalogo(atual(base)["fontes/CATALOGO.md"])[fid][7].startswith(sha), fid)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : NFSE-PAG-DOCATUAL
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.112s
+
+FAILED (failures=1)
+[exit=1]

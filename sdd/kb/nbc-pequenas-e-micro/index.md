@@ -5,6 +5,7 @@
 > **Data-base:** 2026-12-17
 > **Última revisão:** 2026-12-17
 > **Revisado por:** PENDENTE DE REVISÃO
+> **Última pesquisa:** 2026-12-28 (normas: CFC e Diário Oficial desde 17/12/2026, mais NBC TG 12, 36 e 40; soluções de consulta: lacuna, não procuradas; decisões judiciais: lacuna, não procuradas; decisões administrativas: lacuna, não procuradas; orientação oficial: coberta, CFC no Diário Oficial)
 
 Os textos da pasta são idênticos às cópias do CFC, conferidas em 17/12/2026. A lista do CFC, lida no mesmo dia, não mostra revisão das duas normas nem da ITG 1000.
 
@@ -42,10 +43,10 @@ Para fechar um cliente, vá ao roteiro da [micro](patterns/fechar-microentidade.
 
 ## Alterado desde a última revisão
 
-- fontes/CATALOGO.md — 2026-12-17 (ingerir)
 - patterns/fechar-microentidade.md — 2026-12-17 (ingerir)
 - patterns/fechar-pequena-empresa.md — 2026-12-17 (ingerir)
-- index.md — 2026-12-17 (ingerir)
+- index.md — 2026-12-29 (ingerir)
+- fontes/CATALOGO.md — 2026-12-29 (ingerir)
 
 ## O que este domínio NÃO cobre
 

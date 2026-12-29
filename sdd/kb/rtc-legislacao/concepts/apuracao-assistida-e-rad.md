@@ -62,7 +62,7 @@ Para os períodos de apuração de **janeiro a outubro de 2027**, o vencimento d
 
 ## O que é da Receita, não da lei
 
-Os itens abaixo vêm de manual, notícia ou documentação de API (ato técnico, degrau mais baixo). Servem para operar, não para fundamentar.
+Os itens abaixo vêm de manual e documentação de API (ato técnico) ou de notícia (orientação oficial, que pesa menos). Servem para operar, não para fundamentar.
 
 | Tema | O que a Receita publicou | Data |
 |---|---|---|

@@ -1,0 +1,112 @@
+$ bash mut.sh <clone> (mutacoes num clone, uma por vez)
+## sem mutacao
+Ran 29 tests in 34.939s
+OK
+
+## mutacao: regra confirmada volta a se apoiar na noticia (esperado: reprovar at001)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FAIL: test_f93s4_at001_as_cinco_regras_rtc (test_f93_bases_s4.Bases.test_f93s4_at001_as_cinco_regras_rtc) [NFSE-SIMPLES-EMISSOR-NACIONAL]
+AssertionError: Tuples differ: ('NFSE-NOT-20261029-SN', ['ATO-CONJ-12-2026[77 chars]None) != ('RES-CGSN-191-2026', ['ATO-CONJ-12-2026', [74 chars]None)
+FAIL: test_f93s4_at001_nenhuma_confirmada_sobre_noticia (test_f93_bases_s4.Bases.test_f93s4_at001_nenhuma_confirmada_sobre_noticia)
+AssertionError: 'orientacao-oficial' unexpectedly found in 'orientacao-oficial' : NFSE-SIMPLES-EMISSOR-NACIONAL: confirmada sobre notícia
+Ran 2 tests in 0.065s
+FAILED (failures=2)
+
+## mutacao: rotulo de noticia volta a ato-tecnico (esperado: reprovar at002)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FAIL: test_f93s4_at002_tipos_do_catalogo (test_f93_bases_s4.Bases.test_f93s4_at002_tipos_do_catalogo) [rtc-documentos-fiscais]
+AssertionError: Items in the second set but not the first:
+Ran 2 tests in 0.081s
+FAILED (failures=1)
+
+## mutacao: alerta diz que a decisao foi lida (esperado: reprovar at003)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FAIL: test_f93s4_at003_alerta_do_adiamento_cita_a_agu (test_f93_bases_s4.Bases.test_f93s4_at003_alerta_do_adiamento_cita_a_agu) [rtc-documentos-fiscais]
+AssertionError: 'a decisão não foi lida' not found in '> **Do que trata:** como IBS, CBS e Imposto Seletivo entram nos documentos fiscais eletrônicos. Cobre o leiaute da NF-e e da NFC-e (NT 2025.002 v1.61), as tabelas de CST, cClassTrib e crédito presumido (IT 2025.002 v1.71), as regras de validação e os códigos de rejeição com 
+Ran 3 tests in 0.057s
+FAILED (failures=1)
+
+## mutacao: texto nega a data de 31-12 (esperado: reprovar at003)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FAIL: test_f93s4_at003_ninguem_nega_a_data_da_nfse (test_f93_bases_s4.Bases.test_f93s4_at003_ninguem_nega_a_data_da_nfse)
+AssertionError: <re.Match object; span=(111, 136), match='não está em fonte oficial'> is not None : concepts/cronograma-de-obrigatoriedade-por-documento.md: - **"Pode omitir até 31/12/2026."** Circula em sites atribuída ao Ato 4. O texto do Ato 4 não diz isso. A data não está em fonte oficial, e só quer dizer que a nota não é re
+Ran 3 tests in 0.048s
+FAILED (failures=1)
+
+## mutacao: ficha da ADI nao lida (esperado: reprovar at004)
+FAIL: test_f93s4_at004_ato_nao_lido_so_como_lacuna (test_f93_bases_s4.Bases.test_f93s4_at004_ato_nao_lido_so_como_lacuna) [rtc-documentos-fiscais]
+AssertionError: ['fontes/fichas/STF-ADI-8053.md'] is not false
+Ran 1 test in 0.031s
+FAILED (failures=1)
+
+## mutacao: R6 perde dado da condicao (esperado: reprovar at005)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FAIL: test_f93s4_at005_regras_da_nbc_tg_52 (test_f93_bases_s4.Bases.test_f93s4_at005_regras_da_nbc_tg_52) [TG52-7-QUEM-PODE-OPTAR]
+AssertionError: 'grande grupo' not found in '# TG52-7-QUEM-PODE-OPTAR — Controlada sem prestação pública de contas pode divulgar menos notas ## O que a regra diz A entidade pode optar pela NBC TG 52 se, no fim do período: (a) for controlada; (b) não tiver obrigação de prestação pública de contas; e (c) tiver controladora, final 
+Ran 2 tests in 0.025s
+FAILED (failures=1)
+
+## mutacao: NBC TG 40 perde o aviso 13 e 22 (esperado: reprovar at006)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FAIL: test_f93s4_at006_as_tres_normas_apontam_para_o_cfc (test_f93_bases_s4.Bases.test_f93s4_at006_as_tres_normas_apontam_para_o_cfc) [NBCTG40R3]
+AssertionError: 'sem as Revisões NBC 13 e 22' not found in 'NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33'
+Ran 3 tests in 0.041s
+FAILED (failures=1)
+
+## mutacao: base parada ganha a linha (esperado: reprovar at007)
+ 1 file changed, 2 insertions(+)
+FAIL: test_f93s4_at007_ultima_pesquisa (test_f93_bases_s4.Bases.test_f93s4_at007_ultima_pesquisa) [nbc-ativos]
+AssertionError: Lists differ: ['> **Última pesquisa:** 2026-12-28'] != []
+Ran 1 test in 0.060s
+FAILED (failures=1)
+
+## mutacao: semente com id que e comeco de outro (esperado: reprovar at010)
+ 1 file changed, 1 insertion(+), 1671 deletions(-)
+FAIL: test_f93s4_at010_as_sementes_nao_caem_nos_limites (test_f93_bases_s4.Bases.test_f93s4_at010_as_sementes_nao_caem_nos_limites)
+AssertionError: Lists differ: [(7, 'nbc-quadro-geral: TG52-7-QUEM-PODE-O[41 chars].1')] != []
+Ran 2 tests in 0.028s
+FAILED (failures=1)
+
+## mutacao: base parada muda (esperado: reprovar at011)
+ 1 file changed, 2 insertions(+)
+FAIL: test_f93s4_at011_bases_validas_e_sementes_iguais (test_f93_bases_s4.Bases.test_f93s4_at011_bases_validas_e_sementes_iguais)
+AssertionError: 1 != 0 :   → SCRATCH/clone/.agents/skills/sdd-nbc-review/semente/nbc-kb.json não é a cópia de sdd/kb/nbc-* → rode nbc_review.py semente <raiz-open>
+FAIL: test_f93s4_at011_o_resto_das_bases_fica_igual (test_f93_bases_s4.Bases.test_f93s4_at011_o_resto_das_bases_fica_igual) [nbc-ativos]
+AssertionError: {'RUL[36856 chars]) |\n\nx\n', 'rules/TG01-10-TESTE-ANUAL.md': '[43652 chars].\n'} != {'RUL[36856 chars]) |\n', 'rules/TG01-10-TESTE-ANUAL.md': '---\n[43647 chars].\n'}
+Ran 3 tests in 0.966s
+FAILED (failures=2)
+
+## mutacao: log sem motivo (esperado: reprovar at012)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FAIL: test_f93s4_at012_log_de_cada_mudanca (test_f93_bases_s4.Bases.test_f93s4_at012_log_de_cada_mudanca) [rtc-documentos-fiscais]
+AssertionError: Lists differ: ['rtc-documentos-fiscais: NFSE-LEIAUTE-NT009-PRODUCAO: falta motivo'] != []
+Ran 3 tests in 0.102s
+FAILED (failures=1)
+
+## mutacao: entrada antiga do log mudou (esperado: reprovar at012)
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+FAIL: test_f93s4_at012_log_de_cada_mudanca (test_f93_bases_s4.Bases.test_f93s4_at012_log_de_cada_mudanca) [rtc-documentos-fiscais]
+AssertionError: Lists differ: ['rtc-documentos-fiscais: entrada antiga m[121 chars]tes'] != []
+Ran 3 tests in 0.104s
+FAILED (failures=1)
+
+## mutacao: captura publicada mudou (esperado: reprovar at013)
+ 1 file changed, 1 insertion(+)
+FAIL: test_f93s4_at013_prova_das_fontes (test_f93_bases_s4.Bases.test_f93s4_at013_prova_das_fontes) [rtc-documentos-fiscais]
+AssertionError: Lists differ: ['rtc-documentos-fiscais: fontes/registro-captura-2026-12-23.txt mudou'] != []
+Ran 2 tests in 0.099s
+FAILED (failures=1)
+
+## mutacao: SHA antigo some do log (esperado: reprovar at013)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FAIL: test_f93s4_at013_prova_das_fontes (test_f93_bases_s4.Bases.test_f93s4_at013_prova_das_fontes) [rtc-documentos-fiscais]
+AssertionError: Lists differ: ['rtc-documentos-fiscais: NFSE-PAG-DOCATUAL: SHA-256 anterior fora do log'] != []
+Ran 2 tests in 0.094s
+FAILED (failures=1)
+
+## mutacao: regra muda depois da conferencia (esperado: reprovar at014)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FAIL: test_f93s4_at014_as_oito_regras_conferidas_no_texto_oficial (test_f93_bases_s4.Bases.test_f93s4_at014_as_oito_regras_conferidas_no_texto_oficial)
+AssertionError: Lists differ: ['SIMPLES-OPCAO-REGULAR: mudou depois da conferência'] != []
+Ran 2 tests in 0.034s
+FAILED (failures=1)

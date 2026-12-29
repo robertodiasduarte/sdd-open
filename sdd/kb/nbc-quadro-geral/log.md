@@ -63,3 +63,13 @@
 - arquivos: fontes/CATALOGO.md
 - fonte: ITG 1000, NBC TG 1000 (R1), 1001 e 1002 baixadas do CFC em 2026-12-19
 - mudança: origem trocada pelo endereço do CFC; mesmo SHA-256; nenhuma regra mudou
+
+## [2026-12-29] ingerir | Pesquisa de atos de 2026-12-28
+
+- pesquisa de 2026-12-28, com o sim de Roberto Dias Duarte: normas e orientação oficial do CFC no Diário Oficial, desde 17/12/2026, e as NBC TG 12, 36 e 40; não procurados: soluções de consulta, decisões judiciais e decisões administrativas
+- arquivos: fontes/CATALOGO.md, index.md, quick-reference.md, reference/correspondencia.md, reference/em-consulta.md, rules/TG52-20-AO-OPTAR.md, rules/TG52-7-QUEM-PODE-OPTAR.md
+- mudança `NBCTG52`: antes: fora do catálogo; a base a tratava como minuta (CPC 52); depois: linha nova, ato-normativo; fonte: Diário Oficial da União de 21/12/2026; data: 2026-12-28; por: Roberto Dias Duarte; motivo: a norma foi publicada
+- mudança `TG52-7-QUEM-PODE-OPTAR`: antes: não existia; depois: regra nova, confirmado, de 2027-01-01; fonte: NBCTG52, itens 2, 7 e 9 a 12; data: 2026-12-28; por: Roberto Dias Duarte; motivo: o contador precisa saber quem pode optar
+- mudança `TG52-20-AO-OPTAR`: antes: não existia; depois: regra nova, confirmado, de 2027-01-01; fonte: NBCTG52, itens 2, 4 a 6A, 13 a 15 e 20; data: 2026-12-28; por: Roberto Dias Duarte; motivo: o contador precisa saber o que declarar ao optar
+- conflitos abertos: nenhum novo
+- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO

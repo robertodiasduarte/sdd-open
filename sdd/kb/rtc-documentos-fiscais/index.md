@@ -5,11 +5,12 @@
 > **Data-base:** 2026-12-19
 > **Última revisão:** 2026-12-19
 > **Revisado por:** PENDENTE DE REVISÃO
+> **Última pesquisa:** 2026-12-28 (normas: lacuna, só a Resolução CGSN 191 foi lida; soluções de consulta: Diário Oficial, nada sobre CBS; lacuna: IBS no CGIBS e site de normas da Receita; decisões judiciais: lacuna, o STF não abriu, ADIs 8.053 e 8.071; decisões administrativas: lacuna, não procuradas; orientação oficial: coberta)
 > **Curadoria:** as regras desta base são a interpretação primária de uma curadoria prévia das fontes oficiais, feita para o SDD Open; não são revisão de um contador nem aconselhamento tributário. Quem usa a base é o contador: revise cada regra, ajuste-a à sua interpretação (as suas leituras ficam na rtc-proprio) e troque PENDENTE DE REVISÃO pelo seu nome.
 
-> ⚠️ **Alerta de vigência (2026-12-23).** O comunicado conjunto RFB/CGIBS de 23/12/2026 cumpre o acordo de composição judicial nas ações diretas de inconstitucionalidade sobre o início da reforma, homologado pelo ministro relator com eficácia imediata e submetido a referendo do Plenário do STF. Pelo comunicado: a incidência e a cobrança da CBS, do IBS e do IS começam em **01/03/2027**; PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027; o cronograma de emissão de documentos fiscais fica mantido (Ato Conjunto 4, com os Atos 7 e 27); a partir de 01/01/2027, os documentos destacam as alíquotas reais (CBS 10,4% e IBS 0,1%, aplicando-se eventuais redutores) como teste, sem incidência ou recolhimento, até 28/02/2027; o Simples Nacional não optante pelo regime regular da CBS e do IBS não precisa destacar CBS e IBS até 28/02/2027; o destaque do IS só é obrigatório a partir de 01/03/2027; e o Programa de Conformidade de 2026 (Ato Conjunto 5) vai até 28/02/2027, sem responsabilização por erros, desde que cumpridos os seus requisitos. Os atos normativos e técnicos serão ajustados "nos próximos dias". As datas de 2027 desta base seguem as fontes normativas até esses atos saírem; as regras afetadas estão em Conflitos entre fontes. Fonte: COM-RFB-CGIBS-20261223-ADIAMENTO. O número das ações (ADIs 8.053 e 8.071) e a data da homologação (21/12/2026) não estão no comunicado: vêm das notícias, fonte secundária.
+> ⚠️ **Alerta de vigência (2026-12-23).** O comunicado conjunto RFB/CGIBS de 23/12/2026 cumpre o acordo de composição judicial nas ações diretas de inconstitucionalidade sobre o início da reforma, homologado pelo ministro relator com eficácia imediata e submetido a referendo do Plenário do STF. Pelo comunicado: a incidência e a cobrança da CBS, do IBS e do IS começam em **01/03/2027**; PIS/Cofins, IPI e IOF-Seguros seguem até 28/02/2027; o cronograma de emissão de documentos fiscais fica mantido (Ato Conjunto 4, com os Atos 7 e 27); a partir de 01/01/2027, os documentos destacam as alíquotas reais (CBS 10,4% e IBS 0,1%, aplicando-se eventuais redutores) como teste, sem incidência ou recolhimento, até 28/02/2027; o Simples Nacional não optante pelo regime regular da CBS e do IBS não precisa destacar CBS e IBS até 28/02/2027; o destaque do IS só é obrigatório a partir de 01/03/2027; e o Programa de Conformidade de 2026 (Ato Conjunto 5) vai até 28/02/2027, sem responsabilização por erros, desde que cumpridos os seus requisitos. Os atos normativos e técnicos serão ajustados "nos próximos dias". As datas de 2027 desta base seguem as fontes normativas até esses atos saírem; as regras afetadas estão em Conflitos entre fontes. Fonte: COM-RFB-CGIBS-20261223-ADIAMENTO. O número das ações (ADIs 8.053 e 8.071), a data da homologação (21/12/2026) e os efeitos (eficácia imediata, alcance nacional e efeitos vinculantes) não estão no comunicado: estão na notícia da AGU, que também dá 01/03/2027 como data excepcional e improrrogável. Fonte: AGU-NOT-20261221.
 >
-> **Atualização (2026-12-24).** O referendo do Plenário saiu do plenário virtual: com o placar em 3 a 0 para confirmar o acordo, o ministro Flávio Dino pediu destaque, e o julgamento vai ao plenário presencial, sem data marcada. Segundo as notícias, a homologação continua valendo até lá, mas o Plenário ainda pode mudá-la. Fonte secundária (notícias de 22 e 23/12/2026); a decisão não foi lida em fonte primária.
+> **Atualização (2026-12-24).** O referendo do Plenário saiu do plenário virtual: com o placar em 3 a 0 para confirmar o acordo, o ministro Flávio Dino pediu destaque, e o julgamento vai ao plenário presencial, sem data marcada. Segundo as notícias, a homologação continua valendo até lá, mas o Plenário ainda pode mudá-la. O placar e o destaque vêm de fonte secundária (notícias de 22 e 23/12/2026); a decisão não foi lida: o sítio do STF não abriu em 28/12/2026.
 
 ## Comece por aqui
 
@@ -57,7 +58,7 @@ Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base ad
 - **Falta do grupo IBSCBS em produção (1115).** A base de setembro dizia que a NF-e sem o grupo seria rejeitada em produção desde 03/08/2026, e o cronograma da NT ainda tem essa linha da v1.51. O texto vigente da UB12-10 e o detalhamento do cronograma dizem "implementação futura para produção" e que o preenchimento "não será exigido por regra de validação". Regra [NFE-UB12-10-PRODUCAO-SEM-REJEICAO](rules/NFE-UB12-10-PRODUCAO-SEM-REJEICAO.md). Esta base adota o texto vigente da RV.
 - **Eventos canceláveis pelo 110001.** A NT 2026.011 lista os eventos que o 110001 cancela e não inclui o 110300 (vinculação ao pagamento) nem o 412140 (Simples). A NT 2026.006 manda cancelar o 110300 pelo 110001, e a NT 2026.005 trata o 412140 como evento do fisco. Regra [EVT-110001-CANCELAVEIS](rules/EVT-110001-CANCELAVEIS.md), status premissa. Esta base registra as duas leituras e não fecha a lista.
 - **Homologação do Imposto Seletivo.** A NT 2026.013 dá homologação em 25/01/2027; o IT 2026.004 diz 21/01/2027. Produção é 02/02/2027 nos dois. Regra [IS-NFE-CAMPOS-2027-02-02](rules/IS-NFE-CAMPOS-2027-02-02.md). Esta base adota a NT para a homologação e registra a do IT.
-- **NFS-e sem IBS/CBS.** O comunicado do CGNFS-e de 29/10/2026 diz que o Ambiente Nacional não rejeita a NFS-e sem o grupo; a planilha de regras do Anexo VI v1.04.02 traz a E0855, que o exige a partir da competência 10/2026. Regra [NFSE-SEM-REJEICAO-IBSCBS-ADN](rules/NFSE-SEM-REJEICAO-IBSCBS-ADN.md), status premissa. Esta base adota o comunicado e recomenda testar em homologação.
+- **NFS-e sem IBS/CBS.** O comunicado do CGNFS-e de 29/10/2026 diz que o Ambiente Nacional não rejeita a NFS-e sem o grupo; as perguntas frequentes do portal (NFSE-FAQ-20261124) dizem o mesmo até 31/12/2026, com aviso de desconformidade e sanção; a planilha de regras do Anexo VI v1.04.02 traz a E0855, que o exige a partir da competência 10/2026. Regra [NFSE-SEM-REJEICAO-IBSCBS-ADN](rules/NFSE-SEM-REJEICAO-IBSCBS-ADN.md), status premissa. Esta base adota o comunicado e recomenda testar em homologação.
 
 **Sem regra própria**
 - **UB12-05 (1307, grupo IBSCBS em nota de ajuste).** O texto da RV diz "implementação futura para produção"; o cronograma põe a regra na etapa de 26/04/2027. Esta base trata como data prevista, não confirmada.
@@ -66,7 +67,7 @@ Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base ad
 - **O número 2026.006** é vinculação ao pagamento na NF-e e Confirmação do Embarque no BP-e. Esta base sempre cita a família junto do número.
 - **"Ato Conjunto 7" e "Ato Técnico Conjunto 7":** são documentos diferentes. Aqui, Ato Conjunto 7 é o ato RFB/CGIBS de 13/11/2026 que mudou as datas do Simples.
 - **vItem (VB01-10).** A NT diz que vProd "contém vIBS, vCBS e vIS" e, em outro ponto, trata IBS e CBS como "por fora" em 2026. Esta base registra a fórmula como está na NT, sem interpretar.
-- **NFS-e "até 31/12/2026".** A data em que a omissão do grupo seria permitida circula em sites, mas não está em fonte oficial lida. Fica não confirmada.
+- **NFS-e "até 31/12/2026".** A data está nas perguntas frequentes do portal (NFSE-FAQ-20261124, 15.1), de 24/11/2026: até lá, a falta do grupo não rejeita a nota, mas há desconformidade e sanção. É orientação, anterior ao comunicado de 23/12/2026; confira de novo a partir de 01/01/2027.
 - **Leitura de cor.** Onde uma regra depende de texto riscado ou destacado no PDF, o registro de captura explica o método. Erro de leitura é possível.
 
 ## Alterado desde a última revisão
@@ -75,9 +76,16 @@ Cada linha diz o que as fontes dizem, qual regra é afetada e o que esta base ad
 - rules/IS-NFE-CAMPOS-2027-02-02.md — 2026-12-23 (ingerir)
 - rules/IS-FUMIGENOS-BASE-15-VAREJO.md — 2026-12-23 (ingerir)
 - rules/DFE-OBRIG-SIMPLES-NACIONAL.md — 2026-12-23 (ingerir)
-- rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md — 2026-12-23 (ingerir)
-- index.md — 2026-12-23 (ingerir)
-- fontes/CATALOGO.md — 2026-12-23 (ingerir)
+- index.md — 2026-12-29 (ingerir)
+- fontes/CATALOGO.md — 2026-12-29 (ingerir)
+- rules/NFSE-SIMPLES-EMISSOR-NACIONAL.md — 2026-12-29 (ingerir)
+- rules/NFSE-LEIAUTE-NT009-PRODUCAO.md — 2026-12-29 (ingerir)
+- rules/NFSE-SEM-REJEICAO-IBSCBS-ADN.md — 2026-12-29 (ingerir)
+- rules/NFE-UB12-10-PRODUCAO-SEM-REJEICAO.md — 2026-12-29 (ingerir)
+- concepts/cronograma-de-obrigatoriedade-por-documento.md — 2026-12-29 (ingerir)
+- concepts/outros-documentos-cte-nfse-bpe.md — 2026-12-29 (ingerir)
+- patterns/localizar-nota-tecnica-vigente.md — 2026-12-29 (ingerir)
+- fontes/registro-captura-2026-12-29.txt — 2026-12-29 (ingerir)
 
 ## O que este domínio NÃO cobre
 

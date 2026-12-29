@@ -1,7 +1,7 @@
 # Correspondência: norma do CFC × CPC × arquivo da pasta
 
 > **Fonte:** CFC-LISTA e CPC-LISTA, lidas em 2026-12-17; revisões REVCPC26 a REVCPC29; nomes dos arquivos da pasta `CPC- Completo`. Ver [catálogo](../fontes/CATALOGO.md).
-> **Vale para:** a situação publicada em 2026-12-17.
+> **Vale para:** a situação publicada em 2026-12-17; a NBC TG 52, pelo DOU de 21/12/2026.
 
 Como ler: a sigla do CFC e a do CPC têm **revisões numeradas de forma independente** (NBC TG 01 (R4) corresponde a CPC 01 (R1)). "rev 24" no nome do arquivo parece indicar a última Revisão do CPC incorporada ao texto: é leitura do nome, não conferida por dentro. "Revisão posterior" traz as Revisões do CPC 26 a 29 que alteram o documento, pela lista que abre cada revisão. Elas não estão na pasta, que para na 25. A Revisão 28 acompanha o CPC 51.
 
@@ -53,6 +53,7 @@ Como ler: a sigla do CFC e a do CPC têm **revisões numeradas de forma independ
 | 49 | Planos de Benefícios de Aposentadoria | 24/05/2018 | 49 | IAS 26 | rev 20 | — |
 | 50 | Contratos de Seguro | 02/09/2021 | 50 | IFRS 17 | original | 28 |
 | 51 | Apresentação e Divulgação nas Demonstrações | 22/12/2025; retificada em 25/02/2026 | 51 | IFRS 18 | não tem | vale para 2027 em diante |
+| 52 | Divulgações para Controladas sem Prestação Pública de Contas | 21/12/2026 | 52 | IFRS 19 | não tem | opcional, para 2027 em diante |
 | 900 | Entidades em Liquidação | 20/04/2021 | CPC Liquidação | — | original | — |
 | 1000 (R1) | Pequenas e Médias Empresas | 01/11/2016 | CPC PME (R1) | IFRS for SMEs | NBC e CPC | 25 (Revisão NBC 23), ausente no arquivo da pasta |
 | 1001 | Pequenas Empresas | 09/12/2021 | — | — | NBC | — |
@@ -110,5 +111,3 @@ A OTG 2003 (R1), orientação sobre a ITG 2003 (R1), também consta na lista do 
 | OCPC 03 | revogado a partir de 01/01/2018 |
 | CPC 11 (Contratos de Seguro) | sem marca de revogado no CPC, mas fora da lista do CFC, que traz só a NBC TG 50: conferir |
 | Subpastas `Original` quando há R1, R2 ou R3 | versões anteriores: usar só a revisão mais alta |
-
-Há ainda o CPC 52 (controladas sem obrigação pública de prestação de contas) na lista do CPC, sem NBC TG correspondente na lista do CFC: está [em consulta](em-consulta.md).

@@ -1,0 +1,86 @@
+$ python3 -B -m unittest discover -s tests -p test_f93_bases_s4.py -k test_f93s4_at002_
+# clone do commit final com as bases e os revisores da v2.75.0
+FEFFFFF
+======================================================================
+ERROR: test_f93s4_at002_legenda_dos_dois_catalogos (test_f93_bases_s4.Bases.test_f93s4_at002_legenda_dos_dois_catalogos) [rtc-legislacao]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 360, in test_f93s4_at002_legenda_dos_dois_catalogos
+    self.assertIn("comunicado", partes["orientacao-oficial"])
+                                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'orientacao-oficial'
+
+======================================================================
+FAIL: test_f93s4_at002_legenda_dos_dois_catalogos (test_f93_bases_s4.Bases.test_f93s4_at002_legenda_dos_dois_catalogos) [rtc-documentos-fiscais]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 358, in test_f93s4_at002_legenda_dos_dois_catalogos
+    self.assertIsNotNone(m, "sem a legenda de degraus")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : sem a legenda de degraus
+
+======================================================================
+FAIL: test_f93s4_at002_tipos_do_catalogo (test_f93_bases_s4.Bases.test_f93s4_at002_tipos_do_catalogo) [rtc-documentos-fiscais]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 347, in test_f93s4_at002_tipos_do_catalogo
+    self.assertEqual(mudou, ORIENTACAO.get(base, set()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'COM-RFB-CGIBS-20261223-ADIAMENTO'
+'NFSE-NOT-20261029-SN'
+'NFSE-NOT-20261029-LEIAUTE'
+'NFSE-NOT-20261208-REL'
+
+======================================================================
+FAIL: test_f93s4_at002_tipos_do_catalogo (test_f93_bases_s4.Bases.test_f93s4_at002_tipos_do_catalogo) [rtc-legislacao]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 347, in test_f93s4_at002_tipos_do_catalogo
+    self.assertEqual(mudou, ORIENTACAO.get(base, set()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'MF-NOTICIA-RAD-2026-11'
+'RFB-NOTICIA-APIS-2026-12'
+'RFB-NOTICIA-RAD-2026-11'
+'COM-RFB-CGIBS-20261223-ADIAMENTO'
+'RFB-NOTICIA-APIS-2026-11'
+
+======================================================================
+FAIL: test_f93s4_at002_tipos_do_catalogo (test_f93_bases_s4.Bases.test_f93s4_at002_tipos_do_catalogo) [nbc-quadro-geral]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 351, in test_f93s4_at002_tipos_do_catalogo
+    self.assertEqual({i: d[i][2] for i in d if i not in a},
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     {i: t for (b, i), t in FONTES_NOVAS.items() if b == base})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {} != {'NBCTG52': 'ato-normativo'}
+- {}
++ {'NBCTG52': 'ato-normativo'}
+
+======================================================================
+FAIL: test_f93s4_at002_tipos_do_catalogo (test_f93_bases_s4.Bases.test_f93s4_at002_tipos_do_catalogo) [nbc-demonstracoes-contabeis]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 347, in test_f93s4_at002_tipos_do_catalogo
+    self.assertEqual(mudou, ORIENTACAO.get(base, set()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'OTCFC1'
+
+======================================================================
+FAIL: test_f93s4_at002_tipos_do_catalogo (test_f93_bases_s4.Bases.test_f93s4_at002_tipos_do_catalogo) [nbc-pequenas-e-micro]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f93_bases_s4.py", line 347, in test_f93s4_at002_tipos_do_catalogo
+    self.assertEqual(mudou, ORIENTACAO.get(base, set()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'OTCFC1'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.114s
+
+FAILED (failures=6, errors=1)
+[exit=1]

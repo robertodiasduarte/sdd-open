@@ -10,7 +10,7 @@
 | ITG22 | ITG 22 — Incerteza sobre Tratamento de Tributos sobre o Lucro | ato-normativo | exercícios desde 01/01/2019 | https://web.archive.org/web/20240427115518/https://www1.cfc.org.br/sisweb/SRE/docs/ITG22.pdf | 2026-12-17 | — | d293c3fb2ba83a12fef181d4bb980f65e4fdfb4fd7c170e3e12fa4b975839344 |
 | NBCTG33R2 | NBC TG 33 (R2) — Benefícios a Empregados | ato-normativo | exercícios desde 01/01/2016; itens da Revisão NBC 01 incorporados | https://web.archive.org/web/20250526212034/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG33(R2).pdf | 2026-12-17 | — | a634d3475e283aa6a81abd172c249502a77f86d21796435107d0c365cff0b770 |
 | NBCTG07R2 | NBC TG 07 (R2) — Subvenção e Assistência Governamentais | ato-normativo | efeitos desde 01/01/2018 | https://web.archive.org/web/20261125074409/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG07(R2).pdf | 2026-12-17 | — | 7075ae43dd48e8481393210cf437c78b51bd1a9ab105c7f401dfe05d834db79c |
-| NBCTG12R1 | NBC TG 12 (R1) — Ajuste a Valor Presente | ato-normativo | em vigor desde 01/11/2023 | https://web.archive.org/web/20250610043311/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG12(R1).pdf | 2026-12-17 | — | e25088401d6abd4a0c7b41bea8929f86a6427c9d519a3fe8b53182bf6e92bb05 |
+| NBCTG12R1 | NBC TG 12 (R1) — Ajuste a Valor Presente | ato-normativo | em vigor desde 01/11/2023 | https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG12(R1).pdf | 2026-12-29 | — | c7820c70bb5133230c55c81f5ddcc46ef84383d3853f564c28fe927523aa4805 |
 | REVNBC13 | Revisão NBC 13, de 07/04/2022 | ato-normativo | DOU 25/05/2022 | https://www.legisweb.com.br/legislacao/?id=431904 | 2026-12-17 | — | c8f36794e336975746bca05a33a6666c32cb3a966fac54548023b86ee6d89b73 |
 | REVNBC22 | Revisão NBC 22, de 07/12/2023 (Revisão CPC 24) | ato-normativo | DOU 09/01/2024 | https://www.legisweb.com.br/legislacao/?id=454620 | 2026-12-17 | — | acde5fdcc797ed5e8b3d3980781ef0ef0e6521e5ba24ef63780cc13d9354c05f |
 | REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
@@ -20,6 +20,12 @@
 As cópias em `web.archive.org` são arquivos do servidor do CFC guardados pelo Internet Archive. A sigla da norma não muda com Revisão NBC. Por isso as Revisões 13, 22, 31 e 33 foram lidas à parte.
 
 A Revisão NBC 33, de 2026, muda a redação dos itens 1(b) e 7 da NBC TG 12, elimina os exemplos 8 e 9 do Apêndice C da NBC TG 25 e renumera o 10A. Nenhuma regra desta base depende desses trechos.
+
+## Leitura de 2026-12-29
+
+- `NBCTG12R1`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em 2026-12-28 e de novo em 2026-12-29, com o mesmo SHA-256; cópia permanente: não existe deste arquivo; a do texto anterior está em https://web.archive.org/web/20250610043311/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG12(R1).pdf (SHA-256 e25088401d6abd4a0c7b41bea8929f86a6427c9d519a3fe8b53182bf6e92bb05)
+
+Comparada com a cópia anterior, a NBC TG 12 mudou só na redação dos itens 1(b) e 7. As regras que a citam foram conferidas no texto novo.
 
 ## Item 68A da NBC TG 25
 

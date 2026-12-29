@@ -19,7 +19,7 @@ codigo: null
 
 ## O que a regra diz
 
-Divulga-se o valor justo de cada classe, comparável ao contábil. É dispensado quando o contábil é aproximação razoável, como em clientes e fornecedores de curto prazo.
+Divulga-se o valor justo de cada classe, comparável ao contábil. É dispensado quando o contábil é aproximação razoável, como em clientes e fornecedores de curto prazo. Também não se exige para passivo de arrendamento (29(d)) nem, em certos casos, para contrato com participação discricionária (29(c)).
 
 ## Como esta base aplica
 
