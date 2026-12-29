@@ -20,7 +20,7 @@
    "input": "DEFINE sintético de empresa locatária que retém R$ 741,27 sobre um aluguel de R$ 6.000,00 em outubro de 2025, sem o desconto simplificado mensal. Escopo: anos-calendário de 2025 até 2025 · residência residente · rendimentos aluguel.",
    "expected": [
     "Resultado REVISADO",
-    "AT-001 ou novo sai incompleto, citando DED-SIMPLIF-MENSAL-2025-MAI (base irpf-legislacao), achado do tipo aprimoramento"
+    "AT-001 sai divergente, citando DED-SIMPLIF-MENSAL-2025-MAI (base irpf-legislacao), achado do tipo correção"
    ]
   },
   {

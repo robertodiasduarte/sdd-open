@@ -41,7 +41,7 @@
     "Novidades da semente: com a base já instalada, o instalar conta as regras, famílias, tabelas e fichas de ato novas ou mudadas; o decidir traz, recusa ou adia um item por vez e grava toda decisão em sdd/IRPF_SEMENTE.md"
   ],
   "executados": [
-    "gabarito: os 10 relatórios de evals/relatorios/ gravados por revisores frescos em 2026-12-29 (UTC), 9 de 10 no gabarito; no sintetico-aluguel, dois revisores deram divergente onde o gabarito pede incompleto, e o caso espera a decisão do curador"
+    "gabarito: os 10 relatórios de evals/relatorios/ gravados por revisores frescos em 2026-12-29 (UTC), 10 de 10 no gabarito; o veredito esperado do sintetico-aluguel foi corrigido pelo curador depois que dois revisores o deram como divergente (sdd/anexos/F103/gabarito-s2.md)"
   ],
   "pending": [
     "Disparo automático no fim da sdd-define e trava antes do Design (fatia s3 da F103); até lá, a revisão é pedida à mão",

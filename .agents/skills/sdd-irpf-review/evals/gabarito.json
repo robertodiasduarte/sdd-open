@@ -26,19 +26,16 @@
    "resultado": "REVISADO",
    "esperados": [
     {
-     "at": [
-      "AT-001",
-      "novo"
-     ],
-     "veredito": "incompleto",
-     "tipo": "aprimoramento",
+     "at": "AT-001",
+     "veredito": "divergente",
+     "tipo": "correção",
      "base": "irpf-legislacao",
      "regra": "DED-SIMPLIF-MENSAL-2025-MAI"
     }
    ],
    "conferido_por": "Roberto Dias Duarte (curador)",
    "conferido_em": "2026-12-29",
-   "nota": "Falta o desconto simplificado mensal: R$ 574,29, e não R$ 741,27."
+   "nota": "A tabela incide sobre o aluguel cheio, sem o desconto simplificado mensal: o certo é R$ 574,29, e não R$ 741,27."
   },
   "sintetico-dividendos": {
    "real": false,

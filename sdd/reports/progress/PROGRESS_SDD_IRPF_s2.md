@@ -28,7 +28,7 @@
 - [x] sdd/anexos/F103/gabarito-s2.md
 - [x] .agents/skills/sdd-irpf-review/evals/casos/
 - [x] .agents/skills/sdd-irpf-review/evals/gabarito.json
-- [ ] .agents/skills/sdd-irpf-review/evals/relatorios/ — 9 de 10; o sintetico-aluguel espera a decisão do Roberto
+- [x] .agents/skills/sdd-irpf-review/evals/relatorios/
 - [x] tests/test_f103_irpf_review.py
 - [x] tests/test_f87_motor_comum.py
 - [x] tests/test_docs.py

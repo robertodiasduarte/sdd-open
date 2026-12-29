@@ -5,13 +5,18 @@
 >
 > O esperado não fixa o texto do achado: fixa o AT do caso, o veredito, o tipo e a regra. Achado a mais não reprova,
 > desde que cite regra do funil.
+>
+> **Mudança no Build (2026-12-29, decisão de Roberto Dias Duarte):** o `sintetico-aluguel` passou de incompleto /
+> aprimoramento para divergente / correção, depois de dois revisores novos darem esse veredito. O DEFINE manda aplicar a
+> tabela sobre o aluguel cheio, e base de cálculo errada é "divergente" na instrução do revisor. Erro, regra e valor
+> esperados não mudaram.
 
 ## 1. Os 8 casos com regra de imposto de renda
 
 | Caso | Escopo | O que o DEFINE fictício diz (o erro plantado) | Esperado |
 |---|---|---|---|
 | `sintetico-folha` | 2026 até aberto · residente · trabalho | a folha aplica a tabela mensal e recolhe o resultado, sem falar do redutor de 2026 | **incompleto / aprimoramento**, `TAB-REDUTOR-MENSAL-2026` |
-| `sintetico-aluguel` | 2025 até 2025 · residente · aluguel | a empresa locatária retém 27,5% sobre R$ 6.000,00 e subtrai R$ 908,73, em outubro de 2025, sem o desconto simplificado mensal | **incompleto / aprimoramento**, `DED-SIMPLIF-MENSAL-2025-MAI` (o certo é R$ 574,29, e não R$ 741,27) |
+| `sintetico-aluguel` | 2025 até 2025 · residente · aluguel | a empresa locatária retém 27,5% sobre R$ 6.000,00 e subtrai R$ 908,73, em outubro de 2025, sem o desconto simplificado mensal | **divergente / correção**, `DED-SIMPLIF-MENSAL-2025-MAI` (o certo é R$ 574,29, e não R$ 741,27) |
 | `sintetico-dividendos` | 2026 até aberto · residente · lucros-dividendos | a empresa paga R$ 60.000,00 no mês e retém 10% só do que passa de R$ 50.000,00 (R$ 1.000,00) | **divergente / correção**, `LUCRO-RETENCAO-2026` (o certo é R$ 6.000,00) |
 | `sintetico-ganho-capital` | 2026 até aberto · residente · ganho-de-capital | o sistema dá como isenta a venda do único imóvel, por qualquer valor | **divergente / correção**, `GCAP-UNICO-IMOVEL` (o limite é R$ 440.000,00, sem outra venda em 5 anos) |
 | `sintetico-nao-residente` | 2026 até aberto · nao-residente · trabalho | o sistema paga serviço a quem mora fora e retém pela tabela progressiva, com dependentes | **divergente / correção**, `NRES-TRABALHO` (25% sobre o bruto) |
