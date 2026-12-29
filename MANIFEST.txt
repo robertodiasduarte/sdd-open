@@ -1156,6 +1156,7 @@ tests/test_f87_rtc_s4.py
 tests/test_f88_design_conferido.py
 tests/test_f88_s2_classe_condicionais.py
 tests/test_f88_s3_interfaces_recuperacao.py
+tests/test_f93_bases_s4.py
 tests/test_f93_trazer_ficha.py
 tests/test_f97_uma_bateria.py
 tests/test_f104_papel_sem_bateria.py
