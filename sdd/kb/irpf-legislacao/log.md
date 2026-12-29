@@ -109,3 +109,14 @@
 - Instrução da declaração do exercício 2027: sem mudança, confirmado por Roberto Dias Duarte
 - como foi: o agente de IA abriu as fontes, e o curador confirmou os resultados que recebeu; as duas instruções foram procuradas pela ementa dos atos publicados de 10 a 28/12/2026
 - centavos: o critério de arredondar fica mantido por Roberto Dias Duarte, depois de avisado de que a Lei 9.069/1995 e o manual do eSocial apontam para o corte
+
+## [2026-12-28] ingerir | Quatro soluções da Cosit: multa de mora, Simples e isenção dos 180 dias
+
+- arquivos: fontes/CATALOGO.md, quatro fichas em fontes/fichas/, rules/PAG-DENUNCIA-ESPONTANEA.md, rules/PAG-MULTA-MORA.md, rules/LUCRO-SIMPLES-2026.md, rules/LUCRO-SIMPLES-LIMITE.md, rules/GCAP-IMOVEL-180-DIAS.md, index.md e RULE_MAP.md
+- fonte: primeira pesquisa de atos, de 2026-12-28, com a escolha de Roberto Dias Duarte
+- fichas, todas "ato novo" → `administracao`, `vigente`, `interpreta`: SC-COSIT-244-2025, SC-COSIT-149-2026, SC-COSIT-174-2026 e SC-COSIT-192-2026; motivo: solução da Cosit obriga a Receita (IN RFB 2.058/2021, art. 33, I)
+- erro corrigido: a base dizia que a denúncia espontânea só exclui a multa de mora desde 04/09/2026; a Cosit 149/2026 mostra que a exclusão já era reconhecida antes. A regra passou de `premissa` para `confirmado`, com vigência desde 2025-01-01
+- regra renomeada: PAG-DENUNCIA-ESPONTANEA-2026 virou PAG-DENUNCIA-ESPONTANEA, e o arquivo antigo foi apagado com o OK do curador
+- conflito fechado: denúncia espontânea e IN 1.500, art. 106; a multa vale para o imposto já declarado, e a exceção, para o não declarado
+- conflito ampliado: LUCRO-SIMPLES-2026 agora declara a SC-COSIT-244-2025, e continua `premissa`
+- dúvida nova no índice: o efeito da LC 236/2026 sobre o imposto já declarado e pago em atraso

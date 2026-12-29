@@ -9,7 +9,7 @@
 | **Feature** | SDD_IRPF |
 | **Código** | F103 |
 | **Objetivo** | o aluno contador ter, no fim do Define, uma revisão dos requisitos contra as regras do imposto de renda da pessoa física e da retenção feita por quem paga a ela, com achados que ele decide um a um |
-| **Status** | ⏸️ pausada, à espera da s3 da F93. s1 (a base): Define, Design e Build prontos na branch `kb-irpf`, fora da main. s2 (a skill): Define pronto na mesma branch |
+| **Status** | 🔨 em curso: a s3 da F93 saiu na v2.75.0, e a base passa pela pesquisa de atos. s1 (a base): Define, Design e Build prontos na branch `kb-irpf`, fora da main. s2 (a skill): Define pronto na mesma branch |
 | **Última sessão** | 2026-12-28 |
 | **Branch / pasta** | `kb-irpf` · worktree `kb-irpf` (nasceu de origin/main e53fb4a5; base em 53329391) |
 | **Artefatos** | `sdd/features/BRAINSTORM_SDD_IRPF.md` · `sdd/kb/irpf-legislacao/` · `tests/test_f103_irpf_base.py` · `sdd/features/DEFINE_SDD_IRPF.md` · `sdd/features/DESIGN_SDD_IRPF.md` · `scripts/kb-frescor.py` · `sdd/reports/BUILD_REPORT_SDD_IRPF.md` · `sdd/reviews/GOVERNANCA_REVIEW_SDD_IRPF.md` · `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md` |
@@ -18,15 +18,15 @@
 ## Feito
 
 - **Brainstorm (2026-12-27):** uma base só, a da lei (`irpf-legislacao`); leituras do aluno em `irpf-proprio`; escopo por período, residência fiscal e rendimentos; vigência pelo ano-calendário do rendimento; 21 prefixos; 10 itens fora, com o motivo.
-- **Base da s1:** 242 regras (230 `confirmado`, 11 `premissa`, 1 `nao-confirmado`), 105 fontes, 43 fichas (25 soluções de consulta, 18 decisões de tribunal e atos da PGFN), 19 tabelas e 13 casos de cálculo. Anos-calendário 2025 e 2026, e 2027 só no publicado. `PENDENTE DE REVISÃO` de propósito. O histórico está no `log.md` da base.
+- **Base da s1:** 242 regras (231 `confirmado`, 10 `premissa`, 1 `nao-confirmado`), 109 fontes, 47 fichas (29 soluções de consulta, 18 decisões de tribunal e atos da PGFN), 19 tabelas e 13 casos de cálculo. Anos-calendário 2025 e 2026, e 2027 só no publicado. `PENDENTE DE REVISÃO` de propósito. O histórico está no `log.md` da base.
 - **Design e Build da s1 (2026-12-28):** `scripts/kb-frescor.py` recusa a publicação sem conferência de até 7 dias, com pessoa, fonte e log; o critério dos centavos está escrito; 61 testes da F103. Três rodadas de revisão externa: 23 achados, 20 aplicados.
 - **Define da s2 (2026-12-28):** 14 ATs, governança com 2 lacunas aplicadas, revisões NBC e RTC dispensadas pelo Roberto. Proposta de 10 casos em `sdd/anexos/F103/gabarito-s2.md`.
 - **Fila:** 4 fatias, a dependência da F93 e as decisões da F103 estão na main. Conferir: `bash sdd/bin/roadmap.sh decisoes F103`.
 
 ## Falta
 
-1. **Esperar a s3 da F93** (os revisores aprendem a ler a ficha e o apoio). Conferir: `bash sdd/bin/roadmap.sh fatias F93`.
-2. **Passar a base pelo modo Pesquisar da `sdd-kb` 2.5.0** (DEC-7 da F93): a lista de candidatos vai ao Roberto antes de gravar.
+1. **Ingerir a parte 2 da primeira pesquisa** (DEC-7 da F93): Cosit 131, 188 e 203/2026 e Súmulas CARF 214 e 221, nas regras `DED-PENSAO-PAGA`, `DED-SAUDE`, `TRAB-13` e `ISEN-RESCISAO`. O plano vai ao Roberto antes de gravar.
+2. **Segunda rodada da pesquisa, se o Roberto quiser:** Cosit 120, 183, 116, 156 e 172/2026, o parecer da PGFN sobre folgas não gozadas e as lacunas da linha "Última pesquisa" do `index.md`.
 3. **Publicar a s1 pela `sdd-release`.** No dia: refazer as 4 conferências, com o nome do Roberto só depois que ele vir os resultados; trazer a main; revisar a versão final, porque os últimos consertos vieram depois da 3ª rodada.
 4. **Design da s2**, sobre `sdd/features/DEFINE_SDD_IRPF_s2.md`, com a s3 da F93 e a s1 na main. O motor comum precisa aprender os filtros de residência e rendimentos (`familias_de`, `familia_da_regra` e `no_funil` leem só `regimes` e `documentos`).
 5. **Roberto confere os 10 casos** da s2 antes do Build, depois da base atualizada.
@@ -44,7 +44,7 @@
 
 - O exercício 2026 é o ano-calendário 2025. Prazo e limite da declaração de 2026 não valem para 2027, que segue como lacuna.
 - LCI, LCA, CRI, CRA e LIG passam a pagar 5% desde 2027-01-01 (Lei 15.588/2026). O título emitido e integralizado até 2026-12-31 continua isento.
-- Apostas de 2026 (MP 1.394/2026) e denúncia espontânea (LC 236/2026) estão como `premissa`. Conferir se o Congresso votou a MP e se a Receita ajustou a IN 1.500 antes de publicar.
+- Apostas de 2026 (MP 1.394/2026) estão como `premissa`. Conferir se o Congresso votou a MP antes de publicar.
 - A ementa engana: a da SC Cosit 213/2019 parece negar o IPTU de anos anteriores, e a da 96/2026 não diz que as parcelas se somam. Leia o PDF do inteiro teor antes de apoiar regra nela. Só a 3033/2026 e a 1006/2026 seguem lidas pela ementa, porque o portal não traz o PDF.
 - A liminar das ADIs 7912 e 7914 (lucros de 2025 aprovados até 31/01/2026) pode cair ou ser mantida: reconferir até 2027-03-01 e antes de publicar. O mesmo vale para o novo pedido na ADI 7917 (Simples).
 - Ficha com `efeito: afasta` ou `suspende` só lista em `regras_afetadas` a regra que perde força; a que a decisão confirma leva o ato em `apoio`.
@@ -57,7 +57,7 @@
 
 ## Casos e testes em aberto
 
-- 17 conflitos entre fontes, 3 assuntos em discussão no STF e 12 pontos sem resposta, todos no `index.md` da base.
+- 16 conflitos entre fontes, 3 assuntos em discussão no STF e os pontos sem resposta, todos no `index.md` da base.
 - `publish-gate` em modo `ci`, na cópia do pacote: verde em 2026-12-28. No modo da publicação, falta rodar.
 - A ação da OAB (ADI 7917, Simples) está em discussão no índice, mas não é um dos 4 assuntos que a trava confere.
 
@@ -75,6 +75,7 @@
 - 2026-12-28 — Roberto confirmou as 4 conferências e manteve o arredondamento dos centavos. Verify Gate verde.
 - 2026-12-28 — Define da s2 fechado. Decisões do Roberto: folha, pró-labore, dividendos e parecidos disparam o alarme; registro de cada decisão e do CPF mantido; revisões NBC e RTC dispensadas.
 - 2026-12-28 — Sessão encerrada; frente pausada até a s3 da F93 (Roberto).
+- 2026-12-28 — A F93 publicou a v2.75.0; main trazida para a branch. Primeira pesquisa de atos: o Roberto escolheu 9 candidatos e aprovou a parte 1 (Cosit 244/2025, 149, 174 e 192/2026), com a troca de nome de `PAG-DENUNCIA-ESPONTANEA`.
 
 ## Recomendações
 
@@ -87,17 +88,16 @@
 ```text
 Retomar a feature SDD_IRPF (F103, o revisor do IRPF no DEFINE) no SDD Open. Responda em português.
 
-Contexto: a s1 é a base normativa sdd/kb/irpf-legislacao (242 regras, 43 fichas), com Define, Design e Build prontos na branch kb-irpf, fora da main. A s2 é a skill sdd-irpf-review, só com o Define pronto. As duas esperavam a s3 da F93.
+Contexto: a s1 é a base normativa sdd/kb/irpf-legislacao (242 regras, 47 fichas), com Define, Design e Build prontos na branch kb-irpf, fora da main. A s2 é a skill sdd-irpf-review, só com o Define pronto. A s3 da F93 saiu na v2.75.0.
 Pasta: a worktree kb-irpf · branch kb-irpf. Abra a sessão dentro dela.
 Leia primeiro: sdd/handoffs/HANDOFF_SDD_IRPF.md, sdd/reports/BUILD_REPORT_SDD_IRPF.md, .agents/skills/sdd-kb/SKILL.md e .agents/skills/sdd-kb/references/normativo.md.
 
 Setup:
 1. git fetch origin && git status -sb
-2. bash sdd/bin/roadmap.sh fatias F93: a s3 tem de estar publicada; sem ela, pare e avise, porque base com ficha ou apoio não publica.
-3. git merge origin/main
+2. git merge origin/main
 
 Tarefas:
-1. Passar a base pelo modo Pesquisar da sdd-kb (DEC-7 da F93) e levar a lista de candidatos ao Roberto antes de gravar.
+1. Terminar a primeira pesquisa de atos: a parte 2 (item 1 de "Falta"), com o plano ao Roberto antes de gravar.
 2. Refazer as 4 conferências de "O que ainda pode mudar" (index.md): liminar das ADIs 7912 e 7914, MP 1.394, instrução da tributação mínima e instrução da declaração de 2027. O nome do Roberto entra só depois que ele vir os resultados, com uma entrada lint nova no log.md. Olhe também a ADI 7917.
 3. Conferir: python3 .agents/skills/sdd-kb/scripts/kb_normativo.py rule-map sdd/kb/irpf-legislacao; bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_IRPF.md (verde em 2026-12-28; volta a reprovar 7 dias depois da última conferência, de propósito).
 4. Revisar a versão final e publicar a s1 pela sdd-release, com o OK do Roberto.

@@ -8,7 +8,7 @@ fonte:
   id: LEI9430-1996
   localizador: art. 61; IN 1.500, art. 106
 status: confirmado
-conflito_com: [PAG-DENUNCIA-ESPONTANEA-2026]
+conflito_com: []
 implementacao: null
 teste: null
 severidade: null
@@ -23,4 +23,4 @@ O imposto pago depois do vencimento, por iniciativa própria, tem multa de 0,33%
 
 ## Como esta base aplica
 
-O teto de 20% é alcançado no 61º dia. Pago dentro do próprio mês do vencimento, não há juros: é leitura desta base, porque os juros começam no mês seguinte. Desde 04/09/2026, o pagamento antes de qualquer procedimento fiscal tem regra própria: [PAG-DENUNCIA-ESPONTANEA-2026](PAG-DENUNCIA-ESPONTANEA-2026.md).
+O teto de 20% é alcançado no 61º dia. Pago dentro do próprio mês do vencimento, não há juros: é leitura desta base, porque os juros começam no mês seguinte. A multa vale para o imposto já declarado e pago em atraso. O imposto não declarado, pago com juros antes de qualquer procedimento fiscal, tem regra própria: [PAG-DENUNCIA-ESPONTANEA](PAG-DENUNCIA-ESPONTANEA.md).

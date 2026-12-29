@@ -31,3 +31,9 @@ Perguntas e Respostas 2026 foram refeitas a partir do PDF já catalogado: seis d
 Conferência do que ainda pode mudar, no mesmo dia
 STF: andamentos das ADIs 7912 e 7914. Senado: dados abertos da MPV 1394/2026. Receita: os 324 atos publicados de 10 a
 28/12/2026 no sistema de normas, pela ementa, e duas buscas por assunto desde setembro e novembro. Nada foi catalogado.
+
+Atos da primeira pesquisa, parte 1, no mesmo dia
+Soluções de Consulta Cosit 244/2025, 149/2026, 174/2026 e 192/2026: SHA-256 do PDF anexo no portal de normas da Receita, como
+baixado. Lidos a ementa, trechos dos fundamentos e a conclusão. A retificação da 174/2026, publicada em 11/11/2026, foi
+lida: corrige só o ano no título. O Parecer PGFN/CRJ 2.113/2011 e a Solução de Consulta Interna Cosit 7/2024 são citados por
+elas e não foram lidos.
