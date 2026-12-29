@@ -29,6 +29,7 @@ Passo a passo: [escolher a norma](patterns/escolher-norma-por-porte.md).
 | NBC TG 1001, NBC TG 1002 e ITG 1000 | exercícios iniciados desde 2023-01-01 | confirmado |
 | Revisão NBC 33 | exercícios iniciados desde 2026-01-01 | confirmado |
 | NBC TG 51 no lugar da NBC TG 26 | exercícios iniciados desde 2027-01-01 | confirmado |
+| NBC TG 52, divulgação reduzida para certas controladas | períodos iniciados desde 2027-01-01, por opção | confirmado |
 
 ## Erros comuns
 
