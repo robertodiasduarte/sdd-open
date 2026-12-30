@@ -1,0 +1,19 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at004_
+# sabotagem: sdd/kb/nbc-quadro-geral/fontes/CATALOGO.md: «## Citadas, mas não lidas» → «## Citadas, mas não lidas
+- O conteúdo da retificação.» (clone de HEAD 9ff93341)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_f107s1_at004_item_06_retificacoes_lidas (test_f107_bases_s1.Acertos.test_f107s1_at004_item_06_retificacoes_lidas) [nbc-quadro-geral]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_bases_s1.py", line 282, in test_f107s1_at004_item_06_retificacoes_lidas
+    self.assertNotIn("retificação", depois.split("\n## ", 1)[0])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'retificação' unexpectedly found in '\n- O conteúdo da retificação.\n\n- As NBC TG completas, salvo as catalogadas nas bases por tema.\n- LC 123/2006, Lei 9.718/1998 e Lei 11.638/2007 no site do Planalto, sem resposta em 2026-12-17.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.027s
+
+FAILED (failures=1)
+[exit=1]

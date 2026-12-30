@@ -1,0 +1,25 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at004_
+FF
+======================================================================
+FAIL: test_f107s1_at004_item_06_retificacoes_lidas (test_f107_bases_s1.Acertos.test_f107s1_at004_item_06_retificacoes_lidas) [nbc-demonstracoes-contabeis]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 276, in test_f107s1_at004_item_06_retificacoes_lidas
+    self.assertNotIn("retificação", depois.split("\n## ", 1)[0])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'retificação' unexpectedly found in '\n\n- O conteúdo da retificação da NBC TG 51 e da Revisão NBC 31, DOU de 25/02/2026. Não se sabe se as cópias lidas já a incorporam.\n- A errata do CPC à Revisão 28, listada no site do CPC, que não abriu.\n- A Lei 6.404/76, a Lei 11.638/2007 e a LC 214/2025.\n'
+
+======================================================================
+FAIL: test_f107s1_at004_item_06_retificacoes_lidas (test_f107_bases_s1.Acertos.test_f107s1_at004_item_06_retificacoes_lidas) [nbc-quadro-geral]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 276, in test_f107s1_at004_item_06_retificacoes_lidas
+    self.assertNotIn("retificação", depois.split("\n## ", 1)[0])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'retificação' unexpectedly found in '\n\n- As NBC TG completas, salvo as catalogadas nas bases por tema.\n- O conteúdo da retificação da NBC TG 51, DOU de 25/02/2026.\n- LC 123/2006, Lei 9.718/1998 e Lei 11.638/2007 no site do Planalto, sem resposta em 2026-12-17.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.056s
+
+FAILED (failures=2)
+[exit=1]

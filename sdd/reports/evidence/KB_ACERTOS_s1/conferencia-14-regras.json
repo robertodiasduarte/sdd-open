@@ -1,0 +1,284 @@
+{
+  "conferido_em": "2026-12-30",
+  "quem": "agentes em contexto fresco, sem a conversa do build: rodada 1 leu as 14 (conferencia-rodada-1.json); rodada 2, outro agente, releu as 3 corrigidas",
+  "fontes": [
+    {
+      "arquivo": "NBCTG12(R1).pdf",
+      "sha256_inicio": "c7820c70bb513323"
+    },
+    {
+      "arquivo": "NBCTG12(R1).txt",
+      "sha256_inicio": "e036d11ad5b8c4cc"
+    },
+    {
+      "arquivo": "NBCTG25(R2).pdf",
+      "sha256_inicio": "f7a1f794e0ac9290"
+    },
+    {
+      "arquivo": "NBCTG25(R2).txt",
+      "sha256_inicio": "c5a791b9055792de"
+    },
+    {
+      "arquivo": "NBCTG26(R5).pdf",
+      "sha256_inicio": "50b1682316e04346"
+    },
+    {
+      "arquivo": "NBCTG26(R5).txt",
+      "sha256_inicio": "9ab11580ea62fc79"
+    },
+    {
+      "arquivo": "NBCTG36(R3).pdf",
+      "sha256_inicio": "fea88706e977b933"
+    },
+    {
+      "arquivo": "NBCTG36(R3).txt",
+      "sha256_inicio": "02a5b6dfc952669f"
+    },
+    {
+      "arquivo": "NBCTG40(R3).pdf",
+      "sha256_inicio": "a7f406f194871ae9"
+    },
+    {
+      "arquivo": "NBCTG40(R3).txt",
+      "sha256_inicio": "5bbca930899a7c4e"
+    },
+    {
+      "arquivo": "NBCTG51.pdf",
+      "sha256_inicio": "0d2854cea3e09e52"
+    },
+    {
+      "arquivo": "NBCTG51.txt",
+      "sha256_inicio": "c10dbeb636170f0f"
+    },
+    {
+      "arquivo": "RevisaoNBC31.pdf",
+      "sha256_inicio": "9f663ae3959e35b5"
+    },
+    {
+      "arquivo": "RevisaoNBC31.txt",
+      "sha256_inicio": "d6e8903cc86c9a3d"
+    },
+    {
+      "arquivo": "dou-751699773.txt",
+      "sha256_inicio": "a770dd3d54d9e874"
+    },
+    {
+      "arquivo": "dou-676924051.txt",
+      "sha256_inicio": "d41d9a76bdf988ea"
+    },
+    {
+      "arquivo": "dou-688896216.txt",
+      "sha256_inicio": "f168c01cb8762315"
+    },
+    {
+      "arquivo": "dou-688776899.txt",
+      "sha256_inicio": "f3dcfa5aba499c8c"
+    }
+  ],
+  "regras": [
+    {
+      "regra": "TG40-7-SIGNIFICANCIA",
+      "texto_sha": "164e1ef14744f5fe",
+      "itens": [
+        "item 6 da NBC TG 40 (R3)",
+        "item 7 da NBC TG 40 (R3)",
+        "item 8 da NBC TG 40 (R3)",
+        "item 20 da NBC TG 40 (R3)",
+        "item 8 da NBC TG 40, na redação da Revisão NBC 31",
+        "item 20 da NBC TG 40, na redação da Revisão NBC 31",
+        "Vigência da NBC TG 51"
+      ],
+      "resultado": "confere",
+      "nota": "Os itens 8 e 20 pedem valores por categoria e ganhos, perdas, receitas e despesas; o item 6 pede a conciliação com o balanço; a Revisão NBC 31 troca só o enunciado desses dois itens. Ressalva menor: a frase \"muda só\" vale para os itens 8 e 20, não para a NBC TG 40 inteira, que também ganha os itens 19A e 19B e muda outros.",
+      "rodada": 1
+    },
+    {
+      "regra": "TG40-14-GARANTIA-E-ATRASO",
+      "texto_sha": "756b725c9854d730",
+      "itens": [
+        "item 14 da NBC TG 40 (R3)",
+        "item 18 da NBC TG 40 (R3)",
+        "item 19 da NBC TG 40 (R3)",
+        "item 74 da NBC TG 26 (R5)"
+      ],
+      "resultado": "confere",
+      "nota": "Valor contábil e condições da garantia (14), detalhes, valor em atraso e renegociação antes da autorização (18) e a exceção para o que foi sanado ou renegociado até a data das demonstrações (19) estão corretos. O item 74 da NBC TG 26 (R5) sustenta a passagem ao circulante.",
+      "rodada": 1
+    },
+    {
+      "regra": "TG40-19A-OPCAO-DE-VENDA",
+      "texto_sha": "64a0437b18789fe7",
+      "itens": [
+        "item 3(f) da NBC TG 40, na redação da Revisão NBC 31",
+        "item 19A da NBC TG 40, na redação da Revisão NBC 31",
+        "item 19B da NBC TG 40, na redação da Revisão NBC 31",
+        "item 44KK da NBC TG 40, na redação da Revisão NBC 31",
+        "itens 80A e 136A da NBC TG 26 (R5)",
+        "item 19A no aviso de retificação da Revisão NBC 31",
+        "Vigência da NBC TG 51"
+      ],
+      "resultado": "confere",
+      "nota": "Os quatro dados do item 19A, a reclassificação do 19B e a aplicação junto com a NBC TG 51 (44KK) conferem; os itens 80A e 136A traziam a exigência. Ressalva menor: \"nota própria\", no título, não quer dizer nota separada, pois o 19A só exige o que não tenha sido divulgado em outro lugar.",
+      "rodada": 1
+    },
+    {
+      "regra": "TG40-25-VALOR-JUSTO",
+      "texto_sha": "90a3ae718ce20fec",
+      "itens": [
+        "item 25 da NBC TG 40 (R3)",
+        "item 29(a) da NBC TG 40 (R3)",
+        "item 29(c) da NBC TG 40 (R3)",
+        "item 29(d) da NBC TG 40 (R3)",
+        "item 30 da NBC TG 40 (R3)"
+      ],
+      "resultado": "confere",
+      "nota": "A regra geral (25), as três dispensas vigentes (29) e as informações do item 30, só para o caso do 29(c), conferem. Ressalva menor: a dispensa do arrendamento foi incluída pela Revisão NBC 01, depois do texto que dá a vigência de 2018 à regra.",
+      "rodada": 1
+    },
+    {
+      "regra": "TG40-35F-PERDA-ESPERADA",
+      "texto_sha": "218bbcc5834f7894",
+      "itens": [
+        "item 35F da NBC TG 40 (R3)",
+        "item 35G da NBC TG 40 (R3)",
+        "item 35H da NBC TG 40 (R3)",
+        "item 35I da NBC TG 40 (R3)",
+        "item 35M da NBC TG 40 (R3)",
+        "item 35N da NBC TG 40 (R3)"
+      ],
+      "resultado": "confere",
+      "nota": "Práticas (35F), premissas e informações com vistas ao futuro (35G), conciliação da provisão (35H), graus de risco (35M) e uso da matriz no modelo simplificado (35N) conferem. Ressalva menor: a matriz atende à exposição do 35M e não substitui a conciliação do 35H, que a própria regra também pede.",
+      "rodada": 1
+    },
+    {
+      "regra": "TG40-42D-TRANSFERENCIA",
+      "texto_sha": "1531746d5e4adf65",
+      "itens": [
+        "item 42A da NBC TG 40 (R3)",
+        "item 42B da NBC TG 40 (R3)",
+        "item 42D da NBC TG 40 (R3)",
+        "item 42E da NBC TG 40 (R3)"
+      ],
+      "resultado": "confere",
+      "nota": "Nota única (42A), conteúdo para o ativo mantido no balanço, inclusive o quadro de valor justo quando o credor só tem recurso contra os ativos (42D), e envolvimento contínuo em ativo baixado (42E) conferem.",
+      "rodada": 1
+    },
+    {
+      "regra": "TG36-4-DISPENSA",
+      "texto_sha": "9b6aa9c08d682002",
+      "itens": [
+        "item 4 da NBC TG 36 (R3)",
+        "item 4A da NBC TG 36 (R3)",
+        "item 4B da NBC TG 36 (R3)",
+        "item 4C da NBC TG 36 (R3)",
+        "item 4D da NBC TG 36 (R3)",
+        "item 31 da NBC TG 36 (R3)",
+        "item 32 da NBC TG 36 (R3)",
+        "item 33 da NBC TG 36 (R3)"
+      ],
+      "resultado": "confere",
+      "nota": "O item 4(a) exige permissão legal e quatro condições cumulativas, todas na regra; 4A, 4B, 4C e 4D, na redação e numeração da R3, dizem o que a regra afirma. O item 4D fala só em demonstrações consolidadas, enquanto o 4(a)(iv) aceita valor justo por meio do resultado, e a regra manda confirmar. Ressalva menor: a consulta do item 4(a)(i) inclui os proprietários sem direito a voto, detalhe que a regra omite.",
+      "rodada": 2
+    },
+    {
+      "regra": "TG36-7-CONTROLE",
+      "texto_sha": "739ca3d9a7a88c2a",
+      "itens": [
+        "item 5 a 18 da NBC TG 36 (R3)",
+        "item B26 a B28 da NBC TG 36 (R3)",
+        "item B58 da NBC TG 36 (R3)",
+        "item B60 da NBC TG 36 (R3)",
+        "item B73 da NBC TG 36 (R3)",
+        "item B74 da NBC TG 36 (R3)"
+      ],
+      "resultado": "confere",
+      "nota": "Os três elementos (7), a reavaliação (8), o direito só de proteção (14), o agente (18 e B58) e os quatro fatores (B60) conferem; o B74 manda considerar os direitos do agente de fato. Ressalva menor: o veto à venda da empresa é exemplo da base, coerente com o B26, mas não está na lista do B28.",
+      "rodada": 1
+    },
+    {
+      "regra": "TG36-20-PERIODO",
+      "texto_sha": "295145ef8024bb86",
+      "itens": [
+        "item 20 da NBC TG 36 (R3)",
+        "item B88 da NBC TG 36 (R3)"
+      ],
+      "resultado": "confere",
+      "nota": "A consolidação começa na obtenção do controle e cessa na perda (20), e as receitas e despesas partem dos valores reconhecidos no consolidado na data de aquisição (B88). O exemplo do último trimestre está certo.",
+      "rodada": 1
+    },
+    {
+      "regra": "TG36-B35-MAIORIA",
+      "texto_sha": "149dcd5cb8a86ac5",
+      "itens": [
+        "item B22 a B24 da NBC TG 36 (R3)",
+        "item B34 a B50 da NBC TG 36 (R3)"
+      ],
+      "resultado": "confere",
+      "nota": "Maioria com poder quando o voto dirige as atividades relevantes (B35 a B37) e poder sem maioria (B38 a B50) conferem; voto potencial só conta se substantivo (B47). Ressalva menor: entre os caminhos sem maioria, a regra não cita os direitos vindos de outros acordos contratuais (B40).",
+      "rodada": 1
+    },
+    {
+      "regra": "TG12-13-REVERSAO",
+      "texto_sha": "7fcf31e1090c84b9",
+      "itens": [
+        "item 13 da NBC TG 12 (R1)",
+        "item 14 da NBC TG 12 (R1)",
+        "item 15 da NBC TG 12 (R1)",
+        "item 28 da NBC TG 12 (R1)",
+        "item 34 da NBC TG 12 (R1)"
+      ],
+      "resultado": "confere",
+      "nota": "Juros efetivos (13), receita bruta com conta de dedução (14), expurgo do custo na compra (15), exceções à classificação financeira (28) e taxa antes dos impostos (34) conferem.",
+      "rodada": 1
+    },
+    {
+      "regra": "TG12-26-QUANDO",
+      "texto_sha": "617400cae391a549",
+      "itens": [
+        "item 4 da NBC TG 12 (R1)",
+        "item 6 da NBC TG 12 (R1)",
+        "item 8 da NBC TG 12 (R1)",
+        "item 10 da NBC TG 12 (R1)",
+        "item 11 da NBC TG 12 (R1)",
+        "item 12 da NBC TG 12 (R1)",
+        "item 14 da NBC TG 12 (R1)",
+        "item 22 da NBC TG 12 (R1)",
+        "item 26 da NBC TG 12 (R1)",
+        "item 27 da NBC TG 12 (R1)",
+        "item 39 da NBC TG 12 (R1)"
+      ],
+      "resultado": "confere",
+      "nota": "Os itens 26 e 27 mandam ajustar o longo prazo, e o curto prazo quando o efeito for relevante, com taxa na data original e base exponencial pro rata die; o item 4 dá prevalência à norma específica. As exceções batem com os itens 10, 11 e 12. Ressalva menor: o item 10 diz que nem todo item não monetário está sujeito ao ajuste e dá o adiantamento como exemplo; a frase da regra não deve ser lida como exceção para todo item não monetário.",
+      "rodada": 2
+    },
+    {
+      "regra": "TG25-45-VALOR-PRESENTE",
+      "texto_sha": "d41872a0a83f0730",
+      "itens": [
+        "item 45 da NBC TG 25 (R2)",
+        "item 46 da NBC TG 25 (R2)",
+        "item 47 da NBC TG 25 (R2)",
+        "item 60 da NBC TG 25 (R2)",
+        "item 4 da NBC TG 12 (R1)",
+        "item 32 da NBC TG 12 (R1)"
+      ],
+      "resultado": "confere",
+      "nota": "Os itens 45 a 47 mandam descontar quando o efeito é material, com taxa antes dos impostos, riscos específicos do passivo e sem repetir risco já ajustado nos fluxos; o item 60 trata o aumento como despesa financeira. Os itens 4 e 32 da NBC TG 12 (R1) dizem o que a regra afirma. Ressalva menor: o item 47 remete à própria NBC TG 12, o que a regra não conta.",
+      "rodada": 2
+    },
+    {
+      "regra": "TG52-20-AO-OPTAR",
+      "texto_sha": "ebfb0e6eeb879ee7",
+      "itens": [
+        "itens 2, 4, 5, 6 e 6A da NBC TG 52",
+        "itens 7 e 9 a 12 da NBC TG 52",
+        "itens 13, 14 e 15 da NBC TG 52",
+        "item 20 da NBC TG 52",
+        "Vigência da NBC TG 52"
+      ],
+      "resultado": "confere",
+      "nota": "Troca das divulgações (2), normas com divulgação integral (4), materialidade (5), exigências legais (6A), revogação e comparativos (13 a 15), declaração sem ressalvas (20) e vigência em 2027 conferem. Ressalva menor: o item 6 fala em entender a posição e também o desempenho financeiro, e a regra diz só \"o balanço\".",
+      "rodada": 1
+    }
+  ]
+}

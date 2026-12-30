@@ -1,0 +1,16 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at002_
+F
+======================================================================
+FAIL: test_f107s1_at002_item_04_regra_nova (test_f107_bases_s1.Acertos.test_f107s1_at002_item_04_regra_nova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 236, in test_f107s1_at002_item_04_regra_nova
+    self.assertTrue(texto, "falta a regra")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '' is not true : falta a regra
+
+----------------------------------------------------------------------
+Ran 1 test in 0.045s
+
+FAILED (failures=1)
+[exit=1]

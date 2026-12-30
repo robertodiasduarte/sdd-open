@@ -1,0 +1,31 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at010_o_resto
+# sabotagem: sdd/kb/nbc-instrumentos-financeiros/rules/TG40-31-RISCOS.md: «severidade: null» → «severidade: alta» (clone de HEAD 9ff93341)
+# sem a sabotagem: exit 0
+FF
+======================================================================
+FAIL: test_f107s1_at010_o_resto_fica_igual (test_f107_bases_s1.Acertos.test_f107s1_at010_o_resto_fica_igual) [nbc-instrumentos-financeiros]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_bases_s1.py", line 395, in test_f107s1_at010_o_resto_fica_igual
+    self.assertEqual(mudou, minhas | {"fontes/CATALOGO.md", "log.md"} | ({"RULE_MAP.md", "index.md"} & mudou)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if b in MUDAM else set())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'rules/TG40-31-RISCOS.md'
+
+======================================================================
+FAIL: test_f107s1_at010_o_resto_fica_igual (test_f107_bases_s1.Acertos.test_f107s1_at010_o_resto_fica_igual)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_bases_s1.py", line 402, in test_f107s1_at010_o_resto_fica_igual
+    self.assertEqual(regras(antiga(b))[r], regras(atual(b))[r], r)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '---\[281 chars]ade: null\ncodigo: null\n---\n\n# TG40-31-RISC[384 chars]o.\n' != '---\[281 chars]ade: alta\ncodigo: null\n---\n\n# TG40-31-RISC[384 chars]o.\n'
+Diff is 803 characters long. Set self.maxDiff to None to see it. : TG40-31-RISCOS
+
+----------------------------------------------------------------------
+Ran 1 test in 0.061s
+
+FAILED (failures=2)
+[exit=1]

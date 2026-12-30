@@ -1,0 +1,3 @@
+$ bash sdd/bin/roadmap.sh fatias F103 | grep -E '^s2 · publicada'
+s2 · publicada v2.77.0 (parcial) · Revisor sdd-irpf-review avulso · a skill sdd-irpf-review, chamada à mão, com o motor comum, o escopo por período, residência fiscal e rendimentos, a atualização da base do aluno (irpf-proprio) e os casos de teste fictícios · depois de s1
+[exit=0]

@@ -1,0 +1,287 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at001_
+FFFFFFFFFFFFF
+======================================================================
+FAIL: test_f107s1_at001_item_01_significancia (test_f107_bases_s1.Acertos.test_f107s1_at001_item_01_significancia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 194, in test_f107s1_at001_item_01_significancia
+    self.confere_item("01")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<raiz>/tests/test_f107_bases_s1.py", line 187, in confere_item
+    self.assertEqual(faltas_da_regra(nova, loc, novos, saem), [], rid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['falta: a partir de 2027, a Revisão NBC 3[124 chars] 20'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'falta: a partir de 2027, a Revisão NBC 31 muda só a frase inicial dos itens 8 e 20'
+
++ []
+- ['falta: a partir de 2027, a Revisão NBC 31 muda só a frase inicial dos itens '
+-  '8 e 20',
+-  'falta: A lista do que informar não muda.',
+-  'ainda traz: reescreve os itens 8 e 20'] : TG40-7-SIGNIFICANCIA
+
+======================================================================
+FAIL: test_f107s1_at001_item_02_valor_justo (test_f107_bases_s1.Acertos.test_f107s1_at001_item_02_valor_justo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 197, in test_f107s1_at001_item_02_valor_justo
+    self.confere_item("02")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<raiz>/tests/test_f107_bases_s1.py", line 187, in confere_item
+    self.assertEqual(faltas_da_regra(nova, loc, novos, saem), [], rid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['localizador: itens 25 e 29', 'falta: se [142 chars]sos'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'localizador: itens 25 e 29'
+
++ []
+- ['localizador: itens 25 e 29',
+-  'falta: se o valor justo dela não puder ser medido de forma confiável (29(c))',
+-  'falta: a nota traz as informações do item 30',
+-  'ainda traz: em certos casos'] : TG40-25-VALOR-JUSTO
+
+======================================================================
+FAIL: test_f107s1_at001_item_03_ao_optar (test_f107_bases_s1.Acertos.test_f107s1_at001_item_03_ao_optar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 200, in test_f107s1_at001_item_03_ao_optar
+    self.confere_item("03")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<raiz>/tests/test_f107_bases_s1.py", line 187, in confere_item
+    self.assertEqual(faltas_da_regra(nova, loc, novos, saem), [], rid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['falta: também traz o comparativo dos val[181 chars]xto'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'falta: também traz o comparativo dos valores, salvo se outra norma permitir ou exigir o contrário'
+
++ []
+- ['falta: também traz o comparativo dos valores, salvo se outra norma permitir '
+-  'ou exigir o contrário',
+-  'falta: só quando for necessário para entender o período atual (item 15)',
+-  'ainda traz: o comparativo, de valores e de texto'] : TG52-20-AO-OPTAR
+
+======================================================================
+FAIL: test_f107s1_at001_item_08_reversao (test_f107_bases_s1.Acertos.test_f107s1_at001_item_08_reversao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 203, in test_f107s1_at001_item_08_reversao
+    self.confere_item("08")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<raiz>/tests/test_f107_bases_s1.py", line 187, in confere_item
+    self.assertEqual(faltas_da_regra(nova, loc, novos, saem), [], rid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['falta: com financiamento embutido (na ve[194 chars]nto'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'falta: com financiamento embutido (na venda, se significativo), os juros saem'
+
++ []
+- ['falta: com financiamento embutido (na venda, se significativo), os juros '
+-  'saem',
+-  'falta: em conta de Receita Bruta, para controle, e os juros, em conta de '
+-  'dedução (item 14)',
+-  'ainda traz: O registro fiscal continua pelo valor do documento'] : TG12-13-REVERSAO
+
+======================================================================
+FAIL: test_f107s1_at001_item_09_quando (test_f107_bases_s1.Acertos.test_f107s1_at001_item_09_quando)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 206, in test_f107s1_at001_item_09_quando
+    self.confere_item("09")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<raiz>/tests/test_f107_bases_s1.py", line 187, in confere_item
+    self.assertEqual(faltas_da_regra(nova, loc, novos, saem), [], rid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['falta: Exceções: tributo diferido e cert[44 chars]`).'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'falta: Exceções: tributo diferido e certos financiamentos subsidiados (`TG12-11-FORA`).'
+
++ []
+- ['falta: Exceções: tributo diferido e certos financiamentos subsidiados '
+-  '(`TG12-11-FORA`).'] : TG12-26-QUANDO
+
+======================================================================
+FAIL: test_f107s1_at001_item_10_valor_presente (test_f107_bases_s1.Acertos.test_f107s1_at001_item_10_valor_presente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 209, in test_f107s1_at001_item_10_valor_presente
+    self.confere_item("10")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<raiz>/tests/test_f107_bases_s1.py", line 187, in confere_item
+    self.assertEqual(faltas_da_regra(nova, loc, novos, saem), [], rid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['falta: O item 4 da NBC TG 12 dá preferên[65 chars]axa'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'falta: O item 4 da NBC TG 12 dá preferência à norma específica, o que favorece a NBC TG 25. Registrar a taxa'
+
++ []
+- ['falta: O item 4 da NBC TG 12 dá preferência à norma específica, o que '
+-  'favorece a NBC TG 25. Registrar a taxa'] : TG25-45-VALOR-PRESENTE
+
+======================================================================
+FAIL: test_f107s1_at001_item_11_periodo (test_f107_bases_s1.Acertos.test_f107s1_at001_item_11_periodo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 212, in test_f107s1_at001_item_11_periodo
+    self.confere_item("11")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<raiz>/tests/test_f107_bases_s1.py", line 187, in confere_item
+    self.assertEqual(faltas_da_regra(nova, loc, novos, saem), [], rid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['falta: Controle obtido em 1º de outubro,[77 chars]bro'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'falta: Controle obtido em 1º de outubro, exercício até dezembro: só o último trimestre'
+
++ []
+- ['falta: Controle obtido em 1º de outubro, exercício até dezembro: só o último '
+-  'trimestre',
+-  'ainda traz: Comprou em outubro'] : TG36-20-PERIODO
+
+======================================================================
+FAIL: test_f107s1_at001_item_13_dispensa (test_f107_bases_s1.Acertos.test_f107s1_at001_item_13_dispensa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 215, in test_f107s1_at001_item_13_dispensa
+    self.confere_item("13")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<raiz>/tests/test_f107_bases_s1.py", line 187, in confere_item
+    self.assertEqual(faltas_da_regra(nova, loc, novos, saem), [], rid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['falta: obrigada a medir todas as control[168 chars]vem'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'falta: obrigada a medir todas as controladas'
+
++ []
+- ['falta: obrigada a medir todas as controladas',
+-  'falta: Consolidadas em IFRS, como editadas pelo IASB, também servem.',
+-  'ainda traz: que mede todas as controladas',
+-  'ainda traz: Consolidadas em IFRS também servem'] : TG36-4-DISPENSA
+
+======================================================================
+FAIL: test_f107s1_at001_item_14_controle (test_f107_bases_s1.Acertos.test_f107s1_at001_item_14_controle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 218, in test_f107s1_at001_item_14_controle
+    self.confere_item("14")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<raiz>/tests/test_f107_bases_s1.py", line 187, in confere_item
+    self.assertEqual(faltas_da_regra(nova, loc, novos, saem), [], rid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['localizador: itens 5 a 18', 'falta: o al[169 chars]`).'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'localizador: itens 5 a 18'
+
++ []
+- ['localizador: itens 5 a 18',
+-  'falta: o alcance das decisões, os direitos dos outros, a remuneração e a '
+-  'participação própria (B60)',
+-  'falta: Some os direitos de quem age pelo investidor '
+-  '(`TG36-B74-AGENTE-DE-FATO`).'] : TG36-7-CONTROLE
+
+======================================================================
+FAIL: test_f107s1_at001_item_15_maioria (test_f107_bases_s1.Acertos.test_f107s1_at001_item_15_maioria)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 221, in test_f107s1_at001_item_15_maioria
+    self.confere_item("15")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<raiz>/tests/test_f107_bases_s1.py", line 187, in confere_item
+    self.assertEqual(faltas_da_regra(nova, loc, novos, saem), [], rid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['falta: votos potenciais que possam ser e[54 chars] ou'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'falta: votos potenciais que possam ser exercidos de fato (B47)'
+
++ []
+- ['falta: votos potenciais que possam ser exercidos de fato (B47)',
+-  'ainda traz: votos potenciais ou'] : TG36-B35-MAIORIA
+
+======================================================================
+FAIL: test_f107s1_at001_item_16_garantia_e_atraso (test_f107_bases_s1.Acertos.test_f107s1_at001_item_16_garantia_e_atraso)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 224, in test_f107s1_at001_item_16_garantia_e_atraso
+    self.confere_item("16")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<raiz>/tests/test_f107_bases_s1.py", line 187, in confere_item
+    self.assertEqual(faltas_da_regra(nova, loc, novos, saem), [], rid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['localizador: itens 14 e 18', 'falta: Val[136 chars]9).'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'localizador: itens 14 e 18'
+
++ []
+- ['localizador: itens 14 e 18',
+-  'falta: Vale também para outra cláusula descumprida que permita cobrança '
+-  'antecipada, salvo se sanada ou renegociada até a data das demonstrações '
+-  '(19).'] : TG40-14-GARANTIA-E-ATRASO
+
+======================================================================
+FAIL: test_f107s1_at001_item_18_perda_esperada (test_f107_bases_s1.Acertos.test_f107s1_at001_item_18_perda_esperada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 227, in test_f107s1_at001_item_18_perda_esperada
+    self.confere_item("18")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<raiz>/tests/test_f107_bases_s1.py", line 187, in confere_item
+    self.assertEqual(faltas_da_regra(nova, loc, novos, saem), [], rid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['falta: Nos demais casos, a exposição é aberta por grau de risco (35M).'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'falta: Nos demais casos, a exposição é aberta por grau de risco (35M).'
+
+- ['falta: Nos demais casos, a exposição é aberta por grau de risco (35M).']
++ [] : TG40-35F-PERDA-ESPERADA
+
+======================================================================
+FAIL: test_f107s1_at001_item_19_transferencia (test_f107_bases_s1.Acertos.test_f107s1_at001_item_19_transferencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 230, in test_f107s1_at001_item_19_transferencia
+    self.confere_item("19")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<raiz>/tests/test_f107_bases_s1.py", line 187, in confere_item
+    self.assertEqual(faltas_da_regra(nova, loc, novos, saem), [], rid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['localizador: itens 42A e 42D', 'falta: a[185 chars]ado'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'localizador: itens 42A e 42D'
+
++ []
+- ['localizador: itens 42A e 42D',
+-  'falta: as restrições de uso',
+-  'falta: Se o credor só pode cobrar dos ativos cedidos, entra o quadro de '
+-  'valor justo',
+-  'falta: envolvimento contínuo também é explicado, inclusive em ativo já '
+-  'baixado'] : TG40-42D-TRANSFERENCIA
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.083s
+
+FAILED (failures=13)
+[exit=1]

@@ -23,4 +23,4 @@ A entidade segue as outras normas do CFC, menos as divulgações, que passam a s
 
 ## Como esta base aplica
 
-A opção pode ser revogada e retomada em outro período; quem deixa a norma também traz o comparativo, de valores e de texto. Esta base não traz a lista das divulgações que a NBC TG 52 exige, assunto por assunto: leia a norma antes de cortar uma nota. Quem pode optar está em `TG52-7-QUEM-PODE-OPTAR`.
+A opção pode ser revogada e retomada em outro período; quem deixa a norma também traz o comparativo dos valores, salvo se outra norma permitir ou exigir o contrário; o das explicações em texto, só quando for necessário para entender o período atual (item 15). Esta base não traz a lista das divulgações que a NBC TG 52 exige, assunto por assunto: leia a norma antes de cortar uma nota. Quem pode optar está em `TG52-7-QUEM-PODE-OPTAR`.

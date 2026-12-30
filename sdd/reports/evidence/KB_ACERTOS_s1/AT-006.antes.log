@@ -1,0 +1,2 @@
+$ bash sdd/bin/roadmap.sh fatias F103 | grep -E '^s2 · publicada'
+[exit=1]

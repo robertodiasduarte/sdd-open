@@ -19,7 +19,7 @@ codigo: null
 
 ## O que a regra diz
 
-A maioria dos votos dá poder quando os votos dirigem as atividades relevantes. Pode haver controle com menos da metade, por contrato com outros sócios, votos potenciais ou dispersão dos demais.
+A maioria dos votos dá poder quando os votos dirigem as atividades relevantes. Pode haver controle com menos da metade, por contrato com outros sócios, votos potenciais que possam ser exercidos de fato (B47) ou dispersão dos demais.
 
 ## Como esta base aplica
 

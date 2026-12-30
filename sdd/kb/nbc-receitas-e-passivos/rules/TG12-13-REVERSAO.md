@@ -19,8 +19,8 @@ codigo: null
 
 ## O que a regra diz
 
-Na compra ou venda a prazo, os juros saem do custo ou da receita e vão ao resultado ao longo do prazo. São financeiros, salvo se financiar clientes for parte da operação ou se outra norma disser diferente. A taxa é antes dos impostos.
+Na compra ou venda a prazo com financiamento embutido (na venda, se significativo), os juros saem do custo ou da receita e vão ao resultado ao longo do prazo. São financeiros, salvo se financiar clientes for parte da operação ou se outra norma disser diferente. A taxa é antes dos impostos.
 
 ## Como esta base aplica
 
-O registro fiscal continua pelo valor do documento (14).
+Na venda, o valor da nota fiscal fica em conta de Receita Bruta, para controle, e os juros, em conta de dedução (item 14).

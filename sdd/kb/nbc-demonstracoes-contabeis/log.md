@@ -30,3 +30,12 @@
 - mudança `OTCFC1`: antes: tipo ato-tecnico; depois: tipo orientacao-oficial; fonte: OTCFC1; data: 2026-12-28; por: Roberto Dias Duarte; motivo: o próprio CFC diz que ela não é vinculante; as regras que ela sustenta já são premissa
 - conflitos abertos: nenhum novo
 - data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
+
+## [2026-12-30] ingerir | Acertos da F107 (s1)
+
+- fontes relidas: Revisão NBC 31, no CFC e no Diário Oficial; as retificações de 25/02/2026, no Diário Oficial
+- arquivos: fontes/CATALOGO.md, index.md
+- mudança `REVNBC31`: antes: origem https://www.legisweb.com.br/legislacao/?id=488309, lida em 2026-12-17, SHA-256 e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e; depois: origem https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf, lida em 2026-12-30, SHA-256 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c; fonte: servidor de documentos do CFC e Diário Oficial da União; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a fonte oficial substitui o site privado e entra na conferência mensal
+- mudança `RETIFICACOES-2026-02-25`: antes: não lidas; depois: lidas; as cópias do CFC já trazem as correções; fonte: Diário Oficial da União de 25/02/2026; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a lacuna do catálogo tinha resposta no Diário Oficial
+- conflitos abertos: nenhum novo
+- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO

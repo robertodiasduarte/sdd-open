@@ -1,0 +1,26 @@
+feature_id: KB_ACERTOS
+feature_codigo: F107.1
+slice_id: s1
+versao: 2.77.1
+data: 2026-12-30
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-010 com teste (25 em test_f107_bases_s1), cada um com o antes gravado; 11 defeitos plantados, todos acusados; as 14 regras lidas contra o texto oficial por agentes de contexto fresco, em 2 rodadas, 14 de 14 conferem; Verify Gate exit 0; base da v2.76.0 traz os 14 itens em 8 ordens sem reprovação; semente igual às bases; sdd-nbc-review 1.4.2 (383 regras)"
+descricao: "13 regras das bases NBC ficam mais exatas e uma regra nova cobre os itens 19A e 19B da NBC TG 40, a nota sobre instrumento que o dono pode devolver e fica no patrimônio líquido, para exercícios iniciados a partir de 2027. A Revisão NBC 31 passa a apontar para o arquivo do CFC nas 6 bases que a citam, e as retificações de 25/02/2026 saem da lista do que não foi lido. O aluno decide item por item, pelo revisor 1.4.2"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.77.1 no mesmo commit)
+trilha: completa
+review_externo: "dispensado — nenhum programa mudou, só textos das bases, testes e números de versão, e dois agentes independentes conferiram as 14 regras contra o texto oficial; escolha do Roberto em 2026-12-30"
+revisao_design: "dispensável — 2 arquivo(s) novo(s), sem superfície de segurança no manifest"
+avisos:
+  - "quem já instalou as bases não recebe por item: a fonte nova da Revisão NBC 31, as retificações lidas e as datas do índice"
+  - "patterns/encerrar-provisoes.md, passo 3, ainda diz para descontar o longo prazo se for material; o título da TG25-45-VALOR-PRESENTE já não limita ao longo prazo"
+  - "ressalvas menores de redação, sem efeito na conclusão, no BUILD_REPORT e no campo nota de conferencia-14-regras.json"
+  - "revisões NBC e RTC da spec dispensadas pelo Roberto em 2026-12-29: elas comparam com as bases que a fatia corrige"
+  - "as bases continuam PENDENTE DE REVISÃO, de propósito"
+  - "o sdd-starter publicado não foi alterado: é a fatia 3"
+  - "raio de impacto conferido na própria sessão: nenhuma assinatura, comando ou formato mudou; regras citadas pelo código continuam existindo"
+  - "modelo sem preço em sdd/precos: claude-opus-5-6; o custo da sessão sai n/d"
+  - "suíte inteira sobre o código final: 5619 testes, 18 pulados e 1 falha, que não é desta fatia: o test_python_resolver.Limpeza falha igual na main sem ela, na sessão do agente"
+  - "sem Windows neste computador: ele roda na CI da tag, antes de a Release sair"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios"

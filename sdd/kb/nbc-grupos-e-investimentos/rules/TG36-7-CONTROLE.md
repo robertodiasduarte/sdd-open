@@ -6,7 +6,7 @@ vigencia:
   ate: null
 fonte:
   id: NBCTG36R3
-  localizador: "itens 5 a 18"
+  localizador: "itens 5 a 18, B58 e B60"
 status: confirmado
 conflito_com: []
 implementacao: null
@@ -23,4 +23,4 @@ O investidor controla quando tem poder sobre a investida, está exposto a retorn
 
 ## Como esta base aplica
 
-Direito só de proteção, como veto à venda da empresa, não dá poder. Quem decide em nome de outro é agente e não controla.
+Direito só de proteção, como veto à venda da empresa, não dá poder. Quem decide em nome de outro é agente e não controla. Para saber se é agente, veja o alcance das decisões, os direitos dos outros, a remuneração e a participação própria (B60). Some os direitos de quem age pelo investidor (`TG36-B74-AGENTE-DE-FATO`).

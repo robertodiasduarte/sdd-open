@@ -1,0 +1,103 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at009_
+FFFFFF.
+======================================================================
+FAIL: test_f107s1_at009_log_de_cada_mudanca (test_f107_bases_s1.Acertos.test_f107s1_at009_log_de_cada_mudanca) [nbc-ativos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 361, in test_f107s1_at009_log_de_cada_mudanca
+    self.assertEqual(faltas_do_log(b, antiga(b)["log.md"], atual(b)["log.md"], ids), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-ativos: 0 entradas da s1'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'nbc-ativos: 0 entradas da s1'
+
+- ['nbc-ativos: 0 entradas da s1']
++ []
+
+======================================================================
+FAIL: test_f107s1_at009_log_de_cada_mudanca (test_f107_bases_s1.Acertos.test_f107s1_at009_log_de_cada_mudanca) [nbc-demonstracoes-contabeis]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 361, in test_f107s1_at009_log_de_cada_mudanca
+    self.assertEqual(faltas_do_log(b, antiga(b)["log.md"], atual(b)["log.md"], ids), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-demonstracoes-contabeis: 0 entradas da s1'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'nbc-demonstracoes-contabeis: 0 entradas da s1'
+
+- ['nbc-demonstracoes-contabeis: 0 entradas da s1']
++ []
+
+======================================================================
+FAIL: test_f107s1_at009_log_de_cada_mudanca (test_f107_bases_s1.Acertos.test_f107s1_at009_log_de_cada_mudanca) [nbc-grupos-e-investimentos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 361, in test_f107s1_at009_log_de_cada_mudanca
+    self.assertEqual(faltas_do_log(b, antiga(b)["log.md"], atual(b)["log.md"], ids), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-grupos-e-investimentos: 0 entradas da s1'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'nbc-grupos-e-investimentos: 0 entradas da s1'
+
+- ['nbc-grupos-e-investimentos: 0 entradas da s1']
++ []
+
+======================================================================
+FAIL: test_f107s1_at009_log_de_cada_mudanca (test_f107_bases_s1.Acertos.test_f107s1_at009_log_de_cada_mudanca) [nbc-instrumentos-financeiros]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 361, in test_f107s1_at009_log_de_cada_mudanca
+    self.assertEqual(faltas_do_log(b, antiga(b)["log.md"], atual(b)["log.md"], ids), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-instrumentos-financeiros: 0 entradas da s1'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'nbc-instrumentos-financeiros: 0 entradas da s1'
+
+- ['nbc-instrumentos-financeiros: 0 entradas da s1']
++ []
+
+======================================================================
+FAIL: test_f107s1_at009_log_de_cada_mudanca (test_f107_bases_s1.Acertos.test_f107s1_at009_log_de_cada_mudanca) [nbc-quadro-geral]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 361, in test_f107s1_at009_log_de_cada_mudanca
+    self.assertEqual(faltas_do_log(b, antiga(b)["log.md"], atual(b)["log.md"], ids), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-quadro-geral: 0 entradas da s1'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'nbc-quadro-geral: 0 entradas da s1'
+
+- ['nbc-quadro-geral: 0 entradas da s1']
++ []
+
+======================================================================
+FAIL: test_f107s1_at009_log_de_cada_mudanca (test_f107_bases_s1.Acertos.test_f107s1_at009_log_de_cada_mudanca) [nbc-receitas-e-passivos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 361, in test_f107s1_at009_log_de_cada_mudanca
+    self.assertEqual(faltas_do_log(b, antiga(b)["log.md"], atual(b)["log.md"], ids), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-receitas-e-passivos: 0 entradas da s1'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'nbc-receitas-e-passivos: 0 entradas da s1'
+
+- ['nbc-receitas-e-passivos: 0 entradas da s1']
++ []
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.082s
+
+FAILED (failures=6)
+[exit=1]

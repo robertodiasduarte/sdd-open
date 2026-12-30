@@ -45,8 +45,11 @@ Para fechar o ano, vá às receitas. Para uma dúvida pontual, [quick-reference.
 ## Alterado desde a última revisão
 
 - patterns/contabilizar-subvencao.md — 2026-12-18 (ingerir)
-- index.md — 2026-12-29 (ingerir)
-- fontes/CATALOGO.md — 2026-12-29 (ingerir)
+- index.md — 2026-12-30 (ingerir)
+- fontes/CATALOGO.md — 2026-12-30 (ingerir)
+- rules/TG12-13-REVERSAO.md — 2026-12-30 (ingerir)
+- rules/TG12-26-QUANDO.md — 2026-12-30 (ingerir)
+- rules/TG25-45-VALOR-PRESENTE.md — 2026-12-30 (ingerir)
 
 ## O que este domínio NÃO cobre
 

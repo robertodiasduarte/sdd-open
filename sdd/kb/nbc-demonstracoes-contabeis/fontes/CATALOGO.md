@@ -21,14 +21,20 @@
 | REVNBC13 | Revisão NBC 13, de 07/04/2022 | ato-normativo | DOU 25/05/2022 | https://www.legisweb.com.br/legislacao/?id=431904 | 2026-12-17 | — | c8f36794e336975746bca05a33a6666c32cb3a966fac54548023b86ee6d89b73 |
 | REVNBC19 | Revisão NBC 19 (Revisão CPC 23) | ato-normativo | publicada em 30/10/2023 | https://www.legisweb.com.br/legislacao/?id=451334 | 2026-12-17 | — | 064f411414f2ffc782e008604e95458fd8149175d3dfb1e8c1508bff1eac197a |
 | REVNBC22 | Revisão NBC 22, de 07/12/2023 (Revisão CPC 24) | ato-normativo | DOU 09/01/2024 | https://www.legisweb.com.br/legislacao/?id=454620 | 2026-12-17 | — | acde5fdcc797ed5e8b3d3980781ef0ef0e6521e5ba24ef63780cc13d9354c05f |
-| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
+| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf | 2026-12-30 | — | 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c |
 | REVNBC33 | Revisão NBC 33 (Revisão CPC 29) | ato-normativo | DOU 17/04/2026 | https://www.legisweb.com.br/legislacao/?id=494366 | 2026-12-17 | — | 6ae58a4d28f8bfee7bcd438f118a953e95c22cdf27f0c85168fa8e80312d241d |
 | OTCFC1 | Orientação Técnica CFC 1 — IBS, CBS e o período de teste de 2026 (não vinculante) | orientacao-oficial | publicada em 20/07/2026 | https://www.legisweb.com.br/legislacao/?id=498349 | 2026-12-17 | — | c34d73cbc47a503388d339e1851f61147f9aa48776c66fa497380fef8ece3267 |
 
-As cópias em `web.archive.org` são arquivos do servidor do CFC guardados pelo Internet Archive, porque o servidor de documentos do CFC recusa conexão. As Revisões NBC 13, 19, 22, 31 e 33 e a Orientação Técnica foram lidas no LegisWeb, site privado que reproduz o DOU.
+As cópias em `web.archive.org` são arquivos do servidor do CFC guardados pelo Internet Archive, porque o servidor de documentos do CFC recusa conexão. As Revisões NBC 13, 19, 22 e 33 e a Orientação Técnica foram lidas no LegisWeb, site privado que reproduz o DOU.
+
+## Leitura de 2026-12-30
+
+- `REVNBC31`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em 2026-12-30; cópia permanente: não existe deste arquivo; o texto do Diário Oficial da União está em https://www.in.gov.br/web/dou/-/norma-brasileira-de-contabilidade-nbc-n-31-de-13-de-novembro-de-2025-676924051
+
+- A [retificação da NBC TG 51](https://www.in.gov.br/web/dou/-/aviso-de-retificacao-nbc-tg-51-688776899), de 25/02/2026, traz ajustes de redação e correções pontuais. A cópia do CFC já as traz.
+- A [retificação da Revisão NBC 31](https://www.in.gov.br/web/dou/-/aviso-de-retificacao-nbc-31-688896216), de 25/02/2026, traz ajustes de redação e correções pontuais. A cópia do CFC já as traz.
 
 ## O que não foi lido
 
-- O conteúdo da retificação da NBC TG 51 e da Revisão NBC 31, DOU de 25/02/2026. Não se sabe se as cópias lidas já a incorporam.
 - A errata do CPC à Revisão 28, listada no site do CPC, que não abriu.
 - A Lei 6.404/76, a Lei 11.638/2007 e a LC 214/2025.

@@ -1,0 +1,1140 @@
+diff --git a/MANIFEST.txt b/MANIFEST.txt
+index 30aa262002f52e825b9f8057a3719baeea7d8f8e..ffd3597778593b23e011f4d8451136f9ad58c220 100644
+--- a/MANIFEST.txt
++++ b/MANIFEST.txt
+@@ -1161,6 +1161,7 @@ tests/test_f93_bases_s4.py
+ tests/test_f93_trazer_ficha.py
+ tests/test_f97_uma_bateria.py
+ tests/test_f104_papel_sem_bateria.py
++tests/test_f107_bases_s1.py
+ .agents/skills/sdd-compartilhar/SKILL.md
+ .agents/skills/sdd-compartilhar/evals/cases.json
+ .agents/skills/sdd-compartilhar/manifest.json
+diff --git a/sdd/kb/_index.yaml b/sdd/kb/_index.yaml
+index 6c216286d32062f1f36f9eeedcdf0adaf6483125..bd59c6ad6975ad056cd2f2e2b14ed65a820aa4a5 100644
+--- a/sdd/kb/_index.yaml
++++ b/sdd/kb/_index.yaml
+@@ -15,43 +15,43 @@ domains:
+     description: Qual norma contábil cada entidade aplica, desde quando, e a correspondência entre NBC, CPC e IFRS.
+     path: nbc-quadro-geral/
+     perfil: normativo
+-    updated: 2026-12-17
++    updated: DIA-DO-BUILD
+   nbc-demonstracoes-contabeis:
+     name: Demonstrações contábeis — NBC TG 26, 51, 03 e 09
+     description: Apresentação de BP, DRE, DRA, DMPL, DFC, DVA e notas nas normas completas, com a virada da NBC TG 26 para a NBC TG 51 em 2027.
+     path: nbc-demonstracoes-contabeis/
+     perfil: normativo
+-    updated: 2026-12-17
++    updated: DIA-DO-BUILD
+   nbc-pequenas-e-micro:
+     name: Pequenas e microempresas — NBC TG 1001 e 1002
+     description: Como reconhecer, medir e apresentar cada tema na pequena empresa e na microentidade, com roteiros de fechamento e de primeira adoção.
+     path: nbc-pequenas-e-micro/
+     perfil: normativo
+-    updated: 2026-12-17
++    updated: 2026-12-29
+   nbc-ativos:
+     name: Ativos — estoques, imobilizado, intangível, arrendamentos e perda de valor
+     description: Quando reconhecer, por quanto medir e o que divulgar sobre estoques, imobilizado, intangível, arrendamentos, propriedade para investimento, mantidos para venda e perda de valor, nas normas completas.
+     path: nbc-ativos/
+     perfil: normativo
+-    updated: 2026-12-17
++    updated: DIA-DO-BUILD
+   nbc-receitas-e-passivos:
+     name: Receitas e passivos — receita, provisões, tributos sobre o lucro, empregados e subvenções
+     description: Quando reconhecer, por quanto medir e o que divulgar sobre receita de contratos, provisões e contingências, IRPJ e CSLL corrente e diferido, benefícios a empregados, subvenções e ajuste a valor presente, nas normas completas.
+     path: nbc-receitas-e-passivos/
+     perfil: normativo
+-    updated: 2026-12-17
++    updated: DIA-DO-BUILD
+   nbc-instrumentos-financeiros:
+     name: Instrumentos financeiros — clientes, empréstimos, perda esperada e valor justo
+     description: Como classificar, medir, baixar e divulgar contas a receber, empréstimos, aplicações e derivativos, com perda esperada de crédito, desconto de recebíveis e valor justo, nas normas completas.
+     path: nbc-instrumentos-financeiros/
+     perfil: normativo
+-    updated: 2026-12-17
++    updated: DIA-DO-BUILD
+   nbc-grupos-e-investimentos:
+     name: Grupos e investimentos — equivalência, consolidação, compra de empresas e câmbio
+     description: Como classificar, medir e divulgar controladas, coligadas e negócios em conjunto, apurar ágio na compra de empresas, consolidar o grupo e tratar moeda estrangeira, nas normas completas.
+     path: nbc-grupos-e-investimentos/
+     perfil: normativo
+-    updated: 2026-12-17
++    updated: DIA-DO-BUILD
+   nbc-entidades-sem-fins-lucrativos:
+     name: Entidades sem fins lucrativos — ITG 2002
+     description: Como reconhecer doações, convênios, subvenções, gratuidades e trabalho voluntário, e como apresentar as demonstrações de associações, fundações, organizações religiosas e sindicatos.
+diff --git a/sdd/kb/nbc-ativos/fontes/CATALOGO.md b/sdd/kb/nbc-ativos/fontes/CATALOGO.md
+index 2b4bb056b85d42054c1e2959558f884ef414be8d..d6737462252f3004c0bbbf04f6e48c1ffbfcb11d 100644
+--- a/sdd/kb/nbc-ativos/fontes/CATALOGO.md
++++ b/sdd/kb/nbc-ativos/fontes/CATALOGO.md
+@@ -13,13 +13,17 @@
+ | NBCTG28R4 | NBC TG 28 (R4) — Propriedade para Investimento | ato-normativo | efeitos desde 01/01/2018 | https://web.archive.org/web/20250526211834/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG28(R4).pdf | 2026-12-17 | — | dd1fe49a8b0667a0004b723988f314957b0b211adcca3a06ce3114cd2fccef33 |
+ | NBCTG31R4 | NBC TG 31 (R4) — Ativo Não Circulante Mantido para Venda e Operação Descontinuada | ato-normativo | efeitos desde 01/01/2018 | https://web.archive.org/web/20250526211826/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG31(R4).pdf | 2026-12-17 | — | 1f7c54181bd998aca7f6603a10c59b5509ab4d553f00cca646bb2c62d5fcfb34 |
+ | REVNBC19 | Revisão NBC 19 (Revisão CPC 23) | ato-normativo | publicada em 30/10/2023; exercícios desde 01/01/2024 | https://www.legisweb.com.br/legislacao/?id=451334 | 2026-12-17 | — | 064f411414f2ffc782e008604e95458fd8149175d3dfb1e8c1508bff1eac197a |
+-| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | exercícios desde 01/01/2027 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
++| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | exercícios desde 01/01/2027 | https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf | DIA-DO-BUILD | — | 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c |
+ | CPC27 | CPC 27 — Ativo Imobilizado | ato-tecnico | rev 22 | CPC 27 em Documento/ da pasta local CPC- Completo | 2026-12-17 | — | 61f19d049222045d557c69e933f1d15057e767071f67ed7c10be819b84ca02eb |
+ 
+ As cópias em `web.archive.org` são arquivos do servidor do CFC guardados pelo Internet Archive. Algumas são de 2025: a lista do CFC, lida em 2026-12-17, mostra a mesma sigla, mas a sigla não muda com Revisão NBC. Por isso as Revisões 19, 31 e 33 foram lidas à parte.
+ 
+ **Atenção à NBC TG 27:** há duas cópias com a mesma sigla (R4) no CFC. A de nome simples não traz as Revisões NBC 12, 16 e 18. Esta base usa a que termina em `_rev18`.
+ 
++## Leitura de DIA-DO-BUILD
++
++- `REVNBC31`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em DIA-DO-BUILD; cópia permanente: não existe deste arquivo; o texto do Diário Oficial da União está em https://www.in.gov.br/web/dou/-/norma-brasileira-de-contabilidade-nbc-n-31-de-13-de-novembro-de-2025-676924051
++
+ ## Comparação com o CPC
+ 
+ Os itens citados foram comparados com o CPC 01 (R1), 04 (R1), 06 (R2), 16 (R1), 20 (R1), 27, 28 e 31 da pasta local. Não houve diferença de conteúdo, salvo o item 17(e) da NBC TG 27, descrito em Conflitos no índice.
+diff --git a/sdd/kb/nbc-ativos/index.md b/sdd/kb/nbc-ativos/index.md
+index 07035fc8d378954194516377da3658303d62dd36..1db2f8b8834d527216a61235991c623b98cce959 100644
+--- a/sdd/kb/nbc-ativos/index.md
++++ b/sdd/kb/nbc-ativos/index.md
+@@ -43,8 +43,9 @@ Para fechar o ano, vá às receitas. Para uma dúvida pontual, [quick-reference.
+ 
+ ## Alterado desde a última revisão
+ 
+-- index.md — 2026-12-17 (ingerir)
++- index.md — DIA-DO-BUILD (ingerir)
+ - rules/TG16-18-COMPRA-A-PRAZO.md — 2026-12-17 (ingerir)
++- fontes/CATALOGO.md — DIA-DO-BUILD (ingerir)
+ 
+ ## O que este domínio NÃO cobre
+ 
+diff --git a/sdd/kb/nbc-ativos/log.md b/sdd/kb/nbc-ativos/log.md
+index 0e935987c2cbe884bc44ec4669eaf50db4978e6d..172808c57ff20231cdd291d9f72e8c6f2f2bc2b1 100644
+--- a/sdd/kb/nbc-ativos/log.md
++++ b/sdd/kb/nbc-ativos/log.md
+@@ -29,3 +29,11 @@
+ 
+ - arquivos: index.md
+ - mudança: só o link
++
++## [DIA-DO-BUILD] ingerir | Acertos da F107 (s1)
++
++- fontes relidas: Revisão NBC 31, no CFC e no Diário Oficial
++- arquivos: fontes/CATALOGO.md, index.md
++- mudança `REVNBC31`: antes: origem https://www.legisweb.com.br/legislacao/?id=488309, lida em 2026-12-17, SHA-256 e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e; depois: origem https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf, lida em DIA-DO-BUILD, SHA-256 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c; fonte: servidor de documentos do CFC e Diário Oficial da União; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a fonte oficial substitui o site privado e entra na conferência mensal
++- conflitos abertos: nenhum novo
++- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
+diff --git a/sdd/kb/nbc-demonstracoes-contabeis/fontes/CATALOGO.md b/sdd/kb/nbc-demonstracoes-contabeis/fontes/CATALOGO.md
+index deb870839a6160ae3bbf36561b037d873eca7606..9d9b0cb7691f60ae9da884f063fbb29731dd7832 100644
+--- a/sdd/kb/nbc-demonstracoes-contabeis/fontes/CATALOGO.md
++++ b/sdd/kb/nbc-demonstracoes-contabeis/fontes/CATALOGO.md
+@@ -21,14 +21,20 @@
+ | REVNBC13 | Revisão NBC 13, de 07/04/2022 | ato-normativo | DOU 25/05/2022 | https://www.legisweb.com.br/legislacao/?id=431904 | 2026-12-17 | — | c8f36794e336975746bca05a33a6666c32cb3a966fac54548023b86ee6d89b73 |
+ | REVNBC19 | Revisão NBC 19 (Revisão CPC 23) | ato-normativo | publicada em 30/10/2023 | https://www.legisweb.com.br/legislacao/?id=451334 | 2026-12-17 | — | 064f411414f2ffc782e008604e95458fd8149175d3dfb1e8c1508bff1eac197a |
+ | REVNBC22 | Revisão NBC 22, de 07/12/2023 (Revisão CPC 24) | ato-normativo | DOU 09/01/2024 | https://www.legisweb.com.br/legislacao/?id=454620 | 2026-12-17 | — | acde5fdcc797ed5e8b3d3980781ef0ef0e6521e5ba24ef63780cc13d9354c05f |
+-| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
++| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf | DIA-DO-BUILD | — | 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c |
+ | REVNBC33 | Revisão NBC 33 (Revisão CPC 29) | ato-normativo | DOU 17/04/2026 | https://www.legisweb.com.br/legislacao/?id=494366 | 2026-12-17 | — | 6ae58a4d28f8bfee7bcd438f118a953e95c22cdf27f0c85168fa8e80312d241d |
+ | OTCFC1 | Orientação Técnica CFC 1 — IBS, CBS e o período de teste de 2026 (não vinculante) | orientacao-oficial | publicada em 20/07/2026 | https://www.legisweb.com.br/legislacao/?id=498349 | 2026-12-17 | — | c34d73cbc47a503388d339e1851f61147f9aa48776c66fa497380fef8ece3267 |
+ 
+-As cópias em `web.archive.org` são arquivos do servidor do CFC guardados pelo Internet Archive, porque o servidor de documentos do CFC recusa conexão. As Revisões NBC 13, 19, 22, 31 e 33 e a Orientação Técnica foram lidas no LegisWeb, site privado que reproduz o DOU.
++As cópias em `web.archive.org` são arquivos do servidor do CFC guardados pelo Internet Archive, porque o servidor de documentos do CFC recusa conexão. As Revisões NBC 13, 19, 22 e 33 e a Orientação Técnica foram lidas no LegisWeb, site privado que reproduz o DOU.
++
++## Leitura de DIA-DO-BUILD
++
++- `REVNBC31`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em DIA-DO-BUILD; cópia permanente: não existe deste arquivo; o texto do Diário Oficial da União está em https://www.in.gov.br/web/dou/-/norma-brasileira-de-contabilidade-nbc-n-31-de-13-de-novembro-de-2025-676924051
++
++- A [retificação da NBC TG 51](https://www.in.gov.br/web/dou/-/aviso-de-retificacao-nbc-tg-51-688776899), de 25/02/2026, traz ajustes de redação e correções pontuais. A cópia do CFC já as traz.
++- A [retificação da Revisão NBC 31](https://www.in.gov.br/web/dou/-/aviso-de-retificacao-nbc-31-688896216), de 25/02/2026, traz ajustes de redação e correções pontuais. A cópia do CFC já as traz.
+ 
+ ## O que não foi lido
+ 
+-- O conteúdo da retificação da NBC TG 51 e da Revisão NBC 31, DOU de 25/02/2026. Não se sabe se as cópias lidas já a incorporam.
+ - A errata do CPC à Revisão 28, listada no site do CPC, que não abriu.
+ - A Lei 6.404/76, a Lei 11.638/2007 e a LC 214/2025.
+diff --git a/sdd/kb/nbc-demonstracoes-contabeis/index.md b/sdd/kb/nbc-demonstracoes-contabeis/index.md
+index 4c8e40c3bd5e6c638d383454d1d969b0aeecb594..7c34825aa0cd3a5e71f6afad8af20c4ef83b4ad0 100644
+--- a/sdd/kb/nbc-demonstracoes-contabeis/index.md
++++ b/sdd/kb/nbc-demonstracoes-contabeis/index.md
+@@ -74,8 +74,8 @@ Para uma dúvida pontual, [quick-reference.md](quick-reference.md). Para saber o
+ - patterns/revisar-conjunto.md — 2026-12-17 (ingerir)
+ - quick-reference.md — 2026-12-17 (ingerir)
+ - rules/TG03-34A-JUROS-ATE-2026.md — 2026-12-17 (ingerir)
+-- index.md — 2026-12-29 (ingerir)
+-- fontes/CATALOGO.md — 2026-12-29 (ingerir)
++- index.md — DIA-DO-BUILD (ingerir)
++- fontes/CATALOGO.md — DIA-DO-BUILD (ingerir)
+ 
+ ## O que este domínio NÃO cobre
+ 
+diff --git a/sdd/kb/nbc-demonstracoes-contabeis/log.md b/sdd/kb/nbc-demonstracoes-contabeis/log.md
+index 76d907c3dae862681f0d57ce22fa752ab047a7c4..b424452cff445cd0e84a164b6fa07a3c1116c48e 100644
+--- a/sdd/kb/nbc-demonstracoes-contabeis/log.md
++++ b/sdd/kb/nbc-demonstracoes-contabeis/log.md
+@@ -30,3 +30,12 @@
+ - mudança `OTCFC1`: antes: tipo ato-tecnico; depois: tipo orientacao-oficial; fonte: OTCFC1; data: 2026-12-28; por: Roberto Dias Duarte; motivo: o próprio CFC diz que ela não é vinculante; as regras que ela sustenta já são premissa
+ - conflitos abertos: nenhum novo
+ - data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
++
++## [DIA-DO-BUILD] ingerir | Acertos da F107 (s1)
++
++- fontes relidas: Revisão NBC 31, no CFC e no Diário Oficial; as retificações de 25/02/2026, no Diário Oficial
++- arquivos: fontes/CATALOGO.md, index.md
++- mudança `REVNBC31`: antes: origem https://www.legisweb.com.br/legislacao/?id=488309, lida em 2026-12-17, SHA-256 e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e; depois: origem https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf, lida em DIA-DO-BUILD, SHA-256 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c; fonte: servidor de documentos do CFC e Diário Oficial da União; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a fonte oficial substitui o site privado e entra na conferência mensal
++- mudança `RETIFICACOES-2026-02-25`: antes: não lidas; depois: lidas; as cópias do CFC já trazem as correções; fonte: Diário Oficial da União de 25/02/2026; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a lacuna do catálogo tinha resposta no Diário Oficial
++- conflitos abertos: nenhum novo
++- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
+diff --git a/sdd/kb/nbc-grupos-e-investimentos/RULE_MAP.md b/sdd/kb/nbc-grupos-e-investimentos/RULE_MAP.md
+index 80bfa479298bea96fdea8cb77b0fd078170a82b0..6833f2a6f3f5313f77ae1a5439311bd31e6ca271 100644
+--- a/sdd/kb/nbc-grupos-e-investimentos/RULE_MAP.md
++++ b/sdd/kb/nbc-grupos-e-investimentos/RULE_MAP.md
+@@ -60,7 +60,7 @@
+ | TG36-25-PERDA-DE-CONTROLE | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 25 e B97 a B99 · ato-normativo | confirmado | — | — | — | — | — |
+ | TG36-31-ENTIDADE-DE-INVESTIMENTO | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 27 a 33 e B85E · ato-normativo | confirmado | — | — | — | — | — |
+ | TG36-4-DISPENSA | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 4 a 4D · ato-normativo | confirmado | — | — | — | — | — |
+-| TG36-7-CONTROLE | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 5 a 18 · ato-normativo | confirmado | — | — | — | — | — |
++| TG36-7-CONTROLE | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 5 a 18, B58 e B60 · ato-normativo | confirmado | — | — | — | — | — |
+ | TG36-B35-MAIORIA | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens B34 a B50 · ato-normativo | confirmado | — | — | — | — | — |
+ | TG36-B74-AGENTE-DE-FATO | 2026-01-01 → sem termo final | Revisão NBC 33 (Revisão CPC 29) · alteração do item B74 da NBC TG 36 · ato-normativo | confirmado | — | — | — | — | — |
+ | TG36-B86-PROCEDIMENTOS | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · item B86 · ato-normativo | confirmado | — | — | — | — | — |
+diff --git a/sdd/kb/nbc-grupos-e-investimentos/fontes/CATALOGO.md b/sdd/kb/nbc-grupos-e-investimentos/fontes/CATALOGO.md
+index aafa7dcbf176609d003e94c21dfe8b2a0b847fec..75cc50f976b84dc45b839f360ce0eacb510f336c 100644
+--- a/sdd/kb/nbc-grupos-e-investimentos/fontes/CATALOGO.md
++++ b/sdd/kb/nbc-grupos-e-investimentos/fontes/CATALOGO.md
+@@ -12,7 +12,7 @@
+ | NBCTG35R2 | NBC TG 35 (R2) — Demonstrações Separadas | ato-normativo | exercícios encerrados desde 31/12/2014 | https://web.archive.org/web/20240810232521/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG35(R2).pdf | 2026-12-17 | — | c1ad0e77825b894ae2c7c8aed10b7432662a0f6a0fd9158c12c4c01b84579a14 |
+ | NBCTG45R3 | NBC TG 45 (R3) — Divulgação de Participações em Outras Entidades | ato-normativo | efeitos desde 01/01/2018 | https://web.archive.org/web/20240704143620/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG45(R3).pdf | 2026-12-17 | — | 65f2b19616520b38b4e986474ffd1f08c7540b049020715275ca8093a4c3578b |
+ | ITG09R2 | ITG 09 (R2) — Demonstrações Individuais, Separadas, Consolidadas e Equivalência Patrimonial | ato-normativo | exercícios desde 01/01/2025 | https://web.archive.org/web/20261009085341/https://www1.cfc.org.br/sisweb/SRE/docs/ITG09(R2).pdf | 2026-12-17 | — | e35f60435e19108568f74fc8c6714ef01a0788cf6a716f083453447cbe29b2eb |
+-| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
++| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf | DIA-DO-BUILD | — | 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c |
+ | REVNBC33 | Revisão NBC 33 (Revisão CPC 29) | ato-normativo | DOU 17/04/2026 | https://www.legisweb.com.br/legislacao/?id=494366 | 2026-12-17 | — | 6ae58a4d28f8bfee7bcd438f118a953e95c22cdf27f0c85168fa8e80312d241d |
+ | CPC02R2 | CPC 02 (R2) — Efeitos das Mudanças nas Taxas de Câmbio | ato-tecnico | rev 13 | CPC 02 em Documento/ da pasta local CPC- Completo | 2026-12-17 | — | 345c1c1a17f1b985574c84a7c3bd1a9ee4837ad52954fb4b4d0b7c6033f018ab |
+ | CPC15R1 | CPC 15 (R1) — Combinação de Negócios | ato-tecnico | rev 22 | CPC 15 em Documento/ da pasta local CPC- Completo | 2026-12-17 | — | ce0f6d43cd4b624f8c3870ec208e628aaad468d0f01699fa8eb31f8027d6d943 |
+@@ -39,6 +39,10 @@ As cópias em `web.archive.org` são arquivos do servidor do CFC guardados pelo
+ 
+ Comparada com a cópia anterior, a NBC TG 36 mudou na remissão da NBC TG 38 para a NBC TG 48 (itens 9, 25(b), 31, B85L, B91 e B99A) e no agente de fato (item B74). As regras que a citam foram conferidas no texto novo.
+ 
++## Leitura de DIA-DO-BUILD
++
++- `REVNBC31`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em DIA-DO-BUILD; cópia permanente: não existe deste arquivo; o texto do Diário Oficial da União está em https://www.in.gov.br/web/dou/-/norma-brasileira-de-contabilidade-nbc-n-31-de-13-de-novembro-de-2025-676924051
++
+ ## Comparação com o CPC
+ 
+ Os principais itens citados foram comparados, por programa, com o trecho inicial dos mesmos itens nos CPCs. Diferenças encontradas:
+diff --git a/sdd/kb/nbc-grupos-e-investimentos/index.md b/sdd/kb/nbc-grupos-e-investimentos/index.md
+index aa31e1df396b0e1e7b5006ec19fbffe702440959..a70e4db41eeb48f7fa77202cccd665bb3a024738 100644
+--- a/sdd/kb/nbc-grupos-e-investimentos/index.md
++++ b/sdd/kb/nbc-grupos-e-investimentos/index.md
+@@ -45,10 +45,13 @@ Comece por [que tipo de investimento é este](concepts/tipo-de-investimento.md).
+ 
+ ## Alterado desde a última revisão
+ 
+-- index.md — 2026-12-29 (ingerir)
+-- fontes/CATALOGO.md — 2026-12-29 (ingerir)
+-- rules/TG36-4-DISPENSA.md — 2026-12-29 (ingerir)
++- index.md — DIA-DO-BUILD (ingerir)
++- fontes/CATALOGO.md — DIA-DO-BUILD (ingerir)
++- rules/TG36-4-DISPENSA.md — DIA-DO-BUILD (ingerir)
+ - rules/TG36-31-ENTIDADE-DE-INVESTIMENTO.md — 2026-12-29 (ingerir)
++- rules/TG36-20-PERIODO.md — DIA-DO-BUILD (ingerir)
++- rules/TG36-7-CONTROLE.md — DIA-DO-BUILD (ingerir)
++- rules/TG36-B35-MAIORIA.md — DIA-DO-BUILD (ingerir)
+ 
+ ## O que este domínio NÃO cobre
+ 
+diff --git a/sdd/kb/nbc-grupos-e-investimentos/log.md b/sdd/kb/nbc-grupos-e-investimentos/log.md
+index 5edeefec7d6e9925c91ac208d8bd5afe90825411..73ca8d048e65aa84c552d81bf9913b12d7e2e8b5 100644
+--- a/sdd/kb/nbc-grupos-e-investimentos/log.md
++++ b/sdd/kb/nbc-grupos-e-investimentos/log.md
+@@ -19,3 +19,15 @@
+ - mudança `TG36-31-ENTIDADE-DE-INVESTIMENTO`: antes: a exceção valia para toda controlada prestadora de serviços; depois: só para a que não é entidade de investimento; fonte: NBCTG36R3, itens 32 e B85E; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a redação seguia o texto de 2014, já alterado
+ - conflitos abertos: nenhum novo
+ - data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
++
++## [DIA-DO-BUILD] ingerir | Acertos da F107 (s1)
++
++- fontes relidas: Revisão NBC 31, no CFC e no Diário Oficial; NBC TG 36, no CFC
++- arquivos: fontes/CATALOGO.md, index.md, rules/TG36-20-PERIODO.md, rules/TG36-4-DISPENSA.md, rules/TG36-7-CONTROLE.md, rules/TG36-B35-MAIORIA.md
++- mudança `TG36-20-PERIODO`: antes: o exemplo dizia "comprou em outubro"; depois: o exemplo dá o dia do controle e o fim do exercício; fonte: NBCTG36R3, itens 20 e B88; data: 2026-12-29; por: Roberto Dias Duarte; motivo: o que vale é a data do controle, e só com o dia 1º o trimestre fecha
++- mudança `TG36-4-DISPENSA`: antes: dizia "que mede todas as controladas" e "consolidadas em IFRS"; depois: diz "obrigada a medir" e "como editadas pelo IASB"; fonte: NBCTG36R3, itens 4(a) e 4B; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a exceção é da entidade obrigada a medir, não da que escolhe
++- mudança `TG36-7-CONTROLE`: antes: dizia que o agente não controla, sem dizer como saber; depois: traz os 4 fatores do item B60 e o agente de fato; fonte: NBCTG36R3, itens B58 e B60; data: 2026-12-29; por: Roberto Dias Duarte; motivo: evita conclusão apressada
++- mudança `TG36-B35-MAIORIA`: antes: citava votos potenciais sem condição; depois: só os que possam ser exercidos de fato; fonte: NBCTG36R3, item B47; data: 2026-12-29; por: Roberto Dias Duarte; motivo: evita contar opção sem efeito
++- mudança `REVNBC31`: antes: origem https://www.legisweb.com.br/legislacao/?id=488309, lida em 2026-12-17, SHA-256 e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e; depois: origem https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf, lida em DIA-DO-BUILD, SHA-256 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c; fonte: servidor de documentos do CFC e Diário Oficial da União; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a fonte oficial substitui o site privado e entra na conferência mensal
++- conflitos abertos: nenhum novo
++- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
+diff --git a/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-20-PERIODO.md b/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-20-PERIODO.md
+index 4a0799fe711d65295eb1812f46f5ca870d2afb22..1d05b3974533d69fc7d965121b4db096e24dbe88 100644
+--- a/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-20-PERIODO.md
++++ b/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-20-PERIODO.md
+@@ -23,4 +23,4 @@ Receitas e despesas da controlada entram no consolidado desde a obtenção do co
+ 
+ ## Como esta base aplica
+ 
+-Comprou em outubro: só o último trimestre entra na DRE.
++Controle obtido em 1º de outubro, exercício até dezembro: só o último trimestre entra na DRE.
+diff --git a/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-4-DISPENSA.md b/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-4-DISPENSA.md
+index eb0a0e301396aa745f2a9cb2371f406c1fa173fb..9f21d3330014f8dacc2c8b2d134c24f0a18a3792 100644
+--- a/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-4-DISPENSA.md
++++ b/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-4-DISPENSA.md
+@@ -19,7 +19,7 @@ codigo: null
+ 
+ ## O que a regra diz
+ 
+-Toda controladora apresenta demonstrações consolidadas, salvo a entidade de investimento que mede todas as controladas ao valor justo por meio do resultado: ela não consolida (item 4B; veja `TG36-31-ENTIDADE-DE-INVESTIMENTO`). A dispensa existe para a controladora que é, ela própria, controlada, se a lei permitir e todas as condições forem atendidas: sócios consultados e sem objeção, sem títulos em mercado público, sem demonstrações arquivadas, ou em arquivamento, na Comissão de Valores Mobiliários ou em outro regulador para oferta pública, e uma controladora acima que publique no Brasil demonstrações, pelas normas do CFC, em que as controladas são consolidadas ou medidas ao valor justo por meio do resultado. Consolidadas em IFRS também servem.
++Toda controladora apresenta demonstrações consolidadas, salvo a entidade de investimento obrigada a medir todas as controladas ao valor justo por meio do resultado: ela não consolida (item 4B; veja `TG36-31-ENTIDADE-DE-INVESTIMENTO`). A dispensa existe para a controladora que é, ela própria, controlada, se a lei permitir e todas as condições forem atendidas: sócios consultados e sem objeção, sem títulos em mercado público, sem demonstrações arquivadas, ou em arquivamento, na Comissão de Valores Mobiliários ou em outro regulador para oferta pública, e uma controladora acima que publique no Brasil demonstrações, pelas normas do CFC, em que as controladas são consolidadas ou medidas ao valor justo por meio do resultado. Consolidadas em IFRS, como editadas pelo IASB, também servem.
+ 
+ ## Como esta base aplica
+ 
+diff --git a/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-7-CONTROLE.md b/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-7-CONTROLE.md
+index 3f8e3473a454dac70d51235460155d8596646a32..49238977f88cdcb8ab4f02cfe9edd5697ec53b6c 100644
+--- a/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-7-CONTROLE.md
++++ b/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-7-CONTROLE.md
+@@ -6,7 +6,7 @@ vigencia:
+   ate: null
+ fonte:
+   id: NBCTG36R3
+-  localizador: "itens 5 a 18"
++  localizador: "itens 5 a 18, B58 e B60"
+ status: confirmado
+ conflito_com: []
+ implementacao: null
+@@ -23,4 +23,4 @@ O investidor controla quando tem poder sobre a investida, está exposto a retorn
+ 
+ ## Como esta base aplica
+ 
+-Direito só de proteção, como veto à venda da empresa, não dá poder. Quem decide em nome de outro é agente e não controla.
++Direito só de proteção, como veto à venda da empresa, não dá poder. Quem decide em nome de outro é agente e não controla. Para saber se é agente, veja o alcance das decisões, os direitos dos outros, a remuneração e a participação própria (B60). Some os direitos de quem age pelo investidor (`TG36-B74-AGENTE-DE-FATO`).
+diff --git a/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-B35-MAIORIA.md b/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-B35-MAIORIA.md
+index 26308dd4ef4f7377cd90661a8e9b806eb7f5caec..389057ebe68b6f07160f18e4d538699779aa3953 100644
+--- a/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-B35-MAIORIA.md
++++ b/sdd/kb/nbc-grupos-e-investimentos/rules/TG36-B35-MAIORIA.md
+@@ -19,7 +19,7 @@ codigo: null
+ 
+ ## O que a regra diz
+ 
+-A maioria dos votos dá poder quando os votos dirigem as atividades relevantes. Pode haver controle com menos da metade, por contrato com outros sócios, votos potenciais ou dispersão dos demais.
++A maioria dos votos dá poder quando os votos dirigem as atividades relevantes. Pode haver controle com menos da metade, por contrato com outros sócios, votos potenciais que possam ser exercidos de fato (B47) ou dispersão dos demais.
+ 
+ ## Como esta base aplica
+ 
+diff --git a/sdd/kb/nbc-instrumentos-financeiros/RULE_MAP.md b/sdd/kb/nbc-instrumentos-financeiros/RULE_MAP.md
+index e4ecba91a59bfaef514a5df4c8062fce37246c62..b84cad235cdb169c1a37d2ee5e2e3cf3d6a5a7b2 100644
+--- a/sdd/kb/nbc-instrumentos-financeiros/RULE_MAP.md
++++ b/sdd/kb/nbc-instrumentos-financeiros/RULE_MAP.md
+@@ -10,13 +10,14 @@
+ | TG39-35-JUROS-E-DIVIDENDOS | 2018-01-01 → sem termo final | NBC TG 39 (R5) — Instrumentos Financeiros: Apresentação · itens 35 a 37 · ato-normativo | confirmado | — | — | — | — | — |
+ | TG39-42-COMPENSAR | 2018-01-01 → sem termo final | NBC TG 39 (R5) — Instrumentos Financeiros: Apresentação · item 42 · ato-normativo | confirmado | — | — | — | — | — |
+ | TG40-11A-ACOES-ORA | 2026-01-01 → sem termo final | Revisão NBC 33 (Revisão CPC 29) · itens 11A e 11B da NBC TG 40 · ato-normativo | confirmado | — | — | — | — | — |
+-| TG40-14-GARANTIA-E-ATRASO | 2018-01-01 → sem termo final | NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33 e sem as Revisões NBC 13 e 22 · itens 14 e 18 · ato-normativo | confirmado | — | — | — | — | — |
++| TG40-14-GARANTIA-E-ATRASO | 2018-01-01 → sem termo final | NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33 e sem as Revisões NBC 13 e 22 · itens 14, 18 e 19 · ato-normativo | confirmado | — | — | — | — | — |
++| TG40-19A-OPCAO-DE-VENDA | 2027-01-01 → sem termo final | Revisão NBC 31 (Revisão CPC 28) · alteração 5, itens 19A, 19B e 44KK da NBC TG 40 · ato-normativo | confirmado | — | — | — | — | — |
+ | TG40-20C-EVENTO-CONTINGENTE | 2026-01-01 → sem termo final | Revisão NBC 33 (Revisão CPC 29) · itens 20B a 20D da NBC TG 40 · ato-normativo | confirmado | — | — | — | — | — |
+-| TG40-25-VALOR-JUSTO | 2018-01-01 → sem termo final | NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33 e sem as Revisões NBC 13 e 22 · itens 25 e 29 · ato-normativo | confirmado | — | — | — | — | — |
++| TG40-25-VALOR-JUSTO | 2018-01-01 → sem termo final | NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33 e sem as Revisões NBC 13 e 22 · itens 25, 29 e 30 · ato-normativo | confirmado | — | — | — | — | — |
+ | TG40-30A-ENERGIA-DA-NATUREZA | 2026-01-01 → sem termo final | NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33 e sem as Revisões NBC 13 e 22 · itens 5B a 5D, 30A a 30C e 44OO · ato-normativo · apoio: NBCTG48 | confirmado | — | — | — | — | — |
+ | TG40-31-RISCOS | 2018-01-01 → sem termo final | NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33 e sem as Revisões NBC 13 e 22 · itens 31, 33, 34, 39 e 40 · ato-normativo | confirmado | — | — | — | — | — |
+ | TG40-35F-PERDA-ESPERADA | 2018-01-01 → sem termo final | NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33 e sem as Revisões NBC 13 e 22 · itens 35F a 35I, 35M e 35N · ato-normativo | confirmado | — | — | — | — | — |
+-| TG40-42D-TRANSFERENCIA | 2018-01-01 → sem termo final | NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33 e sem as Revisões NBC 13 e 22 · itens 42A e 42D · ato-normativo | confirmado | — | — | — | — | — |
++| TG40-42D-TRANSFERENCIA | 2018-01-01 → sem termo final | NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33 e sem as Revisões NBC 13 e 22 · itens 42A, 42B, 42D e 42E · ato-normativo | confirmado | — | — | — | — | — |
+ | TG40-7-SIGNIFICANCIA | 2018-01-01 → sem termo final | NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33 e sem as Revisões NBC 13 e 22 · itens 6, 7, 8 e 20 · ato-normativo | confirmado | — | — | — | — | — |
+ | TG46-27-MELHOR-USO | 2018-01-01 → sem termo final | NBC TG 46 (R2) — Mensuração do Valor Justo · itens 27 a 30 · ato-normativo | confirmado | — | — | — | — | — |
+ | TG46-42-RISCO-PROPRIO | 2018-01-01 → sem termo final | NBC TG 46 (R2) — Mensuração do Valor Justo · item 42 · ato-normativo | confirmado | — | — | — | — | — |
+diff --git a/sdd/kb/nbc-instrumentos-financeiros/fontes/CATALOGO.md b/sdd/kb/nbc-instrumentos-financeiros/fontes/CATALOGO.md
+index 11b1781241aa66eb72d08d4638afd875108afae4..fe689968ab54257dc6052c1c26dfcfb9dbb725b8 100644
+--- a/sdd/kb/nbc-instrumentos-financeiros/fontes/CATALOGO.md
++++ b/sdd/kb/nbc-instrumentos-financeiros/fontes/CATALOGO.md
+@@ -9,7 +9,7 @@
+ | NBCTG40R3 | NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33 e sem as Revisões NBC 13 e 22 | ato-normativo | efeitos desde 01/01/2018 | https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG40(R3).pdf | 2026-12-29 | — | a7f406f194871ae9a64f564c58766be312facf4dea504fc514a78840ffbbbc58 |
+ | NBCTG46R2 | NBC TG 46 (R2) — Mensuração do Valor Justo | ato-normativo | efeitos desde 01/01/2018 | https://web.archive.org/web/20250526212135/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG46(R2).pdf | 2026-12-17 | — | 41d6db22f8245e2dd78ee61e0e82f5870698a0f13337f7d32303f50748944912 |
+ | NBCTG47 | NBC TG 47 — Receita de Contrato com Cliente | ato-normativo | exercícios desde 01/01/2018 | https://web.archive.org/web/20250526212011/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG47.pdf | 2026-12-17 | — | a7839cf3bc45415fd426fae03c4e3cb2834bf82cc080fb64156f29868064cfc8 |
+-| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
++| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf | DIA-DO-BUILD | — | 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c |
+ | REVNBC33 | Revisão NBC 33 (Revisão CPC 29) | ato-normativo | DOU 17/04/2026 | https://www.legisweb.com.br/legislacao/?id=494366 | 2026-12-17 | — | 6ae58a4d28f8bfee7bcd438f118a953e95c22cdf27f0c85168fa8e80312d241d |
+ | CPC48 | CPC 48 — Instrumentos Financeiros | ato-tecnico | rev 19 | CPC 48 em Documento/ da pasta local CPC- Completo | 2026-12-17 | — | 7642075546facd7dd2b2b061a5b80308671634de123517c1fcf260940a4e4528 |
+ | CPC39 | CPC 39 — Instrumentos Financeiros: Apresentação | ato-tecnico | rev 13 | CPC 39 em Documento/ da pasta local CPC- Completo | 2026-12-17 | — | 18bfa47c365d645d4797bb3afb4e5e52fb319db1702cabb85e62a31b8fbf1f9b |
+@@ -29,6 +29,10 @@ As cópias em `web.archive.org` são arquivos do servidor do CFC guardados pelo
+ 
+ Comparada com a cópia anterior, a NBC TG 40 ganhou os itens 5B a 5D, 11A(f), 11B(d), 20B a 20D e 30A a 30C e mudou os itens 11A(c) e B38. Ela não mostra marca das Revisões NBC 13 e 22. As regras que a citam foram conferidas no texto novo.
+ 
++## Leitura de DIA-DO-BUILD
++
++- `REVNBC31`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em DIA-DO-BUILD; cópia permanente: não existe deste arquivo; o texto do Diário Oficial da União está em https://www.in.gov.br/web/dou/-/norma-brasileira-de-contabilidade-nbc-n-31-de-13-de-novembro-de-2025-676924051
++
+ ## Comparação com o CPC
+ 
+ Os principais itens citados das NBC TG 39, 40, 46 e 48 foram comparados, por programa, com o trecho inicial dos mesmos itens nos CPCs da pasta local. Não apareceu diferença de conteúdo. Os itens B3.3.8 a B3.3.10 da NBC TG 48 e 20B a 20D da NBC TG 40 vêm da Revisão NBC 33 e não estão nesses CPCs.
+diff --git a/sdd/kb/nbc-instrumentos-financeiros/index.md b/sdd/kb/nbc-instrumentos-financeiros/index.md
+index e23eeaaa8dc964b0e434930f97c654788d3cefab..583f4cbb53eb8f74ce0c60dbbfed3832fdc93c8d 100644
+--- a/sdd/kb/nbc-instrumentos-financeiros/index.md
++++ b/sdd/kb/nbc-instrumentos-financeiros/index.md
+@@ -44,11 +44,16 @@ Para fechar o ano, comece por [calcular a perda de clientes](patterns/calcular-p
+ 
+ ## Alterado desde a última revisão
+ 
+-- index.md — 2026-12-29 (ingerir)
++- index.md — DIA-DO-BUILD (ingerir)
+ - rules/TG40-30A-ENERGIA-DA-NATUREZA.md — 2026-12-29 (ingerir)
+-- fontes/CATALOGO.md — 2026-12-29 (ingerir)
++- fontes/CATALOGO.md — DIA-DO-BUILD (ingerir)
+ - quick-reference.md — 2026-12-29 (ingerir)
+-- rules/TG40-25-VALOR-JUSTO.md — 2026-12-29 (ingerir)
++- rules/TG40-25-VALOR-JUSTO.md — DIA-DO-BUILD (ingerir)
++- rules/TG40-14-GARANTIA-E-ATRASO.md — DIA-DO-BUILD (ingerir)
++- rules/TG40-19A-OPCAO-DE-VENDA.md — DIA-DO-BUILD (ingerir)
++- rules/TG40-35F-PERDA-ESPERADA.md — DIA-DO-BUILD (ingerir)
++- rules/TG40-42D-TRANSFERENCIA.md — DIA-DO-BUILD (ingerir)
++- rules/TG40-7-SIGNIFICANCIA.md — DIA-DO-BUILD (ingerir)
+ 
+ ## O que este domínio NÃO cobre
+ 
+diff --git a/sdd/kb/nbc-instrumentos-financeiros/log.md b/sdd/kb/nbc-instrumentos-financeiros/log.md
+index 376f1b6e63628febc420a15e4cbe8f6a9887c74a..73a9dbc01f9cbb3126fbb5402f0d5d015931cd81 100644
+--- a/sdd/kb/nbc-instrumentos-financeiros/log.md
++++ b/sdd/kb/nbc-instrumentos-financeiros/log.md
+@@ -24,3 +24,17 @@
+ - mudança `TG40-25-VALOR-JUSTO`: antes: só citava a dispensa por aproximação razoável; depois: traz também as dispensas do item 29(c) e (d); fonte: NBCTG40R3, item 29; data: 2026-12-29; por: Roberto Dias Duarte; motivo: o contador divulgaria sem precisar o valor justo do passivo de arrendamento
+ - conflitos abertos: nenhum novo
+ - data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
++
++## [DIA-DO-BUILD] ingerir | Acertos da F107 (s1)
++
++- fontes relidas: Revisão NBC 31, no CFC e no Diário Oficial; NBC TG 26 e 40, no CFC
++- arquivos: fontes/CATALOGO.md, index.md, rules/TG40-14-GARANTIA-E-ATRASO.md, rules/TG40-19A-OPCAO-DE-VENDA.md, rules/TG40-25-VALOR-JUSTO.md, rules/TG40-35F-PERDA-ESPERADA.md, rules/TG40-42D-TRANSFERENCIA.md, rules/TG40-7-SIGNIFICANCIA.md
++- mudança `TG40-7-SIGNIFICANCIA`: antes: dizia que a Revisão NBC 31 reescreve os itens 8 e 20; depois: diz que muda só a frase inicial deles e que a lista do que informar não muda; fonte: REVNBC31, alteração 5, itens 8 e 20 da NBC TG 40; data: 2026-12-29; por: Roberto Dias Duarte; motivo: "reescreve" fazia parecer que a nota inteira mudaria em 2027
++- mudança `TG40-25-VALOR-JUSTO`: antes: dispensava "em certos casos" o contrato com participação discricionária; depois: diz qual é o caso (valor justo sem medida confiável) e que a nota traz as informações do item 30; fonte: NBCTG40R3, itens 29(c) e 30; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a dispensa tem condição e pede outra nota no lugar
++- mudança `TG40-14-GARANTIA-E-ATRASO`: antes: só tratava da dívida do item 18; depois: traz também a outra cláusula descumprida que permite cobrança antecipada; fonte: NBCTG40R3, item 19; data: 2026-12-29; por: Roberto Dias Duarte; motivo: faltava uma nota obrigatória
++- mudança `TG40-35F-PERDA-ESPERADA`: antes: só falava da matriz do modelo simplificado; depois: diz que, nos demais casos, a exposição é aberta por grau de risco; fonte: NBCTG40R3, item 35M; data: 2026-12-29; por: Roberto Dias Duarte; motivo: faltava uma nota obrigatória
++- mudança `TG40-42D-TRANSFERENCIA`: antes: trazia natureza, riscos, relação com o passivo e valores; depois: traz também as restrições de uso, o quadro de valor justo e o envolvimento contínuo; fonte: NBCTG40R3, itens 42A, 42B, 42D e 42E; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a nota de recebíveis cedidos ficava incompleta
++- mudança `TG40-19A-OPCAO-DE-VENDA`: antes: não existia; depois: regra nova, confirmado, de 2027-01-01; fonte: REVNBC31, alteração 5, itens 19A, 19B e 44KK da NBC TG 40; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a partir de 2027 a exigência passa da NBC TG 26 para a NBC TG 40
++- mudança `REVNBC31`: antes: origem https://www.legisweb.com.br/legislacao/?id=488309, lida em 2026-12-17, SHA-256 e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e; depois: origem https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf, lida em DIA-DO-BUILD, SHA-256 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c; fonte: servidor de documentos do CFC e Diário Oficial da União; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a fonte oficial substitui o site privado e entra na conferência mensal
++- conflitos abertos: nenhum novo
++- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
+diff --git a/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-14-GARANTIA-E-ATRASO.md b/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-14-GARANTIA-E-ATRASO.md
+index 2c3843afa6b4ed8619fdc3fd698ad6210f61477e..b0639708de099ebd1714a42fd19e999ad69a3f59 100644
+--- a/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-14-GARANTIA-E-ATRASO.md
++++ b/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-14-GARANTIA-E-ATRASO.md
+@@ -6,7 +6,7 @@ vigencia:
+   ate: null
+ fonte:
+   id: NBCTG40R3
+-  localizador: "itens 14 e 18"
++  localizador: "itens 14, 18 e 19"
+ status: confirmado
+ conflito_com: []
+ implementacao: null
+@@ -19,7 +19,7 @@ codigo: null
+ 
+ ## O que a regra diz
+ 
+-Divulgam-se o valor e as condições dos ativos financeiros em garantia. Para dívida descumprida, os detalhes, o valor em atraso e os termos de renegociação feita antes da autorização das demonstrações.
++Divulgam-se o valor e as condições dos ativos financeiros em garantia. Para dívida descumprida, os detalhes, o valor em atraso e os termos de renegociação feita antes da autorização das demonstrações. Vale também para outra cláusula descumprida que permita cobrança antecipada, salvo se sanada ou renegociada até a data das demonstrações (19).
+ 
+ ## Como esta base aplica
+ 
+diff --git a/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-19A-OPCAO-DE-VENDA.md b/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-19A-OPCAO-DE-VENDA.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..634b75131aedb5ed3487f56181365411d415f051
+--- /dev/null
++++ b/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-19A-OPCAO-DE-VENDA.md
+@@ -0,0 +1,26 @@
++---
++regra: TG40-19A-OPCAO-DE-VENDA
++titulo: "Instrumento que o dono pode devolver e fica no patrimônio tem nota própria"
++vigencia:
++  de: 2027-01-01
++  ate: null
++fonte:
++  id: REVNBC31
++  localizador: "alteração 5, itens 19A, 19B e 44KK da NBC TG 40"
++status: confirmado
++conflito_com: []
++implementacao: null
++teste: null
++severidade: null
++codigo: null
++---
++
++# TG40-19A-OPCAO-DE-VENDA — Instrumento que o dono pode devolver e fica no patrimônio tem nota própria
++
++## O que a regra diz
++
++Instrumento que o dono pode devolver em troca de dinheiro e que fica no patrimônio líquido tem nota: valor, como a entidade administra a recompra e o que mudou no ano, saída de caixa esperada e como foi calculada. Se ele, ou o que só paga na liquidação da entidade, mudou entre passivo e patrimônio: valor, época e motivo.
++
++## Como esta base aplica
++
++Até 2026, a exigência está nos itens 80A e 136A da NBC TG 26.
+diff --git a/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-25-VALOR-JUSTO.md b/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-25-VALOR-JUSTO.md
+index d1b210f82a729ed2006510d99dbd1a18fa9102d8..6264556127aa136d8ed2190ffb6b4004209405cc 100644
+--- a/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-25-VALOR-JUSTO.md
++++ b/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-25-VALOR-JUSTO.md
+@@ -6,7 +6,7 @@ vigencia:
+   ate: null
+ fonte:
+   id: NBCTG40R3
+-  localizador: "itens 25 e 29"
++  localizador: "itens 25, 29 e 30"
+ status: confirmado
+ conflito_com: []
+ implementacao: null
+@@ -19,7 +19,7 @@ codigo: null
+ 
+ ## O que a regra diz
+ 
+-Divulga-se o valor justo de cada classe, comparável ao contábil. É dispensado quando o contábil é aproximação razoável, como em clientes e fornecedores de curto prazo. Também não se exige para passivo de arrendamento (29(d)) nem, em certos casos, para contrato com participação discricionária (29(c)).
++Divulga-se o valor justo de cada classe, comparável ao contábil. É dispensado quando o contábil é aproximação razoável, como em clientes e fornecedores de curto prazo. Também não se exige para passivo de arrendamento (29(d)) nem para contrato com participação discricionária, se o valor justo dela não puder ser medido de forma confiável (29(c)); nesse caso, a nota traz as informações do item 30.
+ 
+ ## Como esta base aplica
+ 
+diff --git a/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-35F-PERDA-ESPERADA.md b/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-35F-PERDA-ESPERADA.md
+index 505e89bd9226477df0b07f1a5ad0576fe9277475..362811cb6662f13e9f16bc36400d4d2c62793cbd 100644
+--- a/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-35F-PERDA-ESPERADA.md
++++ b/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-35F-PERDA-ESPERADA.md
+@@ -19,7 +19,7 @@ codigo: null
+ 
+ ## O que a regra diz
+ 
+-Explicam-se práticas, dados e premissas, inclusive a visão de futuro. Concilia-se o saldo inicial com o final da provisão. Para clientes no modelo simplificado, a exposição pode vir pela matriz.
++Explicam-se práticas, dados e premissas, inclusive a visão de futuro. Concilia-se o saldo inicial com o final da provisão. Para clientes no modelo simplificado, a exposição pode vir pela matriz. Nos demais casos, a exposição é aberta por grau de risco (35M).
+ 
+ ## Como esta base aplica
+ 
+diff --git a/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-42D-TRANSFERENCIA.md b/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-42D-TRANSFERENCIA.md
+index b90b56e01d46090fb46d62e06d6cc591da47b40f..ea90d6b85afbcda5a80713623f536e67bffce091 100644
+--- a/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-42D-TRANSFERENCIA.md
++++ b/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-42D-TRANSFERENCIA.md
+@@ -6,7 +6,7 @@ vigencia:
+   ate: null
+ fonte:
+   id: NBCTG40R3
+-  localizador: "itens 42A e 42D"
++  localizador: "itens 42A, 42B, 42D e 42E"
+ status: confirmado
+ conflito_com: []
+ implementacao: null
+@@ -19,7 +19,7 @@ codigo: null
+ 
+ ## O que a regra diz
+ 
+-Informam-se a natureza dos ativos, os riscos que ficaram, a relação com o passivo e os valores contábeis.
++Informam-se a natureza dos ativos, os riscos que ficaram, a relação com o passivo, as restrições de uso e os valores contábeis. Se o credor só pode cobrar dos ativos cedidos, entra o quadro de valor justo dos ativos, dos passivos e da diferença entre eles. O envolvimento contínuo também é explicado, inclusive em ativo já baixado.
+ 
+ ## Como esta base aplica
+ 
+diff --git a/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-7-SIGNIFICANCIA.md b/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-7-SIGNIFICANCIA.md
+index 03dd4f0c6fcdd5d3b70df1c2405fcd0031a05a1b..aee451641aff14ebc5cf373456fed9c6334507ba 100644
+--- a/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-7-SIGNIFICANCIA.md
++++ b/sdd/kb/nbc-instrumentos-financeiros/rules/TG40-7-SIGNIFICANCIA.md
+@@ -23,4 +23,4 @@ Informam-se os valores contábeis por categoria de medição e os ganhos, perdas
+ 
+ ## Como esta base aplica
+ 
+-A Revisão NBC 31 reescreve os itens 8 e 20 para quando a NBC TG 51 for aplicada.
++Com a NBC TG 51, a partir de 2027, a Revisão NBC 31 muda só a frase inicial dos itens 8 e 20: os valores são apresentados na demonstração ou divulgados em nota. A lista do que informar não muda.
+diff --git a/sdd/kb/nbc-quadro-geral/fontes/CATALOGO.md b/sdd/kb/nbc-quadro-geral/fontes/CATALOGO.md
+index f99f98c8aec7e3b25e2865dbf088f3568223e021..3e121c9c45dc509d463c9569edad0441ddd38fda 100644
+--- a/sdd/kb/nbc-quadro-geral/fontes/CATALOGO.md
++++ b/sdd/kb/nbc-quadro-geral/fontes/CATALOGO.md
+@@ -20,11 +20,11 @@
+ | CRCRS-TG51 | Apresentação "IFRS 18/NBC TG 51", CRC-RS | doutrina | arquivo 280526 | https://www.crcrs.org.br/arquivos/palestras/280526_IFRS18_NBCTG51.pdf | 2026-12-17 | — | f5a23e0ee106d88038a9655d180aa660c6f9df87940b6a7c71cd65f1aaedc812 |
+ | NBCTG51 | NBC TG 51 — Apresentação e Divulgação nas Demonstrações Contábeis | ato-normativo | aprovada em 13/11/2025; DOU 22/12/2025; retificada no DOU 25/02/2026 | https://web.archive.org/web/20260508135046/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG51.pdf | 2026-12-17 | — | 0d2854cea3e09e526bdd922b04f808a7f5a7a99500248b19329fab0633e433f6 |
+ | REVNBC23 | Revisão NBC 23, de 07/12/2023 (Revisão CPC 25) | ato-normativo | altera a NBC TG 1000 (R1) | https://web.archive.org/web/20250622161159/https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC23.pdf | 2026-12-17 | — | b12db894c8009244f81cb44ccef1d1ff07940e7eb0163ea20115ca992c67af8e |
+-| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
++| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf | DIA-DO-BUILD | — | 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c |
+ | REVNBC33 | Revisão NBC 33 (Revisão CPC 29) | ato-normativo | DOU 17/04/2026 | https://www.legisweb.com.br/legislacao/?id=494366 | 2026-12-17 | — | 6ae58a4d28f8bfee7bcd438f118a953e95c22cdf27f0c85168fa8e80312d241d |
+ | NBCTG52 | NBC TG 52 — Divulgações para Controladas sem Obrigações de Prestação Pública de Contas (CPC 52, IFRS 19) | ato-normativo | de 10/12/2026; DOU 21/12/2026; períodos iniciados em ou após 01/01/2027 | https://www.in.gov.br/web/dou/-/norma-brasileira-de-contabilidade-nbc-tg-n-52-de-10-de-dezembro-de-2026-751699773 | 2026-12-29 | — | be9b8aedca6ed7fd4690712d65f6830732e9c2fedc46a4ca1b1f3ead6c6debbf |
+ 
+-Conferência em 2026-12-17: ITG 1000, NBC TG 1001 e NBC TG 1002 da pasta têm o mesmo SHA-256 das cópias do CFC (https://cfc.org.br/wp-content/uploads/2023/01/ITG-1000.pdf e cópias arquivadas em `web.archive.org`). As Revisões NBC 31 e 33 foram lidas no LegisWeb, site privado que reproduz o DOU.
++Conferência em 2026-12-17: ITG 1000, NBC TG 1001 e NBC TG 1002 da pasta têm o mesmo SHA-256 das cópias do CFC (https://cfc.org.br/wp-content/uploads/2023/01/ITG-1000.pdf e cópias arquivadas em `web.archive.org`). A Revisão NBC 33 foi lida no LegisWeb, site privado que reproduz o DOU.
+ 
+ ## Leitura de 2026-12-29
+ 
+@@ -32,8 +32,13 @@ Conferência em 2026-12-17: ITG 1000, NBC TG 1001 e NBC TG 1002 da pasta têm o
+ 
+ Dela, viraram regra os itens 2, 4 a 7, 9 a 15 e 20. As divulgações por assunto (itens 21 em diante) não foram transformadas em regra.
+ 
++## Leitura de DIA-DO-BUILD
++
++- `REVNBC31`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em DIA-DO-BUILD; cópia permanente: não existe deste arquivo; o texto do Diário Oficial da União está em https://www.in.gov.br/web/dou/-/norma-brasileira-de-contabilidade-nbc-n-31-de-13-de-novembro-de-2025-676924051
++
++- A [retificação da NBC TG 51](https://www.in.gov.br/web/dou/-/aviso-de-retificacao-nbc-tg-51-688776899), de 25/02/2026, traz ajustes de redação e correções pontuais. A cópia do CFC já as traz.
++
+ ## Citadas, mas não lidas
+ 
+ - As NBC TG completas, salvo as catalogadas nas bases por tema.
+-- O conteúdo da retificação da NBC TG 51, DOU de 25/02/2026.
+ - LC 123/2006, Lei 9.718/1998 e Lei 11.638/2007 no site do Planalto, sem resposta em 2026-12-17.
+diff --git a/sdd/kb/nbc-quadro-geral/index.md b/sdd/kb/nbc-quadro-geral/index.md
+index 71e89be56a378f1119aa65d9f08a9d87ebfa6c2a..72e10d50358da7016c130a34ed37b5fa03f445db 100644
+--- a/sdd/kb/nbc-quadro-geral/index.md
++++ b/sdd/kb/nbc-quadro-geral/index.md
+@@ -49,10 +49,10 @@ Para decidir a norma de um cliente, leia [quick-reference.md](quick-reference.md
+ - rules/REVNBC23-TG1000.md — 2026-12-17 (ingerir)
+ - concepts/cpc-e-nbc.md — 2026-12-17 (ingerir)
+ - patterns/conferir-versao-vigente.md — 2026-12-17 (ingerir)
+-- index.md — 2026-12-29 (ingerir)
++- index.md — DIA-DO-BUILD (ingerir)
+ - rules/TG52-7-QUEM-PODE-OPTAR.md — 2026-12-29 (ingerir)
+-- rules/TG52-20-AO-OPTAR.md — 2026-12-29 (ingerir)
+-- fontes/CATALOGO.md — 2026-12-29 (ingerir)
++- rules/TG52-20-AO-OPTAR.md — DIA-DO-BUILD (ingerir)
++- fontes/CATALOGO.md — DIA-DO-BUILD (ingerir)
+ - reference/em-consulta.md — 2026-12-29 (ingerir)
+ - reference/correspondencia.md — 2026-12-29 (ingerir)
+ - quick-reference.md — 2026-12-29 (ingerir)
+diff --git a/sdd/kb/nbc-quadro-geral/log.md b/sdd/kb/nbc-quadro-geral/log.md
+index 8764cbe3c304c17cba8d81b24af49d464994d1d8..ffcc5d3d6d1315d849ec387a6962fc31a9027bee 100644
+--- a/sdd/kb/nbc-quadro-geral/log.md
++++ b/sdd/kb/nbc-quadro-geral/log.md
+@@ -73,3 +73,13 @@
+ - mudança `TG52-20-AO-OPTAR`: antes: não existia; depois: regra nova, confirmado, de 2027-01-01; fonte: NBCTG52, itens 2, 4 a 6A, 13 a 15 e 20; data: 2026-12-28; por: Roberto Dias Duarte; motivo: o contador precisa saber o que declarar ao optar
+ - conflitos abertos: nenhum novo
+ - data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
++
++## [DIA-DO-BUILD] ingerir | Acertos da F107 (s1)
++
++- fontes relidas: Revisão NBC 31, no CFC e no Diário Oficial; NBC TG 52 e a retificação da NBC TG 51, no Diário Oficial
++- arquivos: fontes/CATALOGO.md, index.md, rules/TG52-20-AO-OPTAR.md
++- mudança `TG52-20-AO-OPTAR`: antes: pedia comparativo de valores e de texto a quem deixa a norma; depois: pede o dos valores, com a ressalva da norma, e o das explicações em texto só quando necessário; fonte: NBCTG52, item 15; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a base pedia mais do que a norma
++- mudança `REVNBC31`: antes: origem https://www.legisweb.com.br/legislacao/?id=488309, lida em 2026-12-17, SHA-256 e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e; depois: origem https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf, lida em DIA-DO-BUILD, SHA-256 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c; fonte: servidor de documentos do CFC e Diário Oficial da União; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a fonte oficial substitui o site privado e entra na conferência mensal
++- mudança `RETIFICACAO-NBCTG51`: antes: não lida; depois: lida; a cópia do CFC já traz as correções; fonte: Diário Oficial da União de 25/02/2026; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a lacuna do catálogo tinha resposta no Diário Oficial
++- conflitos abertos: nenhum novo
++- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
+diff --git a/sdd/kb/nbc-quadro-geral/rules/TG52-20-AO-OPTAR.md b/sdd/kb/nbc-quadro-geral/rules/TG52-20-AO-OPTAR.md
+index 1379aded8de112e6bc0be94917afeb7367968aee..4b46cf9eabaa5093366bc7b5293a3a961643bc9a 100644
+--- a/sdd/kb/nbc-quadro-geral/rules/TG52-20-AO-OPTAR.md
++++ b/sdd/kb/nbc-quadro-geral/rules/TG52-20-AO-OPTAR.md
+@@ -23,4 +23,4 @@ A entidade segue as outras normas do CFC, menos as divulgações, que passam a s
+ 
+ ## Como esta base aplica
+ 
+-A opção pode ser revogada e retomada em outro período; quem deixa a norma também traz o comparativo, de valores e de texto. Esta base não traz a lista das divulgações que a NBC TG 52 exige, assunto por assunto: leia a norma antes de cortar uma nota. Quem pode optar está em `TG52-7-QUEM-PODE-OPTAR`.
++A opção pode ser revogada e retomada em outro período; quem deixa a norma também traz o comparativo dos valores, salvo se outra norma permitir ou exigir o contrário; o das explicações em texto, só quando for necessário para entender o período atual (item 15). Esta base não traz a lista das divulgações que a NBC TG 52 exige, assunto por assunto: leia a norma antes de cortar uma nota. Quem pode optar está em `TG52-7-QUEM-PODE-OPTAR`.
+diff --git a/sdd/kb/nbc-receitas-e-passivos/fontes/CATALOGO.md b/sdd/kb/nbc-receitas-e-passivos/fontes/CATALOGO.md
+index fef2e1fad147e5ab62fe9fe6f03ccc92b8b9aff2..c797fd6f75a49383b5c77fcb0e97d54778a89d1c 100644
+--- a/sdd/kb/nbc-receitas-e-passivos/fontes/CATALOGO.md
++++ b/sdd/kb/nbc-receitas-e-passivos/fontes/CATALOGO.md
+@@ -13,7 +13,7 @@
+ | NBCTG12R1 | NBC TG 12 (R1) — Ajuste a Valor Presente | ato-normativo | em vigor desde 01/11/2023 | https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG12(R1).pdf | 2026-12-29 | — | c7820c70bb5133230c55c81f5ddcc46ef84383d3853f564c28fe927523aa4805 |
+ | REVNBC13 | Revisão NBC 13, de 07/04/2022 | ato-normativo | DOU 25/05/2022 | https://www.legisweb.com.br/legislacao/?id=431904 | 2026-12-17 | — | c8f36794e336975746bca05a33a6666c32cb3a966fac54548023b86ee6d89b73 |
+ | REVNBC22 | Revisão NBC 22, de 07/12/2023 (Revisão CPC 24) | ato-normativo | DOU 09/01/2024 | https://www.legisweb.com.br/legislacao/?id=454620 | 2026-12-17 | — | acde5fdcc797ed5e8b3d3980781ef0ef0e6521e5ba24ef63780cc13d9354c05f |
+-| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
++| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf | DIA-DO-BUILD | — | 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c |
+ | REVNBC33 | Revisão NBC 33 (Revisão CPC 29) | ato-normativo | DOU 17/04/2026 | https://www.legisweb.com.br/legislacao/?id=494366 | 2026-12-17 | — | 6ae58a4d28f8bfee7bcd438f118a953e95c22cdf27f0c85168fa8e80312d241d |
+ | CPC25 | CPC 25 — Provisões, Passivos Contingentes e Ativos Contingentes | ato-tecnico | rev 19 | CPC 25 em Documento/ da pasta local CPC- Completo | 2026-12-17 | — | fc9b455fd32584dbb4080a3e780438f3c952ae3843a370a0dd0d6b312298443e |
+ 
+@@ -27,6 +27,10 @@ A Revisão NBC 33, de 2026, muda a redação dos itens 1(b) e 7 da NBC TG 12, el
+ 
+ Comparada com a cópia anterior, a NBC TG 12 mudou só na redação dos itens 1(b) e 7. As regras que a citam foram conferidas no texto novo.
+ 
++## Leitura de DIA-DO-BUILD
++
++- `REVNBC31`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em DIA-DO-BUILD; cópia permanente: não existe deste arquivo; o texto do Diário Oficial da União está em https://www.in.gov.br/web/dou/-/norma-brasileira-de-contabilidade-nbc-n-31-de-13-de-novembro-de-2025-676924051
++
+ ## Item 68A da NBC TG 25
+ 
+ A cópia do CFC não traz o item 68A (custo de cumprir contrato oneroso). Uma [notícia do Portal CPA](https://netcpa.com.br/noticias/cfc-norma-brasileira-de-contabilidade-revisao-nbc-no-12-e-tsc-nbc-4400-de-07-de-outubro-de-2021/10950) informa que a Revisão NBC 12 o incluiu. O texto do CFC não foi encontrado. A regra TG25-68A-CUSTO-DE-CUMPRIR usa o CPC 25 e está como `premissa`.
+diff --git a/sdd/kb/nbc-receitas-e-passivos/index.md b/sdd/kb/nbc-receitas-e-passivos/index.md
+index 6d194ddf3a285619fdc0f9cd5cfa2c547b902a67..eb375ebf0d1f4d497d6b8c4d4a7fad7767cc3eda 100644
+--- a/sdd/kb/nbc-receitas-e-passivos/index.md
++++ b/sdd/kb/nbc-receitas-e-passivos/index.md
+@@ -45,8 +45,11 @@ Para fechar o ano, vá às receitas. Para uma dúvida pontual, [quick-reference.
+ ## Alterado desde a última revisão
+ 
+ - patterns/contabilizar-subvencao.md — 2026-12-18 (ingerir)
+-- index.md — 2026-12-29 (ingerir)
+-- fontes/CATALOGO.md — 2026-12-29 (ingerir)
++- index.md — DIA-DO-BUILD (ingerir)
++- fontes/CATALOGO.md — DIA-DO-BUILD (ingerir)
++- rules/TG12-13-REVERSAO.md — DIA-DO-BUILD (ingerir)
++- rules/TG12-26-QUANDO.md — DIA-DO-BUILD (ingerir)
++- rules/TG25-45-VALOR-PRESENTE.md — DIA-DO-BUILD (ingerir)
+ 
+ ## O que este domínio NÃO cobre
+ 
+diff --git a/sdd/kb/nbc-receitas-e-passivos/log.md b/sdd/kb/nbc-receitas-e-passivos/log.md
+index 1b0ba0db8c45139971b85f3445274432f42a3da5..c003a71f7945bcd56f9004193ec41ce6f3ea1393 100644
+--- a/sdd/kb/nbc-receitas-e-passivos/log.md
++++ b/sdd/kb/nbc-receitas-e-passivos/log.md
+@@ -27,3 +27,14 @@
+ - mudança `NBCTG12R1`: antes: NBC TG 12 (R1) — Ajuste a Valor Presente, origem https://web.archive.org/web/20250610043311/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG12(R1).pdf, lida em 2026-12-17, SHA-256 e25088401d6abd4a0c7b41bea8929f86a6427c9d519a3fe8b53182bf6e92bb05; depois: mesmo nome, origem https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG12(R1).pdf, lida em 2026-12-29, SHA-256 c7820c70bb5133230c55c81f5ddcc46ef84383d3853f564c28fe927523aa4805; fonte: servidor de documentos do CFC; data: 2026-12-28; por: Roberto Dias Duarte; motivo: a cópia antiga não tinha a Revisão NBC 33, e o robô mensal repetia o aviso
+ - conflitos abertos: nenhum novo
+ - data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
++
++## [DIA-DO-BUILD] ingerir | Acertos da F107 (s1)
++
++- fontes relidas: Revisão NBC 31, no CFC e no Diário Oficial; NBC TG 12 e 25, no CFC
++- arquivos: fontes/CATALOGO.md, index.md, rules/TG12-13-REVERSAO.md, rules/TG12-26-QUANDO.md, rules/TG25-45-VALOR-PRESENTE.md
++- mudança `TG12-13-REVERSAO`: antes: valia para toda compra ou venda a prazo e dizia só que o registro fiscal continua pelo valor do documento; depois: vale para a operação com financiamento embutido e diz em que contas ficam o valor da nota e os juros; fonte: NBCTG12R1, itens 13 a 15; data: 2026-12-29; por: Roberto Dias Duarte; motivo: sem financiamento embutido não há juros a separar, e o item 14 diz como registrar
++- mudança `TG12-26-QUANDO`: antes: não citava exceção; depois: cita o tributo diferido e certos financiamentos subsidiados; fonte: NBCTG12R1, itens 11 e 12; data: 2026-12-29; por: Roberto Dias Duarte; motivo: quem lê só esta regra ajustaria o que a norma deixa de fora
++- mudança `TG25-45-VALOR-PRESENTE`: antes: mostrava o conflito das duas normas sem dizer qual a NBC TG 12 prefere; depois: diz que o item 4 da NBC TG 12 dá preferência à norma específica; o conflito continua registrado; fonte: NBCTG12R1, item 4; data: 2026-12-29; por: Roberto Dias Duarte; motivo: ajuda a escolher a taxa
++- mudança `REVNBC31`: antes: origem https://www.legisweb.com.br/legislacao/?id=488309, lida em 2026-12-17, SHA-256 e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e; depois: origem https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf, lida em DIA-DO-BUILD, SHA-256 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c; fonte: servidor de documentos do CFC e Diário Oficial da União; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a fonte oficial substitui o site privado e entra na conferência mensal
++- conflitos abertos: nenhum novo
++- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
+diff --git a/sdd/kb/nbc-receitas-e-passivos/rules/TG12-13-REVERSAO.md b/sdd/kb/nbc-receitas-e-passivos/rules/TG12-13-REVERSAO.md
+index 74b5a928ffc1d6fa5d3045370db5b9c084c6deb8..b127e9674b370519132f32c013083706b23b7b82 100644
+--- a/sdd/kb/nbc-receitas-e-passivos/rules/TG12-13-REVERSAO.md
++++ b/sdd/kb/nbc-receitas-e-passivos/rules/TG12-13-REVERSAO.md
+@@ -19,8 +19,8 @@ codigo: null
+ 
+ ## O que a regra diz
+ 
+-Na compra ou venda a prazo, os juros saem do custo ou da receita e vão ao resultado ao longo do prazo. São financeiros, salvo se financiar clientes for parte da operação ou se outra norma disser diferente. A taxa é antes dos impostos.
++Na compra ou venda a prazo com financiamento embutido (na venda, se significativo), os juros saem do custo ou da receita e vão ao resultado ao longo do prazo. São financeiros, salvo se financiar clientes for parte da operação ou se outra norma disser diferente. A taxa é antes dos impostos.
+ 
+ ## Como esta base aplica
+ 
+-O registro fiscal continua pelo valor do documento (14).
++Na venda, o valor da nota fiscal fica em conta de Receita Bruta, para controle, e os juros, em conta de dedução (item 14).
+diff --git a/sdd/kb/nbc-receitas-e-passivos/rules/TG12-26-QUANDO.md b/sdd/kb/nbc-receitas-e-passivos/rules/TG12-26-QUANDO.md
+index 303d88ed0c200a3bf7b4f01d778385f29b413d02..3e90f3ff99f092c6eb54966aac387079b431a6c9 100644
+--- a/sdd/kb/nbc-receitas-e-passivos/rules/TG12-26-QUANDO.md
++++ b/sdd/kb/nbc-receitas-e-passivos/rules/TG12-26-QUANDO.md
+@@ -19,7 +19,7 @@ codigo: null
+ 
+ ## O que a regra diz
+ 
+-Ativos e passivos de longo prazo são descontados. Os de curto prazo, quando o efeito for relevante. A taxa é a da data de origem, com cálculo exponencial por dia. Norma específica prevalece sobre esta.
++Ativos e passivos de longo prazo são descontados. Os de curto prazo, quando o efeito for relevante. A taxa é a da data de origem, com cálculo exponencial por dia. Norma específica prevalece sobre esta. Exceções: tributo diferido e certos financiamentos subsidiados (`TG12-11-FORA`).
+ 
+ ## Como esta base aplica
+ 
+diff --git a/sdd/kb/nbc-receitas-e-passivos/rules/TG25-45-VALOR-PRESENTE.md b/sdd/kb/nbc-receitas-e-passivos/rules/TG25-45-VALOR-PRESENTE.md
+index eed2409dd74c0e31bca4460ac2986fffac338cfd..38e6ad982906f60d7cf8bccab6a4f2ef80077087 100644
+--- a/sdd/kb/nbc-receitas-e-passivos/rules/TG25-45-VALOR-PRESENTE.md
++++ b/sdd/kb/nbc-receitas-e-passivos/rules/TG25-45-VALOR-PRESENTE.md
+@@ -23,4 +23,4 @@ A taxa é antes dos impostos e reflete o valor do dinheiro no tempo e os riscos
+ 
+ ## Como esta base aplica
+ 
+-A NBC TG 12, item 32, manda considerar o risco de crédito da entidade, e o item 47 não fala nisso. Registrar a taxa escolhida e o motivo.
++A NBC TG 12, item 32, manda considerar o risco de crédito da entidade, e o item 47 não fala nisso. O item 4 da NBC TG 12 dá preferência à norma específica, o que favorece a NBC TG 25. Registrar a taxa escolhida e o motivo.
+diff --git a/tests/test_f107_bases_s1.py b/tests/test_f107_bases_s1.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..913fbbb1d9394959f09430a5df55f09ae4339177
+--- /dev/null
++++ b/tests/test_f107_bases_s1.py
+@@ -0,0 +1,407 @@
++#!/usr/bin/env python3
++"""F107 s1 — treze regras NBC mais exatas, a regra nova dos itens 19A e 19B da NBC TG 40 e a Revisão NBC 31 no site do CFC.
++
++O que mudou é medido contra a semente da v2.76.0, tirada da tag. A prova de conteúdo vale enquanto a s1 for a última entrada
++do log de cada base: quando outra fatia mudar a base, o teste daquela base é pulado e diz por quê.
++"""
++from __future__ import annotations
++
++import json
++import os
++import random
++import re
++import shutil
++import subprocess
++import unittest
++from concurrent.futures import ThreadPoolExecutor
++from functools import lru_cache
++
++import test_f93_bases_s4 as s4
++from apoio import PYTHON, RAIZ, Sandbox
++
++# do módulo da s4 vêm só as funções; as classes de teste dele não são importadas pelo nome, para não rodarem duas vezes
++FRONT, atual, catalogo, corpo, entradas, impressao = s4.FRONT, s4.atual, s4.catalogo, s4.corpo, s4.entradas, s4.impressao
++lf, linhas_de_mudanca, regras = s4.lf, s4.linhas_de_mudanca, s4.regras
++TAG, QUEM, MARCA = "v2.76.0", "Roberto Dias Duarte", "Acertos da F107 (s1)"
++SEMENTE = ".agents/skills/sdd-nbc-review/semente/nbc-kb.json"
++REVISOR = RAIZ / ".agents" / "skills" / "sdd-nbc-review" / "scripts" / "nbc_review.py"
++PROVA = RAIZ / "sdd" / "reports" / "evidence" / "KB_ACERTOS_s1" / "conferencia-14-regras.json"
++AT, DC, GI, IF, QG, RP = ("nbc-ativos", "nbc-demonstracoes-contabeis", "nbc-grupos-e-investimentos",
++                          "nbc-instrumentos-financeiros", "nbc-quadro-geral", "nbc-receitas-e-passivos")
++PM = "nbc-pequenas-e-micro"
++MUDAM = (AT, DC, GI, IF, QG, RP)
++PARADAS = (PM, "nbc-agronegocio", "nbc-entidades-sem-fins-lucrativos")
++CFC31 = "https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf"
++SHA31 = "9f663ae3959e35b5"
++DOU = "https://www.in.gov.br/web/dou/-/"
++RET51, RET31 = DOU + "aviso-de-retificacao-nbc-tg-51-688776899", DOU + "aviso-de-retificacao-nbc-31-688896216"
++# item: (regra, base, localizador, trechos novos, trechos que saem)
++ITENS = {
++    "01": ("TG40-7-SIGNIFICANCIA", IF, "itens 6, 7, 8 e 20",
++           ("a partir de 2027, a Revisão NBC 31 muda só a frase inicial dos itens 8 e 20",
++            "A lista do que informar não muda."), ("reescreve os itens 8 e 20",)),
++    "02": ("TG40-25-VALOR-JUSTO", IF, "itens 25, 29 e 30",
++           ("se o valor justo dela não puder ser medido de forma confiável (29(c))", "a nota traz as informações do item 30"),
++           ("em certos casos",)),
++    "03": ("TG52-20-AO-OPTAR", QG, "itens 2, 4 a 6A, 13 a 15 e 20; vigência",
++           ("também traz o comparativo dos valores, salvo se outra norma permitir ou exigir o contrário",
++            "só quando for necessário para entender o período atual (item 15)"), ("o comparativo, de valores e de texto",)),
++    "08": ("TG12-13-REVERSAO", RP, "itens 13 a 15, 28 e 34",
++           ("com financiamento embutido (na venda, se significativo), os juros saem",
++            "em conta de Receita Bruta, para controle, e os juros, em conta de dedução (item 14)"),
++           ("O registro fiscal continua pelo valor do documento",)),
++    "09": ("TG12-26-QUANDO", RP, "itens 4, 8, 22, 26 e 27",
++           ("Exceções: tributo diferido e certos financiamentos subsidiados (`TG12-11-FORA`).",), ()),
++    "10": ("TG25-45-VALOR-PRESENTE", RP, "itens 45 a 47 e 60",
++           ("O item 4 da NBC TG 12 dá preferência à norma específica, o que favorece a NBC TG 25. Registrar a taxa",), ()),
++    "11": ("TG36-20-PERIODO", GI, "itens 20 e B88",
++           ("Controle obtido em 1º de outubro, exercício até dezembro: só o último trimestre",), ("Comprou em outubro",)),
++    "13": ("TG36-4-DISPENSA", GI, "itens 4 a 4D",
++           ("obrigada a medir todas as controladas", "Consolidadas em IFRS, como editadas pelo IASB, também servem."),
++           ("que mede todas as controladas", "Consolidadas em IFRS também servem")),
++    "14": ("TG36-7-CONTROLE", GI, "itens 5 a 18, B58 e B60",
++           ("o alcance das decisões, os direitos dos outros, a remuneração e a participação própria (B60)",
++            "Some os direitos de quem age pelo investidor (`TG36-B74-AGENTE-DE-FATO`)."), ()),
++    "15": ("TG36-B35-MAIORIA", GI, "itens B34 a B50", ("votos potenciais que possam ser exercidos de fato (B47)",),
++           ("votos potenciais ou",)),
++    "16": ("TG40-14-GARANTIA-E-ATRASO", IF, "itens 14, 18 e 19",
++           ("Vale também para outra cláusula descumprida que permita cobrança antecipada, salvo se sanada ou renegociada até "
++            "a data das demonstrações (19).",), ()),
++    "18": ("TG40-35F-PERDA-ESPERADA", IF, "itens 35F a 35I, 35M e 35N",
++           ("Nos demais casos, a exposição é aberta por grau de risco (35M).",), ()),
++    "19": ("TG40-42D-TRANSFERENCIA", IF, "itens 42A, 42B, 42D e 42E",
++           ("as restrições de uso", "Se o credor só pode cobrar dos ativos cedidos, entra o quadro de valor justo",
++            "envolvimento contínuo também é explicado, inclusive em ativo já baixado"), ()),
++}
++NOVA = "TG40-19A-OPCAO-DE-VENDA"
++RECUSADAS = {"TG36-25-PERDA-DE-CONTROLE": GI, "TG40-31-RISCOS": IF}
++CATORZE = {v[0]: v[1] for v in ITENS.values()}
++CATORZE[NOVA] = IF
++
++
++@lru_cache(None)
++def da_tag(caminho: str):
++    r = subprocess.run(["git", "show", f"{TAG}:{caminho}"], cwd=str(RAIZ), capture_output=True)
++    return r.stdout.decode("utf-8") if r.returncode == 0 else None
++
++
++@lru_cache(None)
++def antiga(base: str) -> dict:
++    s = json.loads(da_tag(SEMENTE))
++    return {k.split("/", 1)[1]: lf(v) for k, v in s["arquivos"].items() if k.split("/", 1)[0] == base}
++
++
++def da_s1(base: str) -> str:
++    """A entrada da s1 no log da base, ou texto vazio."""
++    return next((e for e in entradas(atual(base)["log.md"]) if MARCA in e.split("\n", 1)[0]), "")
++
++
++def dia(base: str) -> str:
++    m = re.match(r"## \[(\d{4}-\d\d-\d\d)\]", da_s1(base))
++    return m[1] if m else ""
++
++
++def outra_fatia_mudou(base: str) -> bool:
++    es = entradas(atual(base)["log.md"])
++    if base in PARADAS:
++        return len(es) > len(entradas(antiga(base)["log.md"]))
++    onde = [i for i, e in enumerate(es) if MARCA in e.split("\n", 1)[0]]
++    return bool(onde) and onde[-1] < len(es) - 1
++
++
++def datas(texto: str) -> dict:
++    """{base: updated} do índice geral."""
++    return dict(re.findall(r"(?m)^  ([a-z0-9-]+):\n(?:    .*\n)*?    updated: (\S+)", lf(texto)))
++
++
++def faltas_da_regra(texto: str, loc: str, novos: tuple, saem: tuple) -> list:
++    if not texto:
++        return ["a regra não existe"]
++    achado, c = FRONT(texto)["fonte"]["localizador"], corpo(texto)
++    return ([f"localizador: {achado}"] if achado != loc else []) + [f"falta: {t}" for t in novos if t not in c] + \
++           [f"ainda traz: {t}" for t in saem if t in c]
++
++
++def faltas_da_fonte(base: str, cat: str, log: str) -> list:
++    """A linha da Revisão NBC 31, a prova da leitura e os valores antigos no log."""
++    c, fora = catalogo(cat).get("REVNBC31"), []
++    if not c:
++        return [f"{base}: sem a linha REVNBC31"]
++    if c[4] != CFC31:
++        fora.append(f"{base}: origem {c[4]}")
++    if not (re.fullmatch(r"[0-9a-f]{64}", c[7]) and c[7].startswith(SHA31)):
++        fora.append(f"{base}: SHA-256 {c[7][:16]}")
++    if not re.fullmatch(r"\d{4}-\d\d-\d\d", c[5]) or c[5] < "2026-12-29":
++        fora.append(f"{base}: data de leitura {c[5]}")
++    m = re.search(r"(?m)^- `REVNBC31`: (.+)$", cat)
++    if not (m and "método: " in m[1] and re.search(r"cópia permanente: (https?://\S+|não existe)", m[1]) and DOU in m[1]):
++        fora.append(f"{base}: sem método, cópia permanente ou Diário Oficial")
++    if re.search(r"Revis(?:ão|ões) NBC[^.|]*\b31\b[^.|]*LegisWeb", cat):
++        fora.append(f"{base}: o catálogo ainda diz que a 31 foi lida no LegisWeb")
++    velha = catalogo(antiga(base)["fontes/CATALOGO.md"])["REVNBC31"]
++    antes = linhas_de_mudanca(log).get("REVNBC31", {}).get("antes", "")
++    fora += [f"{base}: {n} anterior fora do log" for n, k in (("origem", 4), ("data", 5), ("SHA-256", 7)) if velha[k] not in antes]
++    return fora
++
++
++def faltas_do_log(base: str, antes: str, depois: str, ids: set) -> list:
++    """As entradas antigas iguais e a da s1 com os 6 campos em cada id."""
++    velhas, novas = entradas(antes), entradas(depois)
++    for i, v in enumerate(velhas):
++        if i >= len(novas) or novas[i].strip() != v.strip():
++            return [f"{base}: entrada antiga mudou: {v.split(chr(10), 1)[0]}"]
++    minhas = [e for e in novas[len(velhas):] if MARCA in e.split("\n", 1)[0]]
++    if len(minhas) != 1:
++        return [f"{base}: {len(minhas)} entradas da s1"]
++    linhas, fora = linhas_de_mudanca(minhas[0]), []
++    for i in sorted(ids):
++        faltam = [c for c in s4.CAMPOS if not linhas.get(i, {}).get(c)]
++        if faltam:
++            fora.append(f"{base}: {i}: falta {', '.join(faltam)}")
++        elif linhas[i]["por"] != QUEM:
++            fora.append(f"{base}: {i}: por {linhas[i]['por']}")
++    return fora
++
++
++class Acertos(Sandbox):
++    def setUp(self):
++        super().setUp()
++        if da_tag(SEMENTE) is None:
++            motivo = f"o repositório não traz a tag {TAG}: sem ela não há com o que comparar"
++            if os.environ.get("CI"):
++                self.fail(motivo)
++            self.skipTest(motivo)
++
++    def ainda_da_s1(self, *bases) -> list:
++        ficam = [b for b in bases if not outra_fatia_mudou(b)]
++        if not ficam:
++            self.skipTest("mudadas por outra fatia depois da s1: " + ", ".join(bases))
++        return ficam
++
++    # ── AT-001 e AT-002 ───────────────────────────────────────────────────────────────────────────────────────
++
++    def confere_item(self, n: str) -> None:
++        rid, base, loc, novos, saem = ITENS[n]
++        self.ainda_da_s1(base)
++        velha, nova = regras(antiga(base))[rid], regras(atual(base)).get(rid, "")
++        self.assertEqual(faltas_da_regra(nova, loc, novos, saem), [], rid)
++        self.assertTrue(faltas_da_regra(velha, loc, novos, saem), f"{rid}: o teste já passava na {TAG}")
++        a, d = FRONT(velha), FRONT(nova)
++        a["fonte"], d["fonte"] = a["fonte"]["id"], d["fonte"]["id"]
++        self.assertEqual(a, d, f"{rid}: mudou mais que o localizador")
++
++    def test_f107s1_at001_item_01_significancia(self):
++        self.confere_item("01")
++
++    def test_f107s1_at001_item_02_valor_justo(self):
++        self.confere_item("02")
++
++    def test_f107s1_at001_item_03_ao_optar(self):
++        self.confere_item("03")
++
++    def test_f107s1_at001_item_08_reversao(self):
++        self.confere_item("08")
++
++    def test_f107s1_at001_item_09_quando(self):
++        self.confere_item("09")
++
++    def test_f107s1_at001_item_10_valor_presente(self):
++        self.confere_item("10")
++
++    def test_f107s1_at001_item_11_periodo(self):
++        self.confere_item("11")
++
++    def test_f107s1_at001_item_13_dispensa(self):
++        self.confere_item("13")
++
++    def test_f107s1_at001_item_14_controle(self):
++        self.confere_item("14")
++
++    def test_f107s1_at001_item_15_maioria(self):
++        self.confere_item("15")
++
++    def test_f107s1_at001_item_16_garantia_e_atraso(self):
++        self.confere_item("16")
++
++    def test_f107s1_at001_item_18_perda_esperada(self):
++        self.confere_item("18")
++
++    def test_f107s1_at001_item_19_transferencia(self):
++        self.confere_item("19")
++
++    def test_f107s1_at002_item_04_regra_nova(self):
++        self.ainda_da_s1(IF)
++        self.assertNotIn(NOVA, regras(antiga(IF)))
++        texto = regras(atual(IF)).get(NOVA, "")
++        self.assertTrue(texto, "falta a regra")
++        fm = FRONT(texto)
++        self.assertEqual((fm["fonte"]["id"], fm["fonte"]["localizador"], fm["status"], fm["vigencia"]["de"], fm["vigencia"].get("ate")),
++                         ("REVNBC31", "alteração 5, itens 19A, 19B e 44KK da NBC TG 40", "confirmado", "2027-01-01", None))
++        c = corpo(texto)
++        dezenove_a, dezenove_b = c.split("Se ele, ou o que só paga na liquidação da entidade,", 1)
++        for t in ("tem nota: valor", "como a entidade administra a recompra e o que mudou no ano", "saída de caixa esperada",
++                  "como foi calculada"):
++            self.assertIn(t, dezenove_a)
++        self.assertIn("mudou entre passivo e patrimônio: valor, época e motivo.", dezenove_b)
++        self.assertIn("Até 2026, a exigência está nos itens 80A e 136A da NBC TG 26.", dezenove_b)
++
++    # ── AT-003 a AT-005 ───────────────────────────────────────────────────────────────────────────────────────
++
++    def test_f107s1_at003_item_05_revisao_31_no_cfc(self):
++        for b in self.ainda_da_s1(*MUDAM):
++            with self.subTest(b):
++                self.assertEqual(faltas_da_fonte(b, atual(b)["fontes/CATALOGO.md"], da_s1(b)), [])
++        com = {b for b in MUDAM + PARADAS if "REVNBC31" in catalogo(atual(b)["fontes/CATALOGO.md"])}
++        self.assertEqual(com, set(MUDAM))
++
++    def test_f107s1_at003_fonte_errada_e_acusada(self):
++        self.ainda_da_s1(DC)
++        cat, log = atual(DC)["fontes/CATALOGO.md"], da_s1(DC)
++        velha = catalogo(antiga(DC)["fontes/CATALOGO.md"])["REVNBC31"]
++        casos = {"origem": (cat.replace(CFC31, velha[4]), log), "SHA-256 0": (cat.replace(SHA31, "0" * 16), log),
++                 "sem método": (cat.replace("- `REVNBC31`: método: ", "- `REVNBC31`: "), log),
++                 "LegisWeb": (cat.replace("13, 19, 22 e 33", "13, 19, 22, 31 e 33"), log),
++                 "SHA-256 anterior": (cat, log.replace(velha[7], "")), "data anterior": (cat, log.replace(velha[5], ""))}
++        for falta, (c, l) in casos.items():
++            with self.subTest(falta):
++                self.assertIn(falta, " ".join(faltas_da_fonte(DC, c, l)))
++
++    def test_f107s1_at004_item_06_retificacoes_lidas(self):
++        for b, titulo, enderecos in ((DC, "## O que não foi lido", (RET51, RET31)), (QG, "## Citadas, mas não lidas", (RET51,))):
++            if outra_fatia_mudou(b):
++                continue
++            with self.subTest(b):
++                self.assertIn("retificação", antiga(b)["fontes/CATALOGO.md"].split(titulo, 1)[1])
++                antes, depois = atual(b)["fontes/CATALOGO.md"].split(titulo, 1)
++                self.assertNotIn("retificação", depois.split("\n## ", 1)[0])
++                for e in enderecos:
++                    self.assertRegex(antes, re.escape(e) + r"\), de 25/02/2026, .+ já as traz\.")
++
++    def test_f107s1_at005_item_07_datas_do_indice(self):
++        a, d = datas(da_tag("sdd/kb/_index.yaml")), datas((s4.KB / "_index.yaml").read_text(encoding="utf-8"))
++        self.assertGreaterEqual(len(a), 11)
++        esperado = {b: dia(b) for b in MUDAM}
++        esperado[PM] = "2026-12-29"
++        for b in self.ainda_da_s1(*MUDAM, *PARADAS):
++            with self.subTest(b):
++                self.assertEqual(d[b], esperado.get(b, a[b]))
++        # as RTC só podem ficar iguais ou, quando outra fatia as mudar, andar para a frente
++        for b in ("rtc-legislacao", "rtc-documentos-fiscais"):
++            self.assertGreaterEqual(d[b], a[b])
++
++    # ── AT-007 ────────────────────────────────────────────────────────────────────────────────────────────────
++
++    def test_f107s1_at007_as_catorze_conferidas_no_texto_oficial(self):
++        self.assertTrue(PROVA.is_file(), "falta a conferência das 14 regras")
++        lidas = {x["regra"]: x for x in json.loads(PROVA.read_text(encoding="utf-8"))["regras"]}
++        self.assertEqual(set(lidas), set(CATORZE))
++        textos = {r: None if outra_fatia_mudou(b) else regras(atual(b)).get(r, "") for r, b in CATORZE.items()}
++        self.assertEqual(s4.faltas_da_prova(lidas, textos), [])
++
++    def test_f107s1_at007_conferencia_errada_e_acusada(self):
++        ok = {"R-1": {"regra": "R-1", "texto_sha": impressao("texto"), "itens": ["item 7"], "resultado": "confere"}}
++        for lidas, textos, falta in ((ok, {"R-1": "texto", "R-2": "x"}, "R-2: falta"), (ok, {"R-1": "outro"}, "mudou depois"),
++                                     ({"R-1": dict(ok["R-1"], resultado="diverge")}, {"R-1": "texto"}, "diverge")):
++            with self.subTest(falta):
++                self.assertIn(falta, " ".join(s4.faltas_da_prova(lidas, textos)))
++
++    # ── AT-008 ────────────────────────────────────────────────────────────────────────────────────────────────
++
++    def rev(self, *args, sem=None) -> tuple:
++        env = dict(self.env, **({"NBC_SEMENTE": str(sem)} if sem else {}))
++        rc, out, err = self.roda([PYTHON, "-B", REVISOR, *args], self.tmp, env=env)
++        self.assertNotIn("Traceback", out + err)
++        return rc, out + err
++
++    def itens(self, p) -> list:
++        rc, out = self.rev("novidades", p)
++        self.assertEqual(rc, 0, out)
++        return re.findall(r"(?m)^(?:regra|ficha) \d+ de \d+ · \S+ · (\S+)", out)
++
++    def uma_ordem(self, origem, n: int, ordem: list) -> list:
++        p, ruins = self.tmp / f"ordem-{n}", []
++        shutil.copytree(origem, p)
++        for k, iid in enumerate(ordem):
++            rc, out = self.rev("decidir", p, iid, "trazer", "--quem", "Contadora Exemplo", "--quando", f"2027-01-04T10:{k:02d}Z")
++            if rc:
++                ruins.append(f"ordem {n}: {iid} recusado: {out[-300:]}")
++            for b in {CATORZE[iid.rsplit("/", 1)[-1].replace(".md", "")]}:
++                rc, out, err = self.roda([PYTHON, "-B", s4.VALIDADOR, p / "sdd" / "kb" / b], self.tmp)
++                if rc:
++                    ruins.append(f"ordem {n}: {b} reprovada depois de {iid}: {(out + err)[-400:]}")
++        for r, b in CATORZE.items():
++            if lf((p / f"sdd/kb/{b}/rules/{r}.md").read_text(encoding="utf-8")) != regras(atual(b))[r]:
++                ruins.append(f"ordem {n}: {r} não ficou igual à base mãe")
++        sobra = self.itens(p)
++        return ruins + ([f"ordem {n}: sobraram {sobra}"] if sobra else [])
++
++    def test_f107s1_at008_oito_ordens(self):
++        if len(self.ainda_da_s1(*MUDAM, *PARADAS)) < len(MUDAM + PARADAS):
++            self.skipTest("outra fatia mudou uma base NBC: a lista de itens do aluno não é mais a da s1")
++        velha, origem = self.tmp / "velha.json", self.tmp / "aluno"
++        with open(velha, "w", encoding="utf-8", newline="\n") as f:   # Path.write_text só tem newline no Python 3.10
++            f.write(da_tag(SEMENTE))
++        origem.mkdir()
++        rc, out = self.rev("instalar", origem, sem=velha)
++        self.assertEqual(rc, 0, out)
++        todos = self.itens(origem)
++        self.assertEqual(sorted(x.rsplit("/", 1)[-1].replace(".md", "") for x in todos), sorted(CATORZE))
++        sorteio = random.Random(7)
++        ordens = [todos, todos[::-1]] + [sorteio.sample(todos, len(todos)) for _ in range(6)]
++        with ThreadPoolExecutor(4) as varios:
++            ruins = [r for rs in varios.map(lambda a: self.uma_ordem(origem, *a), enumerate(ordens)) for r in rs]
++        self.assertEqual(ruins, [])
++
++    # ── AT-009 ────────────────────────────────────────────────────────────────────────────────────────────────
++
++    def test_f107s1_at009_log_de_cada_mudanca(self):
++        for b in MUDAM:
++            with self.subTest(b):
++                ids = {r for r, x in CATORZE.items() if x == b} | {"REVNBC31"}
++                self.assertEqual(faltas_do_log(b, antiga(b)["log.md"], atual(b)["log.md"], ids), [])
++        for b in self.ainda_da_s1(*MUDAM):
++            with self.subTest(b):
++                secao = atual(b)["index.md"].split("## Alterado desde a última revisão", 1)[1].split("\n## ", 1)[0]
++                editados = {k for k in set(atual(b)) | set(antiga(b)) if atual(b).get(k) != antiga(b).get(k)}
++                for k in sorted(editados - {"log.md", "RULE_MAP.md"}):
++                    self.assertEqual(secao.count(f"- {k} — "), 1, k)
++                    self.assertIn(f"- {k} — {dia(b)} (ingerir)", secao)
++
++    def test_f107s1_at009_log_errado_e_acusado(self):
++        antes = "# Log\n\n## [2026-12-17] criar | Base\n\n- arquivos: a.md\n"
++        nova = (f"\n## [2027-01-04] ingerir | {MARCA}\n\n- mudança `R-1`: antes: x; depois: y; fonte: z; data: 2026-12-29; "
++                f"por: {QUEM}; motivo: faltava\n")
++        self.assertEqual(faltas_do_log("b", antes, antes + nova, {"R-1"}), [])
++        self.assertEqual(faltas_do_log("b", antes, antes + nova.replace("; motivo: faltava", ""), {"R-1"}), ["b: R-1: falta motivo"])
++        self.assertEqual(faltas_do_log("b", antes, antes + nova.replace(QUEM, "Ana"), {"R-1"}), ["b: R-1: por Ana"])
++        self.assertIn("R-2", faltas_do_log("b", antes, antes + nova, {"R-1", "R-2"})[0])
++        self.assertIn("entrada antiga mudou", faltas_do_log("b", antes, antes.replace("a.md", "b.md") + nova, {"R-1"})[0])
++
++    # ── AT-010 ────────────────────────────────────────────────────────────────────────────────────────────────
++
++    def test_f107s1_at010_o_resto_fica_igual(self):
++        for b in self.ainda_da_s1(*MUDAM, *PARADAS):
++            with self.subTest(b):
++                a, d = antiga(b), atual(b)
++                # o índice só fica igual quando a data da s1 é a mesma que a F93 já tinha gravado nele
++                mudou = {k for k in set(a) | set(d) if a.get(k) != d.get(k)}
++                minhas = {f"rules/{r}.md" for r, x in CATORZE.items() if x == b}
++                self.assertEqual(mudou, minhas | {"fontes/CATALOGO.md", "log.md"} | ({"RULE_MAP.md", "index.md"} & mudou)
++                                 if b in MUDAM else set())
++                self.assertIn("> **Revisado por:** PENDENTE DE REVISÃO", d["index.md"])
++                ca, cd = catalogo(a["fontes/CATALOGO.md"]), catalogo(d["fontes/CATALOGO.md"])
++                self.assertEqual({k for k in set(ca) | set(cd) if ca.get(k) != cd.get(k)}, {"REVNBC31"} if b in MUDAM else set())
++        for r, b in RECUSADAS.items():
++            if not outra_fatia_mudou(b):
++                self.assertEqual(regras(antiga(b))[r], regras(atual(b))[r], r)
++        if not any(outra_fatia_mudou(b) for b in MUDAM + PARADAS):
++            self.assertEqual((sum(len(regras(antiga(b))) for b in MUDAM + PARADAS), sum(len(regras(atual(b))) for b in MUDAM + PARADAS)),
++                             (382, 383))
++
++    def test_f107s1_at010_semente_igual_as_bases(self):
++        rc, out = self.rev("semente", RAIZ, "--conferir")
++        self.assertEqual(rc, 0, out)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_f93_bases_s4.py b/tests/test_f93_bases_s4.py
+index 6435ee0ff8ac8ee28061a430cacabc74d25c79b5..5f2c34617cec93d7ff3ad4a53db9b628b409ec4a 100644
+--- a/tests/test_f93_bases_s4.py
++++ b/tests/test_f93_bases_s4.py
+@@ -521,11 +521,15 @@ class Bases(Sandbox):
+         return ruins + ([f"ordem {n}: sobraram {sobra}"] if sobra else [])
+ 
+     def oito_ordens(self, t: str, esperados: set) -> None:
+-        self.paradas_na_s4(*[b for b in MUDAM if tema(b) == t])
++        bases = [b for b in MUDAM + PARADAS if tema(b) == t]
++        self.paradas_na_s4(*[b for b in bases if b in MUDAM])
+         origem = self.tmp / f"aluno-{t}"
+         self.instala(t, origem)
+         todos = self.itens(t, origem)
+-        self.assertEqual({x.rsplit("/", 1)[-1].replace(".md", "") for x in todos}, esperados)
++        ids = {x.rsplit("/", 1)[-1].replace(".md", "") for x in todos}
++        self.assertLessEqual(esperados, ids)
++        if not any(outra_fatia_mudou(b) for b in bases):   # fatia posterior pode trazer mais itens ao mesmo aluno
++            self.assertEqual(ids, esperados)
+         sorteio = random.Random(7)
+         ordens = [todos, todos[::-1]] + [sorteio.sample(todos, len(todos)) for _ in range(6)]
+         with ThreadPoolExecutor(4) as varios:
