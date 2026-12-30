@@ -8,6 +8,9 @@ Pergunta D4, resposta do mantenedor em 2026-12-30: seguir para o código. A vers
 programa já com a correção da D3.
 Rodada 1 sobre o código: 2 achados; o auditor concordou com 1, refutou 1 e trouxe 2, os 2 refutados por execução.
 revisor2: dispensado rodada=1 — sem superfície de risco
+Rodada 2 sobre o código (commit f6d00693): nenhum achado, nem do revisor nem do auditor.
+revisor2: dispensado rodada=2 — sem superfície de risco
+sem achados: rodada=2 EXTERNAL_REVIEW_20261230-142847
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
 revisor2: dispensado rodada=D3 — sem superfície de risco
