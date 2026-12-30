@@ -1,0 +1,8 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at005_
+...⏱ 14.5 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <projeto>/scripts/prova_revisor.py rodar --modelo openrou (test_f106_s2_recomendacao.Fluxo.test_s2_at005_nao_sei_que_decide_nao_recomenda)
+.........
+----------------------------------------------------------------------
+Ran 12 tests in 71.890s
+
+OK
+[exit=0]

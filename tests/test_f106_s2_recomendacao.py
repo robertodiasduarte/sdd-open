@@ -203,6 +203,13 @@ class Regra(unittest.TestCase):
         t = self.secao([num("a", 20), num("b", 20)], impedimentos=["faltam 2 chamadas", "faltam 3 itens"])
         self.assertIn("**Nenhum modelo recomendado.** Motivo: faltam 2 chamadas; faltam 3 itens.", t)
         self.assertNotIn("Modelo recomendado:", t)
+        self.assertIn("- Regra: até 5% de falhas", t)   # a regra e os preços aparecem também sem recomendação
+        self.assertEqual(t.count("conferido em 2026-12-30"), 2)
+
+    def test_s2_at005_amostra_no_limite(self):
+        """9 em 10 basta; 8 em 10 impede."""
+        for discordam, vale in ((0, True), (1, True), (2, False), (10, False)):
+            self.assertIs(p.concorda_bem(["sim"] * discordam + ["nao"] * (10 - discordam)), vale, discordam)
 
     def test_s2_at006_assinatura_e_alternativa_sem_custo(self):
         ass = num("codex:x", 18, 7, "0", assinatura=True)
@@ -428,6 +435,20 @@ class Partes(s1.Base):
         rc, out = self.reparte("1")
         self.assertEqual(rc, 64, out)
         self.assertIn("a folha já existe", out)
+        self.assertFalse((self.runs / "m" / "placar.md").exists())
+
+    def test_s2_at007_folha_de_outra_leitura_recusa(self):
+        """A numeração se repete: a folha respondida de um `corrigir` anterior tem os mesmos itens e outros achados."""
+        self.reparte("1")
+        self.preenche({"folha.md": "Fulana"})
+        arq = self.runs / "m" / "folha.md"
+        velha = arq.read_bytes()
+        arq.unlink()
+        self.assertEqual(self.reparte("1")[0], 0)
+        arq.write_bytes(velha)
+        rc, out = self.prova("placar", "--id", "m")
+        self.assertEqual(rc, 64, out)
+        self.assertIn("a folha não é desta leitura: folha.md", out)
         self.assertFalse((self.runs / "m" / "placar.md").exists())
 
     def test_s2_at007_partes_demais_ou_de_menos(self):

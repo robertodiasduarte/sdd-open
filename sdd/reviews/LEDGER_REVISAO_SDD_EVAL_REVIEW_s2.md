@@ -6,6 +6,8 @@ Rodada D2 sobre a versão 1.1: 1 achado, com o acordo do auditor, que trouxe 1.
 Rodada D3 sobre a versão 1.2: 1 achado, com o acordo do auditor, que trouxe 2 médios.
 Pergunta D4, resposta do mantenedor em 2026-12-30: seguir para o código. A versão 1.3 do DESIGN não foi relida; a revisão do código lê o
 programa já com a correção da D3.
+Rodada 1 sobre o código: 2 achados; o auditor concordou com 1, refutou 1 e trouxe 2, os 2 refutados por execução.
+revisor2: dispensado rodada=1 — sem superfície de risco
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
 revisor2: dispensado rodada=D3 — sem superfície de risco
@@ -18,3 +20,7 @@ revisor2: dispensado rodada=D3 — sem superfície de risco
 | R1 | HIGH | APLICADA | rodada=D3 | DESIGN Decision 3: sem limite de combinações; cada leitura vira só o total ou "não passa", e todas as misturas são testadas — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261230-141154 | contradiz-contexto |
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=D3 | `sdd/features/DEFINE_SDD_EVAL_REVIEW_s2.md:67`: os 20 `HIGH` são critério deste conjunto, e o teste do AT-001, que roda no Verify Gate, reprova com menos; o programa serve a conjuntos de outro tamanho | nao | EXTERNAL_REVIEW_20261230-141154 | — |
 | N2 | MED | REBATIDA_EVIDENCIA | rodada=D3 | `sdd/features/DESIGN_SDD_EVAL_REVIEW_s2.md:104`: teste herdado não servir de prova é a consequência escrita da decisão; a recusa sai na montagem do caso, com o motivo, e nenhum dos 40 usa teste herdado | nao | EXTERNAL_REVIEW_20261230-141154 | — |
+| R1 | HIGH | APLICADA | rodada=1 | cada folha leva um código sorteado, guardado na chave, e o placar recusa a folha de outra leitura; teste: test_s2_at007_folha_de_outra_leitura_recusa | sim | EXTERNAL_REVIEW_20261230-142254 | — |
+| R2 | MED | APLICADA | rodada=1 | a regra, os preços e as datas saem também quando não há recomendação; teste: test_s2_at005_ninguem_passa | nao | EXTERNAL_REVIEW_20261230-142254 | — |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | `scripts/prova_revisor.py:1002`: a conta exige 9 `não` em 10; o teste test_s2_at005_amostra_no_limite aceita 1 discordância e recusa 2 | nao | EXTERNAL_REVIEW_20261230-142254 | — |
+| N2 | MED | REBATIDA_EVIDENCIA | rodada=1 | `tests/test_f106_s2_recomendacao.py:277`: o teste da chamada faltando exige a saída 3 e passa; `cmd_placar` sai 3 antes do 0 | nao | EXTERNAL_REVIEW_20261230-142254 | — |

@@ -1,0 +1,22 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at002_
+# sabotagem: scripts/prova_revisor.py: «"*." + p["teste"]» → «p["teste"]» (cópia de HEAD 2f8c53f6)
+# sem a sabotagem: exit 0
+...F..
+======================================================================
+FAIL: test_s2_at002_o_vizinho_de_nome_parecido_nao_da_a_prova (test_f106_s2_recomendacao.Conjunto.test_s2_at002_o_vizinho_de_nome_parecido_nao_da_a_prova)
+O teste citado passa com o defeito; quem falha é o vizinho, que só começa igual.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.rEK7F9/copia/tests/test_f106_s2_recomendacao.py", line 113, in test_s2_at002_o_vizinho_de_nome_parecido_nao_da_a_prova
+    self.recusa("real-1", "o teste passa com o defeito")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.rEK7F9/copia/tests/test_f106_s2_recomendacao.py", line 80, in recusa
+    self.assertIn(motivo, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'o teste passa com o defeito' not found in '✅ plantado-1: falha com o defeito e passa sem ele\n✅ limpo-1: limpo, testes passam\n🛑 real-1: o nome do teste corresponde a 2 testes na execução (tem de ser 1)\n🛑 prova_revisor: 1 caso(s) sem prova\nRESULTADO: REPROVADO\n→ corrija os casos e rode de novo; nenhum modelo foi chamado.\n'
+
+----------------------------------------------------------------------
+Ran 6 tests in 27.621s
+
+FAILED (failures=1)
+[exit=1]

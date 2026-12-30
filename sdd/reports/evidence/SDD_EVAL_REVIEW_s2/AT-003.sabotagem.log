@@ -1,0 +1,30 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at003_
+# sabotagem: scripts/prova_revisor.py: «MARGEM = 3» → «MARGEM = 4» (cópia de HEAD 2f8c53f6)
+# sem a sabotagem: exit 0
+⏱ 12.7 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.IzDePS/copia/scripts/prova_revisor.py rod (test_f106_s2_recomendacao.Fluxo.test_s2_at003_recomenda_o_barato)
+.F...
+======================================================================
+FAIL: test_s2_at003_ate_tres_a_menos_o_mais_barato_ganha (test_f106_s2_recomendacao.Regra.test_s2_at003_ate_tres_a_menos_o_mais_barato_ganha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.IzDePS/copia/tests/test_f106_s2_recomendacao.py", line 133, in test_s2_at003_ate_tres_a_menos_o_mais_barato_ganha
+    self.assertEqual(decide(caro, num("barato", 16, 5, "1")), ("modelo", ("caro",), None))     # 25 e 21
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('modelo', ('barato',), None) != ('modelo', ('caro',), None)
+
+First differing element 1:
+('barato',)
+('caro',)
+
+- ('modelo', ('barato',), None)
+?              ^  --
+
++ ('modelo', ('caro',), None)
+?              ^
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 21.224s
+
+FAILED (failures=1)
+[exit=1]

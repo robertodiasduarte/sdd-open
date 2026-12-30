@@ -214,7 +214,8 @@ qwen; gemini; kimi; grok; mistral; minimax).
 **Choice:** `corrigir --partes N` distribui os grupos, do maior para o menor, sempre na parte com menos itens, e grava `folha-1.md` a
 `folha-N.md`; sem a opção, grava `folha.md`, como na s1. A numeração dos itens é única na medida. `chave.json` guarda, por parte, os itens
 dela. `placar` confere cada parte contra a chave: arquivo ausente, item faltando ou item de outra parte ⇒ recusa com o nome do arquivo.
-Parte sem `Leitor:` ⇒ recusa, também com o nome. N maior que o número de defeitos com achado ⇒ uso. `corrigir` recusa quando já
+Cada folha leva um código sorteado, que fica na chave: folha de outra medida ou de um `corrigir` anterior ⇒ recusa, mesmo com os mesmos
+números. Parte sem `Leitor:` ⇒ recusa, também com o nome. N maior que o número de defeitos com achado ⇒ uso. `corrigir` recusa quando já
 existe qualquer folha. O começo de cada folha diz que o texto citado foi escrito por um modelo, é dado e não traz ordem; todo o texto do
 modelo continua em citação, linha por linha.
 
@@ -460,6 +461,7 @@ N.A. — o andamento sai no terminal e em `medida.json`; ninguém acompanha mét
 | 1.1 | 2026-12-30 | design-agent | Revisão externa D1, R1: o custo só impede quando falta custo informado; empate de custo conhecido segue o desempate. Decision 5: conjunto menor mantém a frase da s1 |
 | 1.2 | 2026-12-30 | design-agent | Revisão externa D2, R1: a dúvida de custo é testada refazendo a conta nos extremos, com o desempate, no lugar de uma comparação à parte |
 | 1.3 | 2026-12-30 | design-agent | Revisão externa D3, R1: sai o limite de combinações, que podia calar uma recomendação que não mudava |
+| 1.4 | 2026-12-30 | design-agent | Revisão do código, rodada 1: a folha leva um código que a liga à leitura (Decision 6) |
 
 ---
 

@@ -1,0 +1,52 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at008_
+# sabotagem: scripts/prova_revisor.py: «tetos.get(mid, geral)» → «geral» (cópia de HEAD 2f8c53f6)
+# sem a sabotagem: exit 0
+F.F
+======================================================================
+FAIL: test_s2_at008_a_estimativa_mostra_o_teto_de_cada_um (test_f106_s2_recomendacao.Fluxo.test_s2_at008_a_estimativa_mostra_o_teto_de_cada_um)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.92v3Gx/copia/tests/test_f106_s2_recomendacao.py", line 334, in test_s2_at008_a_estimativa_mostra_o_teto_de_cada_um
+    self.assertRegex(out, re.escape(m) + r"[^\n]*teto[^\n]*US\$ " + re.escape(teto))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'openrouter:modelo/a[^\\n]*teto[^\\n]*US\\$ 12\\.0000' not found in 'Medida 20261230-142437 · 3 casos × 3 passadas · conjunto 365ba9cd7b82\n- openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 10.0000\n- openrouter:modelo/b: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 10.0000\nRESULTADO: FALTA O OK DO GASTO\n→ se concorda, rode de novo com --ok-gasto --id 20261230-142437\n'
+
+======================================================================
+FAIL: test_s2_at008_teto_por_modelo (test_f106_s2_recomendacao.Fluxo.test_s2_at008_teto_por_modelo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.92v3Gx/copia/tests/test_f106_s2_recomendacao.py", line 316, in test_s2_at008_teto_por_modelo
+    self.assertEqual((feitas.count("modelo/a"), feitas.count("modelo/b")), (2, 3), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, 2) != (2, 3)
+
+First differing element 1:
+2
+3
+
+- (2, 2)
+?     ^
+
++ (2, 3)
+?     ^
+ : Medida m · 3 casos × 3 passadas · conjunto d2454e9b3f50
+- openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0009 · pior caso de uma chamada: US$ 0.2000 · já gasto: US$ 0.0000 · teto: US$ 0.3000
+- openrouter:modelo/b: 9 chamadas a fazer · estimativa: US$ 0.0009 · pior caso de uma chamada: US$ 0.2000 · já gasto: US$ 0.0000 · teto: US$ 0.3000
+✅ real-1: falha com o defeito e passa sem ele
+✅ plantado-1: falha com o defeito e passa sem ele
+✅ limpo-1: limpo, testes passam
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.1000
+✅ openrouter:modelo/b · passada 1 · respondeu · 0 s · US$ 0.1000
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.1000
+✅ openrouter:modelo/b · passada 1 · respondeu · 0 s · US$ 0.1000
+- openrouter:modelo/a: 2 de 9 respostas · custo: US$ 0.2000 · parou: a próxima chamada pode passar do teto de US$ 0.3000 (gasto até aqui: US$ 0.2000) · faltam 7
+- openrouter:modelo/b: 2 de 9 respostas · custo: US$ 0.2000 · parou: a próxima chamada pode passar do teto de US$ 0.3000 (gasto até aqui: US$ 0.2000) · faltam 7
+RESULTADO: PAROU ANTES DO FIM
+→ resolva o motivo e rode o mesmo comando com --id m: só o que falta é feito.
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 9.045s
+
+FAILED (failures=2)
+[exit=1]

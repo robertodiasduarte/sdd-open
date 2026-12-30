@@ -1,0 +1,8 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at007_
+..⏱ 13.4 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <projeto>/scripts/prova_revisor.py rodar --modelo openrou (test_f106_s2_recomendacao.Partes.test_s2_at007_parte_faltando_trocada_ou_sem_leitor_recusa_com_o_nome)
+...
+----------------------------------------------------------------------
+Ran 5 tests in 60.131s
+
+OK
+[exit=0]

@@ -1,0 +1,49 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at005_
+# sabotagem: scripts/prova_revisor.py: «"leitura" if muda(cantos[:1])» → «"leitura" if False» (cópia de HEAD 2f8c53f6)
+# sem a sabotagem: exit 0
+..⏱ 15.8 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EuqoHm/copia/scripts/prova_revisor.py rod (test_f106_s2_recomendacao.Fluxo.test_s2_at005_custo_sem_valor_informado_nao_recomenda)
+.F...F.FF.
+======================================================================
+FAIL: test_s2_at005_nao_sei_que_decide_nao_recomenda (test_f106_s2_recomendacao.Fluxo.test_s2_at005_nao_sei_que_decide_nao_recomenda)
+Sem as dúvidas, B acha 0 de 2 graves e sai; com elas, acha 2 e é o mais barato.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EuqoHm/copia/tests/test_f106_s2_recomendacao.py", line 290, in test_s2_at005_nao_sei_que_decide_nao_recomenda
+    self.assertIn("**Nenhum modelo recomendado.** Motivo: 6 itens da leitura ficaram em `não sei`, e eles podem mudar a escolha.", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '**Nenhum modelo recomendado.** Motivo: 6 itens da leitura ficaram em `não sei`, e eles podem mudar a escolha.' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.1800 |\n| openrouter:modelo/b | 0 de 1 | 0 de 1 | 0 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Leitura: pessoa de teste, sem ver o modelo, a passada nem a origem. Ponto só com `sim` na leitura: o programa não dá ponto sozinho.\n- Dos 12 achados a até 10 linhas do defeito, a leitura confirmou 6.\n- 6 itens ficaram em `não sei` e contam como não achado. Se valessem como sim, o total de 2 seria: openrouter:modelo/a 2 · openrouter:modelo/b 2.\n- Leitura e programa concordam em 0 de 0 da amostra (achados de outro arquivo, que o programa descarta sozinho).\n\n## Recomendação\n\n**Modelo recomendado: openrouter:modelo/a.** Achou 2 defeitos e custou US$ 0.1800.\n\n- Eliminado: openrouter:modelo/b, porque achou 0 dos 2 defeitos graves, menos da metade.\n- Quem mais achou: openrouter:modelo/a, com 2 defeitos.\n- Regra: até 5% de falhas; pelo menos metade dos 2 defeitos graves; até 3 defeitos a menos que o melhor; entre esses, o menor custo. Os achados nos casos limpos não entram na conta.\n- Preço usado, openrouter:modelo/a: US$ 1 por milhão de tokens de entrada e US$ 1 de saída, conferido em 2026-12-29.\n- Preço usado, openrouter:modelo/b: US$ 1 por milhão de tokens de entrada e US$ 1 de saída, conferido em 2026-12-29.\n\nNada foi mudado. Quem troca o revisor é você, pela skill `sdd-configurar-revisores`.\n\nRESULTADO: PRONTO\n→ o placar está em /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-q20h9a1s/repo/sdd/evals/F/runs/m/placar.md\n'
+
+======================================================================
+FAIL: test_s2_at005_combinacao_mista_de_duvidas (test_f106_s2_recomendacao.Regra.test_s2_at005_combinacao_mista_de_duvidas)
+Todas as dúvidas `não`, ou todas `sim`, dão o barato; só a do caro valendo, dá o caro.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EuqoHm/copia/tests/test_f106_s2_recomendacao.py", line 177, in test_s2_at005_combinacao_mista_de_duvidas
+    self.assertEqual(decide(num("caro", (13, 15), 0, "9"), num("barato", (10, 12), 0, "1"))[2], "leitura")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'leitura'
+
+======================================================================
+FAIL: test_s2_at005_duvida_no_minimo_de_graves (test_f106_s2_recomendacao.Regra.test_s2_at005_duvida_no_minimo_de_graves)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EuqoHm/copia/tests/test_f106_s2_recomendacao.py", line 181, in test_s2_at005_duvida_no_minimo_de_graves
+    self.assertEqual(decide(num("a", (9, 10), 8, "1"), num("b", 12, 5, "2"))[2], "leitura")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'leitura'
+
+======================================================================
+FAIL: test_s2_at005_muita_duvida_que_nao_muda_nada (test_f106_s2_recomendacao.Regra.test_s2_at005_muita_duvida_que_nao_muda_nada)
+A dúvida só impede quando muda a escolha: aqui, em toda mistura, só um pode ganhar.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.EuqoHm/copia/tests/test_f106_s2_recomendacao.py", line 196, in test_s2_at005_muita_duvida_que_nao_muda_nada
+    self.assertEqual(decide(cheio("a", "1"), cheio("b", "2"), cheio("c", "9"))[2], "leitura")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'leitura'
+
+----------------------------------------------------------------------
+Ran 12 tests in 65.435s
+
+FAILED (failures=4)
+[exit=1]
