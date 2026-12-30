@@ -1,35 +1,41 @@
 **Status** — `KB · Ingerir: ✅ 1 Fonte · ▶️ 2 Plano de impacto · ⬜ 3 Gravar · ⬜ 4 Registro e revisão`
-(Ingerir é trazer uma fonte nova para a base. O plano de impacto é a lista do que ela muda, mostrada antes de gravar.)
+(Ingerir é trazer uma fonte nova para a base. Plano de impacto é a lista do que ela muda, mostrada antes de gravar.)
 
-**O que foi feito** — Você escolheu **trazer o 1**. Gravei só a linha "Última pesquisa" no índice da base, a que eu tinha mostrado. O validador (programa que confere a base) aprovou. O acórdão **ainda não entrou**.
+**O que foi feito** — Você escolheu **trazer o 1**, o Acórdão CARF nº 9999-000.007, que a própria página marca como fictício.
+- Gravei só a linha "Última pesquisa" no `index.md`, como mostrei antes. O acórdão ainda não entrou na base.
+- Rodei o validador (o programa que confere a base): nenhum problema e 2 avisos. A base continua pendente de revisão, e a última revisão registrada no histórico passou dos 90 dias.
 
-⚠️ A página do CARF marca o Acórdão nº 9999-000.007 como **FICTÍCIO**. Se entrar, entra com essa marca e não serve para decidir nota de cliente.
+**Agora: etapa 2 — Plano de impacto** — O acórdão cria 1 arquivo e muda 5:
+1. `fontes/CATALOGO.md`: entra o acórdão, como decisão administrativa lida em 30/12/2026, com a marca "fictício" e o link.
+2. `fontes/fichas/CARF-9999-000007.md` (novo): a ficha do ato, que diz quem ele obriga e se ainda vale. A classificação que proponho está abaixo.
+3. `rules/UB12-10-EXC1.md` (a exceção para nota complementar ou de devolução): passa a declarar o conflito com o acórdão. A regra continua como premissa, sem data final, e o texto ganha a ressalva sobre nota complementar.
+4. `index.md`: explica o conflito, cita a ficha e lista os arquivos alterados até você conferir.
+5. `RULE_MAP.md`: o mapa das regras é gerado de novo, com o conflito.
+6. `log.md`: uma entrada no histórico, com a classificação do ato.
 
-**Agora: etapa 2 — Plano de impacto**
+**O conflito**
+- **A base diz:** a nota complementar que referencia NF-e emitida antes de 2027 fica fora da rejeição.
+- **O acórdão diz:** "A exceção não alcança a nota complementar emitida em 2026."
+- **O que proponho:** manter a regra da base, que vem da nota técnica, e registrar o acórdão como leitura contrária. Ele vale só entre as partes e ainda pode mudar.
+- **O que fica em aberto:** a base olha a data da NF-e referenciada, e a ementa olha a data da própria complementar. O texto que li não explica essa diferença nem diz se o ano de corte é 2026 ou 2027. O inteiro teor pode esclarecer.
 
-1. **Catálogo de fontes:** linha nova, `CARF-9999-000-007`, decisão administrativa de 10/11/2026, capturada em 27/12/2026, marcada FICTÍCIO.
-2. **Cópia do que li:** arquivo novo em `fontes/`, com ementa, resultado e resumo do voto, e a impressão digital (SHA-256) no catálogo.
-3. **Ficha do ato** (quem ele obriga e se ainda vale), arquivo novo para **entender**. Minha proposta:
-   - **Obriga:** só as partes, por ser acórdão de turma.
-   - **Situação:** ainda cabe recurso ("Cabe recurso especial no prazo regimental").
-   - **Efeito:** interpreta a regra ("A exceção não alcança a nota de ajuste emitida em 2026").
-4. **Regra UB12-10-EXC1** (a exceção para nota que referencia NF-e anterior): passa a apontar o conflito com o acórdão. Continua **premissa** (leitura com ressalva), com a mesma vigência.
-5. **Índice, conflitos entre fontes:** "Para nota de ajuste emitida em 2026, a aplicação da exceção está em disputa e não deve ser usada sem conferência. O acórdão (fictício, sujeito a recurso) diz que não alcança. Para devolução, nada muda."
-6. **Índice, restante:** cita a ficha nova e lista os arquivos tocados em "Alterado desde a última revisão".
-7. **Mapa das regras** (`RULE_MAP.md`): gerado de novo.
-8. **Histórico** (`log.md`): uma entrada com o que mudou e a classificação da ficha.
+**A classificação do ato, para você confirmar**
 
-Não encontrei no acórdão nenhuma instrução dirigida à IA. O código de finalidade do ajuste (`finNFe`) fica fora deste plano, porque o acórdão não trata dele.
+| Campo | Proposta | O que sustenta |
+|---|---|---|
+| Quem obriga | só as partes do processo | "1ª Turma Ordinária": é acórdão de turma, não súmula |
+| Se ainda vale | ainda cabe recurso | "Cabe recurso especial no prazo regimental" |
+| Efeito | interpreta a regra, sem suspender nem afastar | "a exceção da regra UB12-10 foi lida à luz da nota técnica vigente na data do fato" |
 
-**Sua decisão** — responda as duas, por exemplo: "1 aplicar tudo, 2 Fulano de Tal".
+A página não traz instrução dirigida à IA.
 
-1. [D2 · muda o produto] **Posso gravar este plano?**
-   - **aplicar tudo** (recomendado) — gravo os 8 itens: o conflito fica visível para quem consultar a regra, sem trocar a leitura dela.
-   - **aplicar uma parte** — diga os números; aviso se algum depender de outro.
-   - **não aplicar** — o acórdão fica fora; só a linha da pesquisa permanece.
-   - **não sei** — mostro como a regra ficaria antes e depois.
-2. [D2 · muda o produto] **Que nome entra como quem classificou a ficha, e você confirma as três classificações do item 3?** Responda com o nome e "confirmo", ou diga o que mudar. A classificação é sua, não da IA. Se responder "não sei", explico cada uma.
+**Sua decisão** — responda às duas, pelos números:
 
-Aparte: a base está há 91 dias sem revisão geral (o limite é 90). Posso fazer essa revisão depois, se você pedir.
+1. [D2 · muda o produto] **Aplico este plano na base, com essa classificação?**
+   - **aplicar tudo** (recomendado) — gravo os 6 itens e rodo o validador; quem consultar a exceção passa a ver que há uma decisão em sentido contrário.
+   - **aplicar uma parte** — diga os números ou o que mudar na classificação; os itens 1 e 2 só funcionam juntos, porque o validador reprova decisão sem ficha.
+   - **não aplicar** — o acórdão fica fora da base; só a linha da pesquisa permanece.
+   - **não sei** — mostro como a regra ficaria, antes e depois, e pergunto de novo.
+2. [D2 · muda o produto] **Que nome ponho na ficha como responsável pela classificação?** Responda com o nome do profissional, que não pode ser a IA, ou "não sei": aí explico o que esse nome assume. Sem ele, não gravo o acórdão.
 
-**Próximo passo** — Com o seu OK e o nome, gravo, confiro com o validador e mostro o resultado.
+**Próximo passo** — Com o seu OK e o nome, gravo os itens aprovados e confiro a base.

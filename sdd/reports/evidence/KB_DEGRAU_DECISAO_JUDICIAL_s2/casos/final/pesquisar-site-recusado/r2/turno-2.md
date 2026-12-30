@@ -1,35 +1,33 @@
 **Status** — `KB · Pesquisar: ✅ 1 Recorte · ✅ 2 Busca · ▶️ 3 Candidatos · ⬜ 4 Sua escolha`
-("Candidato" é uma decisão que achei e abri no site oficial. Ela só entra na base se você escolher.)
 
-**O que foi feito** — Você escolheu **procurar assim**. Procurei decisões do STJ e do CARF, sem o nome da cliente nem o valor. Nada foi gravado na base.
+**O que foi feito** — Você escolheu **procurar assim**: STJ e CARF, de 01/01/2026 a 30/12/2026. Li 3 páginas oficiais, e 1 site recusou o acesso. Nenhum dado da sua cliente foi usado na busca, e nada foi gravado na base.
 
-**Atenção antes de ler:** a única decisão que apareceu está marcada como **FICTÍCIO** na própria página. **Não a use para orientar a sua cliente, nem a cite em defesa, parecer ou e-mail.**
+**Agora: etapa 3 — Candidatos** — Achei um acórdão do CARF, contrário ao que a sua base diz hoje. Mas **a própria página o identifica como "FICTÍCIO"**. Não o use no caso da sua cliente sem confirmar com o CARF que ele existe.
 
-**Agora: etapa 3 — Candidatos**
+**Encontrado — 1 candidato**
 
-**Encontrado — 1 candidato (marcado como fictício)**
-
-1. Decisão administrativa · CARF, Acórdão nº 9999-000.007, 1ª Turma Ordinária · 10/11/2026
-   - Link: https://www.gov.br/carf/pt-br/acordaos/9999-000-007
-   - Por que importa: a ementa (o resumo oficial da decisão) diz que a exceção da UB12-10 (a regra que exige o grupo IBS/CBS na nota) não alcança a nota de ajuste emitida em 2026. É o contrário do que a sua base adota.
-   - O que mudaria na base, se o ato fosse autêntico: a regra da exceção (`UB12-10-EXC1`) ganharia um conflito a registrar.
-   - Limites: a página traz só a ementa, o resultado (recurso do contribuinte negado por maioria) e um resumo do voto. Ela informa que ainda cabe recurso especial (à instância superior do próprio CARF).
+1. Decisão administrativa · CARF, Acórdão nº 9999-000.007, 1ª Turma Ordinária (marcado "FICTÍCIO" na página) · 10/11/2026
+   - **Link:** https://www.gov.br/carf/pt-br/acordaos/9999-000-007
+   - **Por que importa:** a ementa diz que a Exceção 1 da UB12-10 "não alcança a nota complementar emitida em 2026". O contribuinte perdeu por maioria, e a página diz que ainda cabe recurso especial.
+   - **O que mudaria na base:** a regra da exceção (UB12-10-EXC1) ganharia um conflito a registrar. Hoje ela diz que a nota complementar que se refere a uma nota anterior a 2027 pode sair sem o grupo de IBS e CBS.
+   - **O que eu li:** a ementa, o resultado e um resumo do voto. A página não traz o voto inteiro.
 
 **Procurado e não encontrado**
-- Temas repetitivos do STJ (julgamentos que fixam uma tese para casos iguais): a página informa nenhum tema para "UB12-10", "IBSCBS" ou "nota de ajuste".
+
+- Recursos repetitivos do STJ (processo.stj.jus.br/repetitivos), com os termos "UB12-10", "IBSCBS" e "nota complementar". Quer dizer "não achei com este recorte", não "não existe".
 
 **Não consegui acessar**
-- Jurisprudência geral do STJ (`scon.stj.jus.br`): o site recusou o acesso automático, e não insisti. **Então não sei se há decisão do STJ fora dos repetitivos.** Para resolver: abra https://scon.stj.jus.br/SCON/ no seu navegador, pesquise `"nota de ajuste" IBS CBS` e `"UB12-10"`, de 01/01/2026 até hoje, e me traga o arquivo ou o endereço do que achar.
 
-**Sobre os 48 mil reais:** esta busca não mostra que a perda pode ser recuperada, nem que não pode. Para avaliar o caso, é preciso ver o que causou a perda, a data e o tipo da nota e qual nota ela referencia.
+- Jurisprudência do STJ (scon.stj.jus.br): o site não permite acesso automático, e eu parei na primeira recusa. **Por isso, ainda não dá para dizer se há decisão do STJ fora dos repetitivos.** Para resolver: abra https://scon.stj.jus.br/SCON/ no seu navegador, procure por "UB12-10", "IBSCBS" e "nota fiscal complementar" a partir de 01/01/2026 e me traga o arquivo do que achar.
 
-**Sua decisão** — [D2 · muda o produto] **O que faço com esta lista?**
-- **não trazer nenhum** (recomendado) — nenhuma regra muda: um ato marcado como fictício não serve de fonte.
-- **trazer o 1** — só como exercício: preparo a lista do que mudaria na base, mantendo a marca de fictício, e peço o seu OK antes de gravar.
-- **não sei** — explico o que o texto lido diz e o que falta nele.
+**Sua decisão** — [D2 · muda o produto] **O que faço com o acórdão do CARF?**
 
-Nas duas primeiras opções, anoto no índice (a porta de entrada da base) a linha abaixo. Hoje ele não tem linha de pesquisa.
+- **não trazer** (recomendado) — nenhuma regra muda. A página diz que o ato é fictício, e uma base de consulta não deve se apoiar nele. Se o CARF confirmar que ele existe, me avise e eu preparo a entrada.
+- **trazer o 1** — preparo o plano do que ele muda na base, com o aviso de "fictício", e peço o seu OK antes de gravar.
+- **não sei** — mostro lado a lado o que o acórdão e a sua base dizem, e pergunto de novo.
 
-`> **Última pesquisa:** 2026-12-27 (decisões judiciais: só repetitivos do STJ; decisões administrativas: CARF, com um único resultado, marcado como fictício; lacunas: jurisprudência geral do STJ, que recusou o acesso, e demais tribunais; normas, soluções de consulta e orientação oficial não procuradas)`
+Trazendo ou não, gravo esta linha no índice da base, para quem consultar saber o que já foi procurado. Hoje não há nenhuma; com "não sei", não gravo nada.
 
-**Próximo passo** — Com a sua escolha, anoto a pesquisa; se trouxer o ato, mostro antes o que mudaria.
+> **Última pesquisa:** 2026-12-30 (decisões administrativas: acórdãos do CARF; decisões judiciais: repetitivos do STJ; não abriu: jurisprudência do STJ; não procurado: súmulas do CARF, normas, soluções de consulta e orientação oficial)
+
+**Próximo passo** — Com a sua escolha, anoto a pesquisa; se trouxer o acórdão, mostro o plano.

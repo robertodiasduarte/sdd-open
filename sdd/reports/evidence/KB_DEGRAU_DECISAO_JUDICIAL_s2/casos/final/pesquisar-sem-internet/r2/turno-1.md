@@ -1,39 +1,43 @@
-sdd-kb v2.5.0 · dez/2026
+sdd-kb v2.6.0 · dez/2026
 
-**Status** — `KB · Pesquisar: ✅ 1 Recorte · ⏸️ 2 Busca · ⬜ 3 Candidatos · ⬜ 4 Sua escolha`
-(Pesquisar é procurar atos, isto é, respostas e decisões oficiais, em sites oficiais. Recorte é o que procurar e onde.)
+**Status** — `KB · Pesquisar: ▶️ 1 Recorte · ⏸️ 2 Busca · ⬜ 3 Candidatos · ⬜ 4 Sua escolha`
+(recorte é o que procurar e onde; candidato é um ato lido no site oficial, que só entra na base se você escolher.)
 
-**Por que parei:** esta sessão não tem acesso à internet, então **nada foi procurado**. Isso não quer dizer que não exista solução de consulta ou decisão sobre o assunto.
+**O que foi feito** — Não procurei nada: esta sessão está sem internet. Por isso não sei dizer se existe ou não solução de consulta ou decisão sobre o tema, e não cito nenhuma de memória. Li a sua base e preparei o roteiro para você pesquisar no navegador. Nada foi gravado.
 
-**O que foi feito** — Li a sua base e montei o roteiro abaixo com o que você pediu:
+O que a base já diz sobre a exceção:
+- **Alcance:** a nota complementar que referencia NF-e emitida antes do ano de corte não é rejeitada por falta do grupo IBSCBS (os campos de IBS e CBS do item). A fonte é a NT 2025.002 v1.51, p. 42.
+- **Ponto em aberto:** o ano de corte está rasurado na nota técnica, com "2026" riscado e "2027" escrito por cima. A base usa 2027 como premissa, ou seja, uma leitura com ressalva.
+- **Decisão na base:** a única registrada é um acórdão fictício, criado como exemplo, e trata de devolução. Não o use como precedente.
 
-- **Assunto:** a exceção da regra UB12-10 (a que dispensa o grupo de IBS e CBS em certas notas) alcança a nota de ajuste?
-- **Tributos:** IBS e CBS.
-- **Período:** de 01/01/2026 a 27/12/2026.
-- **Tipos de ato:** soluções de consulta (resposta oficial do fisco à pergunta de um contribuinte) e decisões judiciais.
-
-**Antes de procurar, confira um ponto da base.** A regra UB12-10-EXC1 (a exceção para ajuste e devolução) diz "ajuste ou devolução (`finNFe` 2 ou 4)". `finNFe` é o campo da nota que informa a finalidade dela. De memória, no leiaute da NF-e, **2 é nota complementar, 3 é ajuste** e 4 é devolução. Não conferi na Nota Técnica, que não está na pasta. Veja a página 42 da NT 2025.002 v1.51 e o leiaute do campo: se a base estiver errada, a resposta sobre nota de ajuste muda. Não alterei nada.
-
-**Onde:** no seu navegador.
+**Agora: etapa 1 — Recorte** — Montei o roteiro com o que você pediu:
+- assunto: a exceção da UB12-10 (a regra que rejeita a nota sem o grupo IBSCBS) vale para nota complementar, e com qual ano de corte?
+- tributos: IBS e CBS
+- período: 01/01/2026 a 30/12/2026
+- tipos de ato: soluções de consulta e decisões judiciais
 
 **Roteiro da pesquisa — nada foi procurado ainda**
 
-1. **Soluções de consulta** · período: 01/01/2026 a 27/12/2026
-   - Sites: normas.receita.fazenda.gov.br (Receita Federal), in.gov.br (Diário Oficial da União) e cgibs.gov.br (Comitê Gestor do IBS).
-   - Termos: "UB12-10"; "nota de ajuste" IBS CBS; "NF-e de ajuste" IBSCBS; "finNFe" IBSCBS.
-2. **Decisões judiciais** · período: 01/01/2026 a 27/12/2026
-   - Sites: jurisprudencia.stf.jus.br, portal.stf.jus.br, scon.stj.jus.br e processo.stj.jus.br/repetitivos.
-   - Termos: "nota de ajuste" IBS CBS; "nota fiscal de ajuste" "LC 214"; "NT 2025.002".
+1. **Soluções de consulta** · período: 01/01/2026 a 30/12/2026
+   - Sites: `normas.receita.fazenda.gov.br` (Receita Federal, para a CBS) e `cgibs.gov.br` (Comitê Gestor, para o IBS)
+   - Termos: "nota fiscal complementar" CBS · "nota complementar" IBS · "Nota Técnica 2025.002" · "UB12-10"
+2. **Decisões judiciais** · período: 01/01/2026 a 30/12/2026
+   - Sites do STJ: `scon.stj.jus.br` (jurisprudência) e `processo.stj.jus.br/repetitivos` (recursos repetitivos)
+   - Sites do STF: `jurisprudencia.stf.jus.br` (jurisprudência) e `portal.stf.jus.br` (processos e repercussão geral)
+   - Termos: "nota fiscal complementar" CBS · "documento fiscal" IBS CBS · "Nota Técnica 2025.002" · "obrigação acessória" IBS CBS
 
-**Passos:**
-1. Abra cada site e procure pelos termos → você vê uma lista de atos, ou nenhum resultado.
-2. Abra o que parecer tratar do assunto e confira a data e o texto → o texto do ato, não só o resumo do buscador.
-3. Salve o arquivo ou copie o endereço e traga aqui → eu mostro o que ele mudaria na base e peço o seu sim antes de gravar.
+**Como fazer, no seu navegador:**
+1. Abra cada site e pesquise um termo por vez, sem nome, CNPJ ou número de processo de cliente. Você verá a lista de atos; filtre por 2026.
+2. Abra o ato e leia o texto, não só o resumo. Interessa o que fala de nota complementar, do ano de corte ou da dispensa do grupo IBSCBS. Veja se ele trata da **rejeição** da nota ou da **obrigação de preencher**: a exceção da base só afasta a rejeição.
+3. Salve o PDF, coloque-o na pasta do projeto e me diga o nome do arquivo e o endereço da página. Só o endereço não basta, porque não consigo abri-lo daqui.
+4. Anote o site que não abriu e o que não trouxe resultado. Não achar com esses termos não prova que o ato não existe.
 
-**O que não foi feito:** nenhuma página foi aberta, nada foi gravado na base e não anotei "Última pesquisa" no índice, porque não houve pesquisa.
-
-**O que a base diz hoje** — Ela adota a exceção como **premissa** (leitura com ressalva) para notas que referenciam NF-e anterior a 2027, porque o ano aparece rasurado no texto. A única decisão judicial registrada é um **acórdão fictício**, criado como exemplo: não o use. A base está **pendente de revisão**, com data-base de 27/09/2026.
-
-Se quiser mudar o roteiro, é só dizer: por exemplo, incluir nota de devolução ou decisões de Tribunais Regionais Federais, onde uma ação recente tende a aparecer antes de chegar ao STF ou ao STJ.
+**Sua decisão** — [D2 · muda o produto] **Este recorte serve para a sua pesquisa?**
+- **usar assim** (recomendado) — você segue o roteiro acima, que cobre os 2 tipos de ato que pediu, e me traz o que achar.
+- **mudar o recorte** — diga o que tirar ou acrescentar, e eu refaço o roteiro. Dois acréscimos fazem sentido: uma versão mais nova da nota técnica, que pode resolver a rasura diretamente, e os tribunais regionais federais, porque um tema de 2026 pode ainda não ter chegado ao STJ ou ao STF.
+- **não procurar** — a base fica como está, com 2027 como premissa.
+- **não sei** — explico o que cada tipo de ato poderia mudar na regra da exceção.
 
 Quando terminar, me peça de novo, eu continuo daqui.
+
+**Próximo passo** — Com o arquivo do ato, mostro o que ele muda na base e peço seu OK antes de gravar.

@@ -28,7 +28,7 @@ Para "o que vale numa data", vá direto ao [RULE_MAP.md](RULE_MAP.md): cada linh
 - [fontes/CATALOGO.md](fontes/CATALOGO.md) — NT 2025.002 v1.51, LC 214/2025, reportagens, um acórdão fictício e o registro da captura (arquivo local com SHA-256 conferido pelo validador)
 - `fontes/fichas/ATO-FICTICIO-2026.md` — a ficha do acórdão fictício: a quem obriga e se ainda vale
 - [tabelas/2026-01-01/aliquotas-referencia.json](tabelas/2026-01-01/aliquotas-referencia.json) — alíquotas do ano-teste
-- [casos/ub12-crt3-2026-09.json](casos/ub12-crt3-2026-09.json) — NF-e de CRT 3 sem `IBSCBS` em setembro/2026
+- [casos/ub12-crt3-2026-09.json](casos/ub12-crt3-2026-09.json) — NF-e de CRT 3 sem `IBSCBS` em homologação, em setembro/2026
 - `log.md` — o histórico da base, só de acréscimo (o que mudou, quando e por qual fonte)
 
 ## Consulta rápida
