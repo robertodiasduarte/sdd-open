@@ -24,13 +24,12 @@
 
 ## Falta
 
-1. ✨ **Decisão do Roberto: a reserva do revisor.** Hoje é o glm-5.3-flash, que falhou em 14 de 120 chamadas e foi eliminado pela regra. O deepseek-v4.1-flash falhou em 1, mas também ficou abaixo do mínimo de graves (12 de 26). Nada muda sem o OK dele.
-2. ✨ **s3, a prova do auditor e do desempate**, com os achados já rebatidos no histórico. Nela entra também a medida do leitor da folha, que hoje é um agente sem ninguém técnico conferindo.
-3. 🐛 **Na s3, a frase da recomendação** diz "custou" sem o "até" quando falta o valor cobrado de alguma chamada (achado R1 da rodada 5). A tabela do placar já diz "até"; a medida1 não foi atingida.
-4. ✨ **s4, a skill com conversa guiada**, que grava a escolha só com o OK da pessoa.
-5. ✨ **Frente própria, depois da medida:** exigir um revisor aprovado em mudança de risco (decisão do Roberto no Brainstorm). Ainda não está na fila.
-6. 🐛 **Falso alarme da F80:** o detector de dado pessoal (`limpeza.py`) toma por CNPJ de letras uma frase comum em minúsculas. Aconteceu com uma frase do DEFINE da s2, que foi reescrita; o detector segue igual.
-7. ✨ **Preço do claude-opus-5-6** falta em `sdd/precos/`: o custo da sessão sai `n/d`.
+1. ✨ **s3, a prova do auditor e do desempate**, com os achados já rebatidos no histórico. Nela entra também a medida do leitor da folha, que hoje é um agente sem ninguém técnico conferindo.
+2. 🐛 **Na s3, a frase da recomendação** diz "custou" sem o "até" quando falta o valor cobrado de alguma chamada (achado R1 da rodada 5). A tabela do placar já diz "até"; a medida1 não foi atingida.
+3. ✨ **s4, a skill com conversa guiada**, que grava a escolha só com o OK da pessoa.
+4. ✨ **Frente própria, depois da medida:** exigir um revisor aprovado em mudança de risco (decisão do Roberto no Brainstorm). Ainda não está na fila.
+5. 🐛 **Falso alarme da F80:** o detector de dado pessoal (`limpeza.py`) toma por CNPJ de letras uma frase comum em minúsculas. Aconteceu com uma frase do DEFINE da s2, que foi reescrita; o detector segue igual.
+6. ✨ **Preço do claude-opus-5-6** falta em `sdd/precos/`: o custo da sessão sai `n/d`.
 
 Curadoria: na fila (`sdd/curadoria/fila/SDD_EVAL_REVIEW/` e `sdd/curadoria/fila/SDD_EVAL_REVIEW_s2/`).
 
@@ -72,6 +71,7 @@ CONCERNS. A recomendação é o gpt-6.1-sol (20 de 30 defeitos), o modelo que o 
 - 2026-12-29 — O piloto reprovou a regra de correção (8 de 10 na amostra). O Roberto avisou que não julga achado de código e mandou consertar antes de publicar.
 - 2026-12-30 — Regra nova no ar, 193 itens lidos às cegas por 2 agentes, e s1 publicada na main sem versão nova do pacote (OK do Roberto).
 - 2026-12-30 — s2: regra "até 3 defeitos a menos" e três modelos, escolha do Roberto. Medida paga, parada uma vez por falta de crédito e retomada. 703 achados lidos às cegas por 8 agentes. s2 publicada na main sem versão nova do pacote (OK do Roberto).
+- 2026-12-30 — O Roberto escolheu ficar sem revisor reserva: `sdd.revisor1 = codex` no git config do computador dele. Se o codex falhar, a revisão para.
 
 ---
 
@@ -90,9 +90,8 @@ Setup:
 3. python3 -B scripts/prova_revisor.py casos --provar (os 40 casos têm de passar)
 
 Tarefas:
-1. Se ainda estiver aberta, a decisão do Roberto sobre a reserva do revisor (item 1 de Falta).
-2. /sdd-define da s3: a prova do auditor e do desempate, com os achados já rebatidos no histórico, e a medida do leitor da folha.
-3. Consertar a frase "custou" sem "até" (item 3 de Falta).
+1. /sdd-define da s3: a prova do auditor e do desempate, com os achados já rebatidos no histórico, e a medida do leitor da folha.
+2. Consertar a frase "custou" sem "até" (item 2 de Falta).
 
 Não faça: trocar revisor configurado, gastar, push ou Release sem o OK do Roberto; pedir a ele que julgue achado de código; pôr gabarito no pedido ao modelo; usar material de projeto privado.
 Verify Gate: bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_EVAL_REVIEW_s2.md saiu 0 em 2026-12-30.
