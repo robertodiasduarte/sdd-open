@@ -21,6 +21,7 @@ Interpretive acts (sdd-kb 2.4.0): a decisao-judicial or decisao-administrativa i
 fontes/fichas/<id>.md (whom it binds, whether it still stands); a solucao-de-consulta without one is a WARN. The record
 caps the status of the rules whose `fonte` is the act: `confirmado` only when it binds the administration and stands.
 `apoio: [ids]` in a rule lists the sources that support it; support never raises or lowers the status.
+A formatted CPF or CNPJ in a record fails; 11 digits in a row that may be a CPF are only a WARN (sdd-kb 2.6.0).
 
 Maintenance (both profiles, sdd-kb 2.3.0): every relative markdown link outside code and outside fontes/ must
 resolve; every .md under concepts/, patterns/ and reference/ must be reachable by links from index.md (rules/ and
@@ -199,6 +200,57 @@ CPF_CNPJ = re.compile(r"(?<!\d)(?:\d{3}\.\d{3}\.\d{3}-\d{2}"
                       r"|[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2}"
                       r"|(?=[A-Za-z.]*\d)[0-9A-Za-z]{2}\.[0-9A-Za-z]{3}\.[0-9A-Za-z]{3}/[0-9A-Za-z]{4}-\d{2})(?!\d)")
 
+# Eleven digits in a row, on their own: not part of a longer or formatted number, nor of a code such as AC12345.
+ONZE = re.compile(r"(?<![0-9])(?<![0-9][./-])(?:(?<![^\W\d_])|(?<=[Cc][Pp][Ff]))([0-9]{11})(?![0-9]|[./-][0-9]|[^\W\d_])")
+ROTULO_CPF = re.compile(r"cpf[^\w\n]*(?:n[ºo°.]*[^\w\n]*)?\Z", re.I)
+NO_ENDERECO = re.compile(r"(?:https?://|www\.)\S*\Z")
+CAMPO_DO_ATO = re.compile(r"(?:ato|superada_por|base_do_vinculo)[ \t]*:")
+PEDACO = re.compile(r"[^\W\d_]+|[0-9][0-9./-]*|\n[ \t]*\n|[^\w\s]")
+# What a case or an act is called, and the words that may stand between that name and its number.
+NOME_DE_ATO = frozenset("""processo processos proc autos recurso recursos apelação apelações agravo agravos mandado embargos
+    acórdão acórdãos súmula súmulas tema temas ação ações reclamação decisão despacho sentença resolução portaria parecer protocolo
+    dossiê solução soluções resp aresp eresp re are adi adc ado adpf rcl hc ms rms ai agint agrg edcl sc""".split())
+LIGACAO = frozenset("""n nº no nos na nas em e ou o a os as de do da dos das sob número números nr num administrativo
+    administrativa administrativos fiscal fiscais judicial judiciais eletrônico digital especial especiais extraordinário voluntário
+    ordinário interno instrumento segurança declaração divergência consulta origem cível direta inconstitucionalidade vinculante
+    cosit disit stf stj carf trf tst""".split())
+
+
+def cpf_valido(d):
+    """The two check digits of a CPF. Eleven equal digits pass the sum and are not a CPF."""
+    n = [int(c) for c in d]
+    return len(set(d)) > 1 and all(sum(v * p for v, p in zip(n, range(k + 1, 1, -1))) * 10 % 11 % 10 == n[k] for k in (9, 10))
+
+
+def numero_de_ato(antes):
+    """Does the text right before a number name a case or an act? Read backwards, piece by piece, until one decides."""
+    pedacos = [p.lower() for p in PEDACO.findall(antes)]
+    for i in range(len(pedacos) - 1, -1, -1):
+        p = pedacos[i]
+        if p in NOME_DE_ATO:
+            return True
+        if p == ".":   # "n." and "proc." go on; the end of a sentence does not
+            if i == 0 or pedacos[i - 1] not in ("n", "nr", "num", "proc"):
+                return False
+        elif p in ";!?" or p[0] == "\n" or (p[0].isalpha() and p not in LIGACAO):
+            return False
+    return False
+
+
+def cpf_sem_pontuacao(texto):
+    """How many numbers in the record may be a CPF written without dots. The number of a case or of an act never counts."""
+    achados = comeco = visto = 0
+    for m in ONZE.finditer(texto):
+        ini = m.start()
+        quebra = texto.rfind("\n", visto, ini)
+        comeco, visto = (quebra + 1 if quebra >= 0 else comeco), ini
+        if not cpf_valido(m.group(1)):
+            continue
+        antes = texto[max(0, ini - 200):ini]
+        if ROTULO_CPF.search(antes) or not (NO_ENDERECO.search(antes) or CAMPO_DO_ATO.match(texto, comeco) or numero_de_ato(antes)):
+            achados += 1
+    return achados
+
 
 def _texto(v):
     """A filled text field: a string that is neither empty, nor a dash, nor has a {placeholder} left in it. Any braces
@@ -265,7 +317,17 @@ def check_fichas(root, catalogo, rules):
         lidas.add(path.stem)
         if CPF_CNPJ.search(f"{path.name}\n{texto}"):   # first and alone: the other messages quote what is in the file
             ok = fail(f"fontes/fichas/{CPF_CNPJ.sub('[…]', path.name)}: CPF or CNPJ in the record — remove it; cite only the number of the act")
-        elif erro:
+            continue
+        if re.search(r"[0-9]{11}", path.stem) and not re.search(r"cpf", path.stem, re.I):
+            corpo = texto.replace(path.stem, "")   # the id of the act, repeated in the record, is not a CPF
+        else:
+            corpo = f"{path.stem}\n{texto}"
+        n = cpf_sem_pontuacao(corpo)
+        if n:
+            nome = ONZE.sub("[…]", path.name)
+            warn(f"fontes/fichas/{nome}: {n} number(s) of 11 digits in the record may be a CPF without dots — "
+                 "if so, remove it before the commit; if it is the number of a case, write `processo nº` before it")
+        if erro:
             ok = fail(f"fontes/fichas/{erro}")
         elif check_ficha(path, fm, texto, catalogo):
             boas[path.stem] = fm

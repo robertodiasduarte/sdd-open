@@ -209,7 +209,7 @@ rejeita placeholder-codigo "unsubstituted placeholder" "$(dom placeholder-codigo
 
 # ── rejeitadas: perfil normativo ──────────────────────────────────────────────
 projeto sem-vigencia example-kb-normativo normativo
-troca sem-vigencia rules/UB12-10-EXC1.md "  de: 2026-08-03
+troca sem-vigencia rules/UB12-10-EXC1.md "  de: 2026-07-01
 " ""
 rejeita sem-vigencia "vigencia.de missing" "$(dom sem-vigencia)"
 
