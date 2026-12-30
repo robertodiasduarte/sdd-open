@@ -31,3 +31,13 @@ Rodada 2, mesmo revisor e auditor. O auditor discordou dos três; conferidos no 
 | R3 | LOW | APLICADA | rodada=2 | teste: `test_r3_endereco_em_maiusculas` · endereço sem distinguir maiúsculas | nao | EXTERNAL_REVIEW_20261230-182554 | — |
 
 revisor2: dispensado rodada=2 — sem superfície de risco
+
+Rodada 3, mesmo revisor e auditor, sobre o código com as 24 execuções prontas. Consertos com os testes da classe `RevisaoExterna3`, vermelhos antes (`sdd/reports/evidence/KB_ACERTOS_s2/REVISAO-3.antes.log`).
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | HIGH | APLICADA | rodada=3 | teste: `test_r1_numero_no_nome_nunca_sai_no_aviso` · o aviso esconde do nome da ficha todo número de 11 dígitos ou mais, mesmo dentro de um código | nao | EXTERNAL_REVIEW_20261230-183948 | — |
+| R2 | MED | APLICADA | rodada=3 | teste: `test_r2_id_igual_ao_numero_nao_esconde_o_cpf` · o id repetido no corpo só cala quando não vem logo depois de "CPF" | nao | EXTERNAL_REVIEW_20261230-183948 | — |
+| N1 | MED | REBATIDA_EVIDENCIA | rodada=3 | campo com recuo não chega ao aviso: a leitura da ficha já reprova, com "indented key 'ato' without a parent key" (`parse_frontmatter`, em `kb_normativo.py`) | nao | EXTERNAL_REVIEW_20261230-183948 | — |
+
+revisor2: dispensado rodada=3 — sem superfície de risco
