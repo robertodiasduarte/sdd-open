@@ -488,6 +488,10 @@ python3 .agents/skills/sdd-irpf-review/scripts/irpf_review.py decidir . <item> t
   lista, o `alcance.json` dele com erro) e rode de novo.
 - `o texto que sairia de <item> traz um CPF inteiro` (exit 1, nada gravado) ⇒ o aluno anotou um CPF na regra ou na ficha
   dele, e o registro guardaria uma cópia. Peça que ele escreva `[CPF]` no lugar do número, naquele arquivo, e rode de novo.
+- `<arquivo> traz um CPF inteiro` (exit 1, nada gravado; vale também no `registrar`) ⇒ o arquivo que a decisão ia regravar
+  já tinha um número escrito à mão. Peça que ele troque o número por `[CPF]` naquele arquivo e rode de novo.
+- `<caminho> aponta para fora do projeto` (exit 1, nada gravado; vale também no `registrar` e no `instalar`) ⇒ a pasta ou o
+  arquivo é um atalho para outro lugar. Diga qual é e pergunte se ele o troca por uma pasta comum; não troque por ele.
 - `DECISÃO INTERROMPIDA` (exit 1) ⇒ a gravação falhou no meio; resolvida a causa, rode **o mesmo comando**: o trazer
   continua de onde parou e o registro ganha a linha uma vez só. Dois `decidir` ao mesmo tempo não gravam juntos: o
   segundo sai com `outro decidir está gravando nesta base agora`.

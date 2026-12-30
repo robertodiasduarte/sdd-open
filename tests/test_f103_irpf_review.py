@@ -75,12 +75,13 @@ def formas_aceitas(n: str) -> list:
     a, b, c, d = partes(n)
     return [f"{a}.{b}.{c}-{d}", n, f"{a} {b} {c} {d}", f"{a} {b} {c}-{d}", f"{a}.{b}.{c}/{d}", f"{a}{b}{c}-{d}",
             f"{a}.{b}.{c}–{d}", f"CPF{n}", f"cpf:{n}", f"({n})", f"|{n}|", f"`{n}`", f"{n}.", f"{n}, titular",
-            f"cpf_{n}", f"nº {a}.{b}.{c}-{d}.", f"{a}\u00a0{b}\u00a0{c}\u00a0{d}", f"{a}.{b}.{c}.{d}"]
+            f"cpf_{n}", f"nº {a}.{b}.{c}-{d}.", f"{a}\u00a0{b}\u00a0{c}\u00a0{d}", f"{a}.{b}.{c}.{d}",
+            f"Maria,{n},5000.00", f"1,{n},{a}", f"[{a},{n},{a}]", f"30,{a}.{b}.{c}-{d},45"]
 
 
 def formas_recusadas(n: str) -> list:
     a, b, c, d = partes(n)
-    return ["deadbeef" + n + "cafe", n + "99", "1" + n, f"R$ {a}.{b}.{c},{d}", f"0,{n}", f"{n}.55", f"12-{n}",
+    return ["deadbeef" + n + "cafe", n + "99", "1" + n, f"R$ {a}.{b}.{c},{d}", f"0,{n}", f"{n}.55", f"{n},55", f"12-{n}",
             f"{a}.{b}.{c}-{(int(d) + 1) % 100:02d}", ".".join(["111"] * 3) + "-11", "12.345.678" + "/0001-95", "a" + n]
 
 
@@ -345,6 +346,17 @@ class Instalar(Irpf):
         self.assertEqual({k.split("/")[0] for k in dado["arquivos"]}, {BASE})
         self.assertNotIn(PROPRIA, dado["dominios"])
 
+    @unittest.skipIf(*SEM_SYMLINK)
+    def test_at002_pasta_das_bases_que_e_link_para_fora_nao_recebe_a_base(self):
+        p = self.projeto(instalar=False)
+        fora = self.tmp / "outro-projeto"
+        fora.mkdir()
+        (p / "sdd/kb").symlink_to(fora, target_is_directory=True)
+        rc, out = self.irpf("instalar", p)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("aponta para fora do projeto", out)
+        self.assertEqual(arvore(fora), {})
+
 
 # ── AT-003 · escopo ──────────────────────────────────────────────────────────────────────────────────────────
 
@@ -477,6 +489,10 @@ class CpfNoDefine(Irpf):
         self.assertEqual(rc, 0, out)
         self.assertIn("CPF NO DEFINE — 3", out)
         self.assertEqual([len(re.findall(rf"linha {n}\b", out)) for n in (3, 4)], [2, 1])
+        rc, out = self.irpf("cpf", self.define(f"[{N1},{N2}]"))   # numa lista sem espaço, os dois
+        self.assertEqual(rc, 0, out)
+        self.assertIn("CPF NO DEFINE — 2", out)
+        self.sem_o_numero(out, fora=(self.p / "sdd/features/DEFINE_X.md",))
 
     def test_at005_sem_decisao_nao_ha_foto_nem_revisor(self):
         self.projeto()
@@ -804,6 +820,56 @@ class Escolha(Irpf):
         self.assertIn("motivo", out)
         self.assertEqual(arvore(p), antes)
 
+    @unittest.skipIf(*SEM_SYMLINK)
+    def test_at009_base_propria_por_link_nao_grava_fora_do_projeto(self):
+        p = self.projeto()
+        self.grava(self.liminar())
+        fora = self.tmp / "outro-projeto"
+        fora.mkdir()
+        propria = p / "sdd/kb" / PROPRIA
+        for nome in ("a pasta", "a tabela", "o índice das bases"):
+            with self.subTest(nome):
+                indice = p / "sdd/kb/_index.yaml"
+                guardado = indice.read_bytes()
+                if nome == "a pasta":
+                    propria.symlink_to(fora, target_is_directory=True)
+                elif nome == "a tabela":
+                    propria.mkdir(exist_ok=True)
+                    self.escreve(self.tmp, "outro-projeto/interpretacoes.md", "# Interpretações de outro projeto\n")
+                    (propria / "interpretacoes.md").symlink_to(fora / "interpretacoes.md")
+                else:
+                    self.escreve(self.tmp, "outro-projeto/_index.yaml", guardado.decode("utf-8"))
+                    indice.unlink()
+                    indice.symlink_to(fora / "_index.yaml")
+                antes = arvore(fora), arvore(p)
+                rc, out = self.registrar("A1", "aplicar", "--leitura", LIMINAR[0], "--motivo", "sigo a data da lei")
+                self.assertEqual(rc, 1, out)
+                self.assertIn("aponta para fora do projeto", out)
+                self.assertEqual((arvore(fora), arvore(p)), antes)
+                if propria.is_symlink():
+                    propria.unlink()
+                elif propria.is_dir():
+                    shutil.rmtree(propria)
+                if indice.is_symlink():
+                    indice.unlink()
+                    indice.write_bytes(guardado)
+        self.assertEqual(self.registrar("A1", "aplicar", "--leitura", LIMINAR[0], "--motivo", "sigo a data da lei")[0], 0)
+
+    def test_at014_cpf_escrito_a_mao_na_base_propria_nao_e_regravado(self):
+        p = self.projeto()
+        self.grava(self.liminar())
+        for nome in ("log.md", "interpretacoes.md"):
+            with self.subTest(nome):
+                f = self.escreve(p, f"sdd/kb/{PROPRIA}/{nome}", f"# {nome}\n\nanotação: {N1}\n")
+                antes = arvore(p)
+                rc, out = self.registrar("A1", "aplicar", "--leitura", LIMINAR[0], "--motivo", "sigo a data da lei")
+                self.assertEqual(rc, 1, out)
+                self.assertIn(nome, out)
+                self.assertIn(mascara(N1), out)
+                self.sem_o_numero(out, fora=(f,))
+                self.assertEqual(arvore(p), antes)
+                f.unlink()
+
 
 # ── AT-010 · novidades da base ───────────────────────────────────────────────────────────────────────────────
 
@@ -953,6 +1019,43 @@ class Novidades(Cenario, Sandbox):
                 f.write_text(limpo + "[CPF].\n", encoding="utf-8")
                 self.traz(iid)
                 self.assertIn("Nota do escritório sobre o titular [CPF].", self.registro())
+
+    def test_at014_cpf_escrito_a_mao_no_que_a_decisao_regrava(self):
+        """O registro da semente e o log e o índice da base são regravados pela decisão: com um número neles, nada é gravado."""
+        self.com_ato_instalado()
+        self.regras["R-2"] = regra("R-2", fonte="LEI-2", corpo="Texto novo da R-2.")
+        self.publica()
+        registro = self.escreve(self.p, "sdd/IRPF_SEMENTE.md", "# Decisões\n")
+        for f, decisoes in ((registro, ("adiar", "recusar", "trazer")), (self.kb / "log.md", ("trazer",)),
+                            (self.kb / "index.md", ("trazer",))):
+            limpo = f.read_text(encoding="utf-8")
+            f.write_text(limpo + f"\nanotação: {N1}\n", encoding="utf-8")
+            antes = arvore(self.p)
+            for decisao in decisoes:
+                with self.subTest(arquivo=f.name, decisao=decisao):
+                    rc, out = self.decidir("R-2", decisao, "--motivo", "teste")
+                    self.assertEqual(rc, 1, out)
+                    self.assertIn("DECISÃO NÃO GRAVADA", out)
+                    self.assertIn(f.name, out)
+                    self.assertIn(mascara(N1), out)
+                    self.assertNotIn(N1, out)
+                    self.assertEqual(arvore(self.p), antes)
+            f.write_text(limpo, encoding="utf-8")
+        self.traz("R-2")
+
+    @unittest.skipIf(*SEM_SYMLINK)
+    def test_at010_base_que_e_link_para_fora_nao_e_gravada(self):
+        self.com_ato_instalado()
+        self.regras["R-2"] = regra("R-2", fonte="LEI-2", corpo="Texto novo da R-2.")
+        self.publica()
+        fora = self.tmp / "base-de-outro-projeto"
+        self.kb.rename(fora)
+        self.kb.symlink_to(fora, target_is_directory=True)
+        antes = arvore(fora), arvore(self.p)
+        rc, out = self.decidir("R-2", "trazer")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("aponta para fora do projeto", out)
+        self.assertEqual((arvore(fora), arvore(self.p)), antes)
 
 
 # ── AT-011 · gabarito ────────────────────────────────────────────────────────────────────────────────────────

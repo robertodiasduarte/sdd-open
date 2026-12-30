@@ -139,7 +139,8 @@ def configurar(tema, skill, entrada):
     T.aceita_sem_tipo = bool(r.get("aceita_sem_tipo"))
     T.cpf = bool(r.get("cpf"))
     T.provisoria = bool(r.get("provisoria"))
-    T.trilha_rigida = bool(r.get("trilha_rigida"))   # vazio não é nome; id de achado não se repete; N.A. não traz achado
+    T.trilha_rigida = bool(r.get("trilha_rigida"))   # vazio não é nome; id de achado não se repete; N.A. não traz achado;
+    #                                                  nada se grava por link que sai do projeto
     if T.cpf and not T.registro_cpf:
         falta("nomes.registro_cpf")
     T.marcadoras = dict((tema.get("cobertura") or {}).get("marcadoras") or {})
@@ -178,11 +179,12 @@ def base_do_tema(nome):
 
 # formas aceitas (A, B e C de 3 dígitos, D de 2; letras porque a trava de publicação barra 11 dígitos seguidos):
 # A.B.C-D · ABCD · A B C D · A B C-D · ABC-D · A.B.C/D · A.B.C.D · espaço duro · hífens tipográficos (U+2010 a U+2013) · colado a "CPF" · entre parênteses, crases, barras
-# verticais, seguido de vírgula ou ponto. Recusadas: dentro de código sha ou palavra, de número maior, de valor com decimal
+# verticais, seguido de vírgula ou ponto, entre vírgulas sem espaço (CSV, lista). Recusadas: dentro de código sha ou
+# palavra, de número maior, de valor com decimal ("0," antes; ponto e algarismo, ou vírgula e 1 ou 2 algarismos, depois)
 RE_CPF = re.compile(
-    r"(?:(?<![^\W_])|(?<=[cC][pP][fF]))(?<!\d[.,\-])"
-    r"(\d{3})([. \u00a0]?)(\d{3})\2(\d{3})[.\-/ \u00a0\u2010-\u2013]?(?P<final>\d{2})"
-    r"(?![^\W_])(?![.,\-]\d)")
+    r"(?:(?<![^\W_])|(?<=[cC][pP][fF]))(?<!\d[.\-])(?<!\b0,)"
+    r"(\d{3})([. \u00a0]?)(\d{3})\2(\d{3})(?P<sep>[.\-/ \u00a0\u2010-\u2013])?(?P<final>\d{2})"
+    r"(?![^\W_])(?![.\-]\d)(?(sep)|(?!,\d{1,2}(?!\d)))")
 
 
 def _dv(digitos, pesos):
@@ -777,13 +779,15 @@ def cmd_instalar(args):
             linhas.append("a semente desta versão não traz regra nova nem mudada em relação à sua base")
         sair(EXIT_OK, "BASE JÁ INSTALADA", linhas)
 
+    index = os.path.join(kb, "_index.yaml")
+    atual = ler(index) if os.path.isfile(index) else INDEX_NOVO
+    exigir_destinos(raiz, "BASE NÃO INSTALADA", {index: atual, **{
+        os.path.join(kb, rel.split("/")[0]): "" for rel in semente["arquivos"]}})
     for rel, texto in sorted(semente["arquivos"].items()):
         partes = rel.split("/")
         if rel.startswith("/") or ".." in partes or not base_do_tema(partes[0]):
             sair(EXIT_USO, "SEMENTE FORA DA FORMA", [f"caminho recusado na semente: {uma_linha(sem_controle(rel))}"])
         gravar(os.path.join(kb, *partes), texto)
-    index = os.path.join(kb, "_index.yaml")
-    atual = ler(index) if os.path.isfile(index) else INDEX_NOVO
     novo, registradas = registrar_dominios(atual, semente["dominios"])
     if novo != atual or not os.path.isfile(index):
         gravar(index, novo)
@@ -3262,6 +3266,22 @@ def exigir_dentro_da_base(raiz, base, destinos):
                 "→ troque o link por uma pasta comum e rode de novo; nada foi gravado"])
 
 
+def exigir_destinos(raiz, resultado, escritas):
+    """O último passo antes de gravar, com tudo o que vai ser gravado ({caminho: texto}): com `trilha_rigida`, nenhum
+    destino sai do projeto por link; com `cpf`, nenhum arquivo é regravado com um número inteiro escrito à mão nele."""
+    rel = lambda c: os.path.relpath(c, raiz).replace(os.sep, "/")
+    erros = [f"{rel(c)} aponta para fora do projeto (pasta ou arquivo que é link)"
+             for c in escritas if not dentro(c, raiz)] if T.trilha_rigida else []
+    if erros:
+        erros.append("→ troque o link por uma pasta ou um arquivo comum e rode de novo; nada foi gravado")
+    com_cpf = [f"{rel(c)} traz um CPF inteiro ({', '.join(m for _, m in cpfs(texto))})"
+               for c, texto in escritas.items() if cpfs(texto)] if T.cpf else []
+    if com_cpf:
+        erros += com_cpf + ["→ apague o número desse arquivo e rode de novo; nada foi gravado"]
+    if erros:
+        sair(EXIT_REPROVADO, resultado, erros)
+
+
 def mapa_regerado(km, pasta, base, novos):
     """(RULE_MAP novo ou None se não muda, aviso ou None), pela sdd-kb instalada ao lado."""
     rm_cam = os.path.join(pasta, "RULE_MAP.md")
@@ -4117,6 +4137,7 @@ def gravar_decisao(raiz, reg_txt, linhas_reg, blocos, escritas, rid):
     # nada é gravado se algum destino não aceita escrita; e o texto que saiu de uma regra editada vai ao registro antes
     # da base, para nunca ficar só na memória
     reg_cam = os.path.join(raiz, *T.registro.split("/"))
+    exigir_destinos(raiz, "DECISÃO NÃO GRAVADA", {**escritas, reg_cam: novo_reg})
     sem_escrita = [os.path.relpath(c, raiz) for c in list(escritas) + [reg_cam] if not pode_gravar(c)]
     if sem_escrita:
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"sem permissão de escrita: {', '.join(sem_escrita)}",
@@ -4582,6 +4603,7 @@ def cmd_registrar(args):
             escritas[cam] = novo
             avisos.append(f"interpretação adotada gravada em sdd/kb/{T.propria}/interpretacoes.md: {rid} → leitura "
                           f"{leitura}")
+    exigir_destinos(raiz, "DECISÃO NÃO GRAVADA", escritas)
     sem_escrita = [os.path.relpath(c, raiz) for c in escritas if not pode_gravar(c)]
     if sem_escrita:
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"sem permissão de escrita: {', '.join(sem_escrita)}",
