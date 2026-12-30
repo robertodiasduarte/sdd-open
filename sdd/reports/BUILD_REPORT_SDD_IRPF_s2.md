@@ -289,7 +289,7 @@ Tipos, landmines, drift e smoke também estão sem comando configurado neste rep
 **Contrato de aceite (passo 1.5 da `sdd-build`):** N.A. (1 camada)
 **Veredito do avaliador (C1):** N.A. (1 camada)
 
-A revisão externa do código está no ledger: rodada 1 em parte do diff, rodadas 2, 3 e 4 no diff inteiro, rodada 5 no programa e nos testes.
+A revisão externa do código está no ledger: rodada 1 em parte do diff, rodadas 2, 3 e 4 no diff inteiro, rodadas 5 e 6 no programa e nos testes.
 
 ---
 
@@ -331,7 +331,7 @@ O `Antes` roda os testes contra o motor da main. O AT-001 já estava verde nele:
 - [x] Revisão externa do diff inteiro, rodada 3: 8 achados, 6 aplicados e 2 rebatidos
 - [x] Revisão externa do diff inteiro, rodada 4: 5 linhas no ledger, que são 4 problemas; 3 aplicados e 1 rebatido
 - [x] Revisão externa do programa e dos testes, rodada 5: 1 achado, aplicado
-- [ ] Revisão externa do programa e dos testes, rodada 6, sobre a correção da rodada 5: antes da publicação
+- [x] Revisão externa do programa e dos testes, rodada 6: nenhum achado do revisor; 3 do auditor, rebatidos com execução
 
 ---
 

@@ -1471,6 +1471,7 @@ class RegistroDoCpf(Irpf):
         rc, out = self.manter(d, motivo="segundo motivo", quando="2026-12-29T16:00Z")
         self.assertEqual(rc, 1, out)
         self.assertIn("DECISÃO NÃO GRAVADA", out)
+        self.assertIn("IRPF_CPF_MANTIDO.md traz um CPF inteiro, escrito à mão", out)   # diz onde o número está
         self.assertIn(mascara(N1), out)
         self.assertEqual(arvore(self.p), antes)
         self.sem_o_numero(out, fora=(d, self.registro))
