@@ -61,7 +61,7 @@ mordeu_antes: —
 
 ```text
 <<<CANDIDATO_PLAYBOOK
-secao: Testes
+secao: Reviews / harness
 sup: `unittest` `-k` `fnmatch` `prova`
 regra: `python3 -m unittest -k nome` casa com todo teste que contém o nome: um vizinho pode falhar no lugar do teste citado e dar a prova. **Do instead:** usar `-k "*.nome"`, que compara o id inteiro, e exigir `Ran 1 test`
 evidencia: tests/test_f106_s2_recomendacao.py (test_s2_at002_o_vizinho_de_nome_parecido_nao_da_a_prova; sabotagem do AT-002)
