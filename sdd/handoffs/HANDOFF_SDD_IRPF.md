@@ -9,15 +9,16 @@
 | **Feature** | SDD_IRPF |
 | **Código** | F103 |
 | **Objetivo** | o aluno contador ter, no fim do Define, uma revisão dos requisitos contra as regras do imposto de renda da pessoa física e da retenção feita por quem paga a ela, com achados que ele decide um a um |
-| **Status** | 🚢 s1 (a base) publicada em 2026-12-29 e s2 (a skill `sdd-irpf-review` 1.0.0) publicada na v2.77.0 em 2026-12-30. A s3, o disparo automático no Define, está com o Define fechado desde 2026-12-30, só na branch. A s4 espera a Receita |
+| **Status** | 🚢 s1 (a base) publicada em 2026-12-29 e s2 (a skill `sdd-irpf-review` 1.0.0) publicada na v2.77.0 em 2026-12-30. A s3, a revisão automática no fim do Define com a trava antes do Design, saiu na v2.78.0 em 2026-12-30. A s4 espera a Receita |
 | **Última sessão** | 2026-12-30 |
-| **Branch / pasta** | `kb-irpf` · worktree `kb-irpf` (segue em uso para a s3) |
+| **Branch / pasta** | `kb-irpf` · worktree `kb-irpf` (livre desde a s3; a s4 pode usá-la) |
 | **Artefatos** | `sdd/features/BRAINSTORM_SDD_IRPF.md` · `sdd/kb/irpf-legislacao/` · `tests/test_f103_irpf_base.py` · `sdd/features/DEFINE_SDD_IRPF.md` · `sdd/features/DESIGN_SDD_IRPF.md` · `scripts/kb-frescor.py` · `sdd/reports/BUILD_REPORT_SDD_IRPF.md` · `sdd/reviews/GOVERNANCA_REVIEW_SDD_IRPF.md` · `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md` · `.agents/skills/sdd-irpf-review/` · `sdd/reports/BUILD_REPORT_SDD_IRPF_s2.md` · `sdd/features/DEFINE_SDD_IRPF_s3.md` |
-| **Verify Gate** | s1 verde em 2026-12-29 e s2 em 2026-12-30 (`sdd/reports/evidence/SDD_IRPF_s2/GATE.log`). Volta a reprovar 7 dias depois da última conferência, de propósito |
+| **Verify Gate** | s1 verde em 2026-12-29 e s2 em 2026-12-30 (`sdd/reports/evidence/SDD_IRPF_s2/GATE.log`); s3 em 2026-12-30 (`sdd/reports/evidence/SDD_IRPF_s3/GATE.log`). O da s1 volta a reprovar 7 dias depois da última conferência, de propósito |
 
 ## Publicado
 
 <!-- publicado:inicio (gerado por sdd/bin/ficha-publicado.py a partir de sdd/releases/; não edite à mão) -->
+- 2026-12-30 · s3 · 2.78.0 · parcial · CONCERNS · deploy release automática pelo workflow release.yml (push na main com a tag v2.78.0 no mesmo commit) · trilha completa · 8803f421
 - 2026-12-30 · s2 · 2.77.0 · parcial · CONCERNS · deploy release automática pelo workflow release.yml (push na main com a tag v2.77.0 no mesmo commit) · trilha completa · f22bb260
 - 2026-12-29 · s1 · parcial · CONCERNS · deploy no-op · trilha completa · ae89de9d
 <!-- publicado:fim -->
@@ -30,17 +31,21 @@
 - **Define da s2 (2026-12-28):** 14 ATs, governança com 2 lacunas aplicadas, revisões NBC e RTC dispensadas pelo Roberto. Proposta de 10 casos em `sdd/anexos/F103/gabarito-s2.md`.
 - **Build da s2 (2026-12-29):** a skill `sdd-irpf-review` 1.0.0, com o motor comum, a semente da base, o filtro por residência e rendimentos, o bloqueio do CPF e os 10 casos do gabarito em 10 de 10. Seis rodadas de revisão externa do código (a última sem achado que proceda) e 24 defeitos plantados, todos acusados. A NBC e a RTC sobem para 1.4.1 com as telas iguais. Desvios do Design no `BUILD_REPORT_SDD_IRPF_s2.md`.
 - **Define da s3 (2026-12-30):** 12 ATs, governança com 1 lacuna aplicada, NBC sem alarme e RTC dispensada pelo Roberto. Dois furos de hoje reproduzidos: a trava dá "revisões fechadas" com achado de IRPF sem decisão, e a linha `Revisão IRPF` dispara os alarmes da NBC e da RTC.
+- **Design, Build e publicação da s3 (2026-12-30):** a IRPF roda no passo 14 da `sdd-define`, depois da NBC e da RTC; o `revisoes-define.py` lê a linha `Revisão IRPF` e o relatório; a pergunta do CPF vem antes do primeiro revisor e funciona sem a base. A `sdd-rtc-review` 1.5.0 ganhou as recusas que só a IRPF tinha. Cinco rodadas de revisão externa do código, a última sem achado, e 8 defeitos plantados, todos acusados. Desvios do Design no `BUILD_REPORT_SDD_IRPF_s3.md`.
+- **Pacote da v2.78.0 conferido (2026-12-30):** soma e atestado válidos; num projeto novo, a linha pendente para na trava (exit 5), a pergunta do CPF funciona sem a base e sem mostrar o número, e os três gabaritos passam.
 - **Fila:** 4 fatias, a dependência da F93 e as decisões da F103 estão na main. Conferir: `bash sdd/bin/roadmap.sh decisoes F103`.
 
 ## Falta
 
-1. ✨ **s3: a revisão IRPF automática no fim da `sdd-define`** e a trava que impede o DEFINE de ir ao Design com achado sem decisão. O Define está fechado; o próximo passo é o Design. A fatia leva também as correções da `sdd-rtc-review` (limite de revisores, linha de Status e três recusas) e o texto do limite na `sdd-nbc-review`.
+1. ✨ **s4: a declaração do exercício 2027**, quando a Receita publicar a instrução.
 2. ✨ **Reconferir a liminar dos lucros de 2025 até 2027-03-01**, mesmo sem publicação nova. O site do STF recusa o acesso do agente: quem abre os andamentos é o Roberto.
 3. ✨ **Antes de publicar mudança na base:** refazer as 4 conferências de "O que ainda pode mudar", no `index.md`. As atuais, de 2026-12-29, valem até 2027-01-05.
-4. ✨ **s4: a declaração do exercício 2027**, quando a Receita publicar a instrução.
-5. ✨ Modelo sem preço em `sdd/precos/`: claude-opus-5-6 e claude-haiku-5-5; o custo sai `n/d`.
+4. ✨ `sdd-build` e `sdd-iterate` explicam o exit 5 do Verify Gate sem citar as três revisões, e o `sdd-archive.py` não conhece os relatórios `NBC_REVIEW`, `RTC_REVIEW` e `IRPF_REVIEW`.
+5. ✨ **Pacote inicial:** o gerador já monta 23 skills, com a `sdd-irpf-review`; o repositório público `sdd-starter` só muda quando for gerado e publicado à parte.
+6. 🐛 A tela do `cpf --exigir` mostra a seta repetida ("→ → troque por um número fictício"). Só aparência.
+7. ✨ Modelo sem preço em `sdd/precos/`: claude-opus-5-6 e claude-haiku-5-5; o custo sai `n/d`.
 
-Curadoria: na fila (`sdd/curadoria/fila/SDD_IRPF/` e `sdd/curadoria/fila/SDD_IRPF_s2/`).
+Curadoria: na fila (`sdd/curadoria/fila/SDD_IRPF/`, `sdd/curadoria/fila/SDD_IRPF_s2/` e `sdd/curadoria/fila/SDD_IRPF_s3/`).
 
 ## Definition of Done
 
@@ -53,7 +58,8 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_IRPF/` e `sdd/curadoria/fila/SDD_IRP
 - [x] s1 publicada em 2026-12-29
 - [x] s2 publicada na v2.77.0 em 2026-12-30
 - [x] Define da s3
-- [ ] s3 e s4 publicadas
+- [x] Design, Build e publicação da s3 na v2.78.0 em 2026-12-30
+- [ ] s4 publicada
 
 ## ⛔ Landmines desta feature
 
@@ -69,7 +75,10 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_IRPF/` e `sdd/curadoria/fila/SDD_IRP
 - Rode os testes com `python3 -B`, como o CI. Sem o `-B`, um `__pycache__` dentro da skill reprova o `test_f66_abertura.py`.
 - Centavos: o Roberto manteve o arredondamento em 2026-12-28, sabendo que a Lei 9.069/1995 e o manual do eSocial apontam para o corte. Se o critério mudar, mudam o `index.md`, `PAG-QUOTAS`, a receita do IRRF e a função `cent` do teste.
 - A cópia do `sabotagem.sh` e o pacote não levam `sdd/kb`: teste que precisa da base lê a semente da skill.
-- `manter-cpf` sai `BASE NÃO INSTALADA` em projeto sem a base do IRPF. A s3 precisa dele também quando só a NBC ou a RTC dispara (AT-012).
+- O registro do CPF mantido fica no projeto do próprio DEFINE (a pasta mais próxima com `sdd/`). Base do IRPF na pasta de cima pede `--raiz`.
+- Texto que o passo 14 grava no DEFINE não pode conter termo do alarme fora das linhas e do marcador que o motor ignora: o marcador "revisão IRPF não rodou" recusava o "não se aplica" do imposto da empresa.
+- Programa que passa a exigir um vizinho em `sdd/bin/` quebra o `--self-test` do `sdd-drive.sh` e as montagens de teste que copiam só alguns scripts.
+- No `cmd` do Verify Gate não use aspas duplas escapadas: o gate as lê ao pé da letra.
 - O anexo `sdd/anexos/F103/gabarito-s2.md` é lido por um teste e está em `LIDO_POR_TESTE` (`scripts/papel-sem-bateria.py`); mudá-lo roda a bateria inteira no GitHub.
 - O Roberto é o curador, não o contador. Nunca grave uma entrada "revisar" no `log.md`.
 
@@ -119,18 +128,20 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_IRPF/` e `sdd/curadoria/fila/SDD_IRP
 ```text
 Retomar a feature SDD_IRPF (F103, o revisor do IRPF no DEFINE) no SDD Open. Responda em português.
 
-Contexto: a s1 (a base sdd/kb/irpf-legislacao) está na main desde 2026-12-29, e a s2 (a skill sdd-irpf-review 1.0.0) saiu na v2.77.0 em 2026-12-30. A skill é chamada à mão. A s3 (a revisão IRPF dispara no fim da sdd-define, e a trava impede que o DEFINE vá ao Design com achado sem decisão) está com o Define fechado em 2026-12-30, com 12 ATs. O próximo passo é o Design.
+Contexto: a s1 (a base sdd/kb/irpf-legislacao) está na main desde 2026-12-29, a s2 (a skill sdd-irpf-review) saiu na v2.77.0 e a s3 (a revisão roda sozinha no fim da sdd-define, e a trava impede que o DEFINE vá ao Design com achado sem decisão) saiu na v2.78.0, em 2026-12-30. Falta a s4: as regras da declaração do exercício 2027, que esperam a instrução da Receita.
 Pasta: a worktree kb-irpf · branch kb-irpf. Abra a sessão dentro dela.
-Leia primeiro: sdd/handoffs/HANDOFF_SDD_IRPF.md, sdd/features/DEFINE_SDD_IRPF_s3.md, sdd/bin/revisoes-define.py, a sdd-define e como a F87 fez o mesmo para a NBC e a RTC (sdd/handoffs/HANDOFF_SDD_RTC.md).
+Leia primeiro: sdd/handoffs/HANDOFF_SDD_IRPF.md, sdd/kb/irpf-legislacao/index.md (o que falta de 2027) e .agents/skills/sdd-kb/SKILL.md com references/normativo.md.
 
 Setup:
 1. git fetch origin && git status -sb
 2. Se houver commit novo na main: git merge origin/main
 
 Tarefas:
-1. Pela sdd-design, escrever sdd/features/DESIGN_SDD_IRPF_s3.md. Uma pergunta por vez.
-2. Seguir Build e Release, com o OK do Roberto em cada parada.
+1. Ver se a Receita publicou a instrução normativa da declaração do exercício 2027 e o Perguntas e Respostas. Se não, parar aqui e dizer.
+2. Se sim, seguir a sdd-define da s4: atualizar a base, refazer as 4 conferências do index.md e regerar a semente da skill.
+3. Até 2027-03-01, reconferir a liminar dos lucros de 2025 (ADIs 7912 e 7914): o Roberto abre os andamentos no site do STF.
 
+Revisão externa: sdd/bin/adversarial-review.sh sem --reviewer (o padrão do git config já é o codex, com reserva).
 Não faça: push, tag, Release ou mudança na fila sem o OK do Roberto; editar as bases NBC e RTC; duplicar o motor (a fonte é scripts/motor_revisao.py); versionar o PROMPT_KB_IRPF.md; usar dado real em exemplo; gravar entrada "revisar" no log da base.
 Landmines: exercício 2026 = ano-calendário 2025; toda regra só entra depois de lida na fonte oficial; reconferir a liminar dos lucros de 2025 até 2027-03-01.
 ```
@@ -141,6 +152,7 @@ Landmines: exercício 2026 = ano-calendário 2025; toda regra só entra depois d
 
 ### s3 (a revisão automática) — 2026-12-30
 
+- Publicada no mesmo dia do Define. Um leitor independente achou 4 quebras depois da 3ª rodada da revisão externa, e a suíte completa, um teste antigo: tudo corrigido antes da publicação.
 - Define fechado, com 12 ATs.
 
 ### s2 (a skill) — 2026-12-28
