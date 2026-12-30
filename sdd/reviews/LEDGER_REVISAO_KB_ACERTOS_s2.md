@@ -21,3 +21,13 @@ Revisão do código (passo 5c), feita antes das 24 execuções para que uma corr
 | R3 | MED | APLICADA | rodada=1 | teste: `test_r3_cpf_no_endereco_nao_avisa` · endereço de página vence o rótulo "CPF" | nao | EXTERNAL_REVIEW_20261230-182200 | — |
 
 revisor2: dispensado rodada=1 — sem superfície de risco
+
+Rodada 2, mesmo revisor e auditor. O auditor discordou dos três; conferidos no código, os três existem: `"º".isalpha()` é verdadeiro no Python, e o fim de frase e o `HTTPS://` foram reproduzidos. Consertos com os testes da classe `RevisaoExterna2`, vermelhos antes (`sdd/reports/evidence/KB_ACERTOS_s2/REVISAO-2.antes.log`).
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | MED | APLICADA | rodada=2 | teste: `test_r1_ponto_final_depois_do_numero_do_processo` · o ponto final saiu do pedaço numérico | nao | EXTERNAL_REVIEW_20261230-182554 | — |
+| R2 | LOW | APLICADA | rodada=2 | teste: `test_r2_abreviaturas_de_numero` · "º" isolado não encerra o contexto | nao | EXTERNAL_REVIEW_20261230-182554 | — |
+| R3 | LOW | APLICADA | rodada=2 | teste: `test_r3_endereco_em_maiusculas` · endereço sem distinguir maiúsculas | nao | EXTERNAL_REVIEW_20261230-182554 | — |
+
+revisor2: dispensado rodada=2 — sem superfície de risco
