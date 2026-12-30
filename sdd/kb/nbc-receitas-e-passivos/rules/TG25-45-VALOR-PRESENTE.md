@@ -1,6 +1,6 @@
 ---
 regra: TG25-45-VALOR-PRESENTE
-titulo: "Provisão de longo prazo é descontada a valor presente quando o efeito é material"
+titulo: "Provisão é descontada a valor presente quando o efeito é material"
 vigencia:
   de: 2018-01-01
   ate: null
@@ -15,7 +15,7 @@ severidade: null
 codigo: null
 ---
 
-# TG25-45-VALOR-PRESENTE — Provisão de longo prazo é descontada a valor presente quando o efeito é material
+# TG25-45-VALOR-PRESENTE — Provisão é descontada a valor presente quando o efeito é material
 
 ## O que a regra diz
 

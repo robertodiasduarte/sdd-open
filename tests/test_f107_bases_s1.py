@@ -50,14 +50,16 @@ ITENS = {
            ("com financiamento embutido (na venda, se significativo), os juros saem",
             "em conta de Receita Bruta, para controle, e os juros, em conta de dedução (item 14)"),
            ("O registro fiscal continua pelo valor do documento",)),
-    "09": ("TG12-26-QUANDO", RP, "itens 4, 8, 22, 26 e 27",
-           ("Exceções: tributo diferido e certos financiamentos subsidiados (`TG12-11-FORA`).",), ()),
+    "09": ("TG12-26-QUANDO", RP, "itens 4, 8, 10 a 12, 22, 26 e 27",
+           ("Exceções: tributo diferido e certos financiamentos subsidiados (`TG12-11-FORA`), e item não monetário como o "
+            "adiantamento por bens e serviços (10).",), ()),
     "10": ("TG25-45-VALOR-PRESENTE", RP, "itens 45 a 47 e 60",
            ("O item 4 da NBC TG 12 dá preferência à norma específica, o que favorece a NBC TG 25. Registrar a taxa",), ()),
     "11": ("TG36-20-PERIODO", GI, "itens 20 e B88",
            ("Controle obtido em 1º de outubro, exercício até dezembro: só o último trimestre",), ("Comprou em outubro",)),
     "13": ("TG36-4-DISPENSA", GI, "itens 4 a 4D",
-           ("obrigada a medir todas as controladas", "Consolidadas em IFRS, como editadas pelo IASB, também servem."),
+           ("obrigada a medir todas as controladas", "Consolidadas em IFRS, como editadas pelo IASB, também servem.",
+            "não se aplica a planos de benefícios pós-emprego e outros de longo prazo a empregados, que seguem a NBC TG 33 (4A)"),
            ("que mede todas as controladas", "Consolidadas em IFRS também servem")),
     "14": ("TG36-7-CONTROLE", GI, "itens 5 a 18, B58 e B60",
            ("o alcance das decisões, os direitos dos outros, a remuneração e a participação própria (B60)",
@@ -73,6 +75,8 @@ ITENS = {
            ("as restrições de uso", "Se o credor só pode cobrar dos ativos cedidos, entra o quadro de valor justo",
             "envolvimento contínuo também é explicado, inclusive em ativo já baixado"), ()),
 }
+# item: título novo; nos outros itens, o título não muda
+TITULOS = {"10": "Provisão é descontada a valor presente quando o efeito é material"}
 NOVA = "TG40-19A-OPCAO-DE-VENDA"
 RECUSADAS = {"TG36-25-PERDA-DE-CONTROLE": GI, "TG40-31-RISCOS": IF}
 CATORZE = {v[0]: v[1] for v in ITENS.values()}
@@ -188,7 +192,9 @@ class Acertos(Sandbox):
         self.assertTrue(faltas_da_regra(velha, loc, novos, saem), f"{rid}: o teste já passava na {TAG}")
         a, d = FRONT(velha), FRONT(nova)
         a["fonte"], d["fonte"] = a["fonte"]["id"], d["fonte"]["id"]
-        self.assertEqual(a, d, f"{rid}: mudou mais que o localizador")
+        a["titulo"] = TITULOS.get(n, a["titulo"])
+        self.assertEqual(a, d, f"{rid}: mudou mais que o localizador e o título decidido")
+        self.assertIn(f"# {rid} — {d['titulo']}\n", nova)
 
     def test_f107s1_at001_item_01_significancia(self):
         self.confere_item("01")

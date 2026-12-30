@@ -73,10 +73,10 @@ Cada item tem um teste próprio, que roda com
 | 03 | nbc-quadro-geral | `TG52-20-AO-OPTAR` | "quem deixa a norma também traz o comparativo, de valores e de texto" | "quem deixa a norma também traz o comparativo dos valores, salvo se outra norma permitir ou exigir o contrário; o das explicações em texto, só quando for necessário para entender o período atual (item 15)" | sem mudança |
 | 04 | nbc-instrumentos-financeiros | `TG40-19A-OPCAO-DE-VENDA` (nova) | não existe | status confirmado; fonte `REVNBC31`; vale de 2027-01-01, sem termo final. Texto: "Instrumento que o dono pode devolver em troca de dinheiro e que fica no patrimônio líquido tem nota: valor, como a entidade administra a recompra e o que mudou no ano, saída de caixa esperada e como foi calculada. Se ele, ou o que só paga na liquidação da entidade, mudou entre passivo e patrimônio: valor, época e motivo." Na aplicação: "Até 2026, a exigência está nos itens 80A e 136A da NBC TG 26." | alteração 5, itens 19A, 19B e 44KK da NBC TG 40 |
 | 08 | nbc-receitas-e-passivos | `TG12-13-REVERSAO` | "Na compra ou venda a prazo, os juros saem"; "O registro fiscal continua pelo valor do documento (14)." | "Na compra ou venda a prazo com financiamento embutido (na venda, se significativo), os juros saem"; "Na venda, o valor da nota fiscal fica em conta de Receita Bruta, para controle, e os juros, em conta de dedução (item 14)." | sem mudança |
-| 09 | nbc-receitas-e-passivos | `TG12-26-QUANDO` | não cita exceção | acrescenta: "Exceções: tributo diferido e certos financiamentos subsidiados (`TG12-11-FORA`)." | sem mudança |
-| 10 | nbc-receitas-e-passivos | `TG25-45-VALOR-PRESENTE` | "Registrar a taxa escolhida e o motivo." | acrescenta antes: "O item 4 da NBC TG 12 dá preferência à norma específica, o que favorece a NBC TG 25." O `conflito_com` continua | sem mudança |
+| 09 | nbc-receitas-e-passivos | `TG12-26-QUANDO` | não cita exceção | acrescenta: "Exceções: tributo diferido e certos financiamentos subsidiados (`TG12-11-FORA`), e item não monetário como o adiantamento por bens e serviços (10)." (revisto em 2026-12-30) | itens 4, 8, 10 a 12, 22, 26 e 27 |
+| 10 | nbc-receitas-e-passivos | `TG25-45-VALOR-PRESENTE` | "Registrar a taxa escolhida e o motivo." | acrescenta antes: "O item 4 da NBC TG 12 dá preferência à norma específica, o que favorece a NBC TG 25." O `conflito_com` continua. O título, que dizia "Provisão de longo prazo é descontada", passa a "Provisão é descontada a valor presente quando o efeito é material" (revisto em 2026-12-30) | sem mudança |
 | 11 | nbc-grupos-e-investimentos | `TG36-20-PERIODO` | "Comprou em outubro: só o último trimestre entra na DRE." | "Controle obtido em 1º de outubro, exercício até dezembro: só o último trimestre entra na DRE." | sem mudança |
-| 13 | nbc-grupos-e-investimentos | `TG36-4-DISPENSA` | "que mede todas as controladas"; "Consolidadas em IFRS também servem." | "obrigada a medir todas as controladas"; "Consolidadas em IFRS, como editadas pelo IASB, também servem." | sem mudança |
+| 13 | nbc-grupos-e-investimentos | `TG36-4-DISPENSA` | "que mede todas as controladas"; "Consolidadas em IFRS também servem." | "obrigada a medir todas as controladas"; "Consolidadas em IFRS, como editadas pelo IASB, também servem."; e acrescenta: "A norma não se aplica a planos de benefícios pós-emprego e outros de longo prazo a empregados, que seguem a NBC TG 33 (4A)." (revisto em 2026-12-30) | sem mudança |
 | 14 | nbc-grupos-e-investimentos | `TG36-7-CONTROLE` | "Quem decide em nome de outro é agente e não controla." | acrescenta: "Para saber se é agente, veja o alcance das decisões, os direitos dos outros, a remuneração e a participação própria (B60). Some os direitos de quem age pelo investidor (`TG36-B74-AGENTE-DE-FATO`)." | itens 5 a 18, B58 e B60 |
 | 15 | nbc-grupos-e-investimentos | `TG36-B35-MAIORIA` | "votos potenciais" | "votos potenciais que possam ser exercidos de fato (B47)" | sem mudança |
 | 16 | nbc-instrumentos-financeiros | `TG40-14-GARANTIA-E-ATRASO` | só a dívida do item 18 | acrescenta: "Vale também para outra cláusula descumprida que permita cobrança antecipada, salvo se sanada ou renegociada até a data das demonstrações (19)." | itens 14, 18 e 19 |
@@ -142,6 +142,12 @@ A nota da `TG36-B93-DATA` não pede mudança de texto.
 - [x] (7-restrições) Construir antes ou depois da s2 da F103? → depois; item 20 e AT-006
 - [x] (9-conclusão) O teste das 21 regras da F93 basta? → não: com uma entrada nova no `log.md` ele deixa de comparar o texto;
   a conferência própria está no AT-007
+
+### Session 2026-12-30 (Build)
+
+- [x] (9-conclusão) A conferência em contexto fresco (AT-007) achou 3 divergências: `TG12-26-QUANDO`, `TG25-45-VALOR-PRESENTE` e
+  `TG36-4-DISPENSA`. Corrigir? → sim, as três com os textos propostos (Roberto Dias Duarte, 2026-12-30); integrado nos itens 09,
+  10 e 13 de "Mudanças decididas"
 
 ### Governança
 
@@ -256,6 +262,7 @@ None - ready for Design.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-29 | define-agent | Initial version (fatia s1 da F107), com as decisões de Roberto Dias Duarte |
 | 1.1 | 2026-12-29 | define-agent | Governança sem lacunas; AT-009 com a versão de comparação; revisões NBC e RTC dispensadas por Roberto Dias Duarte |
+| 1.2 | 2026-12-30 | build-agent | Itens 09, 10 e 13 revistos depois da conferência do AT-007, por decisão de Roberto Dias Duarte |
 
 ---
 

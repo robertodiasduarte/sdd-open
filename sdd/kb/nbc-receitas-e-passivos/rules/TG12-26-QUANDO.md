@@ -6,7 +6,7 @@ vigencia:
   ate: null
 fonte:
   id: NBCTG12R1
-  localizador: "itens 4, 8, 22, 26 e 27"
+  localizador: "itens 4, 8, 10 a 12, 22, 26 e 27"
 status: confirmado
 conflito_com: []
 implementacao: null
@@ -19,7 +19,7 @@ codigo: null
 
 ## O que a regra diz
 
-Ativos e passivos de longo prazo são descontados. Os de curto prazo, quando o efeito for relevante. A taxa é a da data de origem, com cálculo exponencial por dia. Norma específica prevalece sobre esta. Exceções: tributo diferido e certos financiamentos subsidiados (`TG12-11-FORA`).
+Ativos e passivos de longo prazo são descontados. Os de curto prazo, quando o efeito for relevante. A taxa é a da data de origem, com cálculo exponencial por dia. Norma específica prevalece sobre esta. Exceções: tributo diferido e certos financiamentos subsidiados (`TG12-11-FORA`), e item não monetário como o adiantamento por bens e serviços (10).
 
 ## Como esta base aplica
 
