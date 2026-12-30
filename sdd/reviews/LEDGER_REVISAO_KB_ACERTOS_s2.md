@@ -11,3 +11,13 @@ Os três foram conferidos no protótipo e rebatidos com a prova na linha.
 
 revisor2: dispensado rodada=D1 — sem superfície de risco
 concluída: rodada=D1 design_sha256=3bd10276126272fb9399cec858f4b261bb1df42e7fb49f5c2225398dacc67391 EXTERNAL_REVIEW_20261230-181305
+
+Revisão do código (passo 5c), feita antes das 24 execuções para que uma correção de texto não as invalidasse: revisor codex (gpt-6.1-sol), auditor openrouter:deepseek/deepseek-v4-flash, que concordou com os três. Consertos com os testes da classe `RevisaoExterna1`, vermelhos no código antigo (`sdd/reports/evidence/KB_ACERTOS_s2/REVISAO-1.antes.log`). A leitura nova do aviso foi comparada com a antiga em 60 mil textos sorteados: só difere no número dentro de endereço, que é o R3.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | HIGH | APLICADA | rodada=1 | teste: `test_r1_sem_recurso_do_python_310` · os testes gravam por `write_bytes`; o módulo roda no Python 3.9.6 | nao | EXTERNAL_REVIEW_20261230-182200 | — |
+| R2 | MED | APLICADA | rodada=1 | teste: `test_r2_contexto_longe_do_numero` · uma passada só pelo texto, sem janela de 200 caracteres | nao | EXTERNAL_REVIEW_20261230-182200 | — |
+| R3 | MED | APLICADA | rodada=1 | teste: `test_r3_cpf_no_endereco_nao_avisa` · endereço de página vence o rótulo "CPF" | nao | EXTERNAL_REVIEW_20261230-182200 | — |
+
+revisor2: dispensado rodada=1 — sem superfície de risco
