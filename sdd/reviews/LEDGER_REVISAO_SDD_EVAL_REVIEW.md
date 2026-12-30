@@ -11,6 +11,9 @@ Rodada 1 sobre o código (commit 688e8d80): 3 achados, com o acordo do auditor, 
 Rodada 2 (commit 5654bd09): 2 achados, com o acordo do auditor, que trouxe 2.
 Rodada 3 (commit cb71fa33): 2 achados, com o acordo do auditor, que trouxe 1.
 Rodada 4 (commit cb96e60b, além do teto de 3, com o OK do mantenedor em 2026-12-29): 2 achados, com o acordo do auditor, que trouxe 1.
+Pergunta D4, resposta do mantenedor em 2026-12-29: rodar o piloto já com a correção da rodada 4 e deixar a revisão final para antes da release.
+Rodada 5 (a revisão final, em 2026-12-30, sobre a versão que saiu do piloto, com a regra nova de correção): 1 achado médio, com o acordo do
+auditor, que trouxe 2 médios; nenhum grave.
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -45,6 +48,9 @@ Rodada 4 (commit cb96e60b, além do teto de 3, com o OK do mantenedor em 2026-12
 | R1 | HIGH | APLICADA | rodada=4 | o git precisa ignorar a pasta `runs/` inteira, onde exceção não vale; teste: test_at010_medida_liberada_por_excecao_recusa (vermelho em cb96e60b) | sim | EXTERNAL_REVIEW_20261229-174043 | — |
 | R2 | MED | REBATIDA_EVIDENCIA | rodada=4 | `sdd/features/DESIGN_SDD_EVAL_REVIEW.md:185`: a mesma passada tenta até 3 vezes na rodada; se cada envio contasse, a 1ª passada já pararia o modelo e as duas regras seriam uma só. A pendência que conta é a da passada; a mensagem dizia "chamadas" e agora diz "passadas" | nao | EXTERNAL_REVIEW_20261229-174043 | — |
 | N1 | HIGH | APLICADA | rodada=4 | o mesmo conserto do R1: medida, chave, folha e placar ficam na pasta ignorada; o teste confere que nada de `runs` aparece no `git status` | nao | EXTERNAL_REVIEW_20261229-174043 | — |
+| R1 | MED | REBATIDA_ESCOPO | rodada=5 | `sdd/evals/SDD_EVAL_REVIEW/cases.jsonl:11`: a observação é certa, mas nos 2 casos limpos desta fatia o commit do material é o mesmo da prova (conferido em 2026-12-30); a trava entra na s2, que é quem cria casos limpos novos, e está anotada no BUILD_REPORT | nao | EXTERNAL_REVIEW_20261230-094037 | — |
+| N1 | MED | REBATIDA_EVIDENCIA | rodada=5 | `scripts/prova_revisor.py:936`: o achado de outro arquivo com `sim` vale como achado do defeito; contá-lo também como fora do gabarito seria contar duas vezes. A divergência não some: baixa a concordância na amostra | nao | EXTERNAL_REVIEW_20261230-094037 | — |
+| N2 | MED | REBATIDA_EVIDENCIA | rodada=5 | `scripts/prova_revisor.py:918`: resposta que o programa não entende não vale e não some: o placar sai PARCIAL, com a contagem, e exit 3; folha sem leitor é recusada com o conserto | nao | EXTERNAL_REVIEW_20261230-094037 | — |
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
 revisor2: dispensado rodada=D3 — sem superfície de risco
@@ -53,3 +59,4 @@ revisor2: dispensado rodada=1 — sem superfície de risco
 revisor2: dispensado rodada=2 — sem superfície de risco
 revisor2: dispensado rodada=3 — sem superfície de risco
 revisor2: dispensado rodada=4 — sem superfície de risco
+revisor2: dispensado rodada=5 — sem superfície de risco

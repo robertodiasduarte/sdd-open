@@ -15,16 +15,17 @@ $ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_EVAL_REVIEW.md
    │ 12 casos: 5 reais, 5 plantados, 2 limpos · conjunto 80f499f40678
    │ RESULTADO: VERDE
    │ → rode `rodar --modelo …` para ver a estimativa.
-   │ fatia 1/1: 8 unidade(s), 50 teste(s); teto por unidade 900s; paralelo 1
-   │ test_f106_prova_revisor.Casos[1de2]          OK     testes=6    falhas=0   erros=0   pulados=0       5.6s
-   │ test_f106_prova_revisor.Casos[2de2]          OK     testes=6    falhas=0   erros=0   pulados=0       9.4s
-   │ test_f106_prova_revisor.Corrigir             OK     testes=3    falhas=0   erros=0   pulados=0      10.3s
-   │ test_f106_prova_revisor.Placar               OK     testes=6    falhas=0   erros=0   pulados=0      20.7s
-   │ test_f106_prova_revisor.Rodar[1de4]          OK     testes=8    falhas=0   erros=0   pulados=0      15.0s
-   │ test_f106_prova_revisor.Rodar[2de4]          OK     testes=8    falhas=0   erros=0   pulados=0      19.9s
-   │ test_f106_prova_revisor.Rodar[3de4]          OK     testes=8    falhas=0   erros=0   pulados=0      19.0s
-   │ test_f106_prova_revisor.Rodar[4de4]          OK     testes=5    falhas=0   erros=0   pulados=0       7.4s
-   │ total: 8 unidade(s), 50 teste(s): 0 falha(s), 0 erro(s), 0 pulado(s) em 107.4s
+   │ fatia 1/1: 9 unidade(s), 54 teste(s); teto por unidade 900s; paralelo 1
+   │ test_f106_prova_revisor.Casos[1de2]          OK     testes=6    falhas=0   erros=0   pulados=0       8.0s
+   │ test_f106_prova_revisor.Casos[2de2]          OK     testes=6    falhas=0   erros=0   pulados=0      15.1s
+   │ test_f106_prova_revisor.Corrigir             OK     testes=3    falhas=0   erros=0   pulados=0      13.9s
+   │ test_f106_prova_revisor.Placar[1de2]         OK     testes=5    falhas=0   erros=0   pulados=0      30.0s
+   │ test_f106_prova_revisor.Placar[2de2]         OK     testes=5    falhas=0   erros=0   pulados=0      20.3s
+   │ test_f106_prova_revisor.Rodar[1de4]          OK     testes=8    falhas=0   erros=0   pulados=0      18.7s
+   │ test_f106_prova_revisor.Rodar[2de4]          OK     testes=8    falhas=0   erros=0   pulados=0      25.9s
+   │ test_f106_prova_revisor.Rodar[3de4]          OK     testes=8    falhas=0   erros=0   pulados=0      24.7s
+   │ test_f106_prova_revisor.Rodar[4de4]          OK     testes=5    falhas=0   erros=0   pulados=0      11.1s
+   │ total: 9 unidade(s), 54 teste(s): 0 falha(s), 0 erro(s), 0 pulado(s) em 167.6s
    │ RESULTADO: VERDE
 ✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
 RESULTADO: VERDE
