@@ -1,0 +1,36 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at008_
+F
+======================================================================
+FAIL: test_f107s1_at008_oito_ordens (test_f107_bases_s1.Acertos.test_f107s1_at008_oito_ordens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 348, in test_f107s1_at008_oito_ordens
+    self.assertEqual(sorted(x.rsplit("/", 1)[-1].replace(".md", "") for x in todos), sorted(CATORZE))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['TG12-13-REVERSAO', 'TG12-26-QUANDO', 'TG[270 chars]TAR']
+
+Second list contains 14 additional elements.
+First extra element 0:
+'TG12-13-REVERSAO'
+
+- []
++ ['TG12-13-REVERSAO',
++  'TG12-26-QUANDO',
++  'TG25-45-VALOR-PRESENTE',
++  'TG36-20-PERIODO',
++  'TG36-4-DISPENSA',
++  'TG36-7-CONTROLE',
++  'TG36-B35-MAIORIA',
++  'TG40-14-GARANTIA-E-ATRASO',
++  'TG40-19A-OPCAO-DE-VENDA',
++  'TG40-25-VALOR-JUSTO',
++  'TG40-35F-PERDA-ESPERADA',
++  'TG40-42D-TRANSFERENCIA',
++  'TG40-7-SIGNIFICANCIA',
++  'TG52-20-AO-OPTAR']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.401s
+
+FAILED (failures=1)
+[exit=1]

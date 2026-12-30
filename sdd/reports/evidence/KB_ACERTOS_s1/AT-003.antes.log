@@ -1,0 +1,155 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at003_
+FFFFFFF
+======================================================================
+FAIL: test_f107s1_at003_fonte_errada_e_acusada (test_f107_bases_s1.Acertos.test_f107s1_at003_fonte_errada_e_acusada) [SHA-256 0]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 267, in test_f107s1_at003_fonte_errada_e_acusada
+    self.assertIn(falta, " ".join(faltas_da_fonte(DC, c, l)))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SHA-256 0' not found in 'nbc-demonstracoes-contabeis: origem https://www.legisweb.com.br/legislacao/?id=488309 nbc-demonstracoes-contabeis: SHA-256 e0ba218e11a73f97 nbc-demonstracoes-contabeis: data de leitura 2026-12-17 nbc-demonstracoes-contabeis: sem método, cópia permanente ou Diário Oficial nbc-demonstracoes-contabeis: o catálogo ainda diz que a 31 foi lida no LegisWeb nbc-demonstracoes-contabeis: origem anterior fora do log nbc-demonstracoes-contabeis: data anterior fora do log nbc-demonstracoes-contabeis: SHA-256 anterior fora do log'
+
+======================================================================
+FAIL: test_f107s1_at003_item_05_revisao_31_no_cfc (test_f107_bases_s1.Acertos.test_f107s1_at003_item_05_revisao_31_no_cfc) [nbc-ativos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 253, in test_f107s1_at003_item_05_revisao_31_no_cfc
+    self.assertEqual(faltas_da_fonte(b, atual(b)["fontes/CATALOGO.md"], da_s1(b)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-ativos: origem https://www.legisweb.[297 chars]log'] != []
+
+First list contains 7 additional elements.
+First extra element 0:
+'nbc-ativos: origem https://www.legisweb.com.br/legislacao/?id=488309'
+
++ []
+- ['nbc-ativos: origem https://www.legisweb.com.br/legislacao/?id=488309',
+-  'nbc-ativos: SHA-256 e0ba218e11a73f97',
+-  'nbc-ativos: data de leitura 2026-12-17',
+-  'nbc-ativos: sem método, cópia permanente ou Diário Oficial',
+-  'nbc-ativos: origem anterior fora do log',
+-  'nbc-ativos: data anterior fora do log',
+-  'nbc-ativos: SHA-256 anterior fora do log']
+
+======================================================================
+FAIL: test_f107s1_at003_item_05_revisao_31_no_cfc (test_f107_bases_s1.Acertos.test_f107s1_at003_item_05_revisao_31_no_cfc) [nbc-demonstracoes-contabeis]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 253, in test_f107s1_at003_item_05_revisao_31_no_cfc
+    self.assertEqual(faltas_da_fonte(b, atual(b)["fontes/CATALOGO.md"], da_s1(b)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-demonstracoes-contabeis: origem http[499 chars]log'] != []
+
+First list contains 8 additional elements.
+First extra element 0:
+'nbc-demonstracoes-contabeis: origem https://www.legisweb.com.br/legislacao/?id=488309'
+
++ []
+- ['nbc-demonstracoes-contabeis: origem '
+-  'https://www.legisweb.com.br/legislacao/?id=488309',
+-  'nbc-demonstracoes-contabeis: SHA-256 e0ba218e11a73f97',
+-  'nbc-demonstracoes-contabeis: data de leitura 2026-12-17',
+-  'nbc-demonstracoes-contabeis: sem método, cópia permanente ou Diário Oficial',
+-  'nbc-demonstracoes-contabeis: o catálogo ainda diz que a 31 foi lida no '
+-  'LegisWeb',
+-  'nbc-demonstracoes-contabeis: origem anterior fora do log',
+-  'nbc-demonstracoes-contabeis: data anterior fora do log',
+-  'nbc-demonstracoes-contabeis: SHA-256 anterior fora do log']
+
+======================================================================
+FAIL: test_f107s1_at003_item_05_revisao_31_no_cfc (test_f107_bases_s1.Acertos.test_f107s1_at003_item_05_revisao_31_no_cfc) [nbc-grupos-e-investimentos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 253, in test_f107s1_at003_item_05_revisao_31_no_cfc
+    self.assertEqual(faltas_da_fonte(b, atual(b)["fontes/CATALOGO.md"], da_s1(b)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-grupos-e-investimentos: origem https[409 chars]log'] != []
+
+First list contains 7 additional elements.
+First extra element 0:
+'nbc-grupos-e-investimentos: origem https://www.legisweb.com.br/legislacao/?id=488309'
+
++ []
+- ['nbc-grupos-e-investimentos: origem '
+-  'https://www.legisweb.com.br/legislacao/?id=488309',
+-  'nbc-grupos-e-investimentos: SHA-256 e0ba218e11a73f97',
+-  'nbc-grupos-e-investimentos: data de leitura 2026-12-17',
+-  'nbc-grupos-e-investimentos: sem método, cópia permanente ou Diário Oficial',
+-  'nbc-grupos-e-investimentos: origem anterior fora do log',
+-  'nbc-grupos-e-investimentos: data anterior fora do log',
+-  'nbc-grupos-e-investimentos: SHA-256 anterior fora do log']
+
+======================================================================
+FAIL: test_f107s1_at003_item_05_revisao_31_no_cfc (test_f107_bases_s1.Acertos.test_f107s1_at003_item_05_revisao_31_no_cfc) [nbc-instrumentos-financeiros]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 253, in test_f107s1_at003_item_05_revisao_31_no_cfc
+    self.assertEqual(faltas_da_fonte(b, atual(b)["fontes/CATALOGO.md"], da_s1(b)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-instrumentos-financeiros: origem htt[423 chars]log'] != []
+
+First list contains 7 additional elements.
+First extra element 0:
+'nbc-instrumentos-financeiros: origem https://www.legisweb.com.br/legislacao/?id=488309'
+
++ []
+- ['nbc-instrumentos-financeiros: origem '
+-  'https://www.legisweb.com.br/legislacao/?id=488309',
+-  'nbc-instrumentos-financeiros: SHA-256 e0ba218e11a73f97',
+-  'nbc-instrumentos-financeiros: data de leitura 2026-12-17',
+-  'nbc-instrumentos-financeiros: sem método, cópia permanente ou Diário Oficial',
+-  'nbc-instrumentos-financeiros: origem anterior fora do log',
+-  'nbc-instrumentos-financeiros: data anterior fora do log',
+-  'nbc-instrumentos-financeiros: SHA-256 anterior fora do log']
+
+======================================================================
+FAIL: test_f107s1_at003_item_05_revisao_31_no_cfc (test_f107_bases_s1.Acertos.test_f107s1_at003_item_05_revisao_31_no_cfc) [nbc-quadro-geral]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 253, in test_f107s1_at003_item_05_revisao_31_no_cfc
+    self.assertEqual(faltas_da_fonte(b, atual(b)["fontes/CATALOGO.md"], da_s1(b)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-quadro-geral: origem https://www.leg[411 chars]log'] != []
+
+First list contains 8 additional elements.
+First extra element 0:
+'nbc-quadro-geral: origem https://www.legisweb.com.br/legislacao/?id=488309'
+
++ []
+- ['nbc-quadro-geral: origem https://www.legisweb.com.br/legislacao/?id=488309',
+-  'nbc-quadro-geral: SHA-256 e0ba218e11a73f97',
+-  'nbc-quadro-geral: data de leitura 2026-12-17',
+-  'nbc-quadro-geral: sem método, cópia permanente ou Diário Oficial',
+-  'nbc-quadro-geral: o catálogo ainda diz que a 31 foi lida no LegisWeb',
+-  'nbc-quadro-geral: origem anterior fora do log',
+-  'nbc-quadro-geral: data anterior fora do log',
+-  'nbc-quadro-geral: SHA-256 anterior fora do log']
+
+======================================================================
+FAIL: test_f107s1_at003_item_05_revisao_31_no_cfc (test_f107_bases_s1.Acertos.test_f107s1_at003_item_05_revisao_31_no_cfc) [nbc-receitas-e-passivos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 253, in test_f107s1_at003_item_05_revisao_31_no_cfc
+    self.assertEqual(faltas_da_fonte(b, atual(b)["fontes/CATALOGO.md"], da_s1(b)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-receitas-e-passivos: origem https://[388 chars]log'] != []
+
+First list contains 7 additional elements.
+First extra element 0:
+'nbc-receitas-e-passivos: origem https://www.legisweb.com.br/legislacao/?id=488309'
+
++ []
+- ['nbc-receitas-e-passivos: origem '
+-  'https://www.legisweb.com.br/legislacao/?id=488309',
+-  'nbc-receitas-e-passivos: SHA-256 e0ba218e11a73f97',
+-  'nbc-receitas-e-passivos: data de leitura 2026-12-17',
+-  'nbc-receitas-e-passivos: sem método, cópia permanente ou Diário Oficial',
+-  'nbc-receitas-e-passivos: origem anterior fora do log',
+-  'nbc-receitas-e-passivos: data anterior fora do log',
+-  'nbc-receitas-e-passivos: SHA-256 anterior fora do log']
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.091s
+
+FAILED (failures=7)
+[exit=1]

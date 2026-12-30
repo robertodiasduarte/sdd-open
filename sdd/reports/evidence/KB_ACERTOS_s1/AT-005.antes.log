@@ -1,0 +1,87 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at005_
+FFFFFFF
+======================================================================
+FAIL: test_f107s1_at005_item_07_datas_do_indice (test_f107_bases_s1.Acertos.test_f107s1_at005_item_07_datas_do_indice) [nbc-ativos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 287, in test_f107s1_at005_item_07_datas_do_indice
+    self.assertEqual(d[b], esperado.get(b, a[b]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-12-17' != ''
+- 2026-12-17
+
+
+======================================================================
+FAIL: test_f107s1_at005_item_07_datas_do_indice (test_f107_bases_s1.Acertos.test_f107s1_at005_item_07_datas_do_indice) [nbc-demonstracoes-contabeis]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 287, in test_f107s1_at005_item_07_datas_do_indice
+    self.assertEqual(d[b], esperado.get(b, a[b]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-12-17' != ''
+- 2026-12-17
+
+
+======================================================================
+FAIL: test_f107s1_at005_item_07_datas_do_indice (test_f107_bases_s1.Acertos.test_f107s1_at005_item_07_datas_do_indice) [nbc-grupos-e-investimentos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 287, in test_f107s1_at005_item_07_datas_do_indice
+    self.assertEqual(d[b], esperado.get(b, a[b]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-12-17' != ''
+- 2026-12-17
+
+
+======================================================================
+FAIL: test_f107s1_at005_item_07_datas_do_indice (test_f107_bases_s1.Acertos.test_f107s1_at005_item_07_datas_do_indice) [nbc-instrumentos-financeiros]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 287, in test_f107s1_at005_item_07_datas_do_indice
+    self.assertEqual(d[b], esperado.get(b, a[b]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-12-17' != ''
+- 2026-12-17
+
+
+======================================================================
+FAIL: test_f107s1_at005_item_07_datas_do_indice (test_f107_bases_s1.Acertos.test_f107s1_at005_item_07_datas_do_indice) [nbc-quadro-geral]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 287, in test_f107s1_at005_item_07_datas_do_indice
+    self.assertEqual(d[b], esperado.get(b, a[b]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-12-17' != ''
+- 2026-12-17
+
+
+======================================================================
+FAIL: test_f107s1_at005_item_07_datas_do_indice (test_f107_bases_s1.Acertos.test_f107s1_at005_item_07_datas_do_indice) [nbc-receitas-e-passivos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 287, in test_f107s1_at005_item_07_datas_do_indice
+    self.assertEqual(d[b], esperado.get(b, a[b]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-12-17' != ''
+- 2026-12-17
+
+
+======================================================================
+FAIL: test_f107s1_at005_item_07_datas_do_indice (test_f107_bases_s1.Acertos.test_f107s1_at005_item_07_datas_do_indice) [nbc-pequenas-e-micro]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 287, in test_f107s1_at005_item_07_datas_do_indice
+    self.assertEqual(d[b], esperado.get(b, a[b]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-12-17' != '2026-12-29'
+- 2026-12-17
+?         ^^
++ 2026-12-29
+?         ^^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.098s
+
+FAILED (failures=7)
+[exit=1]
