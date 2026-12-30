@@ -25,12 +25,12 @@
 
 | Metric | Value |
 |--------|-------|
-| **Tasks Completed** | 17/17 (File Manifest), mais 2 rodadas de revisão externa do código |
+| **Tasks Completed** | 17/17 (File Manifest), mais 5 rodadas de revisão externa do código |
 | **Files Created** | 11 novos e 6 alterados, fora os documentos e as evidências |
-| **Lines of Code** | `scripts/prova_revisor.py` 1259; `tests/test_f106_s2_recomendacao.py` 463 |
+| **Lines of Code** | `scripts/prova_revisor.py` 1259; `tests/test_f106_s2_recomendacao.py` 525 |
 | **Build Time** | 1 dia (2026-12-30) |
-| **Tests Passing** | 97/97 das duas fatias; suíte inteira: 5.636 |
-| **Agents Used** | 2 agentes para montar os casos; revisor externo `openrouter:openai/gpt-6.1-sol` com auditor `openrouter:deepseek/deepseek-v4-flash` |
+| **Tests Passing** | 99/99 das duas fatias; suíte inteira: 5.636 |
+| **Agents Used** | 2 agentes para montar os casos; 8 agentes para ler os achados da medida; revisor externo `openrouter:openai/gpt-6.1-sol` (até a rodada 2) e `codex` (rodadas 3 a 5), com auditor `openrouter:deepseek/deepseek-v4-flash` |
 
 ---
 
@@ -82,6 +82,8 @@ mordeu_antes: —
 | 4 | testes dos 10 ATs, README, preços e `MANIFEST.txt` | (direct) | ✅ Complete | - | 239602f3 |
 | 5 | as 6 sabotagens do DESIGN | (direct) | ✅ Complete | - | 6 de 6 pegas |
 | C1 | achados da revisão externa do código | (direct) | ✅ Complete | - | f6d00693 |
+| C2 | os 3 testes que o DESIGN prometia: a regra contra uma conta escrita à parte (1.500 sorteios), AT-004 e AT-006 pela linha de comando | (direct) | ✅ Complete | - | e4603644; 4 erros plantados na regra, 4 pegos |
+| C3 | achado leve da rodada 4: a recusa sem nenhuma folha agora diz qual falta | (direct) | ✅ Complete | - | 8553261b |
 | M1 | medida paga `medida1`: 3 modelos, 40 casos, 3 passadas | (direct) | ✅ Complete | - | parou em 290 respostas por falta de crédito e retomou sem repetir chamada paga |
 | M2 | leitura às cegas dos 703 achados, em 8 folhas | 8 agentes de contexto novo | ✅ Complete | - | 144 `sim`, 559 `não`, nenhum `não sei` |
 
@@ -110,7 +112,7 @@ mordeu_antes: —
 
 | File | Lines | Agent | Verified | Notes |
 | ---- | ----- | ----- | -------- | ----- |
-| `tests/test_f106_s2_recomendacao.py` | 463 | (direct) | ✅ | 42 testes: a regra com números escolhidos, e o fluxo com servidor de mentira |
+| `tests/test_f106_s2_recomendacao.py` | 525 | (direct) | ✅ | 44 testes: a regra com números escolhidos, e o fluxo com servidor de mentira |
 | `sdd/evals/SDD_EVAL_REVIEW/plantados/p6.patch` | 30 | (direct) | ✅ | defeito plantado 6 |
 | `sdd/evals/SDD_EVAL_REVIEW/plantados/p7.patch` | 29 | (direct) | ✅ | defeito plantado 7 |
 | `sdd/evals/SDD_EVAL_REVIEW/plantados/p8.patch` | 52 | (direct) | ✅ | defeito plantado 8 |
@@ -126,7 +128,7 @@ mordeu_antes: —
 | `sdd/evals/SDD_EVAL_REVIEW/precos.tsv` | 8 | (direct) | ✅ | alterado: linha do deepseek-v4.1-flash; saída típica medida no piloto |
 | `sdd/evals/SDD_EVAL_REVIEW/README.md` | 107 | (direct) | ✅ | alterado: 40 casos, partes, tetos e a regra |
 | `tests/test_f106_prova_revisor.py` | 787 | (direct) | ✅ | alterado: os 12 casos do piloto conferidos dentro dos 40; 1 teste com a função no módulo que não carrega |
-| `MANIFEST.txt` | 1234 | (direct) | ✅ | alterado: declara o teste novo |
+| `MANIFEST.txt` | 1231 | (direct) | ✅ | alterado: declara o teste novo |
 
 ---
 
@@ -148,8 +150,8 @@ N/A: slot vazio.
 
 | Rodada | Testes | Resultado |
 |---|---|---|
-| as duas fatias da F106 | 97 | VERDE, no Verify Gate · `evidence/SDD_EVAL_REVIEW_s2/GATE.log` |
-| suíte inteira | 5.636 | 2 falhas em 1.369 unidades, 12 pulados, no commit f6d00693. `test_f80_compartilhar`: uma frase do DEFINE casava com a forma de um CNPJ de letras; reescrita, e o teste repetido passou. `test_python_resolver.Limpeza`: falha já conhecida desta sessão, causada pela guarda de `rm`; passou no CI nas publicações anteriores. Depois disso entraram só documentos, evidências e a `main` |
+| as duas fatias da F106 | 99 | VERDE, no Verify Gate · `evidence/SDD_EVAL_REVIEW_s2/GATE.log` |
+| suíte inteira | 5.636 | 2 falhas em 1.369 unidades, 12 pulados, no commit f6d00693. `test_f80_compartilhar`: uma frase do DEFINE casava com a forma de um CNPJ de letras; reescrita, e o teste repetido passou. `test_python_resolver.Limpeza`: falha já conhecida desta sessão, causada pela guarda de `rm`; passou no CI nas publicações anteriores. Depois disso entraram documentos, evidências, 2 testes novos e a `main` |
 
 O `test-baseline.sh` foi pulado (`project.test_cmd` vazio); a suíte rodou por `scripts/testes-por-modulo.py`.
 
@@ -174,9 +176,9 @@ O `test-baseline.sh` foi pulado (`project.test_cmd` vazio); a suíte rodou por `
 ## Advisor Ledger
 
 **Consulta:** delivery-review · 2026-12-30 · `sdd/bin/adversarial-review.sh`
-**VERDICT do advisor:** rodada 2 sem achados sobre o commit f6d00693, o código final da fatia
+**VERDICT do advisor:** rodada 5, sobre o código final (8553261b): nenhum grave que proceda
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_EVAL_REVIEW_s2.md` (todas as notas, do DESIGN e do código)
-**Proveniência:** revisor `openrouter:openai/gpt-6.1-sol` (a conta do codex está sem crédito) e auditor `openrouter:deepseek/deepseek-v4-flash`; sem fallback
+**Proveniência:** revisor `openrouter:openai/gpt-6.1-sol` no DESIGN e nas rodadas 1 e 2 do código, `codex` nas rodadas 3 a 5 (a cota voltou em 2026-12-30), e auditor `openrouter:deepseek/deepseek-v4-flash`; sem fallback
 
 **Revisão do DESIGN:** 3 rodadas (D1 a D3), 1 achado grave em cada, todos aplicados. **A versão 1.3 não foi relida sozinha**: na pergunta D4, em
 2026-12-30, o mantenedor escolheu seguir para o código, e as 2 revisões do código leram o programa já com a correção da D3.
@@ -185,6 +187,9 @@ O `test-baseline.sh` foi pulado (`project.test_cmd` vazio); a suíte rodou por `
 |---|---|---|---|
 | 1 | 2 do revisor, 2 do auditor | R1, R2 | N1, N2 |
 | 2 | nenhum | — | — |
+| 3 (codex, depois de juntar a `main`) | nenhum; uma ressalva: 3 testes prometidos no DESIGN não existiam | os 3 testes, no commit e4603644 | — |
+| 4 (codex) | 1 leve | R1, no commit 8553261b | — |
+| 5 (codex, versão final) | nenhum grave que proceda; 1 médio certo, anotado para a s3 (a frase da recomendação não diz "até" quando falta o valor de uma chamada) | — | N1, N2 do auditor; R1 fora do escopo desta fatia |
 
 ---
 
