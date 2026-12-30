@@ -411,7 +411,7 @@ N.A. — uma camada: ferramenta de linha de comando.
 | Integração | AT-001 a AT-004 e AT-006 a AT-010 pela linha de comando, num repositório de mentira com 4 achados e 4 pares | `tests/test_f106_s3_conferentes.py` | unittest | cada motivo de recusa e cada coluna |
 | Função | `trocar` contra a regra escrita à parte, em sorteios com semente fixa, e as fronteiras: 3 e 4 derrubados, 15 e 14 negados, 3 e 4 falhas, p logo acima e abaixo de 0,05, 3 e 4 erros do leitor | `tests/test_f106_s3_conferentes.py` | unittest | AT-005, AT-006 e AT-007 |
 | Extremos | quem concorda com tudo, quem discorda de tudo e quem nunca decide | `tests/test_f106_s3_conferentes.py` | unittest | nenhum é recomendado |
-| Não regressão | os testes da s1 e da s2 | os dois módulos atuais | unittest | AT-010 |
+| Não regressão | os testes da s1 e da s2; no gate, os arquivos protegidos contra a `origin/main` de agora, então a `main` que andou neles pede juntar antes | os dois módulos atuais | unittest, `git diff` | AT-010 |
 | Prova real | 60 achados e 60 pares do histórico | `achados.jsonl` e `pares.jsonl` | `casos --provar` no Verify Gate | AT-001 e AT-007 |
 
 **Sabotagens:**
@@ -487,6 +487,7 @@ N.A. — o andamento sai no terminal e em `medida.json`; ninguém acompanha mét
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-30 | design-agent | Initial version |
+| 1.1 | 2026-12-30 | design-agent | AT-010: comparação com a `main` de agora (revisão D1) |
 
 ---
 

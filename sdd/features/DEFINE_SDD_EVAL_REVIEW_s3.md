@@ -135,7 +135,7 @@ Decididas pelo agente:
 ```yaml
 verify_gate:
   kind: test
-  cmd: "for n in 01 02 03 04 05 06 07 08 09 10; do grep -q 'def test_s3_at0'$n'_' tests/test_f106_s3_conferentes.py || { echo sem teste: AT-0$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/bin/adversarial-review.sh sdd/bin/adapters sdd/review sdd/evals/SDD_EVAL_REVIEW/cases.jsonl sdd/evals/SDD_EVAL_REVIEW/plantados && python3 -B scripts/prova_revisor.py casos --provar && python3 -B scripts/testes-por-modulo.py --so test_f106_prova_revisor,test_f106_s2_recomendacao,test_f106_s3_conferentes"
+  cmd: "for n in 01 02 03 04 05 06 07 08 09 10; do grep -q 'def test_s3_at0'$n'_' tests/test_f106_s3_conferentes.py || { echo sem teste: AT-0$n; exit 1; }; done && git diff --quiet origin/main -- sdd/bin/adversarial-review.sh sdd/bin/adapters sdd/review sdd/evals/SDD_EVAL_REVIEW/cases.jsonl sdd/evals/SDD_EVAL_REVIEW/plantados && python3 -B scripts/prova_revisor.py casos --provar && python3 -B scripts/testes-por-modulo.py --so test_f106_prova_revisor,test_f106_s2_recomendacao,test_f106_s3_conferentes"
   pass_when: "exit 0"
   threshold: "60 de 60 achados e 60 de 60 pares provados"
   manual_fallback: "—"
@@ -234,6 +234,7 @@ None - ready for Design.
 |---------|------|--------|---------|
 | 0.1 | 2026-12-30 | define-agent | Rascunho, com as perguntas do mantenedor em aberto |
 | 1.0 | 2026-12-30 | define-agent | Regra e modelos decididos pelo mantenedor |
+| 1.1 | 2026-12-30 | define-agent | O Verify Gate compara os arquivos protegidos com a `main` de agora (revisão D1) |
 
 ---
 
