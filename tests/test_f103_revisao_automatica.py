@@ -288,6 +288,12 @@ class CpfAntesDoRevisor(Base):
             self.sem_numero(out)
         self.assertEqual(arvore(self.p), antes)
 
+    def test_at012_toda_resposta_da_pergunta_tem_o_que_fazer(self):
+        ref = skill("sdd-define/references/revisoes-automaticas.md")
+        passo = ref[ref.index("### 2. O CPF"):ref.index("### 3. ")]
+        for resposta in ("Trocar", "Manter", "Parar", "Não sei"):
+            self.assertRegex(passo, rf"(?m)^  - {resposta} ⇒ ", resposta)
+
     def test_at012_projeto_dentro_de_outro_guarda_o_registro_no_proprio(self):
         self.com_cpf("nbc")
         fora = self.p.parent   # o projeto de fora tem base; o do DEFINE, não

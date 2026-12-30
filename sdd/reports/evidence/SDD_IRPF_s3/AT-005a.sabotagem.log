@@ -1,15 +1,15 @@
 $ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at005
-# sabotagem: sdd/bin/verify-gate.sh: «then return 92; fi» → «then :; fi» (cópia de HEAD b0148dc7)
+# sabotagem: sdd/bin/verify-gate.sh: «then return 92; fi» → «then :; fi» (cópia de HEAD ad13b21e)
 # sem a sabotagem: exit 0
 ..F..
 ======================================================================
 FAIL: test_at005_o_script_antigo_libera_sozinho_e_todo_caminho_recusa (test_f103_revisao_automatica.TravaAntiga.test_at005_o_script_antigo_libera_sozinho_e_todo_caminho_recusa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.7AGIt5/copia/tests/test_f103_revisao_automatica.py", line 470, in test_at005_o_script_antigo_libera_sozinho_e_todo_caminho_recusa
+  File "<tmp>/sdd-sabotagem.hvhgbu/copia/tests/test_f103_revisao_automatica.py", line 483, in test_at005_o_script_antigo_libera_sozinho_e_todo_caminho_recusa
     self.para("REVISÃO NÃO CONFERIDA", "não conhece a revisão IRPF", "sdd/bin/")
     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>/sdd-sabotagem.7AGIt5/copia/tests/test_f87_revisoes_automaticas.py", line 118, in para
+  File "<tmp>/sdd-sabotagem.hvhgbu/copia/tests/test_f87_revisoes_automaticas.py", line 118, in para
     self.assertEqual(rc, 5, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
@@ -21,7 +21,7 @@ RESULTADO: VERDE
 
 
 ----------------------------------------------------------------------
-Ran 5 tests in 5.699s
+Ran 5 tests in 17.419s
 
 FAILED (failures=1)
 [exit=1]

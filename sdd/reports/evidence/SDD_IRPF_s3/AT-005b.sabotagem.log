@@ -1,12 +1,12 @@
 $ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at005
-# sabotagem: sdd/bin/sdd-drive.sh: «("revisoes-define.py", "IRPF")» → «("revisoes-define.py", "NBC")» (cópia de HEAD b0148dc7)
+# sabotagem: sdd/bin/sdd-drive.sh: «("revisoes-define.py", "IRPF")» → «("revisoes-define.py", "NBC")» (cópia de HEAD ad13b21e)
 # sem a sabotagem: exit 0
 ..F..
 ======================================================================
 FAIL: test_at005_o_script_antigo_libera_sozinho_e_todo_caminho_recusa (test_f103_revisao_automatica.TravaAntiga.test_at005_o_script_antigo_libera_sozinho_e_todo_caminho_recusa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.N600pg/copia/tests/test_f103_revisao_automatica.py", line 475, in test_at005_o_script_antigo_libera_sozinho_e_todo_caminho_recusa
+  File "<tmp>/sdd-sabotagem.2X7B3D/copia/tests/test_f103_revisao_automatica.py", line 488, in test_at005_o_script_antigo_libera_sozinho_e_todo_caminho_recusa
     self.assertEqual(rc, 2, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 20 != 2 : motivo: clarificacao-pendente
@@ -17,7 +17,7 @@ RESULTADO: PARADA
 
 
 ----------------------------------------------------------------------
-Ran 5 tests in 3.263s
+Ran 5 tests in 19.356s
 
 FAILED (failures=1)
 [exit=1]

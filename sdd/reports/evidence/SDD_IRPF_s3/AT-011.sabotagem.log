@@ -1,12 +1,12 @@
 $ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at011
-# sabotagem: .agents/skills/sdd-rtc-review/scripts/tema.json: «"trilha_rigida": true» → «"trilha_rigida": false» (cópia de HEAD b0148dc7)
+# sabotagem: .agents/skills/sdd-rtc-review/scripts/tema.json: «"trilha_rigida": true» → «"trilha_rigida": false» (cópia de HEAD ad13b21e)
 # sem a sabotagem: exit 0
 FFF...
 ======================================================================
 FAIL: test_at011_destino_por_link_para_fora_nao_grava (test_f103_revisao_automatica.Rtc.test_at011_destino_por_link_para_fora_nao_grava)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.zEzR1Z/copia/tests/test_f103_revisao_automatica.py", line 683, in test_at011_destino_por_link_para_fora_nao_grava
+  File "<tmp>/sdd-sabotagem.4a7Y0b/copia/tests/test_f103_revisao_automatica.py", line 698, in test_at011_destino_por_link_para_fora_nao_grava
     self.assertNotEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 == 0 :   → bases em sdd/kb/: rtc-documentos-fiscais, rtc-legislacao
@@ -19,7 +19,7 @@ RESULTADO: INSTALADO — 2 bases, 96 regras
 FAIL: test_at011_id_repetido_reprova_e_nao_se_decide (test_f103_revisao_automatica.Rtc.test_at011_id_repetido_reprova_e_nao_se_decide)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.zEzR1Z/copia/tests/test_f103_revisao_automatica.py", line 659, in test_at011_id_repetido_reprova_e_nao_se_decide
+  File "<tmp>/sdd-sabotagem.4a7Y0b/copia/tests/test_f103_revisao_automatica.py", line 674, in test_at011_id_repetido_reprova_e_nao_se_decide
     self.assertIn("2 achados com o id A1", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '2 achados com o id A1' not found in "  → AT-001: mais de uma recomendação 'regra que muda no período' (a transição vai numa só, com todas as regras do período)\nRESULTADO: REPROVADO — 1 problema(s) (fase revisor)\n"
@@ -28,7 +28,7 @@ AssertionError: '2 achados com o id A1' not found in "  → AT-001: mais de uma 
 FAIL: test_at011_sem_revisao_nao_ha_achado (test_f103_revisao_automatica.Rtc.test_at011_sem_revisao_nao_ha_achado)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>/sdd-sabotagem.zEzR1Z/copia/tests/test_f103_revisao_automatica.py", line 651, in test_at011_sem_revisao_nao_ha_achado
+  File "<tmp>/sdd-sabotagem.4a7Y0b/copia/tests/test_f103_revisao_automatica.py", line 666, in test_at011_sem_revisao_nao_ha_achado
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 1 :   → Resultado NAO_SE_APLICA · 1 achado(s) · 0 AT(s) com veredito
@@ -36,7 +36,7 @@ RESULTADO: APROVADO — fase revisor
 
 
 ----------------------------------------------------------------------
-Ran 6 tests in 3.755s
+Ran 6 tests in 12.714s
 
 FAILED (failures=3)
 [exit=1]

@@ -69,6 +69,7 @@ python3 <pasta da sdd-irpf-review>/scripts/irpf_review.py cpf sdd/features/DEFIN
     --quando <AAAA-MM-DDTHH:MMZ> --motivo "<motivo>"` e rode a conferência de novo. Faltou um dos três, nada é gravado:
     repita **só** a pergunta que faltou.
   - Parar ⇒ a linha e o marcador ficam, e o `verify-gate.sh` sai 5 até a decisão.
+  - Não sei ⇒ explique o que a IA vai ler e onde o registro fica, e repita a pergunta; enquanto isso, vale o de Parar.
 - A resposta vale para as revisões seguintes. Um CPF novo no DEFINE pede decisão nova. O registro guarda só os 2 dígitos
   finais: se alguém trocar o CPF por outro de mesmo final, a decisão antiga ainda vale para ele.
 - Qualquer outra saída (a `sdd-irpf-review` não está instalada ou é anterior à 1.1.0) ⇒ não despache: linha
