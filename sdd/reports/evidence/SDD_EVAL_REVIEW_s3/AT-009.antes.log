@@ -1,0 +1,23 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s3_conferentes.py -k test_s3_at009_
+E
+======================================================================
+ERROR: test_f106_s3_conferentes (unittest.loader._FailedTest.test_f106_s3_conferentes)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_f106_s3_conferentes
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "<projeto>/tests/test_f106_s3_conferentes.py", line 26, in <module>
+    pc = p.pc
+         ^^^^
+AttributeError: module 'prova_revisor' has no attribute 'pc'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+[exit=1]
