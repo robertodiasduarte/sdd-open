@@ -9,7 +9,7 @@
 | NBCTG40R3 | NBC TG 40 (R3) — Instrumentos Financeiros: Evidenciação, cópia com a Revisão NBC 33 e sem as Revisões NBC 13 e 22 | ato-normativo | efeitos desde 01/01/2018 | https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG40(R3).pdf | 2026-12-29 | — | a7f406f194871ae9a64f564c58766be312facf4dea504fc514a78840ffbbbc58 |
 | NBCTG46R2 | NBC TG 46 (R2) — Mensuração do Valor Justo | ato-normativo | efeitos desde 01/01/2018 | https://web.archive.org/web/20250526212135/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG46(R2).pdf | 2026-12-17 | — | 41d6db22f8245e2dd78ee61e0e82f5870698a0f13337f7d32303f50748944912 |
 | NBCTG47 | NBC TG 47 — Receita de Contrato com Cliente | ato-normativo | exercícios desde 01/01/2018 | https://web.archive.org/web/20250526212011/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG47.pdf | 2026-12-17 | — | a7839cf3bc45415fd426fae03c4e3cb2834bf82cc080fb64156f29868064cfc8 |
-| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
+| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf | 2026-12-30 | — | 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c |
 | REVNBC33 | Revisão NBC 33 (Revisão CPC 29) | ato-normativo | DOU 17/04/2026 | https://www.legisweb.com.br/legislacao/?id=494366 | 2026-12-17 | — | 6ae58a4d28f8bfee7bcd438f118a953e95c22cdf27f0c85168fa8e80312d241d |
 | CPC48 | CPC 48 — Instrumentos Financeiros | ato-tecnico | rev 19 | CPC 48 em Documento/ da pasta local CPC- Completo | 2026-12-17 | — | 7642075546facd7dd2b2b061a5b80308671634de123517c1fcf260940a4e4528 |
 | CPC39 | CPC 39 — Instrumentos Financeiros: Apresentação | ato-tecnico | rev 13 | CPC 39 em Documento/ da pasta local CPC- Completo | 2026-12-17 | — | 18bfa47c365d645d4797bb3afb4e5e52fb319db1702cabb85e62a31b8fbf1f9b |
@@ -28,6 +28,10 @@ As cópias em `web.archive.org` são arquivos do servidor do CFC guardados pelo 
 - `NBCTG40R3`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em 2026-12-28 e de novo em 2026-12-29, com o mesmo SHA-256; cópia permanente: não existe deste arquivo; a do texto anterior está em https://web.archive.org/web/20250526211806/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG40(R3).pdf (SHA-256 5fcae94833aac6ef4e6f091fd6ddb453a39e651f5686af1f1e64e4670eb30a39)
 
 Comparada com a cópia anterior, a NBC TG 40 ganhou os itens 5B a 5D, 11A(f), 11B(d), 20B a 20D e 30A a 30C e mudou os itens 11A(c) e B38. Ela não mostra marca das Revisões NBC 13 e 22. As regras que a citam foram conferidas no texto novo.
+
+## Leitura de 2026-12-30
+
+- `REVNBC31`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em 2026-12-30; cópia permanente: não existe deste arquivo; o texto do Diário Oficial da União está em https://www.in.gov.br/web/dou/-/norma-brasileira-de-contabilidade-nbc-n-31-de-13-de-novembro-de-2025-676924051
 
 ## Comparação com o CPC
 

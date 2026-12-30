@@ -44,11 +44,16 @@ Para fechar o ano, comece por [calcular a perda de clientes](patterns/calcular-p
 
 ## Alterado desde a última revisão
 
-- index.md — 2026-12-29 (ingerir)
+- index.md — 2026-12-30 (ingerir)
 - rules/TG40-30A-ENERGIA-DA-NATUREZA.md — 2026-12-29 (ingerir)
-- fontes/CATALOGO.md — 2026-12-29 (ingerir)
+- fontes/CATALOGO.md — 2026-12-30 (ingerir)
 - quick-reference.md — 2026-12-29 (ingerir)
-- rules/TG40-25-VALOR-JUSTO.md — 2026-12-29 (ingerir)
+- rules/TG40-25-VALOR-JUSTO.md — 2026-12-30 (ingerir)
+- rules/TG40-14-GARANTIA-E-ATRASO.md — 2026-12-30 (ingerir)
+- rules/TG40-19A-OPCAO-DE-VENDA.md — 2026-12-30 (ingerir)
+- rules/TG40-35F-PERDA-ESPERADA.md — 2026-12-30 (ingerir)
+- rules/TG40-42D-TRANSFERENCIA.md — 2026-12-30 (ingerir)
+- rules/TG40-7-SIGNIFICANCIA.md — 2026-12-30 (ingerir)
 
 ## O que este domínio NÃO cobre
 

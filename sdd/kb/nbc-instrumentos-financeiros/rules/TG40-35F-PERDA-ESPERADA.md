@@ -19,7 +19,7 @@ codigo: null
 
 ## O que a regra diz
 
-Explicam-se práticas, dados e premissas, inclusive a visão de futuro. Concilia-se o saldo inicial com o final da provisão. Para clientes no modelo simplificado, a exposição pode vir pela matriz.
+Explicam-se práticas, dados e premissas, inclusive a visão de futuro. Concilia-se o saldo inicial com o final da provisão. Para clientes no modelo simplificado, a exposição pode vir pela matriz. Nos demais casos, a exposição é aberta por grau de risco (35M).
 
 ## Como esta base aplica
 

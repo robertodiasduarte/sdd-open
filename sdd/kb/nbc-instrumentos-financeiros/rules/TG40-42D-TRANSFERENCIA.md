@@ -6,7 +6,7 @@ vigencia:
   ate: null
 fonte:
   id: NBCTG40R3
-  localizador: "itens 42A e 42D"
+  localizador: "itens 42A, 42B, 42D e 42E"
 status: confirmado
 conflito_com: []
 implementacao: null
@@ -19,7 +19,7 @@ codigo: null
 
 ## O que a regra diz
 
-Informam-se a natureza dos ativos, os riscos que ficaram, a relação com o passivo e os valores contábeis.
+Informam-se a natureza dos ativos, os riscos que ficaram, a relação com o passivo, as restrições de uso e os valores contábeis. Se o credor só pode cobrar dos ativos cedidos, entra o quadro de valor justo dos ativos, dos passivos e da diferença entre eles. O envolvimento contínuo também é explicado, inclusive em ativo já baixado.
 
 ## Como esta base aplica
 
