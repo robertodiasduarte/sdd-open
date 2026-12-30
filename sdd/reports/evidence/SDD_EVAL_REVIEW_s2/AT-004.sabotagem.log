@@ -1,18 +1,18 @@
 $ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at004_
-# sabotagem: scripts/prova_revisor.py: «* 20 < 2 ** n» → «* 10 < 2 ** n» (cópia de HEAD 2f8c53f6)
+# sabotagem: scripts/prova_revisor.py: «* 20 < 2 ** n» → «* 10 < 2 ** n» (cópia de HEAD d8368596)
 # sem a sabotagem: exit 0
 F.
 ======================================================================
 FAIL: test_s2_at004_diferenca_comprovada (test_f106_s2_recomendacao.Regra.test_s2_at004_diferenca_comprovada)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.0B6gOY/copia/tests/test_f106_s2_recomendacao.py", line 155, in test_s2_at004_diferenca_comprovada
+  File "<temporario>/copia/tests/test_f106_s2_recomendacao.py", line 155, in test_s2_at004_diferenca_comprovada
     self.assertIs(p.comprovada(b, c), vale, (b, c))
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: True is not False : (5, 0)
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.001s
+Ran 2 tests in 0.015s
 
 FAILED (failures=1)
 [exit=1]

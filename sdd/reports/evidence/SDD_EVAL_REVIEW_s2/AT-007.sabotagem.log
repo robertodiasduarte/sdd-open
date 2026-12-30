@@ -1,37 +1,18 @@
 $ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at007_
-# sabotagem: scripts/prova_revisor.py: «if set(dito_parte) != set(itens_parte):» → «if False:» (cópia de HEAD 2f8c53f6)
+# sabotagem: scripts/prova_revisor.py: «if set(dito_parte) != set(itens_parte):» → «if False:» (cópia de HEAD d8368596)
 # sem a sabotagem: exit 0
-⏱ 11.9 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.knZw5F/copia/scripts/prova_revisor.py rod (test_f106_s2_recomendacao.Partes.test_s2_at007_cada_item_numa_parte_so_e_o_defeito_inteiro)
-..F..
+...F..
 ======================================================================
 FAIL: test_s2_at007_parte_faltando_trocada_ou_sem_leitor_recusa_com_o_nome (test_f106_s2_recomendacao.Partes.test_s2_at007_parte_faltando_trocada_ou_sem_leitor_recusa_com_o_nome)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.knZw5F/copia/tests/test_f106_s2_recomendacao.py", line 421, in test_s2_at007_parte_faltando_trocada_ou_sem_leitor_recusa_com_o_nome
-    self.assertEqual(rc, 64, out)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
-AssertionError: 3 != 64 : # Placar PARCIAL — medida m
-
-Falta: 6 itens da folha sem resposta e 0 chamadas por fazer. Os números abaixo ainda mudam.
-
-| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |
-|---|---|---|---|---|---|---|---|
-| openrouter:modelo/a | 0 de 1 | 1 de 1 | 1 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |
-| openrouter:modelo/b | 0 de 1 | 1 de 1 | 1 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |
-
-- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.
-- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.
-- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte. O conjunto que escolhe tem 15 reais, 15 plantados e 10 limpos.
-- Leitura: Fulana, sem ver o modelo, a passada nem a origem. Ponto só com `sim` na leitura: o programa não dá ponto sozinho.
-- Dos 6 achados a até 10 linhas do defeito, a leitura confirmou 6.
-- Leitura e programa concordam em 0 de 0 da amostra (achados de outro arquivo, que o programa descarta sozinho).
-
-RESULTADO: PARCIAL
-→ complete a folha ou a medida e rode o placar de novo.
-
+  File "<temporario>/copia/tests/test_f106_s2_recomendacao.py", line 429, in test_s2_at007_parte_faltando_trocada_ou_sem_leitor_recusa_com_o_nome
+    self.assertIn("### Item` de folha-2.md foi apagado, ou o arquivo é de outra parte", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '### Item` de folha-2.md foi apagado, ou o arquivo é de outra parte' not found in '🛑 prova_revisor: a folha não é desta leitura: folha-2.md veio de outra medida ou de um `corrigir` anterior\nRESULTADO: PAROU\n→ ponha de volta a folha certa, ou apague todas e rode `corrigir --id m` de novo.\n'
 
 ----------------------------------------------------------------------
-Ran 5 tests in 55.523s
+Ran 6 tests in 21.650s
 
 FAILED (failures=1)
 [exit=1]

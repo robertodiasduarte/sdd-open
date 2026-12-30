@@ -1,7 +1,7 @@
 $ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at008_
 ...
 ----------------------------------------------------------------------
-Ran 3 tests in 8.228s
+Ran 3 tests in 8.938s
 
 OK
 [exit=0]
