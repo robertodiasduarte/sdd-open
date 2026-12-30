@@ -45,10 +45,13 @@ Comece por [que tipo de investimento é este](concepts/tipo-de-investimento.md).
 
 ## Alterado desde a última revisão
 
-- index.md — 2026-12-29 (ingerir)
-- fontes/CATALOGO.md — 2026-12-29 (ingerir)
-- rules/TG36-4-DISPENSA.md — 2026-12-29 (ingerir)
+- index.md — 2026-12-30 (ingerir)
+- fontes/CATALOGO.md — 2026-12-30 (ingerir)
+- rules/TG36-4-DISPENSA.md — 2026-12-30 (ingerir)
 - rules/TG36-31-ENTIDADE-DE-INVESTIMENTO.md — 2026-12-29 (ingerir)
+- rules/TG36-20-PERIODO.md — 2026-12-30 (ingerir)
+- rules/TG36-7-CONTROLE.md — 2026-12-30 (ingerir)
+- rules/TG36-B35-MAIORIA.md — 2026-12-30 (ingerir)
 
 ## O que este domínio NÃO cobre
 

@@ -23,4 +23,4 @@ Receitas e despesas da controlada entram no consolidado desde a obtenção do co
 
 ## Como esta base aplica
 
-Comprou em outubro: só o último trimestre entra na DRE.
+Controle obtido em 1º de outubro, exercício até dezembro: só o último trimestre entra na DRE.

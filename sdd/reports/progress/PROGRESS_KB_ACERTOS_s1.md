@@ -3,7 +3,7 @@
 - [x] tests/test_f107_bases_s1.py
 - [x] tests/test_f93_bases_s4.py
 - [x] sdd/kb/nbc-instrumentos-financeiros/
-- [ ] sdd/kb/nbc-grupos-e-investimentos/
+- [x] sdd/kb/nbc-grupos-e-investimentos/
 - [ ] sdd/kb/nbc-receitas-e-passivos/
 - [ ] sdd/kb/nbc-quadro-geral/
 - [ ] sdd/kb/nbc-demonstracoes-contabeis/

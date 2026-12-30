@@ -12,7 +12,7 @@
 | NBCTG35R2 | NBC TG 35 (R2) — Demonstrações Separadas | ato-normativo | exercícios encerrados desde 31/12/2014 | https://web.archive.org/web/20240810232521/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG35(R2).pdf | 2026-12-17 | — | c1ad0e77825b894ae2c7c8aed10b7432662a0f6a0fd9158c12c4c01b84579a14 |
 | NBCTG45R3 | NBC TG 45 (R3) — Divulgação de Participações em Outras Entidades | ato-normativo | efeitos desde 01/01/2018 | https://web.archive.org/web/20240704143620/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG45(R3).pdf | 2026-12-17 | — | 65f2b19616520b38b4e986474ffd1f08c7540b049020715275ca8093a4c3578b |
 | ITG09R2 | ITG 09 (R2) — Demonstrações Individuais, Separadas, Consolidadas e Equivalência Patrimonial | ato-normativo | exercícios desde 01/01/2025 | https://web.archive.org/web/20261009085341/https://www1.cfc.org.br/sisweb/SRE/docs/ITG09(R2).pdf | 2026-12-17 | — | e35f60435e19108568f74fc8c6714ef01a0788cf6a716f083453447cbe29b2eb |
-| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
+| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf | 2026-12-30 | — | 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c |
 | REVNBC33 | Revisão NBC 33 (Revisão CPC 29) | ato-normativo | DOU 17/04/2026 | https://www.legisweb.com.br/legislacao/?id=494366 | 2026-12-17 | — | 6ae58a4d28f8bfee7bcd438f118a953e95c22cdf27f0c85168fa8e80312d241d |
 | CPC02R2 | CPC 02 (R2) — Efeitos das Mudanças nas Taxas de Câmbio | ato-tecnico | rev 13 | CPC 02 em Documento/ da pasta local CPC- Completo | 2026-12-17 | — | 345c1c1a17f1b985574c84a7c3bd1a9ee4837ad52954fb4b4d0b7c6033f018ab |
 | CPC15R1 | CPC 15 (R1) — Combinação de Negócios | ato-tecnico | rev 22 | CPC 15 em Documento/ da pasta local CPC- Completo | 2026-12-17 | — | ce0f6d43cd4b624f8c3870ec208e628aaad468d0f01699fa8eb31f8027d6d943 |
@@ -38,6 +38,10 @@ As cópias em `web.archive.org` são arquivos do servidor do CFC guardados pelo 
 - `NBCTG36R3`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em 2026-12-28 e de novo em 2026-12-29, com o mesmo SHA-256; cópia permanente: não existe deste arquivo; a do texto anterior está em https://web.archive.org/web/20250620054406/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG36(R3).pdf (SHA-256 64367e603fbf90ac94c5e52f9f1080e5bd6933691264e81806134220772cfd37)
 
 Comparada com a cópia anterior, a NBC TG 36 mudou na remissão da NBC TG 38 para a NBC TG 48 (itens 9, 25(b), 31, B85L, B91 e B99A) e no agente de fato (item B74). As regras que a citam foram conferidas no texto novo.
+
+## Leitura de 2026-12-30
+
+- `REVNBC31`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em 2026-12-30; cópia permanente: não existe deste arquivo; o texto do Diário Oficial da União está em https://www.in.gov.br/web/dou/-/norma-brasileira-de-contabilidade-nbc-n-31-de-13-de-novembro-de-2025-676924051
 
 ## Comparação com o CPC
 
