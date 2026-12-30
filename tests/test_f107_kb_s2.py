@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import time
 import unittest
 from pathlib import Path
 
@@ -39,6 +40,10 @@ def ler(rel: str) -> str:
 
 def junto(texto: str) -> str:
     return re.sub(r"\s+", " ", texto)
+
+
+def grava(p: Path, texto: str) -> None:
+    p.write_bytes(texto.encode("utf-8"))   # escolher a quebra de linha no write_text pede Python 3.10
 
 
 def cpf(nove: str) -> str:
@@ -68,8 +73,8 @@ class Acertos(Sandbox):
         self.base = Path(self.tmp) / "exemplo"
         shutil.copytree(EXEMPLO, self.base)
         self.indice = Path(self.tmp) / "_index.yaml"
-        self.indice.write_text('version: "1.0"\ndomains:\n  exemplo:\n    name: x\n    description: y\n    path: exemplo/\n'
-                               "    perfil: normativo\n    updated: 2026-12-30\n", encoding="utf-8", newline="\n")
+        grava(self.indice, 'version: "1.0"\ndomains:\n  exemplo:\n    name: x\n    description: y\n    path: exemplo/\n'
+                           "    perfil: normativo\n    updated: 2026-12-30\n")
 
     def valida(self, *extra, validador=VALIDADOR, base=None, indice=None):
         r = subprocess.run([PYTHON, "-B", str(validador), str(base or self.base), str(indice or self.indice), *extra],
@@ -80,13 +85,13 @@ class Acertos(Sandbox):
         p = self.base / rel
         s = p.read_text(encoding="utf-8")
         self.assertIn(de, s, rel)
-        p.write_text(s.replace(de, para, 1), encoding="utf-8", newline="\n")
+        grava(p, s.replace(de, para, 1))
 
     def assina(self):
         s = (self.base / "index.md").read_text(encoding="utf-8")
         s, n = re.subn(r"(?m)^> \*\*Revisado por:\*\* .*$", "> **Revisado por:** Revisora do Exemplo (fictícia)", s)
         self.assertEqual(n, 1)
-        (self.base / "index.md").write_text(s, encoding="utf-8", newline="\n")
+        grava(self.base / "index.md", s)
 
     def evidencia(self, caminho: Path) -> Path:
         if not EVIDENCIAS.is_dir():
@@ -318,6 +323,30 @@ class Acertos(Sandbox):
                 self.assertEqual(nova, self.valida(validador=antigo, base=b, indice=indice))
                 self.assertEqual(nova[0], 0, nova[1])
                 self.assertNotIn(AVISO, nova[1])
+
+
+class RevisaoExterna1(unittest.TestCase):
+    """Rodada 1 da revisão externa do código (sdd/reviews/LEDGER_REVISAO_KB_ACERTOS_s2.md)."""
+
+    def test_r1_sem_recurso_do_python_310(self):
+        pastas = [Path(__file__), *sorted((PROVA / "bancada").glob("*.py"))]
+        for p in pastas:
+            self.assertNotRegex(p.read_text(encoding="utf-8"), r"write_text\([^\n]*newline" + "=", p.name)
+
+    def test_r2_contexto_longe_do_numero(self):
+        longa = "processos " + ", ".join([V, W] * 40)
+        self.assertEqual(validate_kb.cpf_sem_pontuacao(longa), 0)
+        self.assertEqual(validate_kb.cpf_sem_pontuacao(f"https://x.jus.br/{'a' * 400}/{V}"), 0)
+        self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{longa}; Parte: {V}"), 1)
+
+    def test_r2_continua_linear(self):
+        t = time.monotonic()
+        validate_kb.cpf_sem_pontuacao(f"no nº e {V} " * 20000 + "https://" + "a" * 300000 + V)
+        self.assertLess(time.monotonic() - t, 20)   # folga larga: o que se evita são minutos
+
+    def test_r3_cpf_no_endereco_nao_avisa(self):
+        self.assertEqual(validate_kb.cpf_sem_pontuacao(f"https://x.gov.br/CPF/{V}"), 0)
+        self.assertEqual(validate_kb.cpf_sem_pontuacao(f"https://x.gov.br/busca CPF {V}"), 1)
 
 
 if __name__ == "__main__":

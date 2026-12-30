@@ -203,7 +203,7 @@ CPF_CNPJ = re.compile(r"(?<!\d)(?:\d{3}\.\d{3}\.\d{3}-\d{2}"
 # Eleven digits in a row, on their own: not part of a longer or formatted number, nor of a code such as AC12345.
 ONZE = re.compile(r"(?<![0-9])(?<![0-9][./-])(?:(?<![^\W\d_])|(?<=[Cc][Pp][Ff]))([0-9]{11})(?![0-9]|[./-][0-9]|[^\W\d_])")
 ROTULO_CPF = re.compile(r"cpf[^\w\n]*(?:n[ºo°.]*[^\w\n]*)?\Z", re.I)
-NO_ENDERECO = re.compile(r"(?:https?://|www\.)\S*\Z")
+ENDERECO = re.compile(r"(?:https?://|www\.)\S*")
 CAMPO_DO_ATO = re.compile(r"(?:ato|superada_por|base_do_vinculo)[ \t]*:")
 PEDACO = re.compile(r"[^\W\d_]+|[0-9][0-9./-]*|\n[ \t]*\n|[^\w\s]")
 # What a case or an act is called, and the words that may stand between that name and its number.
@@ -222,32 +222,32 @@ def cpf_valido(d):
     return len(set(d)) > 1 and all(sum(v * p for v, p in zip(n, range(k + 1, 1, -1))) * 10 % 11 % 10 == n[k] for k in (9, 10))
 
 
-def numero_de_ato(antes):
-    """Does the text right before a number name a case or an act? Read backwards, piece by piece, until one decides."""
-    pedacos = [p.lower() for p in PEDACO.findall(antes)]
-    for i in range(len(pedacos) - 1, -1, -1):
-        p = pedacos[i]
-        if p in NOME_DE_ATO:
-            return True
-        if p == ".":   # "n." and "proc." go on; the end of a sentence does not
-            if i == 0 or pedacos[i - 1] not in ("n", "nr", "num", "proc"):
-                return False
-        elif p in ";!?" or p[0] == "\n" or (p[0].isalpha() and p not in LIGACAO):
-            return False
-    return False
-
-
 def cpf_sem_pontuacao(texto):
-    """How many numbers in the record may be a CPF written without dots. The number of a case or of an act never counts."""
-    achados = comeco = visto = 0
+    """How many numbers in the record may be a CPF written without dots. The number of a case or of an act never counts,
+    nor does one inside a web address. One pass over the text: `de_ato` says whether the last word or mark that decides,
+    before the number, names a case or an act."""
+    enderecos, pedacos = [m.span() for m in ENDERECO.finditer(texto)], PEDACO.finditer(texto)
+    pedaco, anterior, de_ato = next(pedacos, None), "", False
+    achados = comeco = visto = e = 0
     for m in ONZE.finditer(texto):
         ini = m.start()
+        while pedaco and pedaco.start() < ini:
+            p = pedaco.group().lower()
+            if p in NOME_DE_ATO:
+                de_ato = True
+            elif p == ".":   # "n." and "proc." go on; the end of a sentence does not
+                de_ato = de_ato and anterior in ("n", "nr", "num", "proc")
+            elif p in ";!?" or p[0] == "\n" or (p[0].isalpha() and p not in LIGACAO):
+                de_ato = False
+            anterior, pedaco = p, next(pedacos, None)
+        while e < len(enderecos) and enderecos[e][1] <= ini:
+            e += 1
         quebra = texto.rfind("\n", visto, ini)
         comeco, visto = (quebra + 1 if quebra >= 0 else comeco), ini
-        if not cpf_valido(m.group(1)):
+        if not cpf_valido(m.group(1)) or (e < len(enderecos) and enderecos[e][0] < ini):
             continue
-        antes = texto[max(0, ini - 200):ini]
-        if ROTULO_CPF.search(antes) or not (NO_ENDERECO.search(antes) or CAMPO_DO_ATO.match(texto, comeco) or numero_de_ato(antes)):
+        rotulado = ROTULO_CPF.search(texto[max(0, ini - 200):ini])
+        if rotulado or not (de_ato or CAMPO_DO_ATO.match(texto, comeco)):
             achados += 1
     return achados
 

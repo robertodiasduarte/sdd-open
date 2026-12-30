@@ -1,0 +1,7 @@
+$ python3.9 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k RevisaoExterna1
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.164s
+
+OK
+[exit=0]

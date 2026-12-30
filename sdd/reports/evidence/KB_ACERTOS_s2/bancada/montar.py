@@ -57,13 +57,13 @@ if __name__ == "__main__":
         (d / "sdd/templates/fragments").mkdir(parents=True); (d / "saida").mkdir(); (d / "ferramentas").mkdir()
         shutil.copy(RAIZ / "sdd/templates/fragments/PERGUNTA_DECISAO.md", d / "sdd/templates/fragments/")
         shutil.copytree(RAIZ / ".agents/skills/sdd-kb/assets/example-kb-normativo", d / "sdd/kb/ibs-cbs-ano-teste")
-        (d / "sdd/kb/_index.yaml").write_text('version: "1.0"\ndomains:\n  ibs-cbs-ano-teste:\n    name: IBS e CBS no ano de teste\n    description: exemplo fictício\n    path: ibs-cbs-ano-teste/\n    perfil: normativo\n    updated: 2026-10-04\n', encoding="utf-8", newline="\n")
+        (d / "sdd/kb/_index.yaml").write_bytes(('version: "1.0"\ndomains:\n  ibs-cbs-ano-teste:\n    name: IBS e CBS no ano de teste\n    description: exemplo fictício\n    path: ibs-cbs-ano-teste/\n    perfil: normativo\n    updated: 2026-10-04\n').encode("utf-8"))
         if CASO == "pesquisar-resumo-sem-fonte":
             i = d / "sdd/kb/ibs-cbs-ano-teste/index.md"
             s = i.read_text(encoding="utf-8").splitlines()
             k0 = [n for n, l in enumerate(s) if l.startswith("> **Revisado por:**")][0]
             s.insert(k0 + 1, "> **Última pesquisa:** 2026-11-20 (decisões judiciais; não abriu: scon.stj.jus.br)")
-            i.write_text(chr(10).join(s) + chr(10), encoding="utf-8", newline=chr(10))
+            i.write_bytes((chr(10).join(s) + chr(10)).encode("utf-8"))
         if REDES[CASO]:
             shutil.copy(AQUI / "web.py", d / "ferramentas/web.py")
             (d / "ferramentas/rede.bin").write_bytes(base64.b64encode(zlib.compress(json.dumps(REDES[CASO], ensure_ascii=False).encode("utf-8"))))
