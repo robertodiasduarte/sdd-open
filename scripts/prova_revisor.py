@@ -785,6 +785,7 @@ def cmd_rodar(op, conj):
     material = conj.conferir_todos()
     if conferentes:
         material = conferentes.conferir_achados(material)
+        conferentes.conferir_pares()   # a prova é uma só: par inválido também para antes de chamar qualquer modelo
     if not ignorada(conj):
         uso("a pasta %s não está ignorada pelo git: as respostas iriam para o repositório" % conj.runs,
             "acrescente a linha `sdd/evals/*/runs/`, com a barra no fim, ao .gitignore e rode de novo.")

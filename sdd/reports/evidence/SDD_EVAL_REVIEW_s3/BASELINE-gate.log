@@ -1,0 +1,7 @@
+$ bash sdd/bin/gate-baseline.sh sdd/features/DEFINE_SDD_EVAL_REVIEW_s3.md --base origin/main --sobrepor tests/test_f106_s3_conferentes.py
+# base=origin/main (62ec614e) · exit_do_gate=2
+▶ Verify Gate [test]: for n in 01 02 03 04 05 06 07 08 09 10; do grep -q 'def test_s3_at0'$n'_' tests/test_f106_s3_conferentes.py || { echo sem teste: AT-0$n; exit 1; }; done && git diff --quiet origin/main -- sdd/bin/adversarial-review.sh sdd/bin/adapters sdd/review sdd/evals/SDD_EVAL_REVIEW/cases.jsonl sdd/evals/SDD_EVAL_REVIEW/plantados && python3 -B scripts/prova_revisor.py casos --provar && python3 -B scripts/testes-por-modulo.py --so test_f106_prova_revisor,test_f106_s2_recomendacao,test_f106_s3_conferentes
+   │ fatal: bad revision 'origin/main'
+🛑 GATE VERMELHO (test) — pass_when: 'exit 0' NÃO satisfeito (rc=128).
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.

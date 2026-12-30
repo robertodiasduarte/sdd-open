@@ -1,0 +1,26 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s3_conferentes.py -k test_s3_at002_
+# sabotagem: scripts/prova_conferentes.py: «if a["origem"] == "espelho" and set(a) != {"id", "origem", "repete"}:» → «if False:» (cópia de HEAD b2b33756)
+# sem a sabotagem: exit 0
+...F......
+======================================================================
+FAIL: test_s3_at002_espelho_com_texto_proprio (test_f106_s3_conferentes.Recusa.test_s3_at002_espelho_com_texto_proprio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.hAcwEI/copia/tests/test_f106_s3_conferentes.py", line 183, in test_s3_at002_espelho_com_texto_proprio
+    self.reprova("a3", "o espelho não leva texto próprio")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.hAcwEI/copia/tests/test_f106_s3_conferentes.py", line 174, in reprova
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : 3 casos: 1 reais, 1 plantados, 1 limpos · 2 defeitos HIGH · conjunto bee51afa8927
+4 achados: 1 real, 1 plantado, 1 espelho, 1 historico · conjunto caa345c2b9ae
+4 pares: 2 sim, 2 nao · conjunto 4ac090cb4010
+RESULTADO: VERDE
+→ rode `casos --provar` para provar cada defeito.
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 21.514s
+
+FAILED (failures=1)
+[exit=1]

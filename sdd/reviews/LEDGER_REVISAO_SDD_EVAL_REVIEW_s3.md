@@ -11,6 +11,9 @@ revisor2: dispensado rodada=D3 — sem superfície de risco
 Rodada 1 do código: 2 graves do revisor e 2 achados novos do auditor. Procede o R2, aplicado. O R1 foi negado pelo auditor, um dos medidos; por
 isso a conta não é dele: foi conferido no DESIGN e no código, e o desempate concordou.
 revisor2: dispensado rodada=1 — sem superfície de risco
+Rodada 2 do código: nenhum grave do revisor; 2 médios, com o acordo do auditor, conferidos por execução e aplicados. O grave novo do auditor não
+procede: a conta foi refeita e dá 6 a 0, não 3 a 0.
+revisor2: dispensado rodada=2 — sem superfície de risco
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -21,4 +24,7 @@ revisor2: dispensado rodada=1 — sem superfície de risco
 | R2 | HIGH | APLICADA | rodada=1 | `pc.regra()` grava os limites em `medida.json`, e o placar não recomenda se mudaram; teste: test_s3_at008_motivos_de_nao_recomendar, vermelho antes | sim | EXTERNAL_REVIEW_20261230-193227 | contradiz-contexto |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | `executar()` apaga `rodando` no `finally`, com erro ou sem; teste: test_s3_at003_um_achado_por_chamada_sem_a_resposta roda duas vezes a mesma medida | nao | EXTERNAL_REVIEW_20261230-193227 | — |
 | N2 | MED | REBATIDA_EVIDENCIA | rodada=1 | `cmd_rodar` recusa `--atual` fora dos medidos e grava todos em `medida.json`; só edição à mão tira o de hoje da lista | nao | EXTERNAL_REVIEW_20261230-193227 | — |
+| R1 | MED | APLICADA | rodada=2 | `rodar --papel` confere também os pares antes da prova e do gasto; teste: test_s3_at007_pares_que_nao_servem, vermelho antes | sim | EXTERNAL_REVIEW_20261230-195217 | contradiz-contexto |
+| R2 | MED | APLICADA | rodada=2 | `mais_barato()` tira quem com certeza custou mais que outro; teste: test_s3_at005_mais_de_um_serve e a regra escrita à parte com 3 desafiantes, vermelho antes | nao | EXTERNAL_REVIEW_20261230-195217 | — |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | `comprovada()` compara com o fator 20, e `pc.regra()` devolve `vantagem_minima` 6; teste: test_s3_at005_so_troca_com_diferenca_comprovada (5 a mais não basta) | nao | EXTERNAL_REVIEW_20261230-195217 | — |
 concluída: rodada=D3 design_sha256=d25f3fc57dab6605b3d5ca412def2b7e443dde07f80117b8e84047a801e6b876 EXTERNAL_REVIEW_20261230-185115

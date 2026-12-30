@@ -379,16 +379,16 @@ def regra():
 
 
 def mais_barato(empatados):
-    """(saída, modelos) entre os que acertam o mesmo: um só, `empate` ou, se o valor não informado pode mudar a escolha, `custo`."""
-    nomes = tuple(n["modelo"] for n in empatados)
-    if len(empatados) == 1:
+    """(saída, modelos) entre os que acertam o mesmo: um só, `empate` ou, se o valor não informado pode mudar a escolha, `custo`. Quem com
+    certeza custou mais que outro sai; o custo de assinatura não se compara."""
+    teto = min((n["custo"][1] for n in empatados if not n["assinatura"]), default=None)
+    restam = [n for n in empatados if n["assinatura"] or n["custo"][0] <= teto]
+    nomes = tuple(n["modelo"] for n in restam)
+    if len(restam) == 1:
         return "modelo", nomes
-    if any(n["assinatura"] for n in empatados):
+    if any(n["assinatura"] for n in restam):
         return "empate", nomes
-    for n in empatados:
-        if all(n["custo"][1] < o["custo"][0] for o in empatados if o is not n):
-            return "modelo", (n["modelo"],)
-    return ("custo" if any(n["incertas"] for n in empatados) else "empate"), nomes
+    return ("custo" if any(n["incertas"] for n in restam) else "empate"), nomes
 
 
 def trocar(numeros, atual):

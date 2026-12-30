@@ -1,0 +1,20 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s3_conferentes.py -k test_s3_at006_
+# sabotagem: scripts/prova_conferentes.py: «if sem_epoca != escolha:» → «if False:» (cópia de HEAD b2b33756)
+# sem a sabotagem: exit 0
+.F.
+======================================================================
+FAIL: test_s3_at006_a_escolha_que_depende_do_que_o_modelo_ja_conhecia (test_f106_s3_conferentes.Regra.test_s3_at006_a_escolha_que_depende_do_que_o_modelo_ja_conhecia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.hU0ELo/copia/tests/test_f106_s3_conferentes.py", line 440, in test_s3_at006_a_escolha_que_depende_do_que_o_modelo_ja_conhecia
+    self.assertIn("**Nenhuma recomendação.** Motivo: a escolha muda sem os achados que um dos modelos já conhecia. Com todos, seria trocar para outro; "
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  "sem eles, ficar com hoje.", t)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '**Nenhuma recomendação.** Motivo: a escolha muda sem os achados que um dos modelos já conhecia. Com todos, seria trocar para outro; sem eles, ficar com hoje.' not found in '**Troca recomendada: outro no lugar de hoje.** Acertou 60 de 60, contra 54, com diferença comprovada, e custou US$ 1.0000.'
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.454s
+
+FAILED (failures=1)
+[exit=1]

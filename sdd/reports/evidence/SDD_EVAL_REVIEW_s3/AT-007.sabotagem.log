@@ -1,0 +1,18 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s3_conferentes.py -k test_s3_at007_
+# sabotagem: scripts/prova_conferentes.py: «ERROS_LEITOR = 3» → «ERROS_LEITOR = 4» (cópia de HEAD b2b33756)
+# sem a sabotagem: exit 0
+F..
+======================================================================
+FAIL: test_s3_at007_conta_cada_tipo_de_erro (test_f106_s3_conferentes.Leitor.test_s3_at007_conta_cada_tipo_de_erro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tsgK5E/copia/tests/test_f106_s3_conferentes.py", line 596, in test_s3_at007_conta_cada_tipo_de_erro
+    self.assertIn("**Aprovado para ler:** 3 erros em 4, dentro do limite de 3.", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '**Aprovado para ler:** 3 erros em 4, dentro do limite de 3.' not found in '# Placar de quem lê a folha — medida m\n\n| Leitor | Acertou | Disse sim, e era não | Disse não, e era sim | Não sei | Erros |\n|---|---|---|---|---|---|\n| claude-x | 1 de 4 | 1 | 1 | 1 | 3 |\n\n**Aprovado para ler:** 3 erros em 4, dentro do limite de 4.\n\n- Pares errados, com a resposta certa: p4 (nao), p3 (nao), p1 (sim).\n- `não sei` conta como erro. Dizer sim a outro defeito dá ponto a quem não achou; dizer não ao defeito certo tira ponto de quem achou.\n- Com 3 erros em 60, a taxa de erro de verdade ainda pode chegar a cerca de 12%.\n- Cada folha foi lida por um agente novo, que viu cada defeito uma vez só. A resposta certa vem de teste, não de opinião.\n- ⚠️ Quem leu é da família claude, a mesma de quem escreveu os textos dos pares.\n\nRESULTADO: PRONTO\n→ o placar está em /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-xzwyny6i/repo/sdd/evals/F/runs/m/placar.md\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.523s
+
+FAILED (failures=1)
+[exit=1]

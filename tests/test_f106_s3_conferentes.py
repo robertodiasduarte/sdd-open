@@ -230,6 +230,10 @@ class Recusa(Base):
             rc, out = self.prova("casos")
             self.assertEqual(rc, 2, out)
             self.assertIn("🛑 %s: %s" % (xid, motivo), out)
+            self.serve(s1.acerta)
+            rc, out = self.roda_papel("auditor", "--ok-gasto")   # nem a medida do auditor começa com um par inválido
+            self.assertEqual((rc, self.srv.pedidos), (2, []), out)
+            self.assertIn(motivo, out)
             self.pares = guardados
 
 
@@ -405,7 +409,10 @@ class Regra(unittest.TestCase):
                 ((nota("x", sessenta(a), "1"), nota("y", sessenta(a), "1")), ("empate", ("x", "y"))),
                 ((nota("x", sessenta(a), "1"), nota("y", sessenta(a), "0", assinatura=True)), ("empate", ("x", "y"))),
                 ((nota("x", sessenta(a), ("1", "3"), incertas=1), nota("y", sessenta(a), "2")), ("custo", ("x", "y"))),
-                ((nota("x", sessenta(a), ("3", "4"), incertas=1), nota("y", sessenta(a), "2")), ("modelo", ("y",)))):
+                ((nota("x", sessenta(a), ("3", "4"), incertas=1), nota("y", sessenta(a), "2")), ("modelo", ("y",))),
+                ((nota("x", sessenta(a), "1"), nota("y", sessenta(a), "1"), nota("z", sessenta(a), "9")), ("empate", ("x", "y"))),   # o mais caro sai
+                ((nota("x", sessenta(a), "1"), nota("y", sessenta(a), "0", assinatura=True), nota("z", sessenta(a), "9")), ("empate", ("x", "y"))),
+                ((nota("x", sessenta(a), "1"), nota("y", sessenta(a), "1"), nota("z", sessenta(a), ("3", "4"), incertas=1)), ("empate", ("x", "y")))):
             self.assertEqual(pc.trocar([hoje, *ns], "hoje"), esperado)
 
     def test_s3_at005_quem_responde_sempre_igual_nunca_e_recomendado(self):
@@ -419,7 +426,7 @@ class Regra(unittest.TestCase):
         sorte, saidas = random.Random(106), Counter()
         for _ in range(1500):
             ms = []
-            for nome in ("hoje", "x", "y"):
+            for nome in ("hoje", "x", "y", "z"):
                 bom, erros = sorte.choice((0.5, 0.75, 0.9, 0.97)), {}
                 for i in range(60):
                     if sorte.random() > bom:

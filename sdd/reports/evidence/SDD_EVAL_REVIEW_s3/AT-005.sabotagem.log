@@ -1,0 +1,44 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s3_conferentes.py -k test_s3_at005_
+# sabotagem: scripts/prova_conferentes.py: «and base.comprovada(so_ele, so_hoje)» → «and True» (cópia de HEAD b2b33756)
+# sem a sabotagem: exit 0
+FF...F
+======================================================================
+FAIL: test_s3_at005_as_tres_saidas_pelo_placar (test_f106_s3_conferentes.Placar.test_s3_at005_as_tres_saidas_pelo_placar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.w7wkwx/copia/tests/test_f106_s3_conferentes.py", line 514, in test_s3_at005_as_tres_saidas_pelo_placar
+    self.assertIn(frase, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: '**Sem diferença comprovada.**' not found in '# Placar do papel de auditor — medida nada\n\nModelo de hoje: openrouter:modelo/a.\n\n| Modelo | Acertou | Derrubou achado verdadeiro | Aceitou achado falso | Não decidiu | Falhou | Total | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 7 | 0 | 0 | 1 | 0 | 8 | US$ 0.0800 |\n| openrouter:modelo/b | 8 | 0 | 0 | 0 | 0 | 8 | US$ 0.0800 |\n\n| Acertos por origem | real | plantado | espelho | historico |\n|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 2 | 2 de 2 | 2 de 2 | 2 de 2 |\n| openrouter:modelo/b | 2 de 2 | 2 de 2 | 2 de 2 | 2 de 2 |\n\n- openrouter:modelo/b contra o de hoje: só ele acertou 1; só o de hoje acertou 0: a diferença pode ser sorte.\n\n## Recomendação\n\n**Troca recomendada: openrouter:modelo/b no lugar de openrouter:modelo/a.** Acertou 8 de 8, contra 7, com diferença comprovada, e custou US$ 0.0800.\n\n## Limites\n\n- Regra: sai quem falha em mais de 5% das chamadas, derruba mais de 1 em 10 dos achados verdadeiros ou nega menos da metade dos falsos. Trocar o modelo de hoje pede mais acertos e diferença comprovada (teste exato de McNemar, p < 0,05); entre os que servem, o que acerta mais, e depois o mais barato.\n- Limites guardados no começo da medida, em 60 achados: até 3 falhas, até 3 verdadeiros derrubados, ao menos 15 falsos negados, e vantagem de 6 a 0 ou mais forte para ser comprovada.\n- `real` e `plantado` são achados verdadeiros. `espelho` repete o texto do plantado sobre o código sem o defeito. `historico` é um engano de revisão antiga que um teste desmente.\n- Vantagem pequena não aparece aqui: com 60 achados, 90% contra 70% de acerto sai comprovada em 73% das medidas simuladas, e 90% contra 80%, em 25%.\n- Aqui o auditor julgou um achado por vez; na revisão de verdade, costuma julgar cerca de 3 juntos.\n- De 8 achados não se sabe tudo sobre quem os produziu ou julgou na época: eles contam como não conhecidos.\n- Preço usado, openrouter:modelo/a: US$ 1 por milhão de tokens de entrada e US$ 2 de saída, conferido em 2026-12-30.\n- Preço usado, openrouter:modelo/b: US$ 1 por milhão de tokens de entrada e US$ 2 de saída, conferido em 2026-12-30.\n\nNada foi mudado. Quem troca o modelo é você, pela skill `sdd-configurar-revisores`.\n\nRESULTADO: PRONTO\n→ o placar está em /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-53j8rl_i/repo/sdd/evals/F/runs/nada/placar.md\n'
+
+======================================================================
+FAIL: test_s3_at005_a_regra_contra_a_escrita_a_parte (test_f106_s3_conferentes.Regra.test_s3_at005_a_regra_contra_a_escrita_a_parte)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.w7wkwx/copia/tests/test_f106_s3_conferentes.py", line 429, in test_s3_at005_a_regra_contra_a_escrita_a_parte
+    self.assertEqual(set(quem), a_mao([(n, [(o in pc.CERTAS, v) for _, o, v in r], int(c)) for n, r, c in ms]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'x'
+
+======================================================================
+FAIL: test_s3_at005_so_troca_com_diferenca_comprovada (test_f106_s3_conferentes.Regra.test_s3_at005_so_troca_com_diferenca_comprovada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.w7wkwx/copia/tests/test_f106_s3_conferentes.py", line 396, in test_s3_at005_so_troca_com_diferenca_comprovada
+    self.assertEqual(pc.trocar([hoje, outro], "hoje"), esperado)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('modelo', ('outro',)) != ('nada', ())
+
+First differing element 0:
+'modelo'
+'nada'
+
+- ('modelo', ('outro',))
++ ('nada', ())
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.114s
+
+FAILED (failures=3)
+[exit=1]
