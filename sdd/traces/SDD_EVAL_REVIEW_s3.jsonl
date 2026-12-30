@@ -3,3 +3,5 @@
 {"ts":"2026-12-30T21:26:04Z","feature":"SDD_EVAL_REVIEW_s3","src":"fase","evento":"fim","fase":"papel-revisor-governanca"}
 {"ts":"2026-12-30T21:26:04Z","feature":"SDD_EVAL_REVIEW_s3","src":"fase","evento":"fim","fase":"define"}
 {"ts":"2026-12-30T21:26:04Z","feature":"SDD_EVAL_REVIEW_s3","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-30T21:54:37Z","feature":"SDD_EVAL_REVIEW_s3","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-30T21:54:37Z","feature":"SDD_EVAL_REVIEW_s3","src":"fase","evento":"inicio","fase":"build"}
