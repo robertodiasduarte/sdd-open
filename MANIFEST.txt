@@ -1210,6 +1210,7 @@ tests/test_f97_uma_bateria.py
 tests/test_f104_papel_sem_bateria.py
 tests/test_f106_prova_revisor.py
 tests/test_f107_bases_s1.py
+tests/test_f107_kb_s2.py
 .agents/skills/sdd-compartilhar/SKILL.md
 .agents/skills/sdd-compartilhar/evals/cases.json
 .agents/skills/sdd-compartilhar/manifest.json
