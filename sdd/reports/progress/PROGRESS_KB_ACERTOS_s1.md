@@ -5,7 +5,7 @@
 - [x] sdd/kb/nbc-instrumentos-financeiros/
 - [x] sdd/kb/nbc-grupos-e-investimentos/
 - [x] sdd/kb/nbc-receitas-e-passivos/
-- [ ] sdd/kb/nbc-quadro-geral/
+- [x] sdd/kb/nbc-quadro-geral/
 - [ ] sdd/kb/nbc-demonstracoes-contabeis/
 - [ ] sdd/kb/nbc-ativos/
 - [ ] sdd/kb/_index.yaml
