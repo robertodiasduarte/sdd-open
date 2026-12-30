@@ -133,9 +133,9 @@ o mesmo, com zero nas chamadas cobradas sem custo informado. Entram todas as lin
 
 Depois, repete a conta para toda combinação de (`HIGH`, outros) entre o mínimo e o máximo de cada modelo: cada caso em dúvida vira ou
 não por conta própria, então todo par de inteiros nesse intervalo é possível. Resultado diferente em alguma ⇒ nenhum recomendado, com
-o número de itens em dúvida. O custo só impede quando há chamada cobrada sem custo informado: em cada combinação, comparando o escolhido
-com cada outro pago que concorre, se um dos dois tem custo mínimo diferente do máximo e o máximo do escolhido alcança o mínimo do outro,
-o valor não informado decide, e não há recomendação. Com os dois custos informados, vale o passo 4, inclusive o desempate pelo total.
+o número de itens em dúvida. O custo não informado é tratado do mesmo jeito: a conta inteira, com o desempate do passo 4, é refeita com
+cada custo no mínimo e no máximo, em todas as misturas. Resultado diferente em alguma ⇒ nenhum recomendado, com o número de chamadas sem
+custo informado. Os extremos bastam: quem ganha com o próprio custo no máximo e o dos outros no mínimo ganha em qualquer valor do meio.
 Mais de 200.000 combinações ⇒ nenhum recomendado, por excesso de dúvida. Só inteiros e `Decimal`.
 
 **Rationale:** as dúvidas são poucas (nenhuma no piloto), então testar todas é barato e não deixa caso misto de fora.
@@ -456,6 +456,7 @@ N.A. — o andamento sai no terminal e em `medida.json`; ninguém acompanha mét
 |---------|------|--------|---------|
 | 1.0 | 2026-12-30 | design-agent | Initial version |
 | 1.1 | 2026-12-30 | design-agent | Revisão externa D1, R1: o custo só impede quando falta custo informado; empate de custo conhecido segue o desempate. Decision 5: conjunto menor mantém a frase da s1 |
+| 1.2 | 2026-12-30 | design-agent | Revisão externa D2, R1: a dúvida de custo é testada refazendo a conta nos extremos, com o desempate, no lugar de uma comparação à parte |
 
 ---
 
