@@ -9,6 +9,6 @@
 - [x] sdd/kb/nbc-demonstracoes-contabeis/
 - [x] sdd/kb/nbc-ativos/
 - [x] sdd/kb/_index.yaml
-- [ ] sdd/reports/evidence/KB_ACERTOS_s1/conferencia-14-regras.json
+- [x] sdd/reports/evidence/KB_ACERTOS_s1/conferencia-14-regras.json
 - [x] .agents/skills/sdd-nbc-review/
 - [x] MANIFEST.txt
