@@ -1,7 +1,7 @@
 $ python3 -B -m unittest discover -s tests -p test_f106_s3_conferentes.py -k test_s3_at009_
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.006s
+Ran 1 test in 0.005s
 
 OK
 [exit=0]

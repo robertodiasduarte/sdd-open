@@ -8,10 +8,17 @@ Rodada D2 sobre a versão 1.1: nenhum achado do revisor; o auditor trouxe 1, que
 revisor2: dispensado rodada=D2 — sem superfície de risco
 Rodada D3 sobre o DEFINE 1.2 e o DESIGN 1.1: nenhum grave; 1 médio, com o acordo do auditor, aplicado no DESIGN 1.2.
 revisor2: dispensado rodada=D3 — sem superfície de risco
+Rodada 1 do código: 2 graves do revisor e 2 achados novos do auditor. Procede o R2, aplicado. O R1 foi negado pelo auditor, um dos medidos; por
+isso a conta não é dele: foi conferido no DESIGN e no código, e o desempate concordou.
+revisor2: dispensado rodada=1 — sem superfície de risco
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
 | R1 | HIGH | APLICADA | rodada=D1 | DEFINE, Verify Gate: `git diff --quiet origin/main`, sem o ancestral comum — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261230-182853 | contradiz-contexto |
 | N1 | HIGH | APLICADA | rodada=D2 | DEFINE AT-007: 60 pares em duas folhas de 30, somadas no `leitor --conferir` — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261230-183716 | — |
 | R1 | MED | APLICADA | rodada=D3 | DESIGN, Testing Strategy: o AT-005 ganha teste pelo `placar`, além do teste da função — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261230-185115 | at-sem-cobertura |
+| R1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | DESIGN, Decision 3: no desempate só é falha a resposta sem a última linha exata, como na revisão; `adversarial-review.sh` também não exige motivo, e o AT-003 pede a mesma leitura. O "motivo" do AT-008 é o da folha | nao | EXTERNAL_REVIEW_20261230-193227 | — |
+| R2 | HIGH | APLICADA | rodada=1 | `pc.regra()` grava os limites em `medida.json`, e o placar não recomenda se mudaram; teste: test_s3_at008_motivos_de_nao_recomendar, vermelho antes | sim | EXTERNAL_REVIEW_20261230-193227 | contradiz-contexto |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=1 | `executar()` apaga `rodando` no `finally`, com erro ou sem; teste: test_s3_at003_um_achado_por_chamada_sem_a_resposta roda duas vezes a mesma medida | nao | EXTERNAL_REVIEW_20261230-193227 | — |
+| N2 | MED | REBATIDA_EVIDENCIA | rodada=1 | `cmd_rodar` recusa `--atual` fora dos medidos e grava todos em `medida.json`; só edição à mão tira o de hoje da lista | nao | EXTERNAL_REVIEW_20261230-193227 | — |
 concluída: rodada=D3 design_sha256=d25f3fc57dab6605b3d5ca412def2b7e443dde07f80117b8e84047a801e6b876 EXTERNAL_REVIEW_20261230-185115

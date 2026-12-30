@@ -108,7 +108,7 @@ class Base(s1.Base):
         preco = {"entrada": "1", "saida": "2", "max_saida": "9", "saida_tipica": "9", "fonte": "x", "conferido": "2026-12-30"}
         p.grava_json(str(self.runs / mid / "medida.json"), {
             "id": mid, "criada": "x", "conjunto": med.digest, "prompt": p.sha(p.revisao()["prompt_de"](papel).encode("utf-8")), "papel": papel,
-            "atual": next(iter(ditos)), "modelos": {m: {"cobranca": "assinatura" if m == "claude" else "pay-per-token", "preco": None if m == "claude" else preco} for m in ditos}})
+            "atual": next(iter(ditos)), "regra": pc.regra(), "modelos": {m: {"cobranca": "assinatura" if m == "claude" else "pay-per-token", "preco": None if m == "claude" else preco} for m in ditos}})
         n = 0
         for m, dela in ditos.items():
             for aid, v in dela.items():
@@ -261,6 +261,8 @@ class Pedido(Base):
             self.assertEqual((rc, len(self.srv.pedidos)), (0, 4), out)   # a retomada não repete
             self.assertNotIn(s1.CHAVE, out)
         self.assertEqual(self.prova("placar", "--id", "m-auditor")[0], 0)
+        self.assertEqual(json.loads((self.runs / "m-auditor" / "medida.json").read_text(encoding="utf-8"))["regra"],
+                         {"falhas_ate": 3, "derruba_ate": 3, "nega_ao_menos": 15, "vantagem_minima": 6})
         for arq in self.pasta.rglob("*"):
             if arq.is_file():
                 self.assertNotIn(s1.CHAVE.encode(), arq.read_bytes(), arq)
@@ -522,9 +524,18 @@ class Placar(Base):
         self.assertIn("# Placar PARCIAL do papel de auditor", out)
         self.assertIn("**Nenhuma recomendação.** Motivo: faltam 1 chamadas.", out)
         self.medida("auditor", {A: self.responde({})}, mid="um")
-        self.assertIn("a medida tem menos de 2 modelos", self.menor("placar", "--id", "um", n=2)[1])
+        certo_placar = self.menor("placar", "--id", "um", n=2)[1]
+        self.assertIn("a medida tem menos de 2 modelos", certo_placar)
+        self.assertNotIn("a regra mudou", certo_placar)
         arq = self.runs / "um" / "medida.json"
         certo = arq.read_text(encoding="utf-8")
+        self.assertIn("até 3 falhas, até 3 verdadeiros derrubados, ao menos 15 falsos negados, e vantagem de 6 a 0", certo_placar)
+        for regra in ({"falhas_ate": 6, "derruba_ate": 3, "nega_ao_menos": 15, "vantagem_minima": 6}, None):   # outros limites, ou nenhum guardado
+            p.grava(str(arq), json.dumps(dict(json.loads(certo), regra=regra)))
+            rc, out = self.menor("placar", "--id", "um", n=2)
+            self.assertEqual(rc, 0, out)
+            self.assertIn("a regra mudou desde o começo da medida", out)
+            self.assertIn("até %d falhas" % (6 if regra else 3), out)
         for campo, motivo in (("prompt", "o prompt do auditor mudou"), ("conjunto", "o conjunto de casos mudou")):
             p.grava(str(arq), json.dumps(dict(json.loads(certo), **{campo: "outro"})))
             rc, out = self.menor("placar", "--id", "um", n=2)

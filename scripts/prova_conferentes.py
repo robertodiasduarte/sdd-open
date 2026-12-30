@@ -370,6 +370,14 @@ def corte(n):
     return None
 
 
+def regra():
+    """Os limites em vigor, tirados da própria regra, num conjunto de 30 achados verdadeiros e 30 falsos. Ficam guardados no começo da medida."""
+    n = {"falhou": 0, "passadas": 60, "derrubou": 0, "certos": 30, "negou": 30, "errados": 30}
+    passa = lambda campo, teto: [k for k in range(teto + 1) if corte(dict(n, **{campo: k})) is None]
+    return {"falhas_ate": max(passa("falhou", 60)), "derruba_ate": max(passa("derrubou", 30)), "nega_ao_menos": min(passa("negou", 30)),
+            "vantagem_minima": next(k for k in range(61) if base.comprovada(k, 0))}
+
+
 def mais_barato(empatados):
     """(saída, modelos) entre os que acertam o mesmo: um só, `empate` ou, se o valor não informado pode mudar a escolha, `custo`."""
     nomes = tuple(n["modelo"] for n in empatados)
@@ -449,9 +457,12 @@ def tabela(numeros):
 
 
 def limites(registro, papel, numeros, incompletos):
+    r = registro.get("regra") or regra()
     l = ["- Regra: sai quem falha em mais de %d%% das chamadas, derruba mais de 1 em 10 dos achados verdadeiros ou nega menos da metade dos "
          "falsos. Trocar o modelo de hoje pede mais acertos e diferença comprovada (teste exato de McNemar, p < 0,05); entre os que servem, "
          "o que acerta mais, e depois o mais barato." % base.FALHAS_PCT,
+         "- Limites guardados no começo da medida, em 60 achados: até %d falhas, até %d verdadeiros derrubados, ao menos %d falsos negados, e "
+         "vantagem de %d a 0 ou mais forte para ser comprovada." % (r["falhas_ate"], r["derruba_ate"], r["nega_ao_menos"], r["vantagem_minima"]),
          "- `real` e `plantado` são achados verdadeiros. `espelho` repete o texto do plantado sobre o código sem o defeito. `historico` é um "
          "engano de revisão antiga que um teste desmente.",
          "- Vantagem pequena não aparece aqui: com 60 achados, 90% contra 70% de acerto sai comprovada em 73% das medidas simuladas, e 90% "
@@ -483,6 +494,7 @@ def placar(op, conj, papel):
     impedimentos = [motivo for vale, motivo in (
         (faltam, "faltam %d chamadas" % faltam),
         (len(numeros) < 2, "a medida tem menos de 2 modelos"),
+        (registro.get("regra") != regra(), "a regra mudou desde o começo da medida"),
         (tamanho != COMPLETO, "o conjunto que recomenda tem %s" % ", ".join("%d %s" % (COMPLETO[o], o) for o in ORIGENS))) if vale]
     l = ["# Placar%s do papel de %s — medida %s" % (" PARCIAL" if faltam else "", papel, med.id), "", "Modelo de hoje: %s." % atual, ""]
     l += tabela(numeros) + [""]

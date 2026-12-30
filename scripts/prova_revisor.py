@@ -424,7 +424,8 @@ class Conjunto:
         if com_defeito and (r.returncode == 0 or not re.search(r"^FAIL: ", out, re.M)):
             return "o teste passa com o defeito" if r.returncode == 0 else "o teste quebra com o defeito em vez de falhar"
         if not com_defeito and r.returncode != 0:
-            return "o teste falha sem o defeito"
+            motivo = re.findall(r"^[\w.]*(?:Error|Expired|Exception)\b.*", out, re.M)
+            return "o teste falha sem o defeito" + (" (%s)" % motivo[-1][:200] if motivo else "")
         return None
 
     def recibo_ok(self, conferentes=None):
@@ -792,7 +793,7 @@ def cmd_rodar(op, conj):
     prompt = sha(e["prompt_de"](op.papel or "reviewer").encode("utf-8"))
     registro = med.abrir(prompt, op.papel) or dict(
         {"id": med.id, "criada": agora(), "conjunto": med.digest, "prompt": prompt, "modelos": {}},
-        **({"papel": op.papel, "atual": op.atual} if op.papel else {}))
+        **({"papel": op.papel, "atual": op.atual, "regra": pc.regra()} if op.papel else {}))
     if registro.get("atual") != op.atual:
         uso("a medida %s começou com outro modelo de hoje: %s" % (med.id, registro["atual"]), "use --atual %s, ou comece uma medida nova." % registro["atual"])
     ler = conferentes.leitura(e, op.papel) if conferentes else e["vereditos_revisor"]
