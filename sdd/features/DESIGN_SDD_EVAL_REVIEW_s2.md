@@ -133,9 +133,10 @@ o mesmo, com zero nas chamadas cobradas sem custo informado. Entram todas as lin
 
 Depois, repete a conta para toda combinação de (`HIGH`, outros) entre o mínimo e o máximo de cada modelo: cada caso em dúvida vira ou
 não por conta própria, então todo par de inteiros nesse intervalo é possível. Resultado diferente em alguma ⇒ nenhum recomendado, com
-o número de itens em dúvida. Em cada combinação, o custo máximo do escolhido tem de ser menor que o mínimo dos outros que concorrem;
-senão, o custo não informado decide, e também não há recomendação. Mais de 200.000 combinações ⇒ nenhum recomendado, por excesso de
-dúvida. Só inteiros e `Decimal`.
+o número de itens em dúvida. O custo só impede quando há chamada cobrada sem custo informado: em cada combinação, comparando o escolhido
+com cada outro pago que concorre, se um dos dois tem custo mínimo diferente do máximo e o máximo do escolhido alcança o mínimo do outro,
+o valor não informado decide, e não há recomendação. Com os dois custos informados, vale o passo 4, inclusive o desempate pelo total.
+Mais de 200.000 combinações ⇒ nenhum recomendado, por excesso de dúvida. Só inteiros e `Decimal`.
 
 **Rationale:** as dúvidas são poucas (nenhuma no piloto), então testar todas é barato e não deixa caso misto de fora.
 
@@ -182,9 +183,9 @@ aviso; ele nunca muda a recomendação.
 **Premissas:** nenhuma
 
 **Choice:** a constante `COMPLETO = {"real": 15, "plantado": 15, "limpo": 10}` diz qual conjunto permite recomendar. O placar junta os
-impedimentos numa lista, na ordem: conjunto que não é o completo, menos de 2 modelos, chamadas por fazer, itens sem resposta ou sem
-motivo, concordância da amostra abaixo de 9 em 10. Com algum, a seção `## Recomendação` diz "nenhum modelo" e os motivos. Sem
-impedimento, vale `recomendar`. A seção termina com os limites da regra, o preço e a data de cada modelo (os de `medida.json`), a frase de
+impedimentos numa lista, na ordem: menos de 2 modelos, chamadas por fazer, itens sem resposta ou sem motivo, concordância da amostra
+abaixo de 9 em 10. Com algum, a seção `## Recomendação` diz "nenhum modelo" e os motivos. Sem impedimento, vale `recomendar`. Em outro
+conjunto a seção não sai: fica a frase da s1, "Este placar não escolhe modelo", com o motivo e o tamanho do conjunto que escolhe. A seção termina com os limites da regra, o preço e a data de cada modelo (os de `medida.json`), a frase de
 que nada foi mudado e o nome da skill que troca o revisor. `Leitor:` que cita a família de um modelo medido gera um aviso na mesma seção.
 A família sai de uma tabela curta de palavras (gpt, openai e codex; claude, anthropic, opus, sonnet, haiku e fable; glm e z-ai; deepseek;
 qwen; gemini; kimi; grok; mistral; minimax).
@@ -454,6 +455,7 @@ N.A. — o andamento sai no terminal e em `medida.json`; ninguém acompanha mét
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-30 | design-agent | Initial version |
+| 1.1 | 2026-12-30 | design-agent | Revisão externa D1, R1: o custo só impede quando falta custo informado; empate de custo conhecido segue o desempate. Decision 5: conjunto menor mantém a frase da s1 |
 
 ---
 
