@@ -1,15 +1,15 @@
 $ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at005_
-# sabotagem: scripts/prova_revisor.py: «if os.path.exists(destino):» → «if False:» (cópia de HEAD e63513df)
+# sabotagem: scripts/prova_revisor.py: «if os.path.exists(destino):» → «if False:» (cópia de HEAD 2cad7a87)
 # sem a sabotagem: exit 0
 .....FF.
 ======================================================================
 FAIL: test_at005_queda_no_meio_conta_a_chamada_perdida (test_f106_prova_revisor.Rodar.test_at005_queda_no_meio_conta_a_chamada_perdida)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.xudIiz/copia/tests/test_f106_prova_revisor.py", line 439, in test_at005_queda_no_meio_conta_a_chamada_perdida
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.iBEBar/copia/tests/test_f106_prova_revisor.py", line 445, in test_at005_queda_no_meio_conta_a_chamada_perdida
     self.assertEqual(len(self.srv.pedidos), 9, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 10 != 9 : Medida m · 3 casos × 3 passadas · conjunto e2d41a9535a1
+AssertionError: 10 != 9 : Medida m · 3 casos × 3 passadas · conjunto 9317c2332c6b
 - openrouter:modelo/a: 8 chamadas a fazer · estimativa: US$ 0.0008 · pior caso de uma chamada: US$ 0.2000 · já gasto: US$ 0.3000 · teto: US$ 10.0000
 ✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.1000
 ✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.1000
@@ -29,13 +29,13 @@ RESULTADO: PRONTO
 FAIL: test_at005_retomada_faz_so_o_que_falta (test_f106_prova_revisor.Rodar.test_at005_retomada_faz_so_o_que_falta)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.xudIiz/copia/tests/test_f106_prova_revisor.py", line 399, in test_at005_retomada_faz_so_o_que_falta
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.iBEBar/copia/tests/test_f106_prova_revisor.py", line 405, in test_at005_retomada_faz_so_o_que_falta
     self.assertEqual(len(self.srv.pedidos), 6)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 9 != 6
 
 ----------------------------------------------------------------------
-Ran 8 tests in 38.726s
+Ran 8 tests in 21.057s
 
 FAILED (failures=2)
 [exit=1]

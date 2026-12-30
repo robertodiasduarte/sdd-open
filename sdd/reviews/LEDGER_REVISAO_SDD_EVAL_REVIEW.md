@@ -14,6 +14,8 @@ Rodada 4 (commit cb96e60b, além do teto de 3, com o OK do mantenedor em 2026-12
 Pergunta D4, resposta do mantenedor em 2026-12-29: rodar o piloto já com a correção da rodada 4 e deixar a revisão final para antes da release.
 Rodada 5 (a revisão final, em 2026-12-30, sobre a versão que saiu do piloto, com a regra nova de correção): 1 achado médio, com o acordo do
 auditor, que trouxe 2 médios; nenhum grave.
+Rodada 6 (em 2026-12-30, com o OK do mantenedor, porque o conserto do R1 e o de um teste mudaram o código): 2 achados médios, com o acordo do
+auditor, que trouxe 1 marcado como grave, refutado por execução.
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -51,6 +53,9 @@ auditor, que trouxe 2 médios; nenhum grave.
 | R1 | MED | APLICADA | rodada=5 | o caso limpo é reprovado quando o commit da prova não é o do material; teste: test_at002_limpo_provado_noutro_commit (vermelho em 32663e6d) | sim | EXTERNAL_REVIEW_20261230-094037 | — |
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=5 | `scripts/prova_revisor.py:938`: o achado de outro arquivo com `sim` vale como achado do defeito; contá-lo também como fora do gabarito seria contar duas vezes. A divergência não some: baixa a concordância na amostra | nao | EXTERNAL_REVIEW_20261230-094037 | — |
 | N2 | MED | REBATIDA_EVIDENCIA | rodada=5 | `scripts/prova_revisor.py:920`: resposta que o programa não entende não vale e não some: o placar sai PARCIAL, com a contagem, e exit 3; folha sem leitor é recusada com o conserto | nao | EXTERNAL_REVIEW_20261230-094037 | — |
+| R1 | MED | REBATIDA_ESCOPO | rodada=6 | `sdd/evals/SDD_EVAL_REVIEW/cases.jsonl:1`: a observação é certa, mas nos 10 casos com defeito desta fatia o nome do teste casa com 1 teste só (conferido em 2026-12-30); a trava entra na s2, antes de criar os 28 casos novos, e está anotada no BUILD_REPORT | nao | EXTERNAL_REVIEW_20261230-102508 | — |
+| R2 | MED | REBATIDA_ESCOPO | rodada=6 | `sdd/evals/SDD_EVAL_REVIEW/cases.jsonl:11`: a observação é certa, mas os 2 casos limpos desta fatia têm `teste` nulo e rodam o módulo inteiro (conferido em 2026-12-30); a trava entra na s2, com a do R1 | nao | EXTERNAL_REVIEW_20261230-102508 | — |
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=6 | `scripts/prova_revisor.py:354`: commit sem o teste não passa: o `unittest` roda 0 testes, e o caso é reprovado com "o teste nem carrega"; executado em 2026-12-30 com o real-1 apontando para o 1º commit do repositório | nao | EXTERNAL_REVIEW_20261230-102508 | — |
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
 revisor2: dispensado rodada=D3 — sem superfície de risco
@@ -60,3 +65,4 @@ revisor2: dispensado rodada=2 — sem superfície de risco
 revisor2: dispensado rodada=3 — sem superfície de risco
 revisor2: dispensado rodada=4 — sem superfície de risco
 revisor2: dispensado rodada=5 — sem superfície de risco
+revisor2: dispensado rodada=6 — sem superfície de risco

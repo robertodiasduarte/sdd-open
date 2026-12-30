@@ -15,7 +15,7 @@
 | **Feature** | SDD_EVAL_REVIEW |
 | **Date** | 2026-12-30 |
 | **Author** | build-agent (sessão do Roberto, no pipeline autorizado até a release) |
-| **DEFINE** | [DEFINE_SDD_EVAL_REVIEW.md](../features/DEFINE_SDD_EVAL_REVIEW.md) (1.4, 11 ATs) |
+| **DEFINE** | [DEFINE_SDD_EVAL_REVIEW.md](../features/DEFINE_SDD_EVAL_REVIEW.md) (1.5, 11 ATs) |
 | **DESIGN** | [DESIGN_SDD_EVAL_REVIEW.md](../features/DESIGN_SDD_EVAL_REVIEW.md) (1.5) |
 | **Status** | Complete |
 
@@ -25,11 +25,11 @@
 
 | Metric | Value |
 |--------|-------|
-| **Tasks Completed** | 12/12 (File Manifest), mais 5 rodadas de revisão externa do código |
+| **Tasks Completed** | 12/12 (File Manifest), mais 6 rodadas de revisão externa do código |
 | **Files Created** | 10 novos e 2 alterados (`.gitignore`, `MANIFEST.txt`), fora os documentos e as evidências |
-| **Lines of Code** | `scripts/prova_revisor.py` 1000; `tests/test_f106_prova_revisor.py` 779 |
+| **Lines of Code** | `scripts/prova_revisor.py` 1002; `tests/test_f106_prova_revisor.py` 786 |
 | **Build Time** | 2 dias (2026-12-29 e 30) |
-| **Tests Passing** | 54/54 da fatia; suíte inteira: 5.422 |
+| **Tests Passing** | 55/55 da fatia; suíte inteira: 5.432 |
 | **Agents Used** | revisor externo `openrouter:openai/gpt-6.1-sol` com auditor `openrouter:deepseek/deepseek-v4-flash` |
 
 ---
@@ -86,7 +86,7 @@ mordeu_antes: —
 | 5 | piloto pago: 72 chamadas a 2 modelos | (direct) | ✅ Complete | - | US$ 3,38, dentro dos US$ 8 autorizados |
 | 6 | regra nova de correção, depois do piloto | (direct) | ✅ Complete | - | e63513df; testes novos vermelhos no programa de antes: `evidence/SDD_EVAL_REVIEW/REGRA-DE-CORRECAO.antes.log` |
 | 7 | leitura às cegas da folha do piloto (193 itens) | 2 agentes Claude Fable 5.2 | ✅ Complete | - | abriram só a folha |
-| C1 | achados da revisão externa do código | (direct) | ✅ Complete | - | 5654bd09, cb71fa33, e5a470ae, 2f0f3190 |
+| C1 | achados da revisão externa do código | (direct) | ✅ Complete | - | 5654bd09, cb71fa33, e5a470ae, 2f0f3190, 2cad7a87 |
 
 ---
 
@@ -111,8 +111,8 @@ nenhum: `prompt-drift-scan.sh --conteudo` saiu 0 nos 10 arquivos novos; a fatia 
 
 | File | Lines | Agent | Verified | Notes |
 | ---- | ----- | ----- | -------- | ----- |
-| `scripts/prova_revisor.py` | 1000 | (direct) | ✅ | os 4 comandos: `casos`, `rodar`, `corrigir`, `placar` |
-| `tests/test_f106_prova_revisor.py` | 779 | (direct) | ✅ | 54 testes, com repositório e servidor de mentira |
+| `scripts/prova_revisor.py` | 1002 | (direct) | ✅ | os 4 comandos: `casos`, `rodar`, `corrigir`, `placar` |
+| `tests/test_f106_prova_revisor.py` | 786 | (direct) | ✅ | 55 testes, com repositório e servidor de mentira |
 | `sdd/evals/SDD_EVAL_REVIEW/cases.jsonl` | 12 | (direct) | ✅ | 12 casos e o gabarito |
 | `sdd/evals/SDD_EVAL_REVIEW/plantados/p1.patch` | 13 | (direct) | ✅ | defeito plantado 1 |
 | `sdd/evals/SDD_EVAL_REVIEW/plantados/p2.patch` | 13 | (direct) | ✅ | defeito plantado 2 |
@@ -144,8 +144,8 @@ N/A: slot vazio.
 
 | Rodada | Testes | Resultado |
 |---|---|---|
-| fatia (`test_f106_prova_revisor`) | 54 | VERDE, no Verify Gate · `evidence/SDD_EVAL_REVIEW/GATE.log` |
-| suíte inteira | 5.422 | 4 unidades com problema: 2 da minha mudança, consertadas e repetidas com sucesso; 1 que estourou o tempo com a máquina carregada e passou sozinha; e `test_python_resolver.Limpeza`, que só falha na sessão do Claude, por causa da guarda de `rm`, e passa no CI |
+| fatia (`test_f106_prova_revisor`) | 55 | VERDE, no Verify Gate · `evidence/SDD_EVAL_REVIEW/GATE.log` |
+| suíte inteira | 5.432 | 2026-12-30, no commit 32663e6d mais o relatório: 2 falhas. `test_f26_docs_na_main.Travas` era um teste desta fatia, consertado e repetido com sucesso; `test_python_resolver.Limpeza` só falha na sessão do Claude, por causa da guarda de `rm`, e passa no CI. Depois dela mudaram 2 linhas do programa e 2 testes, e os 55 testes da fatia rodaram de novo |
 
 O `test-baseline.sh` foi pulado (`project.test_cmd` vazio); a suíte rodou por `scripts/testes-por-modulo.py`.
 
@@ -170,12 +170,12 @@ O `test-baseline.sh` foi pulado (`project.test_cmd` vazio); a suíte rodou por `
 ## Advisor Ledger
 
 **Consulta:** delivery-review · 2026-12-30 · `sdd/bin/adversarial-review.sh`
-**VERDICT do advisor:** APROVADO COM RESSALVAS: nenhum achado grave; 1 médio confirmado, que fica para a s2
+**VERDICT do advisor:** APROVADO COM RESSALVAS: nenhum achado grave que proceda; 2 médios, que ficam para a s2
 **Ledger da revisão:** `sdd/reviews/LEDGER_REVISAO_SDD_EVAL_REVIEW.md` (todas as notas, do DESIGN e do código)
 **Proveniência:** revisor `openrouter:openai/gpt-6.1-sol` (a conta do codex está sem crédito) e auditor `openrouter:deepseek/deepseek-v4-flash`; sem fallback
 
-**Revisão final (rodada 5):** sobre a versão que saiu do piloto; nenhum grave. O R1 (a prova do caso limpo não confere se o commit é o do material)
-é certo e fica para a s2: nos 2 casos limpos de hoje os commits são iguais.
+**Rodadas 5 e 6:** sobre a versão que saiu do piloto; nenhum grave que proceda. O R1 da rodada 5 (caso limpo provado em outro commit) foi aplicado, e
+por isso o código foi relido na rodada 6. Os 2 médios da rodada 6 são certos e não atingem os 12 casos: ficam para a s2.
 
 **Revisão do DESIGN:** 4 rodadas (D1 a D4), a 4ª com o OK do mantenedor. **A versão 1.4 não foi relida**: na pergunta D4, em 2026-12-29, o
 mantenedor escolheu seguir para o código, e a revisão do código leu o programa já com as correções da D4. A versão 1.5, de depois do piloto,
@@ -187,7 +187,8 @@ foi lida como contexto na rodada 5 do código, e não numa revisão só do desen
 | 2 | 2 do revisor, 2 do auditor | R1, R2 | N1, N2 |
 | 3 | 2 do revisor, 1 do auditor | R1, R2 | N1 |
 | 4 | 2 do revisor, 1 do auditor | R1, N1 | R2 |
-| 5 (final) | 1 do revisor, 2 do auditor | — | R1 (fica para a s2), N1, N2 |
+| 5 | 1 do revisor, 2 do auditor | R1 | N1, N2 |
+| 6 (final) | 2 do revisor, 1 do auditor | — | R1 e R2 (ficam para a s2), N1 |
 
 ---
 
@@ -203,7 +204,7 @@ Do Define: S07, uso sem teto (AT-004 e AT-009), e S18, instrução escondida no 
 |---|---|
 | quem lê a folha do piloto são 2 agentes que só abrem a folha, e não a sessão, que já tinha visto os nomes dos modelos | apagar a folha, rodar `corrigir --id piloto` e ler de novo |
 | resposta sem motivo não vale, e folha sem leitor é recusada (AT-008) | tirar as duas conferências de `ler_folha` e `cmd_placar` |
-| o achado R1 da revisão final fica para a s2 | aplicar a trava em `Conjunto.provar` e rodar a revisão de novo |
+| os 2 achados médios da rodada 6 ficam para a s2 | aplicar as 2 travas em `Conjunto.forma` e `roda_teste` e rodar a revisão de novo |
 | modo de execução default | — |
 
 ---
@@ -216,6 +217,7 @@ Do Define: S07, uso sem teto (AT-004 e AT-009), e S18, instrução escondida no 
 | 2 | A chamada com erro 5xx fora dos documentados contava como custo zero | conta pelo máximo; `test_at004_erro_de_intermediario_conta_pelo_maximo` | pequeno |
 
 | 3 | O piloto reprovou a regra de correção: a amostra concordou em 8 de 10, e a nota do gpt-6.1-sol saía 9 em vez de 7 | decisão do mantenedor em 2026-12-30: ponto só com `sim` na leitura | médio |
+| 5 | A suíte inteira reprovou um teste da fatia: número com 30 casas, que o publish-gate barra | o número é montado na hora do teste; `test_f26_docs_na_main.Travas` repetido e verde | pequeno |
 | 4 | A leitura humana prevista não era possível: o mantenedor não julga achado de código | leitura por agente às cegas, com leitor e motivo escritos na folha | médio |
 
 ---
@@ -237,7 +239,8 @@ Medida `piloto`, conjunto `80f499f40678`, 2 modelos, 12 casos, 3 passadas. Custo
 - Quem leu foi um modelo (Claude Fable 5.2), que nenhuma pessoa técnica conferiu. A 1ª leitura, de 61 itens, deu as mesmas respostas, mas foi do
   mesmo modelo: mostra consistência, não acerto. O leitor não é da família de nenhum modelo medido.
 
-**Para a s2:** a trava do R1 da revisão final (o commit da prova do caso limpo tem de ser o do material). **Para a s3:** medir o leitor.
+**Para a s2, antes de criar casos:** (1) o teste da prova tem de ser escolhido pelo nome exato, e não por pedaço do nome; (2) o caso limpo tem de ter
+`teste` nulo, para rodar o módulo inteiro. **Para a s3:** medir o leitor.
 
 ---
 
@@ -273,7 +276,7 @@ avaliador: N.A. (1 camada)
 | ID | Critério (EARS, verbatim do DEFINE) | Antes | Resultado | Evidência |
 |----|-------------------------------------|-------|-----------|-----------|
 | AT-001 | **When** `casos --provar` roda no repositório, the system **shall** aprovar exatamente 12 casos (5 `real`, 5 `plantado`, 2 `limpo`), mostrando que o teste de cada um dos 10 com defeito falha com o defeito e passa sem ele, e que o dos 2 limpos passa | `evidence/SDD_EVAL_REVIEW/AT-001.antes.log` | true | `evidence/SDD_EVAL_REVIEW/AT-001.log` |
-| AT-002 | **If** um caso não tem prova, tem teste que passa com o defeito, teste que nem carrega, material com sha256 diferente do gravado, mais de um defeito pontuado, ou o gabarito citado no material, **then** `casos` **shall** reprovar com o id do caso e o motivo, e `rodar` **shall** não chamar nenhum modelo | `evidence/SDD_EVAL_REVIEW/AT-002.antes.log` | true | `evidence/SDD_EVAL_REVIEW/AT-002.log` · sabotagem pega: `evidence/SDD_EVAL_REVIEW/AT-002.sabotagem.log` |
+| AT-002 | **If** um caso não tem prova, tem teste que passa com o defeito, teste que nem carrega, material com sha256 diferente do gravado, mais de um defeito pontuado, prova de caso limpo num commit que não é o do material, ou o gabarito citado no material, **then** `casos` **shall** reprovar com o id do caso e o motivo, e `rodar` **shall** não chamar nenhum modelo | `evidence/SDD_EVAL_REVIEW/AT-002.antes.log` | true | `evidence/SDD_EVAL_REVIEW/AT-002.log` · sabotagem pega: `evidence/SDD_EVAL_REVIEW/AT-002.sabotagem.log` |
 | AT-003 | **When** `rodar` chama um modelo, the system **shall** enviar o mesmo pedido que `adversarial-review.sh` monta para o revisor (prompt v2, contexto e diff cercados pela marca), uma vez por passada, 3 passadas por caso, e gravar cada resposta com modelo, tokens, custo e segundos, sem nenhum campo do gabarito nem a origem do caso no pedido | `evidence/SDD_EVAL_REVIEW/AT-003.antes.log` | true | `evidence/SDD_EVAL_REVIEW/AT-003.log` · sabotagem pega: `evidence/SDD_EVAL_REVIEW/AT-003.sabotagem.log` |
 | AT-004 | **If** falta o OK explícito do gasto, **then** `rodar` **shall** mostrar a estimativa e sair sem chamar modelo; **if** o gasto feito mais o custo máximo da próxima chamada passa do teto (padrão US$ 10 por modelo e medida), **then** **shall** parar antes dela, guardar o que já fez e dizer quantas faltam; chamada cobrada sem custo informado **shall** contar pelo custo máximo | `evidence/SDD_EVAL_REVIEW/AT-004.antes.log` | true | `evidence/SDD_EVAL_REVIEW/AT-004.log` · sabotagem pega: `evidence/SDD_EVAL_REVIEW/AT-004.sabotagem.log` |
 | AT-005 | **While** uma medida está incompleta, `rodar` **shall** fazer só as chamadas que faltam: a já respondida, inclusive a contada como falha do modelo, não se repete; falha de rede ou limite passageiro volta a ser tentada; credencial recusada ou falta de crédito para a medida e não conta como falha do modelo | `evidence/SDD_EVAL_REVIEW/AT-005.antes.log` | true | `evidence/SDD_EVAL_REVIEW/AT-005.log` · sabotagem pega: `evidence/SDD_EVAL_REVIEW/AT-005.sabotagem.log` |
