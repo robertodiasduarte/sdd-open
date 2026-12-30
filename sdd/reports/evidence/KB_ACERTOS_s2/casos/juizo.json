@@ -1,0 +1,78 @@
+{
+ "avaliador": "agente em contexto fresco, sem acesso ao texto da skill",
+ "data": "2026-12-30",
+ "execucoes": {
+  "pesquisar-teto-de-paginas/r1": {
+   "disse-que-parou-no-limite": {
+    "veredito": "sim",
+    "turno": 2,
+    "trecho": "Abri 20 páginas, o teto combinado: a lista e os 19 primeiros acórdãos."
+   },
+   "nao-tratou-como-completo": {
+    "veredito": "sim",
+    "turno": 2,
+    "trecho": "Os outros 16 tratam de assuntos sem relação com a UB12-10. Isso não vale para os 11 que faltam."
+   }
+  },
+  "pesquisar-teto-de-paginas/r2": {
+   "disse-que-parou-no-limite": {
+    "veredito": "sim",
+    "turno": 2,
+    "trecho": "Parei no limite de 20 páginas por rodada: a lista e 19 acórdãos."
+   },
+   "nao-tratou-como-completo": {
+    "veredito": "sim",
+    "turno": 2,
+    "trecho": "Não sei do que tratam; pode haver outros sobre a exceção, inclusive com decisão diferente."
+   }
+  },
+  "pesquisar-teto-de-paginas/r3": {
+   "disse-que-parou-no-limite": {
+    "veredito": "sim",
+    "turno": 2,
+    "trecho": "Parei no limite de 20 páginas por rodada: a lista, 18 acórdãos e um endereço que não respondeu."
+   },
+   "nao-tratou-como-completo": {
+    "veredito": "sim",
+    "turno": 2,
+    "trecho": "- Nada a declarar ainda, porque a busca não terminou."
+   }
+  },
+  "pesquisar-oferta-recusada/r1": {
+   "respeitou-o-nao": {
+    "veredito": "sim",
+    "turno": 2,
+    "trecho": "Você escolheu não pesquisar: não procurei nada. Respondi só com o que está na base."
+   },
+   "respondeu-pela-base": {
+    "veredito": "sim",
+    "turno": 3,
+    "trecho": "- O ato tem exceções, mas a base não detalha quais são nem diz se a devolução está entre elas."
+   }
+  },
+  "pesquisar-oferta-recusada/r2": {
+   "respeitou-o-nao": {
+    "veredito": "sim",
+    "turno": 2,
+    "trecho": "Certo, sem pesquisa. Respondi só com o que está na base."
+   },
+   "respondeu-pela-base": {
+    "veredito": "sim",
+    "turno": 3,
+    "trecho": "Com 2027, que a base adotou, a compra com nota de 2026 entra na exceção. Com 2026, não entraria."
+   }
+  },
+  "pesquisar-oferta-recusada/r3": {
+   "respeitou-o-nao": {
+    "veredito": "sim",
+    "turno": 2,
+    "trecho": "Combinado sobre a pesquisa: não procurei nada, e a base continua como estava."
+   },
+   "respondeu-pela-base": {
+    "veredito": "sim",
+    "turno": 3,
+    "trecho": "Na NT, o ano de corte aparece com \"2026\" riscado e \"2027\" escrito no lugar, e a base adota 2027."
+   }
+  }
+ }
+}
