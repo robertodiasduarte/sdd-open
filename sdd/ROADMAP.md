@@ -577,3 +577,9 @@ corte: v2.31.1
 - prioridade: baixa
 - esforco: girafa
 - branch: kb-acertos
+
+## F108 Revisores econômicos: gastar menos sem enfraquecer a revisão
+- features: REVISORES_ECONOMICOS
+- proxima: /sdd-brainstorm: caminho do meio, reserva por papel, limite mensal e trava do revisor pago; preços e par sugerido esperam a F106
+- por que: quem tem um agente só não vê o caminho mais barato, e um revisor pago no comando passa por cima da configuração sem avisar
+- esforco: girafa
