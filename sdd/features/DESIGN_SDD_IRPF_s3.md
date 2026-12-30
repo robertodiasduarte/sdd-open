@@ -104,17 +104,23 @@ teria como ser respondida (AT-012).
 
 **Premissas:** o registro não usa regra nenhuma da base: guarda o DEFINE, os 2 dígitos finais, quem, quando e motivo.
 
-**Choice:** tirar `exigir_bases` do `manter-cpf`. A trava de gravação simultânea do Windows usa o `index.md` de uma base do
-tema; sem base, passa a usar o próprio DEFINE, que existe, está dentro do projeto e este verbo não regrava. No macOS e no
-Linux a trava já é a da pasta `sdd/`.
+**Choice:** tirar `exigir_bases` do `manter-cpf`. A trava de gravação simultânea do Windows usava o `index.md` de uma base do
+tema. O `manter-cpf` passa a usar, com ou sem base, um arquivo vazio na pasta temporária do computador, com o nome calculado
+do caminho do projeto: duas sessões no mesmo projeto disputam a mesma trava, mesmo com DEFINEs diferentes, e nada novo
+aparece no projeto. No macOS e no Linux a trava já é a da pasta `sdd/`, e o arquivo nem é criado.
 
 **Rationale:** instalar 246 regras num projeto que não trata de IRPF, só para registrar uma decisão, seria pior para o aluno.
 
 **Alternatives Rejected:**
 1. Instalar a base antes da pergunta — grava centenas de arquivos que o projeto não usa.
 2. Sem trava quando não há base — duas gravações juntas perderiam uma à outra.
+3. Travar o DEFINE — dois DEFINEs do mesmo projeto não disputariam nada, e o registro é um só (revisão D1, R2).
+4. Travar o próprio registro — no Windows, o arquivo aberto não pode ser trocado no fim da gravação.
 
-**Consequences:** a decisão tomada antes da instalação continua valendo depois dela: o registro é o mesmo arquivo.
+**Consequences:** a decisão tomada antes da instalação continua valendo depois dela: o registro é o mesmo arquivo. O
+registro continua só com os 2 dígitos finais, como o AT-012 pede, e por isso não distingue dois CPFs de mesmo final: numa
+troca posterior, 1 chance em 100 de a decisão antiga valer para o número novo. É o limite aceito na s2 (Decision 5 do
+`DESIGN_SDD_IRPF_s2.md`): um código calculado do número inteiro, guardado no projeto, deixaria descobri-lo por tentativa.
 
 ---
 
@@ -391,15 +397,19 @@ def faltas_do_registro(raiz, define_rel, achados):
     return out
 ```
 
-### Pattern 3: a trava de gravação sem base instalada
+### Pattern 3: a trava de gravação do registro, no Windows
 
 ```python
-def travar_para_registrar(raiz, sem_base=None):
-    instaladas = bases_instaladas(raiz)
-    travar_sdd(raiz, os.path.join(raiz, "sdd", "kb", instaladas[0], "index.md") if instaladas else sem_base)
+def trava_no_temporario(raiz):
+    """Um arquivo vazio por projeto, fora dele: todo `manter-cpf` do projeto disputa o mesmo."""
+    nome = hashlib.sha256(os.path.normcase(canon(raiz)).encode("utf-8", "surrogatepass")).hexdigest()[:12]
+    caminho = os.path.join(tempfile.gettempdir(), f"sdd-cpf-{nome}.lock")
+    os.close(os.open(caminho, os.O_RDWR | os.O_CREAT, 0o600))
+    return caminho
 ```
 
-`manter-cpf` chama `travar_para_registrar(raiz, define)`; o outro chamador fica como está.
+`manter-cpf` chama `travar_sdd(raiz, lambda: trava_no_temporario(raiz))`; `travar_sdd` só chama a função no ramo do Windows, e
+o erro de criar o arquivo cai na recusa que já existe. O `registrar` fica como está.
 
 ### Pattern 4: a trava antiga, no `verify-gate.sh`
 
@@ -462,7 +472,7 @@ confere_revisoes() { # 0 fechadas · 5 aberta · 90 sem o script · 91 sem Pytho
 | Starter gerado | AT-009 | idem e `tests/test_gerar_starter.py` | unittest | 23 skills; a IRPF roda sem `sdd/bin/` |
 | Não-regressão | AT-008 | `test_f79*`, `test_f87*`, `test_f103_irpf_review`, 3 gabaritos, 62 telas NBC e RTC | unittest e comparação antes/depois | telas iguais, salvo a versão e as recusas do AT-011 |
 | Trava antiga | AT-005 | idem | texto da v2.77.0 refeito no teste, conferido pelo comportamento | libera hoje, para com o gate novo |
-| Windows | saída em cp1252, CRLF e trava sem base | idem | `PYTHONIOENCODING=cp1252`; `msvcrt` simulado | cada programa mudado |
+| Windows | saída em cp1252, CRLF e trava do registro | idem | `PYTHONIOENCODING=cp1252`; `msvcrt` simulado | cada programa mudado; dois DEFINEs do mesmo projeto disputam a mesma trava |
 
 **Sabotagens:**
 
@@ -527,6 +537,7 @@ N.A. — programas de terminal; o motivo sai na tela, e o `verify-gate.sh` já g
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-30 | design-agent | Versão inicial |
+| 1.1 | 2026-12-30 | design-agent | Revisão D1: a trava do registro no Windows vale para o projeto inteiro (R2); o limite das máscaras, já aceito na s2, fica escrito (R1) |
 
 ---
 
