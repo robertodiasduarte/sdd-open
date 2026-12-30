@@ -395,7 +395,7 @@ N.A. — uma camada: ferramenta de linha de comando.
 | `AT-002` | `scripts/prova_revisor.py` | `"*." + p["teste"]` | `p["teste"]` | um teste vizinho dá a prova |
 | `AT-003` | `scripts/prova_revisor.py` | `MARGEM = 3` | `MARGEM = 4` | o modelo com 4 a menos é recomendado |
 | `AT-004` | `scripts/prova_revisor.py` | `* 20 < 2 ** n` | `* 10 < 2 ** n` | diferença de sorte sai como comprovada |
-| `AT-005` | `scripts/prova_revisor.py` | `if len(saidas) > 1:` | `if False:` | recomenda apesar da dúvida que decide |
+| `AT-005` | `scripts/prova_revisor.py` | `"leitura" if muda(cantos[:1])` | `"leitura" if False` | recomenda apesar da dúvida que decide |
 | `AT-007` | `scripts/prova_revisor.py` | `if set(dito_parte) != set(itens_parte):` | `if False:` | parte trocada passa |
 | `AT-008` | `scripts/prova_revisor.py` | `tetos.get(mid, geral)` | `geral` | o teto do modelo é ignorado |
 
