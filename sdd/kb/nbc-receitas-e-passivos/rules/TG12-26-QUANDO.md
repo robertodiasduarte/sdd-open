@@ -19,7 +19,7 @@ codigo: null
 
 ## O que a regra diz
 
-Ativos e passivos de longo prazo são descontados. Os de curto prazo, quando o efeito for relevante. A taxa é a da data de origem, com cálculo exponencial por dia. Norma específica prevalece sobre esta.
+Ativos e passivos de longo prazo são descontados. Os de curto prazo, quando o efeito for relevante. A taxa é a da data de origem, com cálculo exponencial por dia. Norma específica prevalece sobre esta. Exceções: tributo diferido e certos financiamentos subsidiados (`TG12-11-FORA`).
 
 ## Como esta base aplica
 

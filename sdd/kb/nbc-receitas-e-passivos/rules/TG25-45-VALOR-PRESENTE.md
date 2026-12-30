@@ -23,4 +23,4 @@ A taxa é antes dos impostos e reflete o valor do dinheiro no tempo e os riscos 
 
 ## Como esta base aplica
 
-A NBC TG 12, item 32, manda considerar o risco de crédito da entidade, e o item 47 não fala nisso. Registrar a taxa escolhida e o motivo.
+A NBC TG 12, item 32, manda considerar o risco de crédito da entidade, e o item 47 não fala nisso. O item 4 da NBC TG 12 dá preferência à norma específica, o que favorece a NBC TG 25. Registrar a taxa escolhida e o motivo.

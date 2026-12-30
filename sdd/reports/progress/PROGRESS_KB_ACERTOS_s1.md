@@ -4,7 +4,7 @@
 - [x] tests/test_f93_bases_s4.py
 - [x] sdd/kb/nbc-instrumentos-financeiros/
 - [x] sdd/kb/nbc-grupos-e-investimentos/
-- [ ] sdd/kb/nbc-receitas-e-passivos/
+- [x] sdd/kb/nbc-receitas-e-passivos/
 - [ ] sdd/kb/nbc-quadro-geral/
 - [ ] sdd/kb/nbc-demonstracoes-contabeis/
 - [ ] sdd/kb/nbc-ativos/
