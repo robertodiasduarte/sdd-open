@@ -93,7 +93,7 @@ MOTIVOS = {
                           "decida: corrigir o DESIGN e seguir, dar mais rodadas (--resume --max N) ou parar; publicar é só pela sdd-release."),
     "manual-ux": ("O teste final precisa da conferência de uma pessoa. Nada foi publicado.", 20, "PARADA",
                   "percorra o checklist do manual_fallback, assine no BUILD_REPORT e, para publicar, chame a sdd-release."),
-    "clarificacao-pendente": ("O DEFINE ainda tem dúvida aberta, ou uma revisão (governança, NBC ou RTC) pendente.", 20, "PARADA",
+    "clarificacao-pendente": ("O DEFINE ainda tem dúvida aberta, ou uma revisão (governança, NBC, RTC ou IRPF) pendente.", 20, "PARADA",
                               "volte ao Define, resolva e use --resume (ou iniciar, se a execução ainda não começou); nada foi construído por cima da dúvida."),
     "define-invalido": ("O DEFINE não tem um teste final válido.", 20, "PARADA",
                         "corrija o bloco do Verify Gate pelo Define e use --resume (ou iniciar, se a execução ainda não começou)."),
@@ -259,7 +259,7 @@ def script_gate(p):
 def confere_vizinhos():
     """O init não troca script que já existe: numa atualização, este pode chegar ao lado de vizinhos velhos."""
     for arq, marca in (("verify-gate.sh", "--checar"), ("verify-gate.sh", "revisoes-define"), ("sdd-fluxo.sh", "--drive"),
-                       ("sdd-fluxo.sh", "revisao-design")):
+                       ("sdd-fluxo.sh", "revisao-design"), ("revisoes-define.py", "IRPF")):
         caminho = os.path.join(BIN, arq)
         if not os.path.isfile(caminho) or marca not in ler(caminho):
             falha("sdd/bin/%s é de uma versão anterior: não conhece %s." % (arq, marca),

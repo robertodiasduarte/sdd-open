@@ -233,7 +233,7 @@ o Build e a Release rodam. Ele devolve um número, e a skill traduz:
 | `2` | o teste falhou | a skill corrige o que construiu e roda de novo; não termina com teste falhando |
 | `3` | não deu para conferir | falta uma ferramenta no computador; a skill diz qual |
 | `4` | precisa da sua assinatura | o aceite é visual: você confere a lista e responde com nome e data |
-| `5` | a spec tem uma dúvida marcada, a revisão de governança ainda não rodou, ou a revisão NBC ou RTC não terminou ou tem achado sem a sua decisão | volte ao Define e responda a dúvida; ou peça para rodar só os passos 11 (Governança) e 12 (Segurança), ou só o passo 14 (revisões NBC e RTC), do `sdd-define`; achado pendente se decide com `/sdd-nbc-review` ou `/sdd-rtc-review` |
+| `5` | a spec tem uma dúvida marcada, a revisão de governança ainda não rodou, ou a revisão NBC, RTC ou IRPF não terminou ou tem achado sem a sua decisão | volte ao Define e responda a dúvida; ou peça para rodar só os passos 11 (Governança) e 12 (Segurança), ou só o passo 14 (revisões NBC, RTC e IRPF), do `sdd-define`; achado pendente se decide com `/sdd-nbc-review`, `/sdd-rtc-review` ou `/sdd-irpf-review` |
 | `64` | o Define não tem um Verify Gate válido | volte ao Define |
 
 ---
@@ -253,9 +253,9 @@ CRIAR (uma vez por feature — o fluxo SDD)
  (opcional)  "lapidar a ideia"  "o que precisa      (se tem tela,     "como será      "a IA
  "ensinar                        fazer"; já roda a  arquivo ou        feito"          constrói"
   o contexto"                    governança dentro) mensagem)
-   No fim do sdd-define, se o texto fala do assunto, ele chama sozinho: sdd-nbc-review (normas contábeis) e depois
-   sdd-rtc-review (reforma tributária). Você decide cada achado antes do Design.
-   Também opcional, e só quando você pede: sdd-irpf-review ("conferir o imposto de renda da pessoa física")
+   No fim do sdd-define, se o texto fala do assunto, ele chama sozinho: sdd-nbc-review (normas contábeis), depois
+   sdd-rtc-review (reforma tributária) e depois sdd-irpf-review (imposto de renda da pessoa física).
+   Você decide cada achado antes do Design.
    Antes do brainstorm, também opcional: sdd-engenharia-reversa-saas ("estudar um sistema que já existe")
 
 FECHAR (no fim de cada sessão e de cada frente)
@@ -459,11 +459,11 @@ está começando não sabe o nome da skill, sabe em que momento está.
 | | |
 |---|---|
 | **Para que serve** | Confere o Define contra o **imposto de renda da pessoa física (IRPF)** e a **retenção na fonte de quem paga pessoa física** (IRRF): folha, pró-labore, aluguel, lucros e dividendos, ganho de capital, aplicações, rendimentos do exterior e a declaração anual. Um revisor que não viu a conversa dá um veredito por teste de aceitação e cada achado sai como **correção** (o requisito contraria a regra), **aprimoramento** (falta algo) ou **recomendação** (só quando há conflito entre fontes, premissa ou data não confirmada, ou regra que muda dentro do período). Cada citação leva a data-base e é conferida por um programa. |
-| **Quando usar** | Peça à mão, depois do Define, quando o sistema calcula, retém, recolhe ou informa imposto de renda de pessoa física. O `sdd-define` ainda não a chama sozinho, e um achado do IRPF sem decisão ainda não segura o Design: decida todos antes de seguir. |
+| **Quando usar** | O `sdd-define` a chama sozinho no fim, depois da NBC e da RTC, quando o Define fala de imposto de renda de pessoa física, e o Design não começa com achado sem decisão. Peça à mão quando mudar o Define depois, ou num Define antigo que calcula, retém, recolhe ou informa esse imposto. |
 | **Quando não usar** | Define sem imposto de renda de pessoa física (ela responde "não se aplica" em uma linha); imposto da empresa, como IRPJ e CSLL; tributo sobre o consumo (isso é a `sdd-rtc-review`); regra contábil (isso é a `sdd-nbc-review`); atualizar a base (isso é a `sdd-kb`). Sem acesso aos arquivos do projeto (claude.ai, ChatGPT), ela não revisa de memória. |
 | **Como pedir** | *"use a skill sdd-irpf-review com sdd/features/DEFINE_FOLHA.md"* |
 | **O que produz** | Na 1ª vez, a base em `sdd/kb/irpf-legislacao`, que passa a ser sua e nunca é sobrescrita; o escopo em `sdd/IRPF_ESCOPO.md`; e `sdd/reviews/IRPF_REVIEW_NOME.md`. Quando duas fontes discordam, o achado traz todas as leituras e a que você escolher fica em `sdd/kb/irpf-proprio`, com o seu motivo, até a regra mudar. A base cobre por inteiro os anos-calendário de 2025 e 2026: fora deles, ou com mais de 60 dias, o relatório avisa. |
-| **O que vai perguntar** | Na 1ª vez, o escopo numa mensagem só: anos-calendário, residência fiscal e rendimentos; depois, só "mudou alguma coisa?". Se o Define tiver um **CPF** válido, ela pede a troca por um número fictício antes de a IA ler; quem o mantiver registra o motivo. Achado a achado: aplicar, recusar ou adiar (os dois últimos com motivo). Não é parecer: a skill recomenda; o contador decide e responde. |
+| **O que vai perguntar** | Na 1ª vez, o escopo numa mensagem só: anos-calendário, residência fiscal e rendimentos; depois, só "mudou alguma coisa?". Se o Define tiver um **CPF** válido, o `sdd-define` (ou ela, se pedida à mão) pede a troca por um número fictício antes de a IA ler; quem o mantiver registra o motivo. Achado a achado: aplicar, recusar ou adiar (os dois últimos com motivo). Não é parecer: a skill recomenda; o contador decide e responde. |
 
 #### sdd-seguranca
 

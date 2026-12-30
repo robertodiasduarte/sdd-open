@@ -5,7 +5,7 @@ compatibility: "Requer Python 3.9 ou mais novo (só a biblioteca padrão, sem re
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.4.1"
+  version: "1.4.2"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "NBC"
@@ -14,9 +14,9 @@ metadata:
 # sdd-nbc-review — revisão das NBC no DEFINE
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-nbc-review v1.4.1 · dez/2026`
+`sdd-nbc-review v1.4.2 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-nbc-review --versao 1.4.1` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-nbc-review --versao 1.4.2` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Um DEFINE de sistema contábil traz regras (reconhecer, mensurar, apresentar, divulgar) que podem divergir das
 Normas Brasileiras de Contabilidade, ficar incompletas para o porte e o ano do sistema, ou esquecer o que a norma
@@ -101,7 +101,7 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer�
 7. **Conferência** — `conferir <relatório> <DEFINE> --fase revisor`: citação inexistente ou fora do funil, teste de
    aceitação sem veredito ou com dois, tipo que não sai do veredito, recomendação sem motivo sustentado, força errada, linha das bases faltando, N.A. com termo do alarme ou
    fora da jurisdição com termo do alarme sem a linha `Jurisdição:` (o trecho do DEFINE que nomeia o país)
-   reprovam. Reprovou ⇒ revisor novo, uma vez; 2ª reprovação ⇒ pare.
+   reprovam. Reprovou ⇒ revisor novo, se ainda não houve repetição; senão, pare.
 8. **Suas decisões** — um achado por vez: aplicar · recusar (com motivo) · adiar (com motivo). Grave na hora com
    `registrar`, com quem decidiu e data e hora em UTC; ele recusa a entrada errada sem gravar nada. Trocar uma decisão
    gravada também pede motivo, e a anterior fica no relatório.
@@ -122,7 +122,8 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer�
   lançamento, DRE, balanço, estoque e afins. Na dúvida, revisa.
 - Sistema de outro país: "fora da jurisdição"; as bases são das NBC brasileiras. Com termo contábil no DEFINE, o
   relatório cita o trecho do DEFINE que nomeia o país.
-- Temas tributários (Funrural, CBS/IBS, ITR), revisar a skill ou o arquivo para onde o DEFINE delega a regra (o
+- CBS, IBS, PIS, ICMS e nota fiscal: é a `/sdd-rtc-review`. Imposto de renda da pessoa física e a retenção dele: é a
+  `/sdd-irpf-review`. Outros temas tributários (Funrural, ITR), revisar a skill ou o arquivo para onde o DEFINE delega a regra (o
   relatório só diz que não revisou), atualizar a base mãe a partir do CFC (isso é `/sdd-kb`, no repositório do SDD
   Open; o procedimento diz como).
 - Sem acesso aos arquivos do projeto (claude.ai, ChatGPT): esta skill depende do programa de conferência e da base

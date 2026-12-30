@@ -1,0 +1,45 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at006_
+FFF
+======================================================================
+FAIL: test_at006_as_6_linhas_nao_contam_e_o_resto_conta (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_as_6_linhas_nao_contam_e_o_resto_conta) (tema='nbc', linha='Revisão IRPF', caso='na tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 536, in test_at006_as_6_linhas_nao_contam_e_o_resto_conta
+    self.assertEqual(self.fim(self.motor(tema, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: ALARME — 1 termo(s)' != 'RESULTADO: SEM ALARME'
+- RESULTADO: ALARME — 1 termo(s)
++ RESULTADO: SEM ALARME
+
+
+======================================================================
+FAIL: test_at006_as_6_linhas_nao_contam_e_o_resto_conta (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_as_6_linhas_nao_contam_e_o_resto_conta) (tema='rtc', linha='Revisão IRPF', caso='na tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 536, in test_at006_as_6_linhas_nao_contam_e_o_resto_conta
+    self.assertEqual(self.fim(self.motor(tema, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: ALARME — 1 termo(s)' != 'RESULTADO: SEM ALARME'
+- RESULTADO: ALARME — 1 termo(s)
++ RESULTADO: SEM ALARME
+
+
+======================================================================
+FAIL: test_at006_as_6_linhas_nao_contam_e_o_resto_conta (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_as_6_linhas_nao_contam_e_o_resto_conta) (tema='irpf', linha='Revisão IRPF', caso='outra seção')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 536, in test_at006_as_6_linhas_nao_contam_e_o_resto_conta
+    self.assertEqual(self.fim(self.motor(tema, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: ALARME — 2 termo(s)' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: ALARME — 2 termo(s)
+?                     ^
++ RESULTADO: ALARME — 1 termo(s)
+?                     ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 6.600s
+
+FAILED (failures=3)
+[exit=1]

@@ -115,13 +115,13 @@ O funil é a única lista de regras que o revisor pode citar. Ao aluno, basta a 
 
 ## Passo 4 — CPF e foto de antes (fronteira)
 
-**A linha no DEFINE, antes do despacho.** Grave na tabela do `## Technical Context` do DEFINE a linha
-`| **Revisão IRPF** | pendente — revisão pedida à mão | <data> |`, trocando a que existir. Ela é gravada **antes** da
-foto, senão apareceria como escrita do revisor. Nesta versão, quem a escreve e atualiza é esta skill: a conferência
-automática do Design ainda não a lê. Se a revisão parar no meio, diga ao aluno que ela ficou pendente e que o Design
-deve esperar.
+**A linha no DEFINE, antes do despacho.** Quando a revisão foi pedida à mão (fora do passo 14 da `sdd-define`, que já
+gravou a dele), grave na tabela do `## Technical Context` do DEFINE a linha
+`| **Revisão IRPF** | pendente — revisão pedida à mão | <data> |`, trocando a que existir. Com ela, o Design e o build
+param se a sessão cair no meio. Ela é gravada **antes** da foto, senão apareceria como escrita do revisor.
 
-**O CPF, antes da foto.** O revisor de IA vai ler o DEFINE inteiro:
+**O CPF, antes da foto.** O revisor de IA vai ler o DEFINE inteiro. Chamada pelo passo 14, a pergunta já foi feita e a
+decisão está no registro: a conferência abaixo mostra isso, e você não pergunta de novo.
 
 ```bash
 python3 .agents/skills/sdd-irpf-review/scripts/irpf_review.py cpf sdd/features/DEFINE_<F>.md
@@ -290,8 +290,8 @@ contracheque · 13º salário · pró-labore · dividendos · distribuição de 
 - Por que é assim: o falso alarme custa uma revisão a mais; o falso N.A. esconde o achado.
 
 **O mesmo alarme roda sozinho.** `python3 .agents/skills/sdd-irpf-review/scripts/irpf_review.py alarme <DEFINE>` termina em
-`RESULTADO: ALARME — <n> termo(s)` ou `RESULTADO: SEM ALARME`, sem ler a base nem gravar. Nesta versão a `sdd-define`
-ainda não o chama: a revisão é pedida à mão. As linhas Governança, Segurança, Desempenho e as das três revisões do
+`RESULTADO: ALARME — <n> termo(s)` ou `RESULTADO: SEM ALARME`, sem ler a base nem gravar. É ele que a
+`sdd-define` usa, no passo 14, para decidir se chama esta revisão. As linhas Governança, Segurança, Desempenho e as das três revisões do
 Technical Context não contam: são registro de outras revisões, não regra do sistema.
 
 ### Jurisdições

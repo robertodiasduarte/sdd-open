@@ -1225,4 +1225,5 @@ tests/biblioteca_falsa.py
 tests/test_f103_irpf_base.py
 tests/test_f103_irpf_review.py
 tests/test_f103_kb_frescor.py
+tests/test_f103_revisao_automatica.py
 tests/test_f80_compartilhar.py

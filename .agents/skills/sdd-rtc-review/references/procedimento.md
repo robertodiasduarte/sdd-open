@@ -31,7 +31,7 @@
 Pare: `🛑 o programa de conferência da skill foi alterado; reinstale a skill antes de revisar.`
 
 **Status desta skill** (uma linha no topo de cada resposta):
-`Revisão RTC: ⬜ 1 Base · ⬜ 2 Escopo · ⬜ 3 Funil · ⬜ 4 Foto de antes · ⬜ 5 Revisor · ⬜ 6 Foto de depois · ⬜ 7 Conferência · ⬜ 8 Suas decisões · ⬜ 9 Conferência final`
+`Revisão RTC: ⬜ 1 Base · ⬜ 2 Escopo · ⬜ 3 Funil · ⬜ 4 Foto de antes · ⬜ 5 Revisor · ⬜ 6 Foto de depois · ⬜ 7 Conferência · ⬜ 8 Suas decisões · ⬜ 9 Conferência final · ⬜ 10 Novidades`
 
 ## Passo 1 — Base (instalar)
 
@@ -126,7 +126,8 @@ Diga ao aluno, antes do despacho:
 
 Despache o brief `references/revisor.md` com os campos que ele pede (DEFINE, pasta da skill, escopo, raiz, saída
 `sdd/reviews/RTC_REVIEW_<F>.md`) e **nada mais**: nem a conversa, nem hipóteses, nem o motivo de uma tentativa
-anterior. **Teto: 1 revisor, mais 1 se o passo 7 reprovar.** Escada, nesta ordem:
+anterior. **Teto: 1 revisor, mais 1 se o passo 6 ou o 7 mandar despachar de novo**, e a repetição
+é uma só, somados os dois passos. Escada, nesta ordem:
 
 1. **Subagente em contexto limpo**, com o brief como prompt inteiro.
 2. **Sessão nova** do agente: grave o brief em `sdd/reports/briefs/BRIEF_revisor-rtc_<F>.md` (antes da foto do
@@ -176,7 +177,8 @@ python3 .agents/skills/sdd-rtc-review/scripts/rtc_review.py fronteira --comparar
   Com os passos: conferir cada arquivo listado (desfazer pelo git o que não for dele) e pedir a revisão de novo. Uma
   interpretação "adotada" pelo revisor na `rtc-proprio` nunca vale: quem escolhe a leitura é o contador.
 - `ESTADO DA FRONTEIRA ALTERADO` (exit 1) ⇒ a foto de antes foi reescrita. Mesma parada.
-- `NADA MUDOU` ⇒ o revisor não gravou o relatório; despache de novo uma vez; na 2ª vez, pare com o motivo.
+- `NADA MUDOU` ⇒ o revisor não gravou o relatório: se ainda não houve repetição nesta revisão, despache de novo; se já
+  houve repetição, pare com o motivo.
 
 ## Passo 7 — Conferência do relatório (fase revisor)
 
@@ -197,10 +199,12 @@ O script reprova, listando cada caso, quando:
   base velha (mais de 60 dias) na 1ª linha, a linha das bases ou a última linha
   `A skill recomenda; o contador decide e responde.`;
 - o resultado é N.A., ou fora da jurisdição sem a linha `Jurisdição:`, e o DEFINE contém termo do alarme (abaixo);
+- o resultado é N.A. ou fora da jurisdição, e o relatório traz achado;
+- dois achados têm o mesmo número (`A1` duas vezes): a decisão só alcançaria o primeiro;
 - alguma decisão não está `pendente`.
 
-Reprovou ⇒ despache o revisor de novo **uma vez**, passando só os mesmos campos. 2ª reprovação ⇒ pare e diga o motivo
-em palavras.
+Reprovou ⇒ se ainda não houve repetição nesta revisão (nem aqui, nem no passo 6), despache o revisor de novo, passando só
+os mesmos campos; se já houve repetição, pare e diga o motivo em palavras.
 
 Aprovou ⇒ diga ao aluno o resultado em 1 linha:
 

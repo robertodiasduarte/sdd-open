@@ -267,7 +267,7 @@ class RevisaoAdversarial(unittest.TestCase):
         self.assertIn("nunca os dois em paralelo", s)
         self.assertIn("--um-engine", s)
         self.assertIn("diversidade: nenhuma", s)
-        self.assertEqual(versao(DESIGN), "2.19.0")   # F30 S2: tabela de sabotagens
+        self.assertEqual(versao(DESIGN), "2.20.0")   # F103 s3: a conferência lê a revisão IRPF
 
     def test_templates_citam_o_script(self):
         for rel in ("sdd/templates/fragments/RESUMO_ETAPA.md", "sdd/templates/fragments/ADVISOR_CONSULT.md",

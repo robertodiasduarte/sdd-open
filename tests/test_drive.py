@@ -26,7 +26,7 @@ FRASES = {
     "simulacao": "Simulação: nada foi executado nem gravado.",
     "orcamento-rodadas": "O teste final continuou vermelho nas rodadas permitidas. Nada foi publicado.",
     "manual-ux": "O teste final precisa da conferência de uma pessoa. Nada foi publicado.",
-    "clarificacao-pendente": "O DEFINE ainda tem dúvida aberta, ou uma revisão (governança, NBC ou RTC) pendente.",
+    "clarificacao-pendente": "O DEFINE ainda tem dúvida aberta, ou uma revisão (governança, NBC, RTC ou IRPF) pendente.",
     "define-invalido": "O DEFINE não tem um teste final válido.",
     "gate-inconclusivo": "O teste final não chegou ao fim: isso não é vermelho e não gastou rodada.",
     "gate-alterado": "O comando do teste final mudou desde o início desta execução.",

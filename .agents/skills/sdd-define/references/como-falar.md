@@ -28,7 +28,8 @@ aluno" do `SKILL.md` dá o formato; este arquivo dá as palavras e um exemplo in
 - revisão NBC — "a conferência das regras contábeis desta spec contra as Normas Brasileiras de Contabilidade, feita por
   outro agente; só roda quando a spec fala de assunto contábil, e você decide cada ponto";
 - revisão RTC — "a mesma conferência contra a reforma tributária do consumo (CBS, IBS, notas fiscais)";
-- alarme — "a lista de palavras, como receita ou nota fiscal, que liga uma dessas revisões";
+- revisão IRPF — "a mesma conferência contra as regras do imposto de renda da pessoa física (folha, aluguel, lucros)";
+- alarme — "a lista de palavras, como receita, nota fiscal ou pró-labore, que liga uma dessas revisões";
 - parada ⏸️ — "o ponto em que eu preciso que você abra uma sessão nova do agente e cole um texto de volta".
 
 Não fale em stakeholder, NFR, edge case ou data model sem traduzir: "quem é afetado", "exigência de
@@ -36,14 +37,14 @@ velocidade ou segurança", "caso raro", "que informações o sistema guarda".
 
 ## Status desta skill, preenchido
 
-`Define: ✅ 1 Ler o brainstorm · ✅ 2 Requisitos · ✅ 3 Testes de aceitação · ▶️ 4 Perguntas · ⬜ 5 Verify Gate · ⬜ 6 Gravar · ⬜ 7 Governança · ⬜ 8 Segurança · ⬜ 9 Desempenho · ⬜ 10 Revisões NBC e RTC`
+`Define: ✅ 1 Ler o brainstorm · ✅ 2 Requisitos · ✅ 3 Testes de aceitação · ▶️ 4 Perguntas · ⬜ 5 Verify Gate · ⬜ 6 Gravar · ⬜ 7 Governança · ⬜ 8 Segurança · ⬜ 9 Desempenho · ⬜ 10 Revisões NBC, RTC e IRPF`
 
 ## Exemplo — resposta completa, com decisão (etapa 4 — Perguntas)
 
 Situação: o DEFINE da conferência de notas fiscais tem 6 testes de aceitação; falta decidir o que fazer
 com nota que aparece duas vezes.
 
-**Status** — `Define: ✅ 1 Ler o brainstorm · ✅ 2 Requisitos · ✅ 3 Testes de aceitação · ▶️ 4 Perguntas · ⬜ 5 Verify Gate · ⬜ 6 Gravar · ⬜ 7 Governança · ⬜ 8 Segurança · ⬜ 9 Desempenho · ⬜ 10 Revisões NBC e RTC`
+**Status** — `Define: ✅ 1 Ler o brainstorm · ✅ 2 Requisitos · ✅ 3 Testes de aceitação · ▶️ 4 Perguntas · ⬜ 5 Verify Gate · ⬜ 6 Gravar · ⬜ 7 Governança · ⬜ 8 Segurança · ⬜ 9 Desempenho · ⬜ 10 Revisões NBC, RTC e IRPF`
 (no Status: "Verify Gate" é a conferência final, um comando que diz passou ou não passou.)
 
 **O que foi feito** — Escrevi os 4 objetivos e os 6 testes de aceitação, frases do tipo "quando chega

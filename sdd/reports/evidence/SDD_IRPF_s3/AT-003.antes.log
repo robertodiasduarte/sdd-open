@@ -1,0 +1,378 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at003_
+FFFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_at003_achado_sem_decisao_para_com_qualquer_linha_e_decidido_passa (test_f103_revisao_automatica.Trava.test_at003_achado_sem_decisao_para_com_qualquer_linha_e_decidido_passa) (valor='IRPF_REVIEW_X.md · 2 aplicados')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 395, in test_at003_achado_sem_decisao_para_com_qualquer_linha_e_decidido_passa
+    self.para("revisão IRPF", "A1 sem decisão", "A2 sem decisão", "/sdd-irpf-review")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_achado_sem_decisao_para_com_qualquer_linha_e_decidido_passa (test_f103_revisao_automatica.Trava.test_at003_achado_sem_decisao_para_com_qualquer_linha_e_decidido_passa) (valor='N.A. — não trata')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 395, in test_at003_achado_sem_decisao_para_com_qualquer_linha_e_decidido_passa
+    self.para("revisão IRPF", "A1 sem decisão", "A2 sem decisão", "/sdd-irpf-review")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_achado_sem_decisao_para_com_qualquer_linha_e_decidido_passa (test_f103_revisao_automatica.Trava.test_at003_achado_sem_decisao_para_com_qualquer_linha_e_decidido_passa) (valor='dispensada — sem tempo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 395, in test_at003_achado_sem_decisao_para_com_qualquer_linha_e_decidido_passa
+    self.para("revisão IRPF", "A1 sem decisão", "A2 sem decisão", "/sdd-irpf-review")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_conflito_aplicado_pede_a_leitura_escolhida (test_f103_revisao_automatica.Trava.test_at003_conflito_aplicado_pede_a_leitura_escolhida)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 415, in test_at003_conflito_aplicado_pede_a_leitura_escolhida
+    self.para("sem a leitura escolhida")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f103_revisao_automatica.Trava.test_at003_decisao_incompleta_cita_o_que_falta) (falta='sem quem decidiu')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 407, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("revisão IRPF", falta)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f103_revisao_automatica.Trava.test_at003_decisao_incompleta_cita_o_que_falta) (falta='sem data e hora em UTC')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 407, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("revisão IRPF", falta)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f103_revisao_automatica.Trava.test_at003_decisao_incompleta_cita_o_que_falta) (falta='sem motivo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 407, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("revisão IRPF", falta)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f103_revisao_automatica.Trava.test_at003_decisao_incompleta_cita_o_que_falta) (falta='sem decisão')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 407, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("revisão IRPF", falta)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_decisao_incompleta_cita_o_que_falta (test_f103_revisao_automatica.Trava.test_at003_decisao_incompleta_cita_o_que_falta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 409, in test_at003_decisao_incompleta_cita_o_que_falta
+    self.para("A1 sem motivo")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) (valor='pendente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 422, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) (valor='falhou — sem relatório')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 422, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) (valor='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 422, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) (valor='ok')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 422, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) (valor='IRPF_REVIEW_X.md · 0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 422, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) (valor='IRPF_REVIEW_OUTRA.md · 0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 422, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) (valor='RTC_REVIEW_X.md · 0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 422, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) (valor='N.A.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 422, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) [vazio]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 428, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF", "fora da forma")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) [cortado]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 428, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF", "fora da forma")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) [sem o tipo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 428, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF", "fora da forma")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/kb-irpf/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_seguir_e_drive_param_e_depois_seguem (test_f103_revisao_automatica.Trava.test_at003_seguir_e_drive_param_e_depois_seguem)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 434, in test_at003_seguir_e_drive_param_e_depois_seguem
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ DEFINE pronto → seguindo para o DESIGN (encadeamento ligado em sdd/config.yaml)
+→ /sdd-design sdd/features/DEFINE_X.md
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.283s
+
+FAILED (failures=21)
+[exit=1]

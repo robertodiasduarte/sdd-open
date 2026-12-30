@@ -173,10 +173,12 @@ msg_governanca() { # $1 = o que foi encontrado
   } >&2
 }
 
-# ---- revisões NBC e RTC: as decisões dos achados (F87 s3) ----------------------------------
+# ---- revisões NBC, RTC e IRPF: as decisões dos achados (F87 s3, F103 s3) --------------------
 # Num subshell: o Python que o lib/python.sh acha não pode mudar o PATH nem o ambiente do `cmd` do gate.
 confere_revisoes() { # imprime o que achou; 0 fechadas · 5 aberta · 90 sem o script · 91 sem Python
+  #                    92 script de versão anterior, que ignora a linha da IRPF e diria "fechadas"
   [ -f "${BIN_ABS}/revisoes-define.py" ] || return 90
+  if tem_linha_irpf && ! LC_ALL=C grep -q 'IRPF' "${BIN_ABS}/revisoes-define.py"; then return 92; fi
   (
     if [ -f "${BIN_ABS}/lib/python.sh" ]; then . "${BIN_ABS}/lib/python.sh"
     else sdd_python_pronto() { command -v python3 >/dev/null 2>&1; }; fi
@@ -186,11 +188,12 @@ confere_revisoes() { # imprime o que achou; 0 fechadas · 5 aberta · 90 sem o s
   )
 }
 revisoes_caminho() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "${1}"; else printf '%s' "${1}"; fi; }
-# Sem poder conferir, basta saber se há linha de revisão: só bytes ASCII ("Revis…NBC|RTC" numa linha de tabela), porque
+# Sem poder conferir, basta saber se há linha de revisão: só bytes ASCII ("Revis…NBC|RTC|IRPF" numa linha de tabela), porque
 # o acento não casa em todo grep do Windows; na dúvida, para.
-tem_linha_de_revisao() { LC_ALL=C grep -Eq '^[[:space:]]*\|[[:space:]*]*Revis[^|]*(NBC|RTC)' "${DEFINE_ABS}"; }
+tem_linha_de_revisao() { LC_ALL=C grep -Eq '^[[:space:]]*\|[[:space:]*]*Revis[^|]*(NBC|RTC|IRPF)' "${DEFINE_ABS}"; }
+tem_linha_irpf() { LC_ALL=C grep -Eq '^[[:space:]]*\|[[:space:]*]*Revis[^|]*IRPF' "${DEFINE_ABS}"; }
 
-# Ordem das checagens (todas só sem --print): marcador ativo → revisões NBC e RTC → linha Governança → bloco do gate.
+# Ordem das checagens (todas só sem --print): marcador ativo → revisões NBC, RTC e IRPF → linha Governança → bloco do gate.
 # ---- clarificação pendente: DEFINE com dúvida ABERTA não roda gate (exit 5) ---------
 # Forma ativa canônica: colchete + "NEEDS CLARIFICATION" + dois-pontos (fragments/CLARIFY.md).
 # Menções documentais vivem em code fence ou sem colchetes — o scan remove blocos ``` antes.
@@ -213,8 +216,8 @@ if [ "${PRINT_ONLY}" -eq 0 ]; then
   if [ -n "${PENDENTES}" ]; then
     echo "🛑 CLARIFICAÇÃO PENDENTE (exit 5) — '${DEFINE}' tem marcador(es) ativo(s) de ambiguidade:" >&2
     printf '%s\n' "${PENDENTES}" | sed 's/^/   │ /' >&2
-    if printf '%s' "${PENDENTES}" | grep -Eq 'revisão (NBC|RTC) não rodou'; then
-      echo "   Revisão NBC ou RTC que não rodou: numa sessão nova, peça \"rode só o passo 14 do sdd-define sobre ${DEFINE}\";" >&2
+    if printf '%s' "${PENDENTES}" | grep -Eq 'revisão (NBC|RTC|IRPF) não rodou'; then
+      echo "   Revisão NBC, RTC ou IRPF que não rodou: numa sessão nova, peça \"rode só o passo 14 do sdd-define sobre ${DEFINE}\";" >&2
       echo "   ou dispense: na linha dela do ## Technical Context, dispensada — <motivo> | <nome>, <data>, e apague o marcador." >&2
       CLARIFICAR_MOTIVO=revisoes
     fi
@@ -222,7 +225,7 @@ if [ "${PRINT_ONLY}" -eq 0 ]; then
     echo "   resposta integrada NO CORPO da spec, registro em '## Clarifications'." >&2
     finalizar 5
   fi
-  # ---- revisões NBC e RTC: achado sem decisão ou revisão que não terminou (exit 5) ----------
+  # ---- revisões NBC, RTC e IRPF: achado sem decisão ou revisão que não terminou (exit 5) ----
   REV_SAIDA="$(confere_revisoes 2>&1)"; REV_RC=$?
   if [ "${REV_RC}" = "0" ] || [ "${REV_RC}" = "5" ]; then
     REV_SAIDA="$(printf '%s\n' "${REV_SAIDA}" | grep -v '^RESULTADO: ')"
@@ -236,14 +239,15 @@ if [ "${PRINT_ONLY}" -eq 0 ]; then
     case "${REV_RC}" in
       90) REV_CAUSA="falta sdd/bin/revisoes-define.py: atualize sdd/bin/ (rode o upgrade do pacote; o doctor diz o comando)" ;;
       91) REV_CAUSA="não achei um Python 3.9 ou mais novo que rode: instale-o e rode de novo" ;;
+      92) REV_CAUSA="sdd/bin/revisoes-define.py é de uma versão anterior e não conhece a revisão IRPF: atualize sdd/bin/ (rode o upgrade do pacote; o doctor diz o comando)" ;;
       *)  REV_CAUSA="sdd/bin/revisoes-define.py saiu ${REV_RC}: atualize sdd/bin/ (rode o upgrade do pacote)" ;;
     esac
     if tem_linha_de_revisao; then
-      echo "🛑 REVISÃO NÃO CONFERIDA (exit 5) — '${DEFINE}' tem linha de revisão NBC ou RTC, e ${REV_CAUSA}." >&2
+      echo "🛑 REVISÃO NÃO CONFERIDA (exit 5) — '${DEFINE}' tem linha de revisão NBC, RTC ou IRPF, e ${REV_CAUSA}." >&2
       CLARIFICAR_MOTIVO=revisoes
       finalizar 5
     fi
-    echo "⚠️  revisões NBC e RTC não conferidas: ${REV_CAUSA}. O DEFINE não tem as linhas; o gate segue."
+    echo "⚠️  revisões NBC, RTC e IRPF não conferidas: ${REV_CAUSA}. O DEFINE não tem as linhas; o gate segue."
   fi
   # ---- linha Governança: o passo 11 do sdd-define precisa ter fechado (exit 5) ----------
   GOV="$(awk '

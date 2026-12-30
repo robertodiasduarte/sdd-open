@@ -85,7 +85,7 @@ git rev-parse --verify -q "${BASE}^{commit}" >/dev/null 2>&1 || inconclusivo "re
 BASE_SHA="$(git rev-parse --short "${BASE}^{commit}")"
 
 # ---- a cópia: base + DEFINE + sdd/bin + sdd/reviews + --sobrepor do build ---------------------
-# sdd/reviews: os relatórios NBC/RTC que o DEFINE cita nascem no build; sem eles a trava das revisões sai 5.
+# sdd/reviews: os relatórios NBC, RTC e IRPF que o DEFINE cita nascem no build; sem eles a trava das revisões sai 5.
 WORK="$(mktemp -d 2>/dev/null || mktemp -d -t gatebase)" || inconclusivo "mktemp falhou"
 trap 'rm -rf "${WORK:?}"' EXIT
 git archive --format=tar "${BASE}" 2>/dev/null | (cd "${WORK}" && tar -xf -) || inconclusivo "git archive de ${BASE} falhou"
@@ -136,5 +136,5 @@ case "${RC}" in
     rc_cmd="$(printf '%s\n' "${OUT}" | sed -n 's/.*GATE VERMELHO.*(rc=\([0-9][0-9]*\)).*/\1/p' | tail -1)"
     inconclusivo "a base ficou vermelha sem sinal de asserção (rc do comando=${rc_cmd:-?}): crash, arquivo ausente ou sintaxe não provam dentes" ;;
   *)
-    inconclusivo "o gate não chegou a avaliar na base (exit ${RC}): ferramenta ou arquivo ausente, manual-ux, clarificação (marcador, linha Governança sem valor final, revisão NBC ou RTC aberta) ou DEFINE sem gate" ;;
+    inconclusivo "o gate não chegou a avaliar na base (exit ${RC}): ferramenta ou arquivo ausente, manual-ux, clarificação (marcador, linha Governança sem valor final, revisão NBC, RTC ou IRPF aberta) ou DEFINE sem gate" ;;
 esac

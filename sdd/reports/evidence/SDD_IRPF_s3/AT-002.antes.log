@@ -1,0 +1,73 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at002_
+.FFFF
+======================================================================
+FAIL: test_at002_o_alarme_de_cada_revisao_encontra_o_cpf_sem_decisao (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at002_o_alarme_de_cada_revisao_encontra_o_cpf_sem_decisao) (tema='nbc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 242, in test_at002_o_alarme_de_cada_revisao_encontra_o_cpf_sem_decisao
+    self.assertEqual((rc, self.fim(out)), (1, "RESULTADO: CPF SEM DECISÃO — 1"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (64, 'RESULTADO: ERRO DE USO') != (1, 'RESULTADO: CPF SEM DECISÃO — 1')
+
+First differing element 0:
+64
+1
+
+- (64, 'RESULTADO: ERRO DE USO')
++ (1, 'RESULTADO: CPF SEM DECISÃO — 1') : uso: irpf_review.py cpf <define> [--raiz <raiz>]
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at002_o_alarme_de_cada_revisao_encontra_o_cpf_sem_decisao (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at002_o_alarme_de_cada_revisao_encontra_o_cpf_sem_decisao) (tema='rtc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 242, in test_at002_o_alarme_de_cada_revisao_encontra_o_cpf_sem_decisao
+    self.assertEqual((rc, self.fim(out)), (1, "RESULTADO: CPF SEM DECISÃO — 1"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (64, 'RESULTADO: ERRO DE USO') != (1, 'RESULTADO: CPF SEM DECISÃO — 1')
+
+First differing element 0:
+64
+1
+
+- (64, 'RESULTADO: ERRO DE USO')
++ (1, 'RESULTADO: CPF SEM DECISÃO — 1') : uso: irpf_review.py cpf <define> [--raiz <raiz>]
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at002_o_alarme_de_cada_revisao_encontra_o_cpf_sem_decisao (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at002_o_alarme_de_cada_revisao_encontra_o_cpf_sem_decisao) (tema='irpf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 242, in test_at002_o_alarme_de_cada_revisao_encontra_o_cpf_sem_decisao
+    self.assertEqual((rc, self.fim(out)), (1, "RESULTADO: CPF SEM DECISÃO — 1"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (64, 'RESULTADO: ERRO DE USO') != (1, 'RESULTADO: CPF SEM DECISÃO — 1')
+
+First differing element 0:
+64
+1
+
+- (64, 'RESULTADO: ERRO DE USO')
++ (1, 'RESULTADO: CPF SEM DECISÃO — 1') : uso: irpf_review.py cpf <define> [--raiz <raiz>]
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at002_o_passo_pergunta_uma_vez_antes_do_aviso (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at002_o_passo_pergunta_uma_vez_antes_do_aviso)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 265, in test_at002_o_passo_pergunta_uma_vez_antes_do_aviso
+    self.assertIn("irpf_review.py cpf <DEFINE> --exigir", passo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'irpf_review.py cpf <DEFINE> --exigir' not found in '### 14. Revisões NBC e RTC (sempre, nesta ordem) Um alarme por termos decide se o DEFINE traz regra contábil (NBC) ou da reforma tributária (RTC); só então um revisor fresco roda. Mensagens, marcador, falha e retomada: `references/revisoes-automaticas.md`, que você lê antes de começar. Faça a NBC inteira, com as decisões e o `aplicar`; só depois a RTC, sobre o DEFINE já atualizado. Em cada uma: 1. **Alarme:** `python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py alarme <DEFINE>` (na RTC, `rtc_review.py` da `sdd-rtc-review`). `RESULTADO: SEM ALARME` ⇒ grave a linha `| **Revisão NBC** | N.A. — sem termo do alarme | <data> |` (ou `Revisão RTC`) e diga em 1 linha que a revisão pode ser pedida à mão. Sem revisor, sem pergunta. 2. **`RESULTADO: ALARME`** ⇒ grave antes do despacho a linha `pendente — tentativa 1 de 2` e o marcador; avise que uma IA vai ler o DEFINE inteiro; siga `/sdd-nbc-review` (ou `/sdd-rtc-review`) do passo 1 ao `aplicar`, uma pergunta por achado. No fim, a linha `<relatório> · <a> aplicados · <r> recusados · <d> adiados`, e o marcador sai. 3. **Falha** (sem relatório, relatório reprovado, escrita fora dele, alarme sem nenhuma das 2 respostas) ⇒ no máximo 2 por revisão; depois, a linha `falhou — <motivo>`, o marcador fica e a pessoa escolhe: sessão nova só com o passo 14, ou dispensa com motivo, nome e data. Nenhum DEFINE vai ao Design com achado sem decisão: o `verify-gate.sh`, com `--checar`, sai 5 enquanto houver um. ## Quality Gate ```text [ ] Problema claro e específico · ≥1 persona · critérios de sucesso com números [ ] ATs em EARS: keyword em cada um · If/Then presente se há gatilho indesejado · While/If-Then/Where considerados · ≤~10 · zero UX visual · bugfix com shall continue to [ ] Rastreabilidade AT→gate: todo AT tem kind e está coberto pelo cmd do Verify Gate [ ] Zero marcadores ativos (verify-gate.sh não devolve 5) [ ] Fora de escopo explícito · Clarity ≥12/15 · LLM Prompts true/false com nota [ ] ## Verify Gate com kind+cmd+pass_when executáveis (ou manual-ux com manual_fallback) [ ] verify-gate.sh --print lista o bloco sem erro 64 [ ] kb-dominios.py sai 0 (KB Domains de ls sdd/kb/ ou nenhum) [ ] Linha CONTEXTO de domínio preenchida (contexto/<slug>.md · sha · data, ou nenhum com motivo) [ ] Passo 11 rodou: linha Governança final (N.A. — …, GOVERNANCA_REVIEW_…, dispensada — …) e sem marcador de governança [ ] Passo 12 rodou: linha Segurança (N.A. — … ou aplicados · recusados · adiados); aplicados viraram AT no gate [ ] Passo 13 rodou: linha Desempenho (N.A. — … ou volume · aplicadas · recusadas · adiadas · fichas para o Design) [ ] Passo 14 rodou: linhas Revisão NBC e Revisão RTC com valor final (N.A. — …, relatório com as contas, ou dispensada) e sem marcador delas [ ] Resposta fechada com o resumo de etapa (fragments/RESUMO_ETAPA.md) ``` ## Por que cada regra existe - **A segurança roda em todo Define, nesta sessão e sem trava** — a pergunta "quem pode ver esta linha?" custa um AT aqui e uma migração depois do build; como é alerta e o catálogo escolhe os itens, um revisor fresco e uma trava a mais no gate custariam mais do que acham. - **O desempenho pergunta só o volume e não trava** — o tamanho da tabela decide quase tudo, e desempenho degrada, não vaza: uma pergunta e um aviso custam menos que um gate parado por chave sem índice numa tabela de 50 linhas. - **As revisões NBC e RTC disparam pelo alarme e travam o Design** — regra contábil ou tributária errada na spec vira código certo para a regra errada; o alarme evita gastar um revisor onde não há termo do assunto, e o teto de 2 evita gastar sem fim. - **O aceite é um comando com exit** — prosa ("o desconto deve funcionar") cada um lê do seu jeito; um comando dá a mesma resposta para quem construiu, para quem revisa e para a release. - **EARS, com o padrão indesejado (If–Then)** — a gramática fixa obriga a nomear o gatilho, e o If–Then obriga a nomear a falha antes de construir, quando decidir o que fazer com ela ainda é barato. - **Adjetivo sem número é recusado** — "rápido" passa em qualquer teste e não reprova nenhum; "em menos de 2 s" pode falhar, e só o que pode falhar prova alguma coisa. - **A dúvida vira marcador no lugar exato, nunca suposição** — a suposição silenciosa vira código; o marcador faz o gate devolver 5 e segura todas as fases até alguém responder. - **Cerca de 10 ATs, no máximo** — acima disso a spec está descrevendo implementação ou juntando duas features, e o gate fica caro demais para rodar a cada mudança. - **KB Domains só de `ls sdd/kb/`, ou `nenhum`** — um domínio inventado manda o Design procurar padrões onde não há nada; o `kb-dominios.py` reprova o nome que não tem pasta. - **O mapa do domínio vem de um agente que não viu a conversa** — quem vai escrever a spec já sabe o que quer construir e lê o código procurando confirmação; o cartógrafo descreve o que o código faz hoje, com o arquivo e a linha, e a fronteira prova que ele só gravou o mapa. - **A governança roda em todo Define e trava o build** — skill avulsa ninguém é obrigado a rodar, e a lacuna esquecida só aparece depois do build, quando custa migração; N.A. registrado custa uma linha. - **A trava é gravada antes do despacho** — se a sessão parar no meio, o DEFINE já diz que a revisão não rodou, e o gate segura o build em vez de deixá-lo passar em silêncio. - **O gate composto nasce vermelho** — uma asserção que já passa antes da mudança não prova a mudança; rodá-la contra a árvore antiga mostra que ela avalia alguma coisa. ## Encerramento (obrigatório) Feche com o **resumo de etapa** (`sdd/templates/fragments/RESUMO_ETAPA.md`); o 🏃 é `/sdd-define`. Os 4 blocos na ordem: micro-kanban · Onde estamos · O que precisa de você (só se N≥1) · O que vem depois, com ⚠️ inline. **Próximo passo:** `/sdd-ux-review sdd/features/DEFINE_{FEATURE}.md` se há interface; senão `/sdd-design sdd/features/DEFINE_{FEATURE}.md` (registre no DEFINE por que o UX review foi pulado — kanban marca ➖ só com decisão registrada). ### Fluxo encadeado Ao fechar, rode `bash sdd/bin/sdd-fluxo.sh seguir <fase> <DEFINE> <próxima>` só quando a linha "Nesta skill" abaixo nomeia o `seguir` (contrato em `sdd/templates/fragments/FLUXO_ENCADEADO.md`). Exit 0: escreva a linha de transição que o script imprimiu, o recibo **Decidi sozinho** (se houver) e chame a próxima fase nesta sessão. Exit 1 com `encadeamento desligado`: só o Próximo passo acima, sem repassar a linha. Exit 1 por outro motivo: diga o motivo em 1 frase e mostre o Próximo passo. Exit 64: repasse a saída e trate como desligado. A pergunta `[auto · de rotina]` com o encadeamento ligado vira a opção recomendada e uma linha do recibo; as marcadas D1 a D5 continuam perguntadas. "Pare" desliga nesta chamada (`--parar`). Nesta skill: `seguir define sdd/features/DEFINE_{FEATURE}.md <próxima>`, com a próxima do Próximo passo acima (ux-review ou design). A governança já rodou no passo 11, a segurança no 12, o desempenho no 13 e as revisões NBC e RTC no 14. --- Parte do SDD Open by RDD — https://github.com/robertodiasduarte/sdd-open '
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.399s
+
+FAILED (failures=4)
+[exit=1]

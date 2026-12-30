@@ -13,11 +13,13 @@ Uso:
   irpf_review.py alarme <define>
       lista os termos do alarme achados no DEFINE e termina em ALARME ou SEM ALARME (exit 0 nos dois); as linhas
       Governança, Segurança, Desempenho, Revisão NBC, Revisão RTC e Revisão IRPF do Technical Context não contam.
-  irpf_review.py cpf <define>
+  irpf_review.py cpf <define> [--exigir] [--raiz <raiz>]
       lista a linha e o número mascarado de cada CPF válido do DEFINE e termina em CPF NO DEFINE ou SEM CPF (exit 0 nos
-      dois). Não grava nada.
+      dois). Não grava nada. Com --exigir, a pergunta de antes de qualquer revisor: exit 0 só com SEM CPF ou CPF DECIDIDO;
+      CPF SEM DECISÃO e CPF NO REGISTRO saem 1, com o que falta em cada linha de sdd/IRPF_CPF_MANTIDO.md.
   irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <t> [--raiz <raiz>]
       grava em sdd/IRPF_CPF_MANTIDO.md quem decidiu manter o CPF no DEFINE, quando e por quê, só com o número mascarado.
+      Funciona sem a base instalada.
   irpf_review.py conferir <relatorio> <define> [--fase revisor|final] [--raiz <raiz>] [--hoje AAAA-MM-DD]
       confere o relatório: citação, cobertura, tipo do achado, motivo da recomendação, conflito entre fontes com uma
       leitura por fonte, data-base, anos que a base não cobre, CPF, alarme do N.A. e (fase final) a decisão do aluno.
@@ -61,7 +63,7 @@ import sys
 import types
 
 sys.dont_write_bytecode = True
-MOTOR_SHA256 = "388b18bb-3c454aea-4a47e2e7-f0712d73-07cf2f15-08c5e7c5-62b22b19-592fe142"
+MOTOR_SHA256 = "080214fc-510023e9-a4d7fc35-b6c521ac-8ef7952a-93ce16b1-7fce44fb-f8288c45"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 if os.path.islink(os.path.abspath(__file__)):   # link só do arquivo: o motor fica ao lado do arquivo de verdade
     AQUI = os.path.dirname(os.path.realpath(__file__))

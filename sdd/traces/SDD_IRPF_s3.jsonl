@@ -4,3 +4,4 @@
 {"ts":"2026-12-30T16:58:57Z","feature":"SDD_IRPF_s3","src":"fase","evento":"fim","fase":"define"}
 {"ts":"2026-12-30T17:00:05Z","feature":"SDD_IRPF_s3","src":"fase","evento":"inicio","fase":"design"}
 {"ts":"2026-12-30T17:05:47Z","feature":"SDD_IRPF_s3","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-30T17:08:19Z","feature":"SDD_IRPF_s3","src":"fase","evento":"inicio","fase":"build"}

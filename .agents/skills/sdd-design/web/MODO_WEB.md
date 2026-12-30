@@ -6,7 +6,7 @@ compatibility: "Funciona na web (claude.ai, ChatGPT), onde o documento sai no ch
 # SDD Design
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-design v2.19.0 · dez/2026`
+`sdd-design v2.20.0 · dez/2026`
 
 ## Quick start
 
@@ -144,16 +144,16 @@ Antes de desenhar, confirmar:
 - `LLM Prompts` é literalmente `true` ou `false`;
 - o Verify Gate existe ou há um sinal objetivo de conclusão;
 - Out of Scope está explícito;
-- as revisões das normas estão fechadas: leia, no Technical Context do DEFINE, as linhas `Revisão NBC` e `Revisão RTC`, e os relatórios `NBC_REVIEW_{FEATURE_NAME}.md` e `RTC_REVIEW_{FEATURE_NAME}.md`, se existirem.
+- as revisões das normas estão fechadas: leia, no Technical Context do DEFINE, as linhas `Revisão NBC`, `Revisão RTC` e `Revisão IRPF`, e os relatórios `NBC_REVIEW_{FEATURE_NAME}.md`, `RTC_REVIEW_{FEATURE_NAME}.md` e `IRPF_REVIEW_{FEATURE_NAME}.md`, se existirem.
 
 **Revisão aberta para o Design.** Pare antes de escrever, e diga qual revisão e qual achado, quando (é a mesma conferência do script `revisoes-define.py`; se uma linha cita um relatório que você não recebeu, peça o relatório):
 - a linha diz `pendente`, `falhou` ou outra coisa que não é `N.A. — <motivo>`, `dispensada — <motivo>` ou o nome do relatório;
 - a linha é `N.A.` sem motivo, ou dispensa sem motivo, sem nome ou sem data válida na nota;
-- a linha cita um relatório que não é o deste DEFINE (`NBC_REVIEW_<F>.md`, `RTC_REVIEW_<F>.md`) ou que falta em `sdd/reviews/`;
+- a linha cita um relatório que não é o deste DEFINE (`NBC_REVIEW_<F>.md`, `RTC_REVIEW_<F>.md`, `IRPF_REVIEW_<F>.md`) ou que falta em `sdd/reviews/`;
 - um relatório da feature, citado ou não (vale também com a linha `N.A.` ou `dispensada`), não se lê, ou, fora de bloco de código: não tem `**Resultado:**` com `REVISADO`, `NAO_SE_APLICA` ou `FORA_DA_JURISDICAO`; não tem a seção `## Achados`; em `REVISADO`, não tem a seção `## Vereditos por AT` (relatório cortado); tem título de achado fora de `### A<n> · <AT-nnn|novo> · <veredito> · <tipo> · <força>` (sem o tipo, só no relatório NBC antigo); ou tem linha `**Decisão:**` fora de um achado, ou duas no mesmo;
 - um achado está sem decisão (`aplicar`, `recusar` ou `adiar`), sem quem decidiu, sem data e hora em UTC que existam (`AAAA-MM-DDTHH:MMZ`), recusado sem motivo, adiado sem motivo (exceto no relatório NBC antigo, de títulos sem o tipo), ou aplicado num conflito (com `Leitura A`/`Leitura B`) sem a `Leitura escolhida`.
 
-Quem decide é o usuário, um achado por vez. DEFINE sem as linhas (versão anterior): avise em 1 linha que as revisões `sdd-nbc-review` e `sdd-rtc-review` podem ser pedidas antes do Design, e siga. Não diga que leu um relatório que não recebeu.
+Quem decide é o usuário, um achado por vez. DEFINE sem as linhas (versão anterior): avise em 1 linha que as revisões `sdd-nbc-review`, `sdd-rtc-review` e `sdd-irpf-review` podem ser pedidas antes do Design, e siga. Não diga que leu um relatório que não recebeu.
 
 Se algum desses pontos bloquear arquitetura, perguntar ao usuário. Não “corrigir” silenciosamente o DEFINE.
 

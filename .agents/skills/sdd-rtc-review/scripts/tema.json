@@ -247,7 +247,8 @@
   "base_sempre_tocada": null,
   "linhas_de_revisao": [
     "Revisão NBC",
-    "Revisão RTC"
+    "Revisão RTC",
+    "Revisão IRPF"
   ],
   "recursos": {
     "tipos": true,
@@ -256,7 +257,8 @@
     "aviso_base_velha_dias": 60,
     "frase_final": true,
     "conferido": true,
-    "vigia_tudo": true
+    "vigia_tudo": true,
+    "trilha_rigida": true
   },
   "verbos": [
     "instalar",

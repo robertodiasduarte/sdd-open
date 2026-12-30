@@ -914,19 +914,22 @@ def cmd_seguir():
             continue
         if not dentro and "[NEEDS CLARIFICATION:" in ln:
             para("o DEFINE tem marcador de clarificação aberto")
-    revisoes = os.path.join(BIN, "revisoes-define.py")   # F87 s3: achado NBC ou RTC sem decisão não passa de fase
+    revisoes = os.path.join(BIN, "revisoes-define.py")   # F87 e F103 s3: achado sem decisão não passa
+    tem_linha = re.search(r"(?m)^\s*\|[\s*]*Revisão (NBC|RTC|IRPF)", ler(define))
     if os.path.isfile(revisoes):
+        # o script de versão anterior ignora a linha da IRPF e diria "fechadas"
+        if re.search(r"(?m)^\s*\|[\s*]*Revisão IRPF", ler(define)) and "IRPF" not in ler(revisoes):
+            para("sdd/bin/revisoes-define.py é de uma versão anterior e não conhece a revisão IRPF: atualize sdd/bin/")
         r = subprocess.run([sys.executable, "-B", revisoes, os.path.abspath(define), "--raiz", raiz],
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
-        tem_linha = re.search(r"(?m)^\s*\|[\s*]*Revisão (NBC|RTC)", ler(define))
         if r.returncode == 5 or (r.returncode != 0 and tem_linha):
             abertas = [ln[1:].strip() for ln in r.stdout.splitlines() if ln.startswith("🛑")]
             para("; ".join(abertas) or "sdd/bin/revisoes-define.py saiu %d: atualize sdd/bin/" % r.returncode)
         elif r.returncode != 0:   # DEFINE de versão anterior, sem as linhas: como no verify-gate.sh, só avisa
-            print("⚠️  revisões NBC e RTC não conferidas (sdd/bin/revisoes-define.py saiu %d); o DEFINE não tem as linhas"
+            print("⚠️  revisões NBC, RTC e IRPF não conferidas (sdd/bin/revisoes-define.py saiu %d); o DEFINE não tem as linhas"
                   % r.returncode, file=sys.stderr)
-    elif re.search(r"(?m)^\s*\|[\s*]*Revisão (NBC|RTC)", ler(define)):
-        para("o DEFINE tem linha de revisão NBC ou RTC e falta sdd/bin/revisoes-define.py: atualize sdd/bin/")
+    elif tem_linha:
+        para("o DEFINE tem linha de revisão NBC, RTC ou IRPF e falta sdd/bin/revisoes-define.py: atualize sdd/bin/")
     if fase == "design":
         # F88 s2: o caminho vai com "/" (a mensagem do lint sai igual no Windows) e o motivo traz as linhas 🛑 do lint
         r = subprocess.run([sys.executable, "-B", os.path.join(BIN, "design-lint.py"), design.replace("\\", "/")],

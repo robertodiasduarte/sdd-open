@@ -1,11 +1,11 @@
 ---
 name: sdd-irpf-review
-description: "Revisão do DEFINE de um sistema contra as regras do imposto de renda da pessoa física (IRPF), do SDD Open, pedida à mão. Instala na 1ª vez a base sdd/kb/irpf-legislacao (com data-base), que fica do aluno e não é sobrescrita; guarda anos-calendário, residência fiscal e rendimentos em sdd/IRPF_ESCOPO.md; avisa e pede decisão se o DEFINE traz CPF, antes da IA ler; um revisor fresco dá veredito por teste de aceitação; conflito entre fontes vira achado com todas as leituras; um script confere citação e data-base; o aluno decide achado a achado. Grava sdd/reviews/IRPF_REVIEW_{FEATURE}.md. Use quando o DEFINE tratar de IRPF, IRRF, folha, pró-labore, 13º, carnê-leão, aluguel, dividendos, JCP, aplicações, ganho de capital, não residente ou declaração, ou com /sdd-irpf-review. Imposto da empresa (IRPJ, CSLL) e DEFINE sem imposto de renda: N.A. em uma linha. Não é para CBS, IBS ou nota fiscal (sdd-rtc-review) nem registro contábil (sdd-nbc-review)."
+description: "Revisão do DEFINE de um sistema contra as regras do imposto de renda da pessoa física (IRPF), do SDD Open, chamada pela sdd-define ou avulsa. Instala na 1ª vez a base sdd/kb/irpf-legislacao (com data-base), que fica do aluno e não é sobrescrita; guarda anos-calendário, residência fiscal e rendimentos em sdd/IRPF_ESCOPO.md; avisa e pede decisão se o DEFINE traz CPF, antes da IA ler; um revisor fresco dá veredito por teste de aceitação; conflito entre fontes vira achado com todas as leituras; um script confere citação e data-base; o aluno decide achado a achado. Grava sdd/reviews/IRPF_REVIEW_{FEATURE}.md. Use quando o DEFINE tratar de IRPF, IRRF, folha, pró-labore, 13º, carnê-leão, aluguel, dividendos, JCP, aplicações, ganho de capital, não residente ou declaração, ou com /sdd-irpf-review. Imposto da empresa (IRPJ, CSLL) e DEFINE sem imposto de renda: N.A. em uma linha. Não é para CBS, IBS ou nota fiscal (sdd-rtc-review) nem registro contábil (sdd-nbc-review)."
 compatibility: "Requer Python 3.9 ou mais novo (só a biblioteca padrão, sem rede) e acesso aos arquivos do projeto. Não chama modelo de IA pelo script; não usa banco, senha nem chave."
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "IRPF"
@@ -14,9 +14,9 @@ metadata:
 # sdd-irpf-review — revisão do imposto de renda da pessoa física no DEFINE
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-irpf-review v1.0.0 · dez/2026`
+`sdd-irpf-review v1.1.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-irpf-review --versao 1.0.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-irpf-review --versao 1.1.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Um DEFINE de folha, de aluguel, de pagamento a sócio ou de investimento traz regras (tabela, dedução, alíquota, limite,
 data) que podem divergir da lei do imposto de renda, valer para outro ano, ou depender de um ponto em que as fontes
@@ -73,8 +73,8 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 
 `/sdd-irpf-review sdd/features/DEFINE_{FEATURE}.md`
 
-Nesta versão a revisão é pedida à mão: a `sdd-define` ainda não a chama sozinha, e a conferência do Design ainda não a
-exige.
+No fim do Define, a `sdd-define` a chama sozinha quando o DEFINE fala do assunto, depois da NBC e da RTC, e o Design não
+começa com achado sem decisão. Peça à mão quando mudar o DEFINE depois, ou num DEFINE antigo.
 
 ## Processo
 
@@ -91,7 +91,7 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer�
 3. **Funil** — `funil .`: só as regras cuja vigência cruza os anos e cuja família vale para a residência e os rendimentos;
    a regra sem família e a regra da `irpf-proprio` entram marcadas, nunca somem. Lista também as interpretações
    adotadas, com a situação de cada uma, e a linha **Anos cobertos** quando o escopo passa do que a base cobre.
-4. **Foto de antes** — grave no DEFINE a linha `Revisão IRPF` = `pendente`; rode `cpf <DEFINE>`: com CPF, o aluno troca o
+4. **Foto de antes** — pedida à mão, a revisão grava antes no DEFINE a linha `Revisão IRPF` = `pendente`; rode `cpf <DEFINE>`: com CPF, o aluno troca o
    número ou decide mantê-lo, e `manter-cpf` registra quem, quando e por quê em `sdd/IRPF_CPF_MANTIDO.md`; diga ao aluno,
    em 1 frase, que o revisor de IA vai ler o DEFINE inteiro; `fronteira --snapshot … <relatório> --define <DEFINE>`, com o
    arquivo de estado fora do projeto; guarde o selo e a impressão digital do script na conversa. Relatório já decidido é

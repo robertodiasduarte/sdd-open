@@ -1,0 +1,85 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at012_
+F.FFF.FF.
+======================================================================
+FAIL: test_at012_cp1252_e_crlf (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_cp1252_e_crlf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 358, in test_at012_cp1252_e_crlf
+    self.assertEqual((rc, self.fim(out)), (1, "RESULTADO: CPF SEM DECISÃO — 1"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (64, 'RESULTADO: ERRO DE USO') != (1, 'RESULTADO: CPF SEM DECISÃO — 1')
+
+First differing element 0:
+64
+1
+
+- (64, 'RESULTADO: ERRO DE USO')
++ (1, 'RESULTADO: CPF SEM DECISÃO — 1') : uso: irpf_review.py cpf <define> [--raiz <raiz>]
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at012_funciona_sem_a_base_e_vale_para_as_revisoes_seguintes (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_funciona_sem_a_base_e_vale_para_as_revisoes_seguintes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 277, in test_at012_funciona_sem_a_base_e_vale_para_as_revisoes_seguintes
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → nenhuma pasta sdd/kb/irpf-legislacao no projeto → rode irpf_review.py instalar <raiz>
+RESULTADO: BASE NÃO INSTALADA
+
+
+======================================================================
+FAIL: test_at012_no_windows_a_trava_do_registro_e_uma_por_projeto (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_no_windows_a_trava_do_registro_e_uma_por_projeto)
+Com um msvcrt simulado: enquanto uma sessão grava, a outra é recusada, mesmo com outro DEFINE e sem base.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 373, in test_at012_no_windows_a_trava_do_registro_e_uma_por_projeto
+    self.assertEqual(dados["saidas"], [0, 1])   # o segundo encontra o byte travado pelo primeiro
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [1, 1] != [0, 1]
+
+First differing element 0:
+1
+0
+
+- [1, 1]
+?  ^
+
++ [0, 1]
+?  ^
+
+
+======================================================================
+FAIL: test_at012_numero_inteiro_no_registro_para (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_numero_inteiro_no_registro_para)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 332, in test_at012_numero_inteiro_no_registro_para
+    self.assertEqual(self.manter()[0], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_at012_registro_incompleto_nao_vale_e_diz_o_que_falta (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_registro_incompleto_nao_vale_e_diz_o_que_falta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 293, in test_at012_registro_incompleto_nao_vale_e_diz_o_que_falta
+    self.assertEqual(self.manter()[0], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_at012_segundo_cpf_ou_outro_define_pede_nova_decisao (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_segundo_cpf_ou_outro_define_pede_nova_decisao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 308, in test_at012_segundo_cpf_ou_outro_define_pede_nova_decisao
+    self.assertEqual(self.manter()[0], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.209s
+
+FAILED (failures=6)
+[exit=1]
