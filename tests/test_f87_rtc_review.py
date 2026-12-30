@@ -949,7 +949,8 @@ class Fronteira(Rtc):
 
     def test_at015_procedimento_traz_o_teto_de_revisores(self):
         texto = (SKILL / "references" / "procedimento.md").read_text(encoding="utf-8")
-        self.assertIn("**Teto: 1 revisor, mais 1 se o passo 7 reprovar.**", texto)
+        self.assertIn("**Teto: 1 revisor, mais 1 se o passo 6 ou o 7 mandar despachar de novo**", texto)
+        self.assertIn("é uma só, somados os dois passos", texto)
 
 
 # ── AT-016 · texto do aluno que forjaria linha ────────────────────────────────────────────────────────────────

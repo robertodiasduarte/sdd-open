@@ -8,6 +8,7 @@ revisor2: dispensado rodada=D2 — sem superfície de risco
 revisor2: dispensado rodada=1 — sem superfície de risco
 revisor2: dispensado rodada=2 — sem superfície de risco
 revisor2: dispensado rodada=3 — sem superfície de risco
+revisor2: dispensado rodada=4 — sem superfície de risco
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -19,4 +20,8 @@ revisor2: dispensado rodada=3 — sem superfície de risco
 | N2 | MED | APLICADA | rodada=2 | teste: `tests/test_f103_revisao_automatica.py::test_at012_toda_resposta_da_pergunta_tem_o_que_fazer`; achado só do auditor. A pergunta do CPF oferecia "não sei" sem dizer o que fazer com a resposta | nao | EXTERNAL_REVIEW_20261230-143219 | — |
 
 sem achados: rodada=3 EXTERNAL_REVIEW_20261230-143729
+sem achados: rodada=4 EXTERNAL_REVIEW_20261230-150749
+
+A rodada 4 passa do teto de 3 para casar com a versão final: depois da rodada 3 entraram as quatro correções do leitor
+independente e a v2.77.1 da main. Nenhum achado dela mudou o código.
 concluída: rodada=D2 design_sha256=aaef940aedd862d9e2638a337c2f76a197f6b1699b1f397b21371860a98ef033 EXTERNAL_REVIEW_20261230-141102
