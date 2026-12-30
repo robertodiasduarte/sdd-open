@@ -1,32 +1,7 @@
 $ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at008_
-F..
-======================================================================
-FAIL: test_at008_a_nbc_so_muda_na_lista_de_linhas (test_f103_revisao_automatica.NaoRegressao.test_at008_a_nbc_so_muda_na_lista_de_linhas)
+...
 ----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 562, in test_at008_a_nbc_so_muda_na_lista_de_linhas
-    self.assertEqual(linhas, list(LINHAS), tema)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: Lists differ: ['Revisão NBC', 'Revisão RTC'] != ['Governança', 'Segurança', 'Desempenho', '[39 chars]RPF']
+Ran 3 tests in 4.490s
 
-First differing element 0:
-'Revisão NBC'
-'Governança'
-
-Second list contains 4 additional elements.
-First extra element 2:
-'Desempenho'
-
-- ['Revisão NBC', 'Revisão RTC']
-+ ['Governança',
-+  'Segurança',
-+  'Desempenho',
-+  'Revisão NBC',
-+  'Revisão RTC',
-+  'Revisão IRPF'] : nbc
-
-----------------------------------------------------------------------
-Ran 3 tests in 3.119s
-
-FAILED (failures=1)
-[exit=1]
+OK
+[exit=0]

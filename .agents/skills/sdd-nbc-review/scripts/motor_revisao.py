@@ -1620,16 +1620,16 @@ def conferir_premissas_do_define(define_txt):
 
 
 def achar_raiz(relatorio):
-    """A pasta mais próxima, subindo, que tem base ou escopo; sem nenhuma (projeto sem base), a que tem sdd/."""
-    p, com_sdd = os.path.dirname(os.path.abspath(relatorio)), None
+    """A pasta mais próxima, subindo, que tem base ou escopo. No tema com CPF basta ter sdd/: o registro de quem manteve o
+    número é do projeto do DEFINE, com ou sem base, e nunca do projeto em volta dele."""
+    p = os.path.dirname(os.path.abspath(relatorio))
     while True:
-        if os.path.isdir(os.path.join(p, "sdd", "kb")) or os.path.isfile(os.path.join(p, *T.escopo_rel.split("/"))):
+        if (T.cpf and os.path.isdir(os.path.join(p, "sdd"))) or os.path.isdir(os.path.join(p, "sdd", "kb")) \
+                or os.path.isfile(os.path.join(p, *T.escopo_rel.split("/"))):
             return p
-        if com_sdd is None and os.path.isdir(os.path.join(p, "sdd")):
-            com_sdd = p
         pai = os.path.dirname(p)
         if pai == p:
-            return com_sdd or os.getcwd()
+            return os.getcwd()
         p = pai
 
 

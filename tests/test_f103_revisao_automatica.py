@@ -288,6 +288,19 @@ class CpfAntesDoRevisor(Base):
             self.sem_numero(out)
         self.assertEqual(arvore(self.p), antes)
 
+    def test_at012_projeto_dentro_de_outro_guarda_o_registro_no_proprio(self):
+        self.com_cpf("nbc")
+        fora = self.p.parent   # o projeto de fora tem base; o do DEFINE, não
+        (fora / "sdd" / "kb").mkdir(parents=True)
+        self.assertEqual(self.exigir()[0], 1)
+        rc, out = self.manter()
+        self.assertEqual(rc, 0, out)
+        self.assertTrue((self.p / self.REG).is_file(), out)
+        self.assertFalse((fora / self.REG).exists())
+        self.assertEqual(self.exigir()[0], 0)
+        (self.p / self.REG).replace(fora / self.REG)   # a decisão do projeto de fora não vale para este
+        self.assertEqual(self.exigir()[0], 1)
+
     def test_at012_registro_incompleto_nao_vale_e_diz_o_que_falta(self):
         self.com_cpf("rtc")
         self.assertEqual(self.manter()[0], 0)
@@ -520,6 +533,11 @@ class TravaAntiga(Base):
 # ── AT-006 · a linha de uma revisão não dispara outra ────────────────────────────────────────────────────────
 
 class LinhasIgnoradas(Base):
+    def test_at006_as_tres_skills_ignoram_as_mesmas_linhas(self):
+        for tema in TEMAS:
+            linhas = json.loads(skill(f"sdd-{tema}-review/scripts/tema.json"))["linhas_de_revisao"]
+            self.assertEqual(linhas, list(LINHAS[3:]), tema)   # as 3 primeiras são fixas no motor
+
     def test_at006_as_6_linhas_nao_contam_e_o_resto_conta(self):
         tab = "| Aspect | Value | Notes |\n|---|---|---|\n"
         for tema, termo in TERMO.items():
@@ -555,12 +573,9 @@ class NaoRegressao(Base):
             self.assertEqual((rc, self.fim(out)), (0, "RESULTADO: ALARME — 1 termo(s)"), out)
             self.assertNotIn("CPF", out)
 
-    def test_at008_a_nbc_so_muda_na_lista_de_linhas(self):
+    def test_at008_a_nbc_continua_sem_as_recusas_novas(self):
         t = json.loads(skill("sdd-nbc-review/scripts/tema.json"))
         self.assertFalse(t["recursos"].get("trilha_rigida"))
-        for tema in TEMAS:
-            linhas = json.loads(skill(f"sdd-{tema}-review/scripts/tema.json"))["linhas_de_revisao"]
-            self.assertEqual(linhas, list(LINHAS[3:]), tema)   # as 3 primeiras são fixas no motor
 
 
 # ── AT-009 · starter, modo web, guia e contrato ──────────────────────────────────────────────────────────────

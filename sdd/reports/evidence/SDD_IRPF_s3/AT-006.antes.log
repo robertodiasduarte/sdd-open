@@ -4,7 +4,7 @@ FFF
 FAIL: test_at006_as_6_linhas_nao_contam_e_o_resto_conta (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_as_6_linhas_nao_contam_e_o_resto_conta) (tema='nbc', linha='Revisão IRPF', caso='na tabela')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 536, in test_at006_as_6_linhas_nao_contam_e_o_resto_conta
+  File "<v2.77.0>/tests/test_f103_revisao_automatica.py", line 542, in test_at006_as_6_linhas_nao_contam_e_o_resto_conta
     self.assertEqual(self.fim(self.motor(tema, "alarme", f)[1]), "RESULTADO: " + fim)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'RESULTADO: ALARME — 1 termo(s)' != 'RESULTADO: SEM ALARME'
@@ -16,7 +16,7 @@ AssertionError: 'RESULTADO: ALARME — 1 termo(s)' != 'RESULTADO: SEM ALARME'
 FAIL: test_at006_as_6_linhas_nao_contam_e_o_resto_conta (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_as_6_linhas_nao_contam_e_o_resto_conta) (tema='rtc', linha='Revisão IRPF', caso='na tabela')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 536, in test_at006_as_6_linhas_nao_contam_e_o_resto_conta
+  File "<v2.77.0>/tests/test_f103_revisao_automatica.py", line 542, in test_at006_as_6_linhas_nao_contam_e_o_resto_conta
     self.assertEqual(self.fim(self.motor(tema, "alarme", f)[1]), "RESULTADO: " + fim)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'RESULTADO: ALARME — 1 termo(s)' != 'RESULTADO: SEM ALARME'
@@ -25,21 +25,25 @@ AssertionError: 'RESULTADO: ALARME — 1 termo(s)' != 'RESULTADO: SEM ALARME'
 
 
 ======================================================================
-FAIL: test_at006_as_6_linhas_nao_contam_e_o_resto_conta (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_as_6_linhas_nao_contam_e_o_resto_conta) (tema='irpf', linha='Revisão IRPF', caso='outra seção')
+FAIL: test_at006_as_tres_skills_ignoram_as_mesmas_linhas (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_as_tres_skills_ignoram_as_mesmas_linhas)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "~/rdd-worktrees/kb-irpf/tests/test_f103_revisao_automatica.py", line 536, in test_at006_as_6_linhas_nao_contam_e_o_resto_conta
-    self.assertEqual(self.fim(self.motor(tema, "alarme", f)[1]), "RESULTADO: " + fim)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 'RESULTADO: ALARME — 2 termo(s)' != 'RESULTADO: ALARME — 1 termo(s)'
-- RESULTADO: ALARME — 2 termo(s)
-?                     ^
-+ RESULTADO: ALARME — 1 termo(s)
-?                     ^
+  File "<v2.77.0>/tests/test_f103_revisao_automatica.py", line 526, in test_at006_as_tres_skills_ignoram_as_mesmas_linhas
+    self.assertEqual(linhas, list(LINHAS[3:]), tema)   # as 3 primeiras são fixas no motor
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['Revisão NBC', 'Revisão RTC'] != ['Revisão NBC', 'Revisão RTC', 'Revisão IRPF']
 
+Second list contains 1 additional elements.
+First extra element 2:
+'Revisão IRPF'
+
+- ['Revisão NBC', 'Revisão RTC']
++ ['Revisão NBC', 'Revisão RTC', 'Revisão IRPF']
+?                              ++++++++++++++++
+ : nbc
 
 ----------------------------------------------------------------------
-Ran 1 test in 6.600s
+Ran 2 tests in 9.331s
 
 FAILED (failures=3)
 [exit=1]

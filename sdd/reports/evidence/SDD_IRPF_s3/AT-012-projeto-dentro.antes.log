@@ -1,0 +1,19 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at012_projeto_dentro
+F
+======================================================================
+FAIL: test_at012_projeto_dentro_de_outro_guarda_o_registro_no_proprio (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_projeto_dentro_de_outro_guarda_o_registro_no_proprio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<antes>/tests/test_f103_revisao_automatica.py", line 298, in test_at012_projeto_dentro_de_outro_guarda_o_registro_no_proprio
+    self.assertTrue((self.p / self.REG).is_file(), out)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true :   → linha 5: ***.***.***-25
+  → a decisão ficou em sdd/IRPF_CPF_MANTIDO.md
+RESULTADO: CPF MANTIDO — 1
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.287s
+
+FAILED (failures=1)
+[exit=1]
