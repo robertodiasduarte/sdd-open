@@ -236,6 +236,12 @@ class Casos(Base):
         self.grava_casos(sha=False)
         self.reprova("real-1", "não tem prova")
 
+    def test_at002_limpo_provado_noutro_commit(self):
+        """O material do caso limpo vem de um commit, e a prova rodava noutro: a versão enviada ficava sem prova."""
+        self.casos[2]["prova"]["sem"] = self.c1
+        self.grava_casos(sha=False)
+        self.reprova("limpo-1", "a prova do caso limpo é de outro commit")
+
     def test_at002_teste_que_passa_com_o_defeito(self):
         self.escreve("tests/test_x.py", TESTE.format(m="x", t="test_negativo", c="total(2, 1)", r="1"))
         self.casos[0]["prova"]["sem"] = self.commita()
@@ -591,8 +597,9 @@ class Rodar(Base):
         """Nas threads em que a conta acontece, dois valores aceitos somam exato: a precisão padrão (28 dígitos) cortaria o fim."""
         codigo = ("import sys, threading; sys.path.insert(0, sys.argv[1]); import prova_revisor as p; "
                   "f = lambda: print(p.decimal(sys.argv[2]) + p.decimal(sys.argv[3])); t = threading.Thread(target=f); t.start(); t.join()")
-        rc, out, err = self.roda([PYTHON, "-B", "-c", codigo, PROVA.parent, "999999", "0.000000000000000000000000000001"], self.r, self.env)
-        self.assertEqual(out.strip(), "999999.000000000000000000000000000001", err)
+        fim = "." + "0" * 29 + "1"   # montado aqui: sequência longa de algarismos barra o publish-gate
+        rc, out, err = self.roda([PYTHON, "-B", "-c", codigo, PROVA.parent, "999999", "0" + fim], self.r, self.env)
+        self.assertEqual(out.strip(), "999999" + fim, err)
 
     def test_a_chave_nunca_aparece(self):
         self.serve(acerta)

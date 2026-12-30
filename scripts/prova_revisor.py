@@ -230,6 +230,8 @@ class Conjunto:
                 return "tem %d defeitos pontuados (é 1 no caso com defeito e 0 no limpo)" % len(d)
             if not p.get("modulo") or not p.get("sem") or not limpo and not p.get("teste"):
                 return "não tem prova: faltam o módulo, o teste ou o commit sem o defeito"
+            if limpo and p["sem"] != e["commit"]:
+                return "a prova do caso limpo é de outro commit: tem de ser o mesmo do material"
             if bool(e["patch"]) != (c["origem"] == "plantado"):
                 return "só o caso plantado tem patch"
             if not e["caminhos"] or any(x.startswith("tests/") for x in e["caminhos"]):

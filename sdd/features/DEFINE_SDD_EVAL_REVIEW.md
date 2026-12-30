@@ -63,7 +63,7 @@ Conferidos na medida real, depois do Build, com o OK do mantenedor para o gasto:
 | ID | Padrão | Critério (EARS) | Gate (`kind`) |
 |----|--------|-----------------|---------------|
 | AT-001 | Event-driven | **When** `casos --provar` roda no repositório, the system **shall** aprovar exatamente 12 casos (5 `real`, 5 `plantado`, 2 `limpo`), mostrando que o teste de cada um dos 10 com defeito falha com o defeito e passa sem ele, e que o dos 2 limpos passa | test |
-| AT-002 | Unwanted | **If** um caso não tem prova, tem teste que passa com o defeito, teste que nem carrega, material com sha256 diferente do gravado, mais de um defeito pontuado, ou o gabarito citado no material, **then** `casos` **shall** reprovar com o id do caso e o motivo, e `rodar` **shall** não chamar nenhum modelo | test |
+| AT-002 | Unwanted | **If** um caso não tem prova, tem teste que passa com o defeito, teste que nem carrega, material com sha256 diferente do gravado, mais de um defeito pontuado, prova de caso limpo num commit que não é o do material, ou o gabarito citado no material, **then** `casos` **shall** reprovar com o id do caso e o motivo, e `rodar` **shall** não chamar nenhum modelo | test |
 | AT-003 | Event-driven | **When** `rodar` chama um modelo, the system **shall** enviar o mesmo pedido que `adversarial-review.sh` monta para o revisor (prompt v2, contexto e diff cercados pela marca), uma vez por passada, 3 passadas por caso, e gravar cada resposta com modelo, tokens, custo e segundos, sem nenhum campo do gabarito nem a origem do caso no pedido | test |
 | AT-004 | Unwanted | **If** falta o OK explícito do gasto, **then** `rodar` **shall** mostrar a estimativa e sair sem chamar modelo; **if** o gasto feito mais o custo máximo da próxima chamada passa do teto (padrão US$ 10 por modelo e medida), **then** **shall** parar antes dela, guardar o que já fez e dizer quantas faltam; chamada cobrada sem custo informado **shall** contar pelo custo máximo | test |
 | AT-005 | State-driven | **While** uma medida está incompleta, `rodar` **shall** fazer só as chamadas que faltam: a já respondida, inclusive a contada como falha do modelo, não se repete; falha de rede ou limite passageiro volta a ser tentada; credencial recusada ou falta de crédito para a medida e não conta como falha do modelo | test |
@@ -214,6 +214,7 @@ None - ready for Design.
 | 1.2 | 2026-12-29 | design-agent | AT-007: a folha leva os duvidosos que podem mudar o resultado, agrupados por defeito |
 | 1.3 | 2026-12-29 | design-agent | AT-007: entram também os duvidosos da passada cujo provável está na amostra (revisão D2) |
 | 1.4 | 2026-12-30 | build-agent | depois do piloto: AT-007 e AT-008 mudam (todo achado do arquivo é lido; ponto só com `sim`; leitor e motivo na folha) |
+| 1.5 | 2026-12-30 | build-agent | AT-002: a prova do caso limpo é do mesmo commit do material (revisão do código, rodada 5, R1) |
 
 ---
 
