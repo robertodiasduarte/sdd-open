@@ -73,3 +73,13 @@
 - mudança `TG52-20-AO-OPTAR`: antes: não existia; depois: regra nova, confirmado, de 2027-01-01; fonte: NBCTG52, itens 2, 4 a 6A, 13 a 15 e 20; data: 2026-12-28; por: Roberto Dias Duarte; motivo: o contador precisa saber o que declarar ao optar
 - conflitos abertos: nenhum novo
 - data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
+
+## [2026-12-30] ingerir | Acertos da F107 (s1)
+
+- fontes relidas: Revisão NBC 31, no CFC e no Diário Oficial; NBC TG 52 e a retificação da NBC TG 51, no Diário Oficial
+- arquivos: fontes/CATALOGO.md, index.md, rules/TG52-20-AO-OPTAR.md
+- mudança `TG52-20-AO-OPTAR`: antes: pedia comparativo de valores e de texto a quem deixa a norma; depois: pede o dos valores, com a ressalva da norma, e o das explicações em texto só quando necessário; fonte: NBCTG52, item 15; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a base pedia mais do que a norma
+- mudança `REVNBC31`: antes: origem https://www.legisweb.com.br/legislacao/?id=488309, lida em 2026-12-17, SHA-256 e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e; depois: origem https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf, lida em 2026-12-30, SHA-256 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c; fonte: servidor de documentos do CFC e Diário Oficial da União; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a fonte oficial substitui o site privado e entra na conferência mensal
+- mudança `RETIFICACAO-NBCTG51`: antes: não lida; depois: lida; a cópia do CFC já traz as correções; fonte: Diário Oficial da União de 25/02/2026; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a lacuna do catálogo tinha resposta no Diário Oficial
+- conflitos abertos: nenhum novo
+- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO

@@ -303,7 +303,8 @@
   "base_sempre_tocada": "nbc-quadro-geral",
   "linhas_de_revisao": [
     "Revisão NBC",
-    "Revisão RTC"
+    "Revisão RTC",
+    "Revisão IRPF"
   ],
   "recursos": {
     "tipos": true,

@@ -1,0 +1,26 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at003_
+# sabotagem: sdd/kb/nbc-grupos-e-investimentos/fontes/CATALOGO.md: «https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf» → «https://www.legisweb.com.br/legislacao/?id=488309» (clone de HEAD 9ff93341)
+# sem a sabotagem: exit 0
+.F
+======================================================================
+FAIL: test_f107s1_at003_item_05_revisao_31_no_cfc (test_f107_bases_s1.Acertos.test_f107s1_at003_item_05_revisao_31_no_cfc) [nbc-grupos-e-investimentos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_bases_s1.py", line 259, in test_f107s1_at003_item_05_revisao_31_no_cfc
+    self.assertEqual(faltas_da_fonte(b, atual(b)["fontes/CATALOGO.md"], da_s1(b)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-grupos-e-investimentos: origem https[41 chars]309'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'nbc-grupos-e-investimentos: origem https://www.legisweb.com.br/legislacao/?id=488309'
+
++ []
+- ['nbc-grupos-e-investimentos: origem '
+-  'https://www.legisweb.com.br/legislacao/?id=488309']
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.057s
+
+FAILED (failures=1)
+[exit=1]

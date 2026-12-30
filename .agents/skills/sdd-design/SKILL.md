@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/playbook-lint.sh -
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.19.0"
+  version: "2.20.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "2"
@@ -14,9 +14,9 @@ metadata:
 # sdd-design — Fase 2
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-design v2.19.0 · dez/2026`
+`sdd-design v2.20.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-design --versao 2.19.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-design --versao 2.20.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -81,18 +81,19 @@ projeto, siga sem a marca (o porquê está em `sdd/templates/fragments/MARCA_FAS
 **Antes de tudo, o DEFINE pode seguir?** Rode `bash sdd/bin/verify-gate.sh --checar <DEFINE>`, antes de escrever
 qualquer documento:
 - **0** ⇒ siga; repasse em 1 frase o aviso de revisão sem linha, se vier.
-- **5** ⇒ pare e diga o motivo em palavras (dúvida aberta, revisão NBC ou RTC sem terminar, achado sem decisão) e o
+- **5** ⇒ pare e diga o motivo em palavras (dúvida aberta, revisão NBC, RTC ou IRPF sem terminar, achado sem decisão) e o
   comando que o script indicou. Exceção: se o motivo é só `GOVERNANÇA NÃO REVISADA` e o DEFINE **não tem** a linha
   `Governança` (é de versão anterior), avise que o build vai parar nela e siga.
 - **64** ⇒ o DEFINE não tem Verify Gate válido: volte ao Define.
-- **Sem `sdd/bin/`**, ou com um `verify-gate.sh` antigo (`grep -c revisoes-define sdd/bin/verify-gate.sh` dá 0) ⇒ confira
-  lendo a tabela do `## Technical Context` (linhas `Revisão NBC` e `Revisão RTC`) e, em `sdd/reviews/`, os relatórios
-  `NBC_REVIEW_<F>.md` e `RTC_REVIEW_<F>.md`. É a mesma conferência do script; pare se:
+- **Sem `sdd/bin/`**, ou com programas antigos nele (`grep -c revisoes-define sdd/bin/verify-gate.sh` **ou**
+  `grep -c IRPF sdd/bin/revisoes-define.py` dá 0 ou não acha o arquivo) ⇒ confira lendo a tabela do
+  `## Technical Context` (linhas `Revisão NBC`, `Revisão RTC` e `Revisão IRPF`) e, em `sdd/reviews/`, os relatórios
+  `NBC_REVIEW_<F>.md`, `RTC_REVIEW_<F>.md` e `IRPF_REVIEW_<F>.md`. É a mesma conferência do script; pare se:
   - a linha diz `pendente`, `falhou` ou outra coisa que não é `N.A. — <motivo>`, `dispensada — <motivo>` ou o nome do
     relatório;
   - a linha é `N.A.` sem motivo, ou dispensa sem motivo, sem nome ou sem data válida na nota;
-  - a linha cita um relatório que não é o deste DEFINE (`NBC_REVIEW_<F>.md`, `RTC_REVIEW_<F>.md`) ou que falta em
-    `sdd/reviews/`;
+  - a linha cita um relatório que não é o deste DEFINE (`NBC_REVIEW_<F>.md`, `RTC_REVIEW_<F>.md`,
+    `IRPF_REVIEW_<F>.md`) ou que falta em `sdd/reviews/`;
   - um relatório da feature, citado ou não (vale também com a linha `N.A.` ou `dispensada`), não se lê, ou, fora de
     bloco de código: não tem `**Resultado:**` com `REVISADO`, `NAO_SE_APLICA` ou `FORA_DA_JURISDICAO`; não tem a
     seção `## Achados`; em `REVISADO`, não tem a seção `## Vereditos por AT` (relatório cortado); tem título de

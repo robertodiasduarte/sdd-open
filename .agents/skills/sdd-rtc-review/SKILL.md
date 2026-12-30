@@ -5,7 +5,7 @@ compatibility: "Requer Python 3.9 ou mais novo (só a biblioteca padrão, sem re
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.4.1"
+  version: "1.5.0"
   updated: "2026-12"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "RTC"
@@ -14,9 +14,9 @@ metadata:
 # sdd-rtc-review — revisão da reforma tributária do consumo no DEFINE
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-rtc-review v1.4.1 · dez/2026`
+`sdd-rtc-review v1.5.0 · dez/2026`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-rtc-review --versao 1.4.1` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-rtc-review --versao 1.5.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Um DEFINE de sistema fiscal traz regras (alíquota, crédito, destaque no documento, data de início) que podem divergir
 da reforma tributária do consumo, ficar incompletas para o regime e o período do sistema, ou depender de um ponto em
@@ -93,7 +93,7 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer�
    escolha dele); `fronteira --snapshot … <relatório>`, com o arquivo de estado fora do projeto; guarde o selo e a
    impressão digital do script na conversa. Relatório já decidido é guardado antes em `sdd/reviews/historico/`.
 5. **Revisor** — despache `references/revisor.md` a um revisor fresco, com só os campos que o brief pede: no máximo
-   1 revisor, mais 1 se a conferência reprovar. Ele grava só `sdd/reviews/RTC_REVIEW_{FEATURE}.md` (molde
+   1 revisor, mais 1 se ele não gravar o relatório ou a conferência reprovar. Ele grava só `sdd/reviews/RTC_REVIEW_{FEATURE}.md` (molde
    `assets/RTC_REVIEW_TEMPLATE.md`), com toda decisão `pendente`.
 6. **Foto de depois** — confira a impressão digital do script com `shasum -a 256` (ou `certutil`) e rode
    `fronteira --comparar … --selo <selo>`: arquivo criado, alterado ou apagado além do relatório (o DEFINE,
@@ -101,8 +101,8 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer�
    avise o aluno.
 7. **Conferência** — `conferir <relatório> <DEFINE> --fase revisor`: citação fora do funil, tipo que não sai do
    veredito, recomendação sem motivo sustentado, conflito sem as duas leituras, citação sem data-base, base velha sem
-   aviso, N.A. com termo do alarme e a falta da última linha reprovam. Reprovou ⇒ revisor novo, uma vez; 2ª
-   reprovação ⇒ pare.
+   aviso, N.A. com termo do alarme e a falta da última linha reprovam. Reprovou ⇒ revisor novo, se ainda não houve
+   repetição; senão, pare.
 8. **Suas decisões** — um achado por vez: aplicar · recusar (com motivo) · adiar (com motivo); no conflito, a leitura
    escolhida, sempre com o motivo. Grave na hora com `registrar`: ele recusa nome, motivo ou leitura com quebra de
    linha, barra vertical ou mais de 200 caracteres sem gravar nada, e no conflito aplicado grava a interpretação
@@ -126,8 +126,8 @@ Siga `references/procedimento.md` à letra, passo a passo; o programa de confer�
   triagem é pelo sentido, e o alarme por termos impede o descarte quando o DEFINE fala em CBS, IBS, NF-e, PIS, ICMS,
   nota fiscal e afins. Na dúvida, revisa.
 - Sistema de outro país: "fora da jurisdição"; as bases são da reforma brasileira.
-- Regra contábil (reconhecer, mensurar, apresentar): é a `/sdd-nbc-review`. Imposto de renda, folha, IRPF: fora das
-  bases. Atualizar a base mãe a partir das notas técnicas: é a `/sdd-kb`, no repositório do SDD Open (seção
+- Regra contábil (reconhecer, mensurar, apresentar): é a `/sdd-nbc-review`. Imposto de renda da pessoa física, inclusive
+  a retenção na folha: é a `/sdd-irpf-review`. Imposto de renda da empresa: fora das bases. Atualizar a base mãe a partir das notas técnicas: é a `/sdd-kb`, no repositório do SDD Open (seção
   "Atualização da base mãe" do procedimento).
 - Sem acesso aos arquivos do projeto (claude.ai, ChatGPT): esta skill depende do programa de conferência e da base
   instalada no projeto; diga isso em 1 frase e não revise de memória.

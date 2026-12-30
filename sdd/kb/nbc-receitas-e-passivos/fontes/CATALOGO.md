@@ -13,7 +13,7 @@
 | NBCTG12R1 | NBC TG 12 (R1) — Ajuste a Valor Presente | ato-normativo | em vigor desde 01/11/2023 | https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG12(R1).pdf | 2026-12-29 | — | c7820c70bb5133230c55c81f5ddcc46ef84383d3853f564c28fe927523aa4805 |
 | REVNBC13 | Revisão NBC 13, de 07/04/2022 | ato-normativo | DOU 25/05/2022 | https://www.legisweb.com.br/legislacao/?id=431904 | 2026-12-17 | — | c8f36794e336975746bca05a33a6666c32cb3a966fac54548023b86ee6d89b73 |
 | REVNBC22 | Revisão NBC 22, de 07/12/2023 (Revisão CPC 24) | ato-normativo | DOU 09/01/2024 | https://www.legisweb.com.br/legislacao/?id=454620 | 2026-12-17 | — | acde5fdcc797ed5e8b3d3980781ef0ef0e6521e5ba24ef63780cc13d9354c05f |
-| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
+| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | DOU 22/12/2025; retificada no DOU 25/02/2026 | https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf | 2026-12-30 | — | 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c |
 | REVNBC33 | Revisão NBC 33 (Revisão CPC 29) | ato-normativo | DOU 17/04/2026 | https://www.legisweb.com.br/legislacao/?id=494366 | 2026-12-17 | — | 6ae58a4d28f8bfee7bcd438f118a953e95c22cdf27f0c85168fa8e80312d241d |
 | CPC25 | CPC 25 — Provisões, Passivos Contingentes e Ativos Contingentes | ato-tecnico | rev 19 | CPC 25 em Documento/ da pasta local CPC- Completo | 2026-12-17 | — | fc9b455fd32584dbb4080a3e780438f3c952ae3843a370a0dd0d6b312298443e |
 
@@ -26,6 +26,10 @@ A Revisão NBC 33, de 2026, muda a redação dos itens 1(b) e 7 da NBC TG 12, el
 - `NBCTG12R1`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em 2026-12-28 e de novo em 2026-12-29, com o mesmo SHA-256; cópia permanente: não existe deste arquivo; a do texto anterior está em https://web.archive.org/web/20250610043311/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG12(R1).pdf (SHA-256 e25088401d6abd4a0c7b41bea8929f86a6427c9d519a3fe8b53182bf6e92bb05)
 
 Comparada com a cópia anterior, a NBC TG 12 mudou só na redação dos itens 1(b) e 7. As regras que a citam foram conferidas no texto novo.
+
+## Leitura de 2026-12-30
+
+- `REVNBC31`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em 2026-12-30; cópia permanente: não existe deste arquivo; o texto do Diário Oficial da União está em https://www.in.gov.br/web/dou/-/norma-brasileira-de-contabilidade-nbc-n-31-de-13-de-novembro-de-2025-676924051
 
 ## Item 68A da NBC TG 25
 

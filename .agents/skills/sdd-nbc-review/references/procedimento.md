@@ -127,7 +127,8 @@ Diga ao aluno, antes do despacho:
 
 Despache o brief `references/revisor.md` com os campos que ele pede (DEFINE, pasta da skill, escopo, raiz, saída
 `sdd/reviews/NBC_REVIEW_<F>.md`) e **nada mais**: nem a conversa, nem hipóteses, nem o motivo de uma tentativa
-anterior. **Teto: 1 revisor, mais 1 se o passo 6 ou o 7 mandar despachar de novo.** Escada, nesta ordem:
+anterior. **Teto: 1 revisor, mais 1 se o passo 6 ou o 7 mandar despachar de novo**, e a repetição é uma só,
+somados os dois passos. Escada, nesta ordem:
 
 1. **Subagente em contexto limpo**, com o brief como prompt inteiro.
 2. **Sessão nova** do agente: grave o brief em `sdd/reports/briefs/BRIEF_revisor-nbc_<F>.md` (antes da foto do
@@ -184,7 +185,8 @@ python3 .agents/skills/sdd-nbc-review/scripts/nbc_review.py fronteira --comparar
   rode nenhum verbo do script antes da reinstalação: ele pode ter sido alterado.
 - `ESTADO DA FRONTEIRA ALTERADO` (exit 1) ⇒ o arquivo de estado sumiu ou o selo não bate: alguém reescreveu a foto
   de antes. Mesma parada: descarte a revisão e despache um revisor novo.
-- `NADA MUDOU` ⇒ o revisor não gravou o relatório; despache de novo uma vez; na 2ª vez, pare com o motivo.
+- `NADA MUDOU` ⇒ o revisor não gravou o relatório: se ainda não houve repetição nesta revisão, despache de novo; se já
+  houve repetição, pare com o motivo.
 
 ## Passo 7 — Conferência do relatório (fase revisor)
 
@@ -212,8 +214,9 @@ O script reprova, listando cada caso, quando:
 - N.A. ou fora da jurisdição sem `**Motivo:**`;
 - alguma decisão não está `pendente` (nesta fase quem decide ainda não decidiu).
 
-Reprovou ⇒ despache o revisor de novo **uma vez**, passando só os mesmos campos (os itens reprovados não vão ao
-brief: o revisor relê o molde e o procedimento). 2ª reprovação ⇒ pare e diga o motivo em palavras.
+Reprovou ⇒ se ainda não houve repetição nesta revisão (nem aqui, nem no passo 6), despache o revisor de novo, passando só
+os mesmos campos (os itens reprovados não vão ao brief: o revisor relê o molde e o procedimento); se já houve repetição,
+pare e diga o motivo em palavras.
 
 Aprovou ⇒ diga ao aluno o resultado em 1 linha:
 

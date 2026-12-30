@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # copiar-docs.sh — leva para a frente nova os documentos SDD de papel (BRAINSTORM, DEFINE, DESIGN, UX
-# review, revisão de governança, engenharia reversa, investigação) que estão no checkout principal e ainda NÃO foram
-# salvos no git. A
+# review, revisão de governança, revisões NBC, RTC e IRPF, engenharia reversa, investigação) que estão no checkout
+# principal e ainda NÃO foram salvos no git. A
 # worktree nasce da branch padrão do remoto e não herda esses arquivos; sem a cópia, a frente abre sem a
 # spec da própria feature.
 #
@@ -67,6 +67,9 @@ feature_de() {
     DESIGN_*)            feat="${base#DESIGN_}" ;;
     UX_REVIEW_*)         feat="${base#UX_REVIEW_}" ;;
     GOVERNANCA_REVIEW_*) feat="${base#GOVERNANCA_REVIEW_}" ;;
+    NBC_REVIEW_*)        feat="${base#NBC_REVIEW_}" ;;
+    RTC_REVIEW_*)        feat="${base#RTC_REVIEW_}" ;;
+    IRPF_REVIEW_*)       feat="${base#IRPF_REVIEW_}" ;;
     ENGENHARIA_REVERSA_*) feat="${base#ENGENHARIA_REVERSA_}" ;;
     INVESTIGACAO_*)      feat="${base#INVESTIGACAO_}" ;;
     *) return 0 ;;
@@ -88,7 +91,7 @@ uma_pasta() {  # $1 = sdd/features | sdd/reviews
   while IFS= read -r -d '' rel; do
     [ -n "${rel}" ] || continue
     base="${rel#${dir}/}"
-    fk="$(feature_de "${base}")"       # só o nível de cima e só os 7 prefixos
+    fk="$(feature_de "${base}")"       # só o nível de cima e só os 10 prefixos
     [ -n "${fk}" ] || continue
     if [ "${fk}" = "${SLUG}" ]; then
       if [ -L "${PRINCIPAL}/${rel}" ] || [ ! -f "${PRINCIPAL}/${rel}" ]; then

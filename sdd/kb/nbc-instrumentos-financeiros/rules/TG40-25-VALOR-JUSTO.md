@@ -6,7 +6,7 @@ vigencia:
   ate: null
 fonte:
   id: NBCTG40R3
-  localizador: "itens 25 e 29"
+  localizador: "itens 25, 29 e 30"
 status: confirmado
 conflito_com: []
 implementacao: null
@@ -19,7 +19,7 @@ codigo: null
 
 ## O que a regra diz
 
-Divulga-se o valor justo de cada classe, comparável ao contábil. É dispensado quando o contábil é aproximação razoável, como em clientes e fornecedores de curto prazo. Também não se exige para passivo de arrendamento (29(d)) nem, em certos casos, para contrato com participação discricionária (29(c)).
+Divulga-se o valor justo de cada classe, comparável ao contábil. É dispensado quando o contábil é aproximação razoável, como em clientes e fornecedores de curto prazo. Também não se exige para passivo de arrendamento (29(d)) nem para contrato com participação discricionária, se o valor justo dela não puder ser medido de forma confiável (29(c)); nesse caso, a nota traz as informações do item 30.
 
 ## Como esta base aplica
 

@@ -1,0 +1,18 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at002_
+# sabotagem: sdd/kb/nbc-instrumentos-financeiros/rules/TG40-19A-OPCAO-DE-VENDA.md: «Até 2026, a exigência» → «A exigência» (clone de HEAD 9ff93341)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_f107s1_at002_item_04_regra_nova (test_f107_bases_s1.Acertos.test_f107s1_at002_item_04_regra_nova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_bases_s1.py", line 252, in test_f107s1_at002_item_04_regra_nova
+    self.assertIn("Até 2026, a exigência está nos itens 80A e 136A da NBC TG 26.", dezenove_b)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Até 2026, a exigência está nos itens 80A e 136A da NBC TG 26.' not found in ' mudou entre passivo e patrimônio: valor, época e motivo. ## Como esta base aplica A exigência está nos itens 80A e 136A da NBC TG 26.'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.026s
+
+FAILED (failures=1)
+[exit=1]

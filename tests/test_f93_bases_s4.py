@@ -521,11 +521,15 @@ class Bases(Sandbox):
         return ruins + ([f"ordem {n}: sobraram {sobra}"] if sobra else [])
 
     def oito_ordens(self, t: str, esperados: set) -> None:
-        self.paradas_na_s4(*[b for b in MUDAM if tema(b) == t])
+        bases = [b for b in MUDAM + PARADAS if tema(b) == t]
+        self.paradas_na_s4(*[b for b in bases if b in MUDAM])
         origem = self.tmp / f"aluno-{t}"
         self.instala(t, origem)
         todos = self.itens(t, origem)
-        self.assertEqual({x.rsplit("/", 1)[-1].replace(".md", "") for x in todos}, esperados)
+        ids = {x.rsplit("/", 1)[-1].replace(".md", "") for x in todos}
+        self.assertLessEqual(esperados, ids)
+        if not any(outra_fatia_mudou(b) for b in bases):   # fatia posterior pode trazer mais itens ao mesmo aluno
+            self.assertEqual(ids, esperados)
         sorteio = random.Random(7)
         ordens = [todos, todos[::-1]] + [sorteio.sample(todos, len(todos)) for _ in range(6)]
         with ThreadPoolExecutor(4) as varios:

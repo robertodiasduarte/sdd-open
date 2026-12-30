@@ -1,0 +1,41 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at006
+# sabotagem: .agents/skills/sdd-nbc-review/scripts/tema.json: «"Revisão IRPF"» → «"Revisão XRPF"» (cópia de HEAD ad13b21e)
+# sem a sabotagem: exit 0
+FF
+======================================================================
+FAIL: test_at006_as_6_linhas_nao_contam_e_o_resto_conta (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_as_6_linhas_nao_contam_e_o_resto_conta) (tema='nbc', linha='Revisão IRPF', caso='na tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.YvJJA3/copia/tests/test_f103_revisao_automatica.py", line 555, in test_at006_as_6_linhas_nao_contam_e_o_resto_conta
+    self.assertEqual(self.fim(self.motor(tema, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: ALARME — 1 termo(s)' != 'RESULTADO: SEM ALARME'
+- RESULTADO: ALARME — 1 termo(s)
++ RESULTADO: SEM ALARME
+
+
+======================================================================
+FAIL: test_at006_as_tres_skills_ignoram_as_mesmas_linhas (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_as_tres_skills_ignoram_as_mesmas_linhas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.YvJJA3/copia/tests/test_f103_revisao_automatica.py", line 539, in test_at006_as_tres_skills_ignoram_as_mesmas_linhas
+    self.assertEqual(linhas, list(LINHAS[3:]), tema)   # as 3 primeiras são fixas no motor
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['Revisão NBC', 'Revisão RTC', 'Revisão XRPF'] != ['Revisão NBC', 'Revisão RTC', 'Revisão IRPF']
+
+First differing element 2:
+'Revisão XRPF'
+'Revisão IRPF'
+
+- ['Revisão NBC', 'Revisão RTC', 'Revisão XRPF']
+?                                         ^
+
++ ['Revisão NBC', 'Revisão RTC', 'Revisão IRPF']
+?                                         ^
+ : nbc
+
+----------------------------------------------------------------------
+Ran 2 tests in 38.047s
+
+FAILED (failures=2)
+[exit=1]

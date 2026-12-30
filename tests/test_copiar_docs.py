@@ -29,7 +29,8 @@ class Copia(Base_):
     def test_cada_prefixo_nas_2_pastas_e_cria_a_pasta_de_destino(self):
         rels = ("sdd/features/BRAINSTORM_RELATORIO_MENSAL.md", "sdd/features/DEFINE_RELATORIO_MENSAL.md",
                 "sdd/features/DESIGN_RELATORIO_MENSAL.md", "sdd/reviews/UX_REVIEW_RELATORIO_MENSAL.md",
-                "sdd/reviews/GOVERNANCA_REVIEW_RELATORIO_MENSAL.md")
+                "sdd/reviews/GOVERNANCA_REVIEW_RELATORIO_MENSAL.md", "sdd/reviews/NBC_REVIEW_RELATORIO_MENSAL.md",
+                "sdd/reviews/RTC_REVIEW_RELATORIO_MENSAL.md", "sdd/reviews/IRPF_REVIEW_RELATORIO_MENSAL.md")
         for r in rels:
             self.doc(r, r + "\n")
         rc, out, err = self.copia()
@@ -39,7 +40,7 @@ class Copia(Base_):
                 self.assertIn("COPIADO " + r, out)
                 self.assertEqual((self.f / r).read_text(encoding="utf-8"), r + "\n")
                 self.assertTrue((self.p / r).is_file(), "o original fica")
-        self.assertIn("RESULTADO: 5 COPIADO(S)", out)
+        self.assertIn("RESULTADO: 8 COPIADO(S)", out)
         self.assertIn("→ ", out)
 
     def test_nada_a_copiar_sai_0(self):

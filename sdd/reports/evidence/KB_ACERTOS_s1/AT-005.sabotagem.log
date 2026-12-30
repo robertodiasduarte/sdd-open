@@ -1,0 +1,23 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at005_
+# sabotagem: sdd/kb/_index.yaml: «updated de nbc-ativos» → «2026-12-17» (clone de HEAD 9ff93341)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_f107s1_at005_item_07_datas_do_indice (test_f107_bases_s1.Acertos.test_f107s1_at005_item_07_datas_do_indice) [nbc-ativos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_bases_s1.py", line 293, in test_f107s1_at005_item_07_datas_do_indice
+    self.assertEqual(d[b], esperado.get(b, a[b]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-12-17' != '2026-12-30'
+- 2026-12-17
+?         ^^
++ 2026-12-30
+?         ^^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.081s
+
+FAILED (failures=1)
+[exit=1]

@@ -23,4 +23,4 @@ Informam-se os valores contábeis por categoria de medição e os ganhos, perdas
 
 ## Como esta base aplica
 
-A Revisão NBC 31 reescreve os itens 8 e 20 para quando a NBC TG 51 for aplicada.
+Com a NBC TG 51, a partir de 2027, a Revisão NBC 31 muda só a frase inicial dos itens 8 e 20: os valores são apresentados na demonstração ou divulgados em nota. A lista do que informar não muda.

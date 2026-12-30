@@ -19,3 +19,15 @@
 - mudança `TG36-31-ENTIDADE-DE-INVESTIMENTO`: antes: a exceção valia para toda controlada prestadora de serviços; depois: só para a que não é entidade de investimento; fonte: NBCTG36R3, itens 32 e B85E; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a redação seguia o texto de 2014, já alterado
 - conflitos abertos: nenhum novo
 - data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO
+
+## [2026-12-30] ingerir | Acertos da F107 (s1)
+
+- fontes relidas: Revisão NBC 31, no CFC e no Diário Oficial; NBC TG 36, no CFC
+- arquivos: fontes/CATALOGO.md, index.md, rules/TG36-20-PERIODO.md, rules/TG36-4-DISPENSA.md, rules/TG36-7-CONTROLE.md, rules/TG36-B35-MAIORIA.md
+- mudança `TG36-20-PERIODO`: antes: o exemplo dizia "comprou em outubro"; depois: o exemplo dá o dia do controle e o fim do exercício; fonte: NBCTG36R3, itens 20 e B88; data: 2026-12-29; por: Roberto Dias Duarte; motivo: o que vale é a data do controle, e só com o dia 1º o trimestre fecha
+- mudança `TG36-4-DISPENSA`: antes: dizia "que mede todas as controladas" e "consolidadas em IFRS", e não citava os planos de benefícios a empregados; depois: diz "obrigada a medir" e "como editadas pelo IASB", e avisa que a norma não se aplica a esses planos; fonte: NBCTG36R3, itens 4(a), 4A e 4B; data: 2026-12-30; por: Roberto Dias Duarte; motivo: a exceção é da entidade obrigada a medir, não da que escolhe, e o item 4A tira os planos
+- mudança `TG36-7-CONTROLE`: antes: dizia que o agente não controla, sem dizer como saber; depois: traz os 4 fatores do item B60 e o agente de fato; fonte: NBCTG36R3, itens B58 e B60; data: 2026-12-29; por: Roberto Dias Duarte; motivo: evita conclusão apressada
+- mudança `TG36-B35-MAIORIA`: antes: citava votos potenciais sem condição; depois: só os que possam ser exercidos de fato; fonte: NBCTG36R3, item B47; data: 2026-12-29; por: Roberto Dias Duarte; motivo: evita contar opção sem efeito
+- mudança `REVNBC31`: antes: origem https://www.legisweb.com.br/legislacao/?id=488309, lida em 2026-12-17, SHA-256 e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e; depois: origem https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf, lida em 2026-12-30, SHA-256 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c; fonte: servidor de documentos do CFC e Diário Oficial da União; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a fonte oficial substitui o site privado e entra na conferência mensal
+- conflitos abertos: nenhum novo
+- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO

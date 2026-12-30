@@ -1,0 +1,209 @@
+⚠️  revisão IRPF: o DEFINE não tem a linha; o gate segue. Peça /sdd-irpf-review ~/rdd-worktrees/kb-irpf/sdd/features/DEFINE_SDD_IRPF_s3.md, ou dispense no ## Technical Context: | **Revisão IRPF** | dispensada — <motivo> | <nome>, <data> |
+▶ Verify Gate [test]: for n in 01 02 03 04 05 06 07 08 09 10 11 12; do grep -q 'def test_at0'$n'_' tests/test_f103_revisao_automatica.py || { echo sem teste: AT-0$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- .agents/skills/sdd-nbc-review/semente .agents/skills/sdd-rtc-review/semente .agents/skills/sdd-irpf-review/semente sdd/kb && python3 scripts/gerar-motor-revisao.py --conferir && for t in nbc:10 rtc:14 irpf:10; do s=${t%%:*}; q=${t##*:}; python3 -B .agents/skills/sdd-$s-review/scripts/${s}_review.py gabarito .agents/skills/sdd-$s-review/evals | grep -q 'APROVADO — '$q' de '$q' casos' || { echo gabarito: $s; exit 1; }; done && python3 scripts/check-versions.py --base origin/main && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && python3 -B scripts/testes-por-modulo.py --paralelo 6 --so test_f103_revisao_automatica,test_f103_irpf_review,test_f79_nbc_review,test_f79_nbc_s2,test_f87_rtc_review,test_f87_rtc_s4,test_f87_motor_comum,test_f87_revisoes_automaticas,test_f27_textos,test_gerar_starter,test_f26_marca_starter,test_docs,test_drive,test_check_versions
+   │ RESULTADO: MOTOR IGUAL — 3 skills
+   │ PASS: check-versions — 31 skills com versão coerente, comparadas a origin/main.
+   │ RESULTADO: VERDE
+   │ → siga para o próximo passo.
+   │ publish-gate — tree: <tmp> — mode: ci
+   │ ──────────────────────────────────────────────────────────────────
+   │ G1 secrets (gitleaks)
+   │   ✅ no secrets detected
+   │ G2 forbidden patterns
+   │   ✅ no forbidden pattern matched
+   │ G3 allowlist (MANIFEST.txt)
+   │   ✅ tree and manifest match in both directions
+   │ G4 verify-gate exit contract
+   │   ✅ DEFINE_FIXTURE_NEEDS_CLARIFICATION.md → exit 5
+   │   ✅ DEFINE_FIXTURE_CONTROLE.md → exit 0
+   │   ✅ DEFINE_FIXTURE_SEM_BLOCO.md → exit 64
+   │ G5 documentation
+   │   ✅ docs present, cross-linked, attribution in place
+   │ ──────────────────────────────────────────────────────────────────
+   │ ✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
+   │ fatia 1/1: 180 unidade(s), 799 teste(s); teto por unidade 900s; paralelo 6
+   │ test_docs.Comparison                         OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
+   │ test_docs.CuradoriaDoPlaybook                OK     testes=2    falhas=0   erros=0   pulados=0       0.1s
+   │ test_docs.Guia                               OK     testes=6    falhas=0   erros=0   pulados=0       0.1s
+   │ test_check_versions.SkillsDoPacote           OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
+   │ test_docs.PorQueCadaRegra                    OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
+   │ test_docs.Quickstart                         OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
+   │ test_docs.Links                              OK     testes=3    falhas=0   erros=0   pulados=0       0.1s
+   │ test_docs.ReadmeEAgents                      OK     testes=2    falhas=0   erros=0   pulados=0       0.1s
+   │ test_docs.Roadmap                            OK     testes=7    falhas=0   erros=0   pulados=0       0.1s
+   │ test_check_versions.CheckVersions[1de2]      OK     testes=8    falhas=0   erros=0   pulados=0       1.1s
+   │ test_check_versions.CheckVersions[2de2]      OK     testes=7    falhas=0   erros=0   pulados=0       1.4s
+   │ test_drive.Aguardar                          OK     testes=3    falhas=0   erros=0   pulados=0       3.0s
+   │ test_drive.EstadoSoUmPorVez[1de2]            OK     testes=6    falhas=0   erros=0   pulados=0       4.6s
+   │ test_drive.Barreira                          OK     testes=2    falhas=0   erros=0   pulados=0       6.6s
+   │ test_drive.Concluir[2de2]                    OK     testes=5    falhas=0   erros=0   pulados=0       7.5s
+   │ test_drive.Gravacao                          OK     testes=8    falhas=0   erros=0   pulados=1       3.3s
+   │ test_drive.Iniciar                           OK     testes=3    falhas=0   erros=0   pulados=0       1.8s
+   │ test_drive.EstadoSoUmPorVez[2de2]            OK     testes=5    falhas=0   erros=0   pulados=0       7.4s
+   │ test_drive.Limite                            OK     testes=2    falhas=0   erros=0   pulados=0       2.1s
+   │ test_drive.ParadaResolvida                   OK     testes=1    falhas=0   erros=0   pulados=0       1.5s
+   │ test_drive.Concluir[1de2]                    OK     testes=6    falhas=0   erros=0   pulados=0      14.2s
+   │ test_drive.Recusas[1de2]                     OK     testes=7    falhas=0   erros=0   pulados=0       3.6s
+   │ test_drive.ImpressaoDigital                  OK     testes=8    falhas=0   erros=0   pulados=0      13.1s
+   │ test_drive.Proxima[2de3]                     OK     testes=6    falhas=0   erros=0   pulados=0       9.3s
+   │ test_drive.Proxima[1de3]                     OK     testes=6    falhas=0   erros=0   pulados=0      11.1s
+   │ test_drive.Proxima[3de3]                     OK     testes=6    falhas=0   erros=0   pulados=0      10.4s
+   │ test_drive.Recusas[2de2]                     OK     testes=7    falhas=0   erros=0   pulados=0       4.4s
+   │ test_drive.Relatorio                         OK     testes=4    falhas=0   erros=0   pulados=0       5.4s
+   │ test_drive.CommitDuranteOGate                OK     testes=7    falhas=0   erros=0   pulados=0      29.7s
+   │ test_drive.Simulacao                         OK     testes=1    falhas=0   erros=0   pulados=0       0.6s
+   │ test_drive.Retomada[2de2]                    OK     testes=5    falhas=0   erros=0   pulados=0       8.8s
+   │ test_drive.Retomada[1de2]                    OK     testes=5    falhas=0   erros=0   pulados=0      10.0s
+   │ test_drive.SegundoPlano[2de2]                OK     testes=4    falhas=0   erros=0   pulados=0      10.7s
+   │ test_f103_irpf_review.Alarme                 OK     testes=5    falhas=0   erros=0   pulados=0       6.5s
+   │ test_f103_irpf_review.Cobertura              OK     testes=4    falhas=0   erros=0   pulados=0       3.8s
+   │ test_drive.Verificar[3de3]                   OK     testes=7    falhas=0   erros=0   pulados=0      13.3s
+   │ test_drive.Verificar[2de3]                   OK     testes=7    falhas=0   erros=0   pulados=0      17.4s
+   │ test_f103_irpf_review.Decisoes               OK     testes=5    falhas=0   erros=0   pulados=0       4.2s
+   │ test_f103_irpf_review.CpfNoDefine            OK     testes=8    falhas=0   erros=0   pulados=0       6.2s
+   │ test_f103_irpf_review.Escolha                OK     testes=4    falhas=0   erros=0   pulados=0       2.4s
+   │ test_f103_irpf_review.Escopo                 OK     testes=3    falhas=0   erros=0   pulados=0       2.6s
+   │ test_f103_irpf_review.Gabarito               OK     testes=5    falhas=0   erros=0   pulados=0       1.3s
+   │ test_f103_irpf_review.Funil                  OK     testes=4    falhas=0   erros=0   pulados=0       2.0s
+   │ test_drive.SegundoPlano[1de2]                OK     testes=5    falhas=0   erros=0   pulados=0      30.3s
+   │ test_drive.Verificar[1de3]                   OK     testes=7    falhas=0   erros=0   pulados=0      22.8s
+   │ test_f103_irpf_review.Instalar               OK     testes=4    falhas=0   erros=0   pulados=0       1.6s
+   │ test_f103_irpf_review.MotorComum             OK     testes=4    falhas=0   erros=0   pulados=0       1.8s
+   │ test_f103_irpf_review.Fronteira              OK     testes=8    falhas=0   erros=0   pulados=0       5.3s
+   │ test_f103_irpf_review.Novidades[10de11]      OK     testes=8    falhas=0   erros=0   pulados=0       5.5s
+   │ test_f103_irpf_review.Novidades[2de11]       OK     testes=8    falhas=0   erros=0   pulados=0       5.3s
+   │ test_f103_irpf_review.Novidades[3de11]       OK     testes=8    falhas=0   erros=0   pulados=0       4.9s
+   │ test_f103_irpf_review.Novidades[11de11]      OK     testes=8    falhas=0   erros=0   pulados=0       6.5s
+   │ test_f103_irpf_review.Novidades[4de11]       OK     testes=8    falhas=0   erros=0   pulados=0       6.3s
+   │ test_f103_irpf_review.Novidades[1de11]       OK     testes=8    falhas=0   erros=0   pulados=0      12.7s
+   │ test_f103_irpf_review.Novidades[6de11]       OK     testes=8    falhas=0   erros=0   pulados=0       7.1s
+   │ test_f103_irpf_review.Novidades[5de11]       OK     testes=8    falhas=0   erros=0   pulados=0       7.8s
+   │ test_f103_irpf_review.Novidades[7de11]       OK     testes=8    falhas=0   erros=0   pulados=0       7.5s
+   │ test_f103_irpf_review.RegistroDoCpf[2de2]    OK     testes=6    falhas=0   erros=0   pulados=0       3.9s
+   │ test_f103_irpf_review.Relatorio              OK     testes=5    falhas=0   erros=0   pulados=0       3.9s
+   │ test_f103_irpf_review.Novidades[9de11]       OK     testes=8    falhas=0   erros=0   pulados=0       5.2s
+   │ test_f103_revisao_automatica.Fronteira       OK     testes=2    falhas=0   erros=0   pulados=0       0.3s
+   │ test_f103_irpf_review.RegistroDoCpf[1de2]    OK     testes=7    falhas=0   erros=0   pulados=0       5.8s
+   │ test_f103_revisao_automatica.CpfAntesDoRevisor[2de2] OK     testes=7    falhas=0   erros=0   pulados=0       2.4s
+   │ test_f103_revisao_automatica.CpfAntesDoRevisor[1de2] OK     testes=7    falhas=0   erros=0   pulados=0       4.0s
+   │ test_f103_revisao_automatica.NaoRegressao    OK     testes=3    falhas=0   erros=0   pulados=0       2.6s
+   │ test_drive.SelfTest                          OK     testes=3    falhas=0   erros=0   pulados=0      50.1s
+   │ test_f103_revisao_automatica.Rtc             OK     testes=6    falhas=0   erros=0   pulados=0       2.2s
+   │ test_f103_revisao_automatica.Passo14         OK     testes=8    falhas=0   erros=0   pulados=0       3.5s
+   │ test_f103_revisao_automatica.TravaAntiga     OK     testes=5    falhas=0   erros=0   pulados=0       2.2s
+   │ test_f103_irpf_review.Novidades[8de11]       OK     testes=8    falhas=0   erros=0   pulados=0      16.9s
+   │ test_f27_textos.Define                       OK     testes=2    falhas=0   erros=0   pulados=0       0.3s
+   │ test_f27_textos.Design                       OK     testes=1    falhas=0   erros=0   pulados=0       0.2s
+   │ test_f27_textos.Pacote                       OK     testes=4    falhas=0   erros=0   pulados=0       0.1s
+   │ test_f27_textos.Release                      OK     testes=3    falhas=0   erros=0   pulados=0       0.1s
+   │ test_f27_textos.Skill                        OK     testes=2    falhas=0   erros=0   pulados=0       0.1s
+   │ test_f27_textos.Versoes                      OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
+   │ test_f79_nbc_review.Conferir[1de3]           OK     testes=7    falhas=0   erros=0   pulados=0       4.8s
+   │ test_f103_revisao_automatica.Trava           OK     testes=6    falhas=0   erros=0   pulados=0      12.5s
+   │ test_f103_revisao_automatica.LinhasIgnoradas OK     testes=5    falhas=0   erros=0   pulados=0      17.6s
+   │ test_f79_nbc_review.Conferir[3de3]           OK     testes=6    falhas=0   erros=0   pulados=0       2.3s
+   │ test_f103_revisao_automatica.Starter         OK     testes=3    falhas=0   erros=0   pulados=0      15.4s
+   │ test_f79_nbc_review.Conferir[2de3]           OK     testes=7    falhas=0   erros=0   pulados=0       3.6s
+   │ test_f79_nbc_review.Fronteira                OK     testes=6    falhas=0   erros=0   pulados=0       1.6s
+   │ test_f79_nbc_review.Funil[1de2]              OK     testes=5    falhas=0   erros=0   pulados=0       0.8s
+   │ test_f79_nbc_review.Semente                  OK     testes=5    falhas=0   erros=0   pulados=0       0.8s
+   │ test_f79_nbc_review.Instalar                 OK     testes=4    falhas=0   erros=0   pulados=0       1.0s
+   │ test_f79_nbc_review.Funil[2de2]              OK     testes=4    falhas=0   erros=0   pulados=0       1.6s
+   │ test_f79_nbc_s2.ConteudoExterno              OK     testes=5    falhas=0   erros=0   pulados=0       3.2s
+   │ test_f79_nbc_s2.Decidir                      OK     testes=5    falhas=0   erros=0   pulados=0       3.9s
+   │ test_f79_nbc_review.Gabarito                 OK     testes=7    falhas=0   erros=0   pulados=0       6.2s
+   │ test_f79_nbc_s2.Conferir                     OK     testes=8    falhas=0   erros=0   pulados=0       5.1s
+   │ test_f79_nbc_s2.DecidirDeNovo                OK     testes=5    falhas=0   erros=0   pulados=0       3.5s
+   │ test_f79_nbc_s2.DecidirErrado                OK     testes=2    falhas=0   erros=0   pulados=0       3.1s
+   │ test_f79_nbc_s2.FronteiraDaSkill             OK     testes=5    falhas=0   erros=0   pulados=0       2.8s
+   │ test_f79_nbc_s2.Jurisdicao                   OK     testes=8    falhas=0   erros=0   pulados=0       1.9s
+   │ test_f79_nbc_s2.NormaNova                    OK     testes=2    falhas=0   erros=0   pulados=0       1.4s
+   │ test_f79_nbc_s2.Publicar                     OK     testes=4    falhas=0   erros=0   pulados=0       1.5s
+   │ test_f79_nbc_s2.RegressaoS1                  OK     testes=3    falhas=0   erros=0   pulados=0       1.6s
+   │ test_f79_nbc_s2.Novidades                    OK     testes=6    falhas=0   erros=0   pulados=0       3.9s
+   │ test_f79_nbc_s2.Vigencias                    OK     testes=3    falhas=0   erros=0   pulados=0       0.3s
+   │ test_f26_marca_starter.OpenSemMarca          OK     testes=3    falhas=0   erros=0   pulados=0      26.8s
+   │ test_f79_nbc_s2.WorkflowTexto                OK     testes=6    falhas=0   erros=0   pulados=0       0.1s
+   │ test_f79_nbc_s2.RevisaoExternaDaRelease      OK     testes=3    falhas=0   erros=0   pulados=0       2.0s
+   │ test_f79_nbc_s2.WorkflowRodado               OK     testes=2    falhas=0   erros=0   pulados=0       1.2s
+   │ test_f79_nbc_s2.InterrupcaoNoTrazer          OK     testes=3    falhas=0   erros=0   pulados=0       8.1s
+   │ test_f87_motor_comum.Divergencia[2de2]       OK     testes=5    falhas=0   erros=0   pulados=0       0.8s
+   │ test_f87_motor_comum.SkillSozinha            OK     testes=4    falhas=0   erros=0   pulados=0       0.9s
+   │ test_f87_motor_comum.Divergencia[1de2]       OK     testes=5    falhas=0   erros=0   pulados=0       2.0s
+   │ test_f87_revisoes_automaticas.AvaliadorCiclo2 OK     testes=1    falhas=0   erros=0   pulados=0       3.3s
+   │ test_f87_revisoes_automaticas.Caminhos       OK     testes=7    falhas=0   erros=0   pulados=0       2.8s
+   │ test_f87_revisoes_automaticas.Descarte       OK     testes=1    falhas=0   erros=0   pulados=0       0.9s
+   │ test_f87_revisoes_automaticas.Divisao        OK     testes=1    falhas=0   erros=0   pulados=0       3.9s
+   │ test_f79_nbc_s2.FalhaDeAcesso                OK     testes=4    falhas=0   erros=0   pulados=0      18.3s
+   │ test_f87_revisoes_automaticas.Passo14        OK     testes=6    falhas=0   erros=0   pulados=0       0.8s
+   │ test_f87_revisoes_automaticas.LinkERaiz      OK     testes=3    falhas=0   erros=0   pulados=0       3.8s
+   │ test_f87_motor_comum.Adaptadores             OK     testes=1    falhas=0   erros=0   pulados=0      13.3s
+   │ test_f87_revisoes_automaticas.RaioRelease    OK     testes=2    falhas=0   erros=0   pulados=0       3.6s
+   │ test_f87_revisoes_automaticas.Historico      OK     testes=5    falhas=0   erros=0   pulados=0       8.6s
+   │ test_f87_revisoes_automaticas.RevisaoExterna3 OK     testes=2    falhas=0   erros=0   pulados=0       1.9s
+   │ test_f87_revisoes_automaticas.RevisaoExterna4 OK     testes=3    falhas=0   erros=0   pulados=0       1.5s
+   │ test_f87_revisoes_automaticas.RevisaoExterna2 OK     testes=4    falhas=0   erros=0   pulados=0       2.7s
+   │ test_f87_revisoes_automaticas.RevisaoExterna1 OK     testes=6    falhas=0   erros=0   pulados=0       3.8s
+   │ test_f87_revisoes_automaticas.RevisaoExterna5 OK     testes=2    falhas=0   erros=0   pulados=0       1.9s
+   │ test_f26_marca_starter.Marca                 OK     testes=7    falhas=0   erros=0   pulados=0      50.3s
+   │ test_f87_revisoes_automaticas.TiposNbc       OK     testes=7    falhas=0   erros=0   pulados=0       6.9s
+   │ test_f87_rtc_review.Alarme                   OK     testes=3    falhas=0   erros=0   pulados=0       2.7s
+   │ test_f87_revisoes_automaticas.Alarme         OK     testes=7    falhas=0   erros=0   pulados=0      22.9s
+   │ test_f87_rtc_review.Avaliador2               OK     testes=3    falhas=0   erros=0   pulados=0       1.9s
+   │ test_f87_rtc_review.BaseVelha                OK     testes=4    falhas=0   erros=0   pulados=0       1.0s
+   │ test_f87_revisoes_automaticas.Trava[1de2]    OK     testes=7    falhas=0   erros=0   pulados=0       8.7s
+   │ test_f87_rtc_review.Conflito                 OK     testes=6    falhas=0   erros=0   pulados=0       2.1s
+   │ test_f87_revisoes_automaticas.Starter        OK     testes=3    falhas=0   erros=0   pulados=0      10.4s
+   │ test_f87_rtc_review.Escopo                   OK     testes=2    falhas=0   erros=0   pulados=0       1.7s
+   │ test_f87_rtc_review.Fronteira                OK     testes=3    falhas=0   erros=0   pulados=0       1.9s
+   │ test_f87_rtc_review.Funil                    OK     testes=3    falhas=0   erros=0   pulados=0       0.8s
+   │ test_f87_rtc_review.Decisao                  OK     testes=5    falhas=0   erros=0   pulados=0       2.6s
+   │ test_f87_rtc_review.Gabarito                 OK     testes=7    falhas=0   erros=0   pulados=0       1.4s
+   │ test_f87_rtc_review.Instalar                 OK     testes=5    falhas=0   erros=0   pulados=0       1.0s
+   │ test_f87_revisoes_automaticas.Trava[2de2]    OK     testes=7    falhas=0   erros=0   pulados=0      10.5s
+   │ test_f87_rtc_review.RevisaoExterna4          OK     testes=3    falhas=0   erros=0   pulados=0       0.8s
+   │ test_f87_rtc_review.LinhaForjada             OK     testes=2    falhas=0   erros=0   pulados=0       1.6s
+   │ test_f87_rtc_review.TravaDoWindows           OK     testes=1    falhas=0   erros=0   pulados=0       0.4s
+   │ test_f87_rtc_review.TipoDoAchado[2de2]       OK     testes=4    falhas=0   erros=0   pulados=0       1.1s
+   │ test_f87_rtc_review.RevisaoExterna3          OK     testes=4    falhas=0   erros=0   pulados=0       1.4s
+   │ test_f87_rtc_review.TipoDoAchado[1de2]       OK     testes=5    falhas=0   erros=0   pulados=0       1.4s
+   │ test_f87_rtc_s4.Avaliador1                   OK     testes=1    falhas=0   erros=0   pulados=0       0.6s
+   │ test_f87_rtc_review.RevisaoExterna2          OK     testes=7    falhas=0   erros=0   pulados=0       2.8s
+   │ test_f87_rtc_s4.CiWindows                    OK     testes=1    falhas=0   erros=0   pulados=0       0.7s
+   │ test_f87_rtc_s4.EdicaoEIngerir               OK     testes=4    falhas=0   erros=0   pulados=0       0.1s
+   │ test_f87_rtc_review.Trilha[2de2]             OK     testes=5    falhas=0   erros=0   pulados=0       1.8s
+   │ test_f87_rtc_s4.Avaliador2                   OK     testes=3    falhas=0   erros=0   pulados=0       1.8s
+   │ test_f87_rtc_s4.LogDoOpen                    OK     testes=2    falhas=0   erros=0   pulados=0       0.2s
+   │ test_f87_rtc_s4.Instalar                     OK     testes=2    falhas=0   erros=0   pulados=0       1.3s
+   │ test_f87_rtc_review.Trilha[1de2]             OK     testes=6    falhas=0   erros=0   pulados=0       3.1s
+   │ test_f87_rtc_s4.Injecao                      OK     testes=3    falhas=0   erros=0   pulados=0       2.8s
+   │ test_f87_rtc_s4.Propria                      OK     testes=2    falhas=0   erros=0   pulados=0       1.9s
+   │ test_f87_rtc_s4.Novidades                    OK     testes=4    falhas=0   erros=0   pulados=0       2.4s
+   │ test_f87_rtc_s4.Decidir                      OK     testes=6    falhas=0   erros=0   pulados=0       3.8s
+   │ test_f87_rtc_s4.NaoRegressao                 OK     testes=4    falhas=0   erros=0   pulados=0       2.9s
+   │ test_f87_rtc_s4.RevisaoExterna3Log           OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
+   │ test_f87_rtc_s4.RevisaoExterna3              OK     testes=1    falhas=0   erros=0   pulados=0       0.6s
+   │ test_f87_rtc_s4.Recusas                      OK     testes=3    falhas=0   erros=0   pulados=0       2.6s
+   │ test_f87_rtc_s4.RevisaoExterna2              OK     testes=2    falhas=0   erros=0   pulados=0       1.3s
+   │ test_f87_rtc_s4.RevisaoExterna4              OK     testes=2    falhas=0   erros=0   pulados=0       1.4s
+   │ test_f87_rtc_s4.Textos                       OK     testes=2    falhas=0   erros=0   pulados=0       0.1s
+   │ test_f87_rtc_s4.RevisaoExterna4b             OK     testes=2    falhas=0   erros=0   pulados=0       1.3s
+   │ test_f87_rtc_s4.RevisaoExterna5              OK     testes=2    falhas=0   erros=0   pulados=0       1.1s
+   │ test_f87_rtc_s4.RevisaoExterna1              OK     testes=4    falhas=0   erros=0   pulados=0       2.6s
+   │ test_f87_rtc_s4.Registro                     OK     testes=3    falhas=0   erros=0   pulados=0       3.1s
+   │ test_f87_rtc_s4.Semente                      OK     testes=3    falhas=0   erros=0   pulados=0       1.7s
+   │ test_f87_rtc_s4.UmItem                       OK     testes=2    falhas=0   erros=0   pulados=0       1.7s
+   │ test_f87_rtc_s4.VoceMudou                    OK     testes=4    falhas=0   erros=0   pulados=0       2.3s
+   │ test_gerar_starter.ReadmeEInit               OK     testes=3    falhas=0   erros=0   pulados=0       3.3s
+   │ test_gerar_starter.CaminhoDoIniciante        OK     testes=1    falhas=0   erros=0   pulados=0       9.6s
+   │ test_gerar_starter.Lint                      OK     testes=3    falhas=0   erros=0   pulados=0      25.6s
+   │ test_gerar_starter.Recusa                    OK     testes=8    falhas=0   erros=0   pulados=0      26.5s
+   │ test_gerar_starter.Trava                     OK     testes=4    falhas=0   erros=0   pulados=0      38.2s
+   │ test_gerar_starter.Gera[2de2]                OK     testes=5    falhas=0   erros=0   pulados=0      55.1s
+   │ test_gerar_starter.Gera[1de2]                OK     testes=5    falhas=0   erros=0   pulados=0      73.5s
+   │ test_gerar_starter.SkillDeModo               OK     testes=5    falhas=0   erros=0   pulados=0      71.2s
+   │ total: 180 unidade(s), 799 teste(s): 0 falha(s), 0 erro(s), 1 pulado(s) em 217.6s
+   │ RESULTADO: VERDE
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]

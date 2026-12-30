@@ -1,0 +1,204 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at006_
+# sabotagem: .agents/skills/sdd-irpf-review/scripts/motor_revisao.py: «out.append(l if cerca else RE_MARCADOR_DE_REVISAO.sub("", l))» → «out.append(l)» (cópia de HEAD cba17381)
+# sem a sabotagem: exit 0
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 584, in test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: ALARME — 1 termo(s)
+
+
+======================================================================
+FAIL: test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao) (marcador='rtc', estado='tentativa 2 de 2', alarme='irpf', caso='outra dúvida')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 584, in test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: ALARME — 1 termo(s)
+
+
+======================================================================
+FAIL: test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao) (marcador='rtc', estado='CPF sem decisão', alarme='irpf', caso='marcador')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 584, in test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: SEM ALARME
+
+
+======================================================================
+FAIL: test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao) (marcador='rtc', estado='CPF sem decisão', alarme='irpf', caso='termo ao lado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 584, in test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: ALARME — 1 termo(s)
+
+
+======================================================================
+FAIL: test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao) (marcador='rtc', estado='CPF sem decisão', alarme='irpf', caso='outra dúvida')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 584, in test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: ALARME — 1 termo(s)
+
+
+======================================================================
+FAIL: test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao) (marcador='irpf', estado='tentativa 1 de 2', alarme='irpf', caso='marcador')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 584, in test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: SEM ALARME
+
+
+======================================================================
+FAIL: test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao) (marcador='irpf', estado='tentativa 1 de 2', alarme='irpf', caso='termo ao lado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 584, in test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: ALARME — 1 termo(s)
+
+
+======================================================================
+FAIL: test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao) (marcador='irpf', estado='tentativa 1 de 2', alarme='irpf', caso='outra dúvida')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 584, in test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: ALARME — 1 termo(s)
+
+
+======================================================================
+FAIL: test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao) (marcador='irpf', estado='tentativa 2 de 2', alarme='irpf', caso='marcador')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 584, in test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: SEM ALARME
+
+
+======================================================================
+FAIL: test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao) (marcador='irpf', estado='tentativa 2 de 2', alarme='irpf', caso='termo ao lado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 584, in test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: ALARME — 1 termo(s)
+
+
+======================================================================
+FAIL: test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao) (marcador='irpf', estado='tentativa 2 de 2', alarme='irpf', caso='outra dúvida')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 584, in test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: ALARME — 1 termo(s)
+
+
+======================================================================
+FAIL: test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao) (marcador='irpf', estado='CPF sem decisão', alarme='irpf', caso='marcador')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 584, in test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: SEM ALARME
+
+
+======================================================================
+FAIL: test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao) (marcador='irpf', estado='CPF sem decisão', alarme='irpf', caso='termo ao lado')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 584, in test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: ALARME — 1 termo(s)
+
+
+======================================================================
+FAIL: test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao) (marcador='irpf', estado='CPF sem decisão', alarme='irpf', caso='outra dúvida')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 584, in test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: ALARME — 1 termo(s)'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: ALARME — 1 termo(s)
+
+
+======================================================================
+FAIL: test_at006_o_molde_do_define_nao_dispara_nenhuma_revisao (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_molde_do_define_nao_dispara_nenhuma_revisao) (tema='irpf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 601, in test_at006_o_molde_do_define_nao_dispara_nenhuma_revisao
+    self.assertEqual(self.fim(out), "RESULTADO: SEM ALARME", out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: MOTOR ALTERADO' != 'RESULTADO: SEM ALARME'
+- RESULTADO: MOTOR ALTERADO
++ RESULTADO: SEM ALARME
+ :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+======================================================================
+FAIL: test_at006_o_na_da_pessoa_juridica_vale_com_o_marcador_aberto (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_o_na_da_pessoa_juridica_vale_com_o_marcador_aberto)
+O passo 14 grava o marcador antes de despachar: o revisor confere o relatório com ele no DEFINE.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 588, in test_at006_o_na_da_pessoa_juridica_vale_com_o_marcador_aberto
+    self.projeto("irpf", "sintetico-pessoa-juridica")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f103_revisao_automatica.py", line 89, in projeto
+    return super().projeto(tema, caso, nome)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.wffhr8/copia/tests/test_f87_revisoes_automaticas.py", line 80, in projeto
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 10.969s
+
+FAILED (failures=47)
+[exit=1]

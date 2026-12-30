@@ -26,7 +26,7 @@ FRASES = {
     "simulacao": "Simulação: nada foi executado nem gravado.",
     "orcamento-rodadas": "O teste final continuou vermelho nas rodadas permitidas. Nada foi publicado.",
     "manual-ux": "O teste final precisa da conferência de uma pessoa. Nada foi publicado.",
-    "clarificacao-pendente": "O DEFINE ainda tem dúvida aberta, ou uma revisão (governança, NBC ou RTC) pendente.",
+    "clarificacao-pendente": "O DEFINE ainda tem dúvida aberta, ou uma revisão (governança, NBC, RTC ou IRPF) pendente.",
     "define-invalido": "O DEFINE não tem um teste final válido.",
     "gate-inconclusivo": "O teste final não chegou ao fim: isso não é vermelho e não gastou rodada.",
     "gate-alterado": "O comando do teste final mudou desde o início desta execução.",
@@ -60,7 +60,8 @@ class Base(Sandbox):
         super().setUp()
         self.r = self.repo()
         self.git(self.r, "symbolic-ref", "HEAD", "refs/heads/frente")
-        for s in ("sdd/bin/sdd-drive.sh", "sdd/bin/verify-gate.sh", "sdd/bin/sdd-fluxo.sh", "sdd/bin/design-lint.py"):
+        for s in ("sdd/bin/sdd-drive.sh", "sdd/bin/verify-gate.sh", "sdd/bin/sdd-fluxo.sh", "sdd/bin/design-lint.py",
+                  "sdd/bin/revisoes-define.py"):
             self.copia(s, self.r)
         self.escreve(self.r, "sdd/bin/report-lint.py",
                      "import os, sys\nrc = int(open('.lint-rc').read()) if os.path.exists('.lint-rc') else 0\nprint('lint ' + ' '.join(sys.argv[1:]))\nsys.exit(rc)\n"
@@ -182,7 +183,8 @@ class Recusas(Base):
                 self.assertSemEstado()
 
     def test_vizinho_antigo_sai_2_e_nao_acusa_o_define(self):
-        for arq, marca in (("sdd/bin/verify-gate.sh", "--checar"), ("sdd/bin/verify-gate.sh", "revisoes-define"), ("sdd/bin/sdd-fluxo.sh", "--drive")):
+        for arq, marca in (("sdd/bin/verify-gate.sh", "--checar"), ("sdd/bin/verify-gate.sh", "revisoes-define"), ("sdd/bin/sdd-fluxo.sh", "--drive"),
+                           ("sdd/bin/revisoes-define.py", "IRPF")):
             with self.subTest(arq=arq):
                 original = (self.r / arq).read_text(encoding="utf-8")
                 (self.r / arq).write_text(original.replace(marca, "--outra"), encoding="utf-8")

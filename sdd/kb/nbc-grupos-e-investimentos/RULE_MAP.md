@@ -60,7 +60,7 @@
 | TG36-25-PERDA-DE-CONTROLE | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 25 e B97 a B99 · ato-normativo | confirmado | — | — | — | — | — |
 | TG36-31-ENTIDADE-DE-INVESTIMENTO | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 27 a 33 e B85E · ato-normativo | confirmado | — | — | — | — | — |
 | TG36-4-DISPENSA | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 4 a 4D · ato-normativo | confirmado | — | — | — | — | — |
-| TG36-7-CONTROLE | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 5 a 18 · ato-normativo | confirmado | — | — | — | — | — |
+| TG36-7-CONTROLE | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens 5 a 18, B58 e B60 · ato-normativo | confirmado | — | — | — | — | — |
 | TG36-B35-MAIORIA | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · itens B34 a B50 · ato-normativo | confirmado | — | — | — | — | — |
 | TG36-B74-AGENTE-DE-FATO | 2026-01-01 → sem termo final | Revisão NBC 33 (Revisão CPC 29) · alteração do item B74 da NBC TG 36 · ato-normativo | confirmado | — | — | — | — | — |
 | TG36-B86-PROCEDIMENTOS | 2016-01-01 → sem termo final | NBC TG 36 (R3) — Demonstrações Consolidadas, cópia com a Revisão NBC 33 · item B86 · ato-normativo | confirmado | — | — | — | — | — |

@@ -49,6 +49,8 @@ MOTIVO_TRANSICAO = "regra que muda no período"
 # as linhas do Technical Context que os passos 11 a 14 da sdd-define escrevem: falam da revisão, não do sistema
 # as linhas que os passos 11 a 14 do sdd-define escrevem; as das revisões com relatório próprio vêm do tema.json
 LINHAS_DE_REVISAO = ("Governança", "Segurança", "Desempenho")
+# o marcador que o passo 14 grava antes do despacho: diz o nome da revisão, que pode ser termo do alarme dela
+RE_MARCADOR_DE_REVISAO = re.compile(r"\[NEEDS CLARIFICATION: revisão [A-Z]+ não rodou\b[^\]\n]*\]")
 PASTA_HISTORICO = ("sdd", "reviews", "historico")
 RE_DECIDIDO = re.compile(r"^\s*-\s*\*\*Decisão:\*\*\s*(?:" + "|".join(DECISOES) + r")\b", re.M)
 RE_REVISAO_ANTERIOR = re.compile(r"^\*\*Revisão anterior:\*\*[ \t]*(.*?)[ \t]*\r?$", re.M)
@@ -1145,7 +1147,8 @@ def ler_relatorio(texto):
 
 
 def sem_linhas_de_revisao(texto):
-    """O DEFINE sem as linhas que os passos 11 a 14 escrevem na tabela do Technical Context (fora de cerca)."""
+    """O DEFINE sem o que os passos 11 a 14 escrevem nele, fora de cerca: as linhas da tabela do Technical Context e o
+    marcador de revisão que não rodou."""
     out, cerca, secao = [], False, False
     for l in texto.splitlines(keepends=True):
         if re.match(r"\s*(```|~~~)", l):
@@ -1156,7 +1159,7 @@ def sem_linhas_de_revisao(texto):
             nome = l.strip().strip("|").split("|")[0].strip().strip("*").strip()
             if nome in T.linhas_de_revisao:
                 continue
-        out.append(l)
+        out.append(l if cerca else RE_MARCADOR_DE_REVISAO.sub("", l))
     return "".join(out)
 
 
@@ -1620,9 +1623,12 @@ def conferir_premissas_do_define(define_txt):
 
 
 def achar_raiz(relatorio):
+    """A pasta mais próxima, subindo, que tem base ou escopo. No tema com CPF basta ter sdd/: o registro de quem manteve o
+    número é do projeto do DEFINE, com ou sem base, e nunca do projeto em volta dele."""
     p = os.path.dirname(os.path.abspath(relatorio))
     while True:
-        if os.path.isdir(os.path.join(p, "sdd", "kb")) or os.path.isfile(os.path.join(p, *T.escopo_rel.split("/"))):
+        if (T.cpf and os.path.isdir(os.path.join(p, "sdd"))) or os.path.isdir(os.path.join(p, "sdd", "kb")) \
+                or os.path.isfile(os.path.join(p, *T.escopo_rel.split("/"))):
             return p
         pai = os.path.dirname(p)
         if pai == p:
@@ -1766,10 +1772,7 @@ def conferir_cpf(relatorio_txt, define_txt, contexto):
     if not aceitas:
         prob.append(f"o DEFINE traz CPF sem registro de quem o manteve ({', '.join(linhas_dos_cpfs(achados))}) "
                     + como_manter())
-        for r in ler_cpf_mantido(raiz) if raiz else []:
-            if r["define"] == define_rel and r["faltam"]:
-                prob.append(f"{T.registro_cpf}: uma linha deste DEFINE não vale: falta {', '.join(r['faltam'])}")
-        return prob
+        return prob + (faltas_do_registro(raiz, define_rel, achados) if raiz else [])
     citadas = RE_CPF_MANTIDO.findall(relatorio_txt)
     if len(citadas) != 1 or citadas[0] not in aceitas:
         prob.append(f"linha CPF mantido: esperado, uma vez só, '**CPF mantido:** {aceitas[0]}' (quem a escreve é o "
@@ -1777,14 +1780,50 @@ def conferir_cpf(relatorio_txt, define_txt, contexto):
     return prob
 
 
+def faltas_do_registro(raiz, define_rel, achados):
+    """Por que cada linha do registro que fala deste DEFINE não vale para os números de agora."""
+    out = []
+    for r in ler_cpf_mantido(raiz):
+        if r["define"] != define_rel:
+            continue
+        if r["faltam"]:
+            out.append(f"{T.registro_cpf}: uma linha deste DEFINE não vale: falta {', '.join(r['faltam'])}")
+        elif Counter(m for _, m in achados) - Counter(r["mascaras"]):
+            out.append(f"{T.registro_cpf}: a decisão de {r['quando']} não cobre todos os números de agora")
+    return out
+
+
+def exigir_registro_do_cpf(raiz, define_rel, achados):
+    """Sai 1 se algum CPF do DEFINE não tem registro completo que o cubra, dizendo o que falta; senão, devolve o registro
+    (None quando não há CPF)."""
+    no_registro = cpfs_do_arquivo(caminho_cpf_mantido(raiz))
+    if no_registro:
+        sair(EXIT_REPROVADO, "CPF NO REGISTRO", [f"{T.registro_cpf} traz um CPF inteiro, escrito à mão"]
+             + linhas_dos_cpfs(no_registro) + ["→ apague o número desse arquivo e rode de novo; não despache o revisor"])
+    if not achados:
+        return None
+    r = registro_que_cobre(raiz, define_rel, achados)
+    if r is None:
+        sair(EXIT_REPROVADO, f"CPF SEM DECISÃO — {len(achados)}", linhas_dos_cpfs(achados)
+             + faltas_do_registro(raiz, define_rel, achados) + [como_manter(), "não despache o revisor"])
+    return r
+
+
 def cmd_cpf(args):
-    """Quantos CPFs válidos o DEFINE traz, e em que linha. Não grava, e nunca mostra o número inteiro."""
+    """Quantos CPFs válidos o DEFINE traz, e em que linha. Não grava, e nunca mostra o número inteiro. Com --exigir, só
+    sai 0 se não há CPF ou se todos têm quem decidiu mantê-los: é a pergunta de antes de qualquer revisor."""
     args = list(args)
-    raiz = tirar_opcao(args, "--raiz")
+    raiz, exigir = tirar_opcao(args, "--raiz"), tirar_opcao(args, "--exigir", flag=True)
     if len(args) != 1:
-        uso(f"{T.script} cpf <define> [--raiz <raiz>]")
+        uso(f"{T.script} cpf <define> [--exigir] [--raiz <raiz>]")
     define = args[0]
     achados = cpfs(ler_define(define))
+    if exigir:
+        raiz = raiz or achar_raiz(define)
+        r = exigir_registro_do_cpf(raiz, caminho_no_projeto(define, raiz), achados)
+        if r:
+            sair(EXIT_OK, f"CPF DECIDIDO — {len(achados)}", linhas_dos_cpfs(achados) + [
+                f"já mantido por {r['quem']} em {r['quando']}: {r['motivo']}"])
     if not achados:
         sair(EXIT_OK, "SEM CPF", ["nenhum CPF válido no DEFINE"])
     raiz = raiz or achar_raiz(define)
@@ -1817,11 +1856,10 @@ def cmd_manter_cpf(args):
     if campo_ruim(define_rel):
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", ["o caminho do DEFINE tem barra vertical, caractere de controle ou mais "
                                                      "de 200 caracteres: renomeie o arquivo", "nada foi gravado"])
-    exigir_bases(raiz)
     if os.path.lexists(cam) and (os.path.islink(cam) or not os.path.isfile(cam)):
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"{T.registro_cpf} não é um arquivo comum (pasta ou link)",
                                                      "→ troque-o pelo arquivo do registro; nada foi gravado"])
-    travar_para_registrar(raiz)
+    travar_sdd(raiz, lambda: trava_no_temporario(raiz))   # o projeto pode não ter base nenhuma instalada
     molde = os.path.join(T.skill, *(T.registro_cpf_template or "").split("/"))
     try:
         texto = ler(cam) if os.path.isfile(cam) else ler(molde) if os.path.isfile(molde) else CAB_CPF_MANTIDO
@@ -3906,11 +3944,19 @@ def antes_no_log(raiz, x, rotulo="Regra"):
     return "?"
 
 
+def trava_no_temporario(raiz):
+    """Um arquivo vazio por projeto, fora dele: todo `manter-cpf` do projeto disputa o mesmo, qualquer que seja o DEFINE."""
+    nome = hashlib.sha256(os.path.normcase(canon(raiz)).encode("utf-8", "surrogatepass")).hexdigest()[:12]
+    caminho = os.path.join(tempfile.gettempdir(), f"sdd-cpf-{nome}.lock")
+    os.close(os.open(caminho, os.O_RDWR | os.O_CREAT, 0o600))
+    return caminho
+
+
 def travar_sdd(raiz, alvo=None):
     """Um decidir (ou registrar) por vez; a trava some com o processo, mesmo depois de uma queda. No POSIX, é a da
     pasta sdd/ (fcntl); no Windows (msvcrt), a de um byte bem além do fim de um arquivo que já existe na base e que a
-    decisão não regrava (`alvo`; sem ele, sdd/kb/_index.yaml): nenhum arquivo novo na base do aluno, e a leitura do
-    arquivo não é bloqueada. Sem nenhuma das duas, não grava: sem trava, duas decisões juntas perdem uma à outra."""
+    decisão não regrava (`alvo`, caminho ou função que o devolve; sem ele, sdd/kb/_index.yaml): nenhum arquivo novo na
+    base do aluno, e a leitura do arquivo não é bloqueada. Sem nenhuma das duas, não grava: sem trava, duas decisões juntas perdem uma à outra."""
     global _TRAVA
     ocupado = ["outro decidir está gravando nesta base agora", "→ espere ele terminar e rode de novo; nada foi gravado"]
     try:
@@ -3918,7 +3964,11 @@ def travar_sdd(raiz, alvo=None):
     except ImportError:
         fcntl = None
     if fcntl is not None:
-        _TRAVA = os.open(os.path.join(raiz, "sdd"), os.O_RDONLY)
+        try:
+            _TRAVA = os.open(os.path.join(raiz, "sdd"), os.O_RDONLY)
+        except OSError as e:
+            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"não consegui abrir a pasta sdd/ do projeto: {e.strerror or e}",
+                                                         "→ rode na raiz do projeto ou passe --raiz; nada foi gravado"])
         try:
             fcntl.flock(_TRAVA, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
@@ -3931,16 +3981,27 @@ def travar_sdd(raiz, alvo=None):
                                                      "nada foi gravado"])
     arquivo = alvo or os.path.join(raiz, "sdd", "kb", "_index.yaml")
     try:
+        if callable(arquivo):
+            arquivo = arquivo()
         _TRAVA = os.open(arquivo, os.O_RDWR)
         os.lseek(_TRAVA, TRAVA_POSICAO, os.SEEK_SET)
     except OSError as e:
+        em_uso = "a pasta temporária do computador" if callable(arquivo) else nome_do_travado(arquivo, raiz)
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"não consegui travar a base: {e.strerror or e}",
-                                                     f"→ feche o que estiver usando {os.path.relpath(arquivo, raiz)} "
-                                                     "e rode de novo; nada foi gravado"])
+                                                     f"→ feche o que estiver usando {em_uso} e rode de novo; nada foi "
+                                                     "gravado"])
     try:
         msvcrt.locking(_TRAVA, msvcrt.LK_NBLCK, 1)
     except OSError:   # o byte está com outro decidir
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", ocupado)
+
+
+def nome_do_travado(arquivo, raiz):
+    """O arquivo da trava para a mensagem: relativo ao projeto, se ele estiver no mesmo disco."""
+    try:
+        return os.path.relpath(arquivo, raiz)
+    except ValueError:   # Windows: a pasta temporária e o projeto em discos diferentes
+        return arquivo
 
 
 _TRAVA = None

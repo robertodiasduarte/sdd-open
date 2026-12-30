@@ -14,7 +14,7 @@
 | TG07-7-RECONHECER | 2018-01-01 → sem termo final | NBC TG 07 (R2) — Subvenção e Assistência Governamentais · itens 3, 7 a 9 e 15A · ato-normativo | confirmado | — | — | — | — | — |
 | TG12-11-FORA | 2023-11-01 → sem termo final | NBC TG 12 (R1) — Ajuste a Valor Presente · itens 11 e 12 · ato-normativo | confirmado | — | — | — | — | — |
 | TG12-13-REVERSAO | 2023-11-01 → sem termo final | NBC TG 12 (R1) — Ajuste a Valor Presente · itens 13 a 15, 28 e 34 · ato-normativo | confirmado | — | — | — | — | — |
-| TG12-26-QUANDO | 2023-11-01 → sem termo final | NBC TG 12 (R1) — Ajuste a Valor Presente · itens 4, 8, 22, 26 e 27 · ato-normativo | confirmado | — | — | — | — | — |
+| TG12-26-QUANDO | 2023-11-01 → sem termo final | NBC TG 12 (R1) — Ajuste a Valor Presente · itens 4, 8, 10 a 12, 22, 26 e 27 · ato-normativo | confirmado | — | — | — | — | — |
 | TG25-14-RECONHECER | 2018-01-01 → sem termo final | NBC TG 25 (R2) — Provisões, Passivos Contingentes e Ativos Contingentes, cópia sem o item 68A · itens 10, 14 a 19 e 23 · ato-normativo | confirmado | — | — | — | — | — |
 | TG25-27-CONTINGENTE | 2018-01-01 → sem termo final | NBC TG 25 (R2) — Provisões, Passivos Contingentes e Ativos Contingentes, cópia sem o item 68A · itens 27 a 30, 58 e 86 · ato-normativo | confirmado | — | — | — | — | — |
 | TG25-33-ATIVO-CONTINGENTE | 2018-01-01 → sem termo final | NBC TG 25 (R2) — Provisões, Passivos Contingentes e Ativos Contingentes, cópia sem o item 68A · itens 31 a 35, 89 e 90 · ato-normativo | confirmado | — | — | — | — | — |

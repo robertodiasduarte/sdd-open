@@ -1,5 +1,5 @@
 # Skills do sdd-open que o scripts/gerar-starter.py gera no sdd-starter, uma por linha (a ordem fixa a saída).
-# As 22 skills do starter saem daqui; nenhuma fica congelada (F17c: define, design e build saem do modo web delas).
+# As 23 skills do starter saem daqui; nenhuma fica congelada (F17c: define, design e build saem do modo web delas).
 sdd-checar-ambiente
 sdd-iniciar-repo
 sdd-higiene-dado
@@ -20,5 +20,6 @@ sdd-handoff
 sdd-governanca
 sdd-nbc-review
 sdd-rtc-review
+sdd-irpf-review
 sdd-release
 ux-review-builder

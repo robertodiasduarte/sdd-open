@@ -1,0 +1,7 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at006_
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 21.110s
+
+OK
+[exit=0]

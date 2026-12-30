@@ -78,9 +78,10 @@ revisor_governanca:
   prova_script: "gravado em sdd/tests/governanca/ e ligado ao cmd do Verify Gate pelo passo 11 do sdd-define; o Design só lista"
 
 revisoes_automaticas:
-  activation: "passo 14 do sdd-define, sempre: a NBC inteira e depois a RTC; o marcador é gravado antes do despacho"
-  alarme: "`<nbc|rtc>_review.py alarme <DEFINE>`: RESULTADO: ALARME ou SEM ALARME, exit 0; saída sem uma das duas é falha"
-  permitido: "sdd/reviews/<NBC|RTC>_REVIEW_<F>.md"
+  activation: "passo 14 do sdd-define, sempre: a NBC inteira, depois a RTC, depois a IRPF; a conferência de CPF e o marcador vêm antes do despacho"
+  alarme: "`<nbc|rtc|irpf>_review.py alarme <DEFINE>`: RESULTADO: ALARME ou SEM ALARME, exit 0; saída sem uma das duas é falha"
+  cpf: "`irpf_review.py cpf <DEFINE> --exigir`, com alarme em qualquer das três: exit 0 (SEM CPF ou CPF DECIDIDO) libera o despacho; 1 pede a decisão da pessoa; outra saída é falha"
+  permitido: "sdd/reviews/<NBC|RTC|IRPF>_REVIEW_<F>.md"
   validador: "`sdd/bin/revisoes-define.py`"
   exits:
     "0": "revisões fechadas, ou DEFINE sem as linhas (só aviso)"
@@ -89,7 +90,7 @@ revisoes_automaticas:
   chamado_por:
     - "verify-gate.sh (também --checar; nunca --print)"
     - "sdd-fluxo.sh seguir"
-  revisores: "no máximo 2 por revisão, 4 por DEFINE"
+  revisores: "no máximo 2 por revisão, 6 por DEFINE"
   historico: "sdd/reviews/historico/: a versão já decidida, guardada antes da foto da fronteira"
 
 curador:

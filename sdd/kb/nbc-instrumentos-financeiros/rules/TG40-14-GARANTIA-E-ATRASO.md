@@ -6,7 +6,7 @@ vigencia:
   ate: null
 fonte:
   id: NBCTG40R3
-  localizador: "itens 14 e 18"
+  localizador: "itens 14, 18 e 19"
 status: confirmado
 conflito_com: []
 implementacao: null
@@ -19,7 +19,7 @@ codigo: null
 
 ## O que a regra diz
 
-Divulgam-se o valor e as condições dos ativos financeiros em garantia. Para dívida descumprida, os detalhes, o valor em atraso e os termos de renegociação feita antes da autorização das demonstrações.
+Divulgam-se o valor e as condições dos ativos financeiros em garantia. Para dívida descumprida, os detalhes, o valor em atraso e os termos de renegociação feita antes da autorização das demonstrações. Vale também para outra cláusula descumprida que permita cobrança antecipada, salvo se sanada ou renegociada até a data das demonstrações (19).
 
 ## Como esta base aplica
 

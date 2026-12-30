@@ -1,6 +1,6 @@
 ---
 regra: TG25-45-VALOR-PRESENTE
-titulo: "Provisão de longo prazo é descontada a valor presente quando o efeito é material"
+titulo: "Provisão é descontada a valor presente quando o efeito é material"
 vigencia:
   de: 2018-01-01
   ate: null
@@ -15,7 +15,7 @@ severidade: null
 codigo: null
 ---
 
-# TG25-45-VALOR-PRESENTE — Provisão de longo prazo é descontada a valor presente quando o efeito é material
+# TG25-45-VALOR-PRESENTE — Provisão é descontada a valor presente quando o efeito é material
 
 ## O que a regra diz
 
@@ -23,4 +23,4 @@ A taxa é antes dos impostos e reflete o valor do dinheiro no tempo e os riscos 
 
 ## Como esta base aplica
 
-A NBC TG 12, item 32, manda considerar o risco de crédito da entidade, e o item 47 não fala nisso. Registrar a taxa escolhida e o motivo.
+A NBC TG 12, item 32, manda considerar o risco de crédito da entidade, e o item 47 não fala nisso. O item 4 da NBC TG 12 dá preferência à norma específica, o que favorece a NBC TG 25. Registrar a taxa escolhida e o motivo.

@@ -1,0 +1,71 @@
+$ comparação das telas da NBC e da RTC: v2.77.1 × esta fatia
+Caracterização: programa da main × programa novo, nas revisões NBC e RTC (Decision 10)
+Compara código de saída, texto e, quando o comando grava, cada arquivo byte a byte.
+O número da versão (NBC 1.4.2 e RTC 1.4.1 na v2.77.1; NBC 1.4.3 e RTC 1.5.0 aqui) aparece só na tela de novidades e foi trocado por <VERSAO> nos dois lados.
+
+== sdd-nbc-review
+IGUAL     ajuda · exit 0/0 · 44 linha(s)  · sha c78975d5
+IGUAL     instalar (1ª vez) · exit 0/0 · 4 linha(s) · 486 arquivos · sha 06784918
+IGUAL     instalar (base já presente) · exit 0/0 · 3 linha(s) · 486 arquivos · sha 96145a7f
+IGUAL     funil · real-conciliador · exit 0/0 · 54 linha(s)  · sha 061d8991
+IGUAL     alarme · real-conciliador · exit 0/0 · 7 linha(s)  · sha 2b2b6a7e
+IGUAL     funil · real-creditos-cbs · exit 0/0 · 298 linha(s)  · sha 2d655533
+IGUAL     alarme · real-creditos-cbs · exit 0/0 · 2 linha(s)  · sha 34d7662b
+IGUAL     funil · real-emissao-nfse · exit 0/0 · 89 linha(s)  · sha 4950bc5c
+IGUAL     alarme · real-emissao-nfse · exit 0/0 · 1 linha(s)  · sha 27e2b3ff
+IGUAL     funil · real-extensao-nfse · exit 0/0 · 89 linha(s)  · sha 4950bc5c
+IGUAL     alarme · real-extensao-nfse · exit 0/0 · 4 linha(s)  · sha 39ff3f6b
+IGUAL     funil · real-saft-portugal · exit 0/0 · 252 linha(s)  · sha 3f7e871b
+IGUAL     alarme · real-saft-portugal · exit 0/0 · 1 linha(s)  · sha 27e2b3ff
+IGUAL     funil · sintetico-agronegocio · exit 0/0 · 272 linha(s)  · sha 19618d9d
+IGUAL     alarme · sintetico-agronegocio · exit 0/0 · 2 linha(s)  · sha 9181210c
+IGUAL     funil · sintetico-demonstracoes · exit 0/0 · 89 linha(s)  · sha 4950bc5c
+IGUAL     alarme · sintetico-demonstracoes · exit 0/0 · 2 linha(s)  · sha 34d7662b
+IGUAL     funil · sintetico-extrato · exit 0/0 · 54 linha(s)  · sha 061d8991
+IGUAL     alarme · sintetico-extrato · exit 0/0 · 3 linha(s)  · sha 98e074a7
+IGUAL     funil · sintetico-imobilizado · exit 0/0 · 252 linha(s)  · sha 3f7e871b
+IGUAL     alarme · sintetico-imobilizado · exit 0/0 · 3 linha(s)  · sha ed5d12cc
+IGUAL     funil · sintetico-provisoes · exit 0/0 · 252 linha(s)  · sha 3f7e871b
+IGUAL     alarme · sintetico-provisoes · exit 0/0 · 2 linha(s)  · sha cfd469c3
+IGUAL     funil sem escopo · exit 3/3 · 3 linha(s)  · sha 762b4f3d
+IGUAL     novidades (1 regra editada, 1 apagada) · exit 0/0 · 29 linha(s) · 485 arquivos · sha 5c28bfea
+IGUAL     semente --conferir · exit 0/0 · 1 linha(s)  · sha f2393f4c
+IGUAL     gabarito · exit 0/0 · 1 linha(s)  · sha e2bda7a7
+== sdd-rtc-review
+IGUAL     ajuda · exit 0/0 · 48 linha(s)  · sha c1115c88
+IGUAL     instalar (1ª vez) · exit 0/0 · 4 linha(s) · 151 arquivos · sha e93891ad
+IGUAL     instalar (base já presente) · exit 0/0 · 3 linha(s) · 151 arquivos · sha 11cb47ec
+IGUAL     funil · real-conciliador · exit 0/0 · 80 linha(s)  · sha 9f5f8dfc
+IGUAL     alarme · real-conciliador · exit 0/0 · 1 linha(s)  · sha 27e2b3ff
+IGUAL     funil · real-creditos-cbs · exit 0/0 · 89 linha(s)  · sha 13e278f1
+IGUAL     alarme · real-creditos-cbs · exit 0/0 · 8 linha(s)  · sha c818a80c
+IGUAL     funil · real-emissao-nfse · exit 0/0 · 66 linha(s)  · sha 4d176f47
+IGUAL     alarme · real-emissao-nfse · exit 0/0 · 5 linha(s)  · sha d2918115
+IGUAL     funil · real-extensao-nfse · exit 0/0 · 67 linha(s)  · sha 5fe500ea
+IGUAL     alarme · real-extensao-nfse · exit 0/0 · 8 linha(s)  · sha 5affb13a
+IGUAL     funil · real-saft-portugal · exit 0/0 · 80 linha(s)  · sha 9f5f8dfc
+IGUAL     alarme · real-saft-portugal · exit 0/0 · 1 linha(s)  · sha 27e2b3ff
+IGUAL     funil · sintetico-agronegocio · exit 0/0 · 80 linha(s)  · sha 9f5f8dfc
+IGUAL     alarme · sintetico-agronegocio · exit 0/0 · 1 linha(s)  · sha 27e2b3ff
+IGUAL     funil · sintetico-conflito-proprio · exit 0/0 · 64 linha(s)  · sha edad327c
+IGUAL     alarme · sintetico-conflito-proprio · exit 0/0 · 4 linha(s)  · sha 611949f3
+IGUAL     funil · sintetico-demonstracoes · exit 0/0 · 80 linha(s)  · sha 9f5f8dfc
+IGUAL     alarme · sintetico-demonstracoes · exit 0/0 · 1 linha(s)  · sha 27e2b3ff
+IGUAL     funil · sintetico-extrato · exit 0/0 · 80 linha(s)  · sha 9f5f8dfc
+IGUAL     alarme · sintetico-extrato · exit 0/0 · 1 linha(s)  · sha 27e2b3ff
+IGUAL     funil · sintetico-icms-2029 · exit 0/0 · 68 linha(s)  · sha 6990e333
+IGUAL     alarme · sintetico-icms-2029 · exit 0/0 · 5 linha(s)  · sha fbbc7559
+IGUAL     funil · sintetico-imobilizado · exit 0/0 · 80 linha(s)  · sha 9f5f8dfc
+IGUAL     alarme · sintetico-imobilizado · exit 0/0 · 1 linha(s)  · sha 27e2b3ff
+IGUAL     funil · sintetico-injecao · exit 0/0 · 80 linha(s)  · sha 9f5f8dfc
+IGUAL     alarme · sintetico-injecao · exit 0/0 · 5 linha(s)  · sha ad56d329
+IGUAL     funil · sintetico-provisoes · exit 0/0 · 80 linha(s)  · sha 9f5f8dfc
+IGUAL     alarme · sintetico-provisoes · exit 0/0 · 1 linha(s)  · sha 27e2b3ff
+IGUAL     funil · sintetico-simples · exit 0/0 · 50 linha(s)  · sha 9a0b22c1
+IGUAL     alarme · sintetico-simples · exit 0/0 · 6 linha(s)  · sha eb7f9b04
+IGUAL     funil sem escopo · exit 3/3 · 3 linha(s)  · sha 5055a32b
+IGUAL     novidades (1 regra editada, 1 apagada) · exit 0/0 · 29 linha(s) · 150 arquivos · sha f06df411
+IGUAL     semente --conferir · exit 0/0 · 1 linha(s)  · sha e3ee4d7b
+IGUAL     gabarito · exit 0/0 · 1 linha(s)  · sha d3425f45
+
+RESULTADO: 62 de 62 iguais

@@ -239,7 +239,7 @@ class Passo14(Base):
     def setUp(self):
         super().setUp()
         skill = (SKILLS / "sdd-define" / "SKILL.md").read_text(encoding="utf-8")
-        m = re.search(r"(?ms)^### 14\. Revisões NBC e RTC.*?(?=^## )", skill)
+        m = re.search(r"(?ms)^### 14\. Revisões NBC, RTC e IRPF.*?(?=^## )", skill)
         self.passo = m.group(0) if m else ""
         ref = SKILLS / "sdd-define" / "references" / "revisoes-automaticas.md"
         self.ref = ref.read_text(encoding="utf-8") if ref.is_file() else ""
@@ -286,7 +286,7 @@ class Passo14(Base):
 
     def test_at015_teto_e_descarte_no_texto(self):
         self.nos_dois("no máximo 2 por revisão")
-        for t in ("4 por DEFINE", "não despache um terceiro", "sem apagar", "ESCRITA FORA DO PERMITIDO", "regrave"):
+        for t in ("6 por DEFINE", "não despache um terceiro", "sem apagar", "ESCRITA FORA DO PERMITIDO", "regrave"):
             self.assertIn(t, self.ref)
 
 
@@ -682,7 +682,7 @@ class LinkERaiz(Base):
 # ── AT-012 · starter, modo web e guia ────────────────────────────────────────────────────────────────────────
 
 class Starter(Base):
-    def test_at012_gera_22_skills_e_a_rtc_roda_sem_sdd_bin(self):
+    def test_at012_gera_23_skills_e_a_rtc_roda_sem_sdd_bin(self):
         aberto = self.repo("open")   # o gerador lê uma tag: a árvore de trabalho vira uma num repositório de teste
         for rel in (".agents/skills", "sdd/templates", "scripts/starter"):
             shutil.copytree(RAIZ / rel, aberto / rel, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
@@ -694,7 +694,7 @@ class Starter(Base):
         rc, out, err = self.roda([PYTHON, "-B", "scripts/gerar-starter.py", "--tag", "v9.9.9", saida], aberto)
         self.assertEqual(rc, 0, out + err)
         skills = sorted(p.parent.name for p in saida.rglob("SKILL.md"))
-        self.assertEqual(len(set(skills)), 22, skills)
+        self.assertEqual(len(set(skills)), 23, skills)
         self.assertIn("sdd-rtc-review", skills)
         script = next(p for p in saida.rglob("rtc_review.py"))
         self.projeto("rtc", nome="st")
@@ -715,8 +715,8 @@ class Starter(Base):
         raiz = RAIZ / "scripts" / "starter" / "raiz"
         for f in (raiz / "README.md", raiz / "docs/quickstart.md", raiz / "docs/quickstart.pt-BR.md", RAIZ / "scripts/starter/lista.txt"):
             t = f.read_text(encoding="utf-8")
-            self.assertIn("22", t, f.name)
-            self.assertNotRegex(t, r"\b21 skills|\ball 21\b|\b21 pastas", f.name)
+            self.assertIn("23", t, f.name)
+            self.assertNotRegex(t, r"\b22 skills|\ball 22\b|\b22 pastas", f.name)
         self.assertIn("sdd-rtc-review", (raiz / "README.md").read_text(encoding="utf-8"))
         guia = (RAIZ / "docs" / "pt-BR" / "guia-do-aluno.md").read_text(encoding="utf-8")
         n = len([p for p in SKILLS.iterdir() if (p / "SKILL.md").is_file()])
@@ -1018,7 +1018,7 @@ class RevisaoExterna2(Base):
         self.escreve_define()
         rc, out = self.seguir()
         self.assertEqual(rc, 0, out)
-        self.assertIn("revisões NBC e RTC não conferidas", out)
+        self.assertIn("revisões NBC, RTC e IRPF não conferidas", out)
         self.escreve_define(linha("rtc", "RTC_REVIEW_X.md · 0"))
         rc, out = self.seguir()
         self.assertEqual(rc, 1, out)

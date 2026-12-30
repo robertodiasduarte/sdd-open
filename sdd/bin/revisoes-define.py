@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""revisoes-define.py — confere se as revisões NBC e RTC de um DEFINE fecharam: nenhum achado sem a decisão da pessoa.
+"""revisoes-define.py — confere se as revisões NBC, RTC e IRPF de um DEFINE fecharam: nenhum achado sem a decisão da pessoa.
 Só biblioteca padrão, sem rede, Python >= 3.9. Não grava nada.
 
 Uso:
     python3 sdd/bin/revisoes-define.py <DEFINE.md> [--raiz <raiz do projeto>]
       sem --raiz, sobe da pasta do DEFINE até achar sdd/
 
-Quem chama: verify-gate.sh (também com --checar) e sdd-fluxo.sh seguir. Lê as linhas `Revisão NBC` e `Revisão RTC` da
-tabela do ## Technical Context (fora de cerca) e, em sdd/reviews/<TEMA>_REVIEW_<F>.md, só as decisões: as regras
+Quem chama: verify-gate.sh (também com --checar) e sdd-fluxo.sh seguir. Lê as linhas `Revisão NBC`, `Revisão RTC` e
+`Revisão IRPF` da tabela do ## Technical Context (fora de cerca) e, em sdd/reviews/<TEMA>_REVIEW_<F>.md, só as decisões: as regras
 citadas são conferidas pela skill da revisão, que pode estar instalada fora do projeto.
 
 Valor final da linha: `<TEMA>_REVIEW_<F>.md · …` · `N.A. — <motivo>` · `dispensada — <motivo>`, com `<nome>, <data>` na
@@ -22,7 +22,8 @@ import re
 import sys
 from datetime import date, datetime
 
-TEMAS = (("NBC", "/sdd-nbc-review"), ("RTC", "/sdd-rtc-review"))
+TEMAS = (("NBC", "/sdd-nbc-review"), ("RTC", "/sdd-rtc-review"), ("IRPF", "/sdd-irpf-review"))
+RE_LINHA = re.compile(r"\**Revisão (" + "|".join(tema for tema, _ in TEMAS) + r")\**")
 RESULTADOS = ("REVISADO", "NAO_SE_APLICA", "FORA_DA_JURISDICAO")
 VAZIO = ("", "—", "–", "-", "--", "…", "...", "{…}", "n/a", "N/A", "n.a.", "N.A.")
 FORCAS = ("Confira antes de aceitar", "Corrigir")
@@ -69,7 +70,7 @@ def linhas_do_contexto(texto: str) -> dict:
             secao = bool(re.match(r"##\s+Technical Context\b", l))
         elif secao and l.lstrip().startswith("|"):
             celulas = [c.strip() for c in l.strip()[1:].split("|")] + ["", ""]
-            m = re.fullmatch(r"\**Revisão (NBC|RTC)\**", celulas[0])
+            m = RE_LINHA.fullmatch(celulas[0])
             if m:
                 out.setdefault(m.group(1), (celulas[1], celulas[2]))
     return out
