@@ -227,6 +227,14 @@ class AT003Alcance(unittest.TestCase):
     def test_toda_regra_com_uma_familia(self):
         self.assertEqual(conferir_alcance(BASE), [])
 
+    def test_quem_sai_sem_comunicar_aparece_para_o_residente(self):
+        """Quem sai sem avisar segue residente por 12 meses: a regra serve aos dois; as outras SAIDA, só a quem sai."""
+        familias = {f["prefixo"]: f for f in json.loads((BASE / "alcance.json").read_text(encoding="utf-8"))["familias"]}
+        de = lambda rid: familias[RTC.familia_de(rid, list(familias))]["residencia"]
+        self.assertEqual(sorted(de("SAIDA-SEM-COMUNICAR")), ["residente", "saida-definitiva"])
+        for rid in sorted(p.stem for p in (BASE / "rules").glob("SAIDA-*.md") if p.stem != "SAIDA-SEM-COMUNICAR"):
+            self.assertEqual(de(rid), ["saida-definitiva"], rid)
+
 
 class AT003AlcanceReprova(unittest.TestCase):
     def setUp(self):

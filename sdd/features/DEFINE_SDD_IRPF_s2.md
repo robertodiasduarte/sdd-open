@@ -182,8 +182,8 @@ aluno o roda. A suíte inteira roda à parte, antes da publicação e no CI.
 
 | ID | Assumption | If Wrong, Impact | Validated? |
 |----|------------|------------------|------------|
-| A-001 | o motor da F93 s3 chega à main sem mudar os três pontos do funil | o Design refaz o corte | [ ] (Design) |
-| A-002 | a base passada pelo modo Pesquisar mantém as regras citadas no gabarito | o anexo é refeito antes da conferência do Roberto | [ ] (Design) |
+| A-001 | o motor da F93 s3 chega à main sem mudar os três pontos do funil | o Design refaz o corte | [x] conferida em 2026-12-29 (Design) |
+| A-002 | a base passada pelo modo Pesquisar mantém as regras citadas no gabarito | o anexo é refeito antes da conferência do Roberto | [x] conferida em 2026-12-29 (Design) |
 
 ---
 

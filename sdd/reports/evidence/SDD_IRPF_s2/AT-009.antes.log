@@ -1,0 +1,25 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at009
+F.
+======================================================================
+FAIL: test_at009_escolha_gravada_reusada_e_vencida (test_f103_irpf_review.Escolha.test_at009_escolha_gravada_reusada_e_vencida)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 704, in test_at009_escolha_gravada_reusada_e_vencida
+    self.aprova(d, self.liminar())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 189, in aprova
+    rc, out = self.confere(define, **kw)
+              ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 185, in confere
+    return self.irpf("conferir", self.rel, define, "--fase", fase, "--hoje", hoje)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1468, in cmd_conferir\n    prob, d = conferir(ler(relatorio), ler(define), bases, regras, pendentes, escopo, fase, ctx)\n              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1119, in conferir\n    funil_ids = set(funil(regras, escopo))\n                    ~~~~~^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.881s
+
+FAILED (failures=1)
+[exit=1]

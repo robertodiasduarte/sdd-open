@@ -1,0 +1,203 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at014
+FFFFFFFFFFFFFF
+======================================================================
+FAIL: test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide (test_f103_irpf_review.RegistroDoCpf.test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide) (forma=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1142, in test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide
+    out = self.reprova(d, self.dividendos().replace("trecho fictício", f"titular {forma}"), "linha ", mascara(N1))
+          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 194, in reprova
+    rc, out = self.confere(define, **kw)
+              ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 185, in confere
+    return self.irpf("conferir", self.rel, define, "--fase", fase, "--hoje", hoje)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1468, in cmd_conferir\n    prob, d = conferir(ler(relatorio), ler(define), bases, regras, pendentes, escopo, fase, ctx)\n              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1119, in conferir\n    funil_ids = set(funil(regras, escopo))\n                    ~~~~~^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+======================================================================
+FAIL: test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide (test_f103_irpf_review.RegistroDoCpf.test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide) (forma=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1142, in test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide
+    out = self.reprova(d, self.dividendos().replace("trecho fictício", f"titular {forma}"), "linha ", mascara(N1))
+          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 194, in reprova
+    rc, out = self.confere(define, **kw)
+              ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 185, in confere
+    return self.irpf("conferir", self.rel, define, "--fase", fase, "--hoje", hoje)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1468, in cmd_conferir\n    prob, d = conferir(ler(relatorio), ler(define), bases, regras, pendentes, escopo, fase, ctx)\n              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1119, in conferir\n    funil_ids = set(funil(regras, escopo))\n                    ~~~~~^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+======================================================================
+FAIL: test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide (test_f103_irpf_review.RegistroDoCpf.test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide) (forma=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1142, in test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide
+    out = self.reprova(d, self.dividendos().replace("trecho fictício", f"titular {forma}"), "linha ", mascara(N1))
+          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 194, in reprova
+    rc, out = self.confere(define, **kw)
+              ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 185, in confere
+    return self.irpf("conferir", self.rel, define, "--fase", fase, "--hoje", hoje)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1468, in cmd_conferir\n    prob, d = conferir(ler(relatorio), ler(define), bases, regras, pendentes, escopo, fase, ctx)\n              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1119, in conferir\n    funil_ids = set(funil(regras, escopo))\n                    ~~~~~^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+======================================================================
+FAIL: test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide (test_f103_irpf_review.RegistroDoCpf.test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide) (forma=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1142, in test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide
+    out = self.reprova(d, self.dividendos().replace("trecho fictício", f"titular {forma}"), "linha ", mascara(N1))
+          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 194, in reprova
+    rc, out = self.confere(define, **kw)
+              ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 185, in confere
+    return self.irpf("conferir", self.rel, define, "--fase", fase, "--hoje", hoje)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1468, in cmd_conferir\n    prob, d = conferir(ler(relatorio), ler(define), bases, regras, pendentes, escopo, fase, ctx)\n              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1119, in conferir\n    funil_ids = set(funil(regras, escopo))\n                    ~~~~~^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+======================================================================
+FAIL: test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide (test_f103_irpf_review.RegistroDoCpf.test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide) (forma=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1142, in test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide
+    out = self.reprova(d, self.dividendos().replace("trecho fictício", f"titular {forma}"), "linha ", mascara(N1))
+          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 194, in reprova
+    rc, out = self.confere(define, **kw)
+              ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 185, in confere
+    return self.irpf("conferir", self.rel, define, "--fase", fase, "--hoje", hoje)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1468, in cmd_conferir\n    prob, d = conferir(ler(relatorio), ler(define), bases, regras, pendentes, escopo, fase, ctx)\n              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1119, in conferir\n    funil_ids = set(funil(regras, escopo))\n                    ~~~~~^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+======================================================================
+FAIL: test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide (test_f103_irpf_review.RegistroDoCpf.test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide) (forma=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1142, in test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide
+    out = self.reprova(d, self.dividendos().replace("trecho fictício", f"titular {forma}"), "linha ", mascara(N1))
+          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 194, in reprova
+    rc, out = self.confere(define, **kw)
+              ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 185, in confere
+    return self.irpf("conferir", self.rel, define, "--fase", fase, "--hoje", hoje)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1468, in cmd_conferir\n    prob, d = conferir(ler(relatorio), ler(define), bases, regras, pendentes, escopo, fase, ctx)\n              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1119, in conferir\n    funil_ids = set(funil(regras, escopo))\n                    ~~~~~^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+======================================================================
+FAIL: test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide (test_f103_irpf_review.RegistroDoCpf.test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1146, in test_at014_cpf_inteiro_no_relatorio_reprova_e_nao_se_decide
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → a decisão ficou em sdd/reviews/IRPF_REVIEW_X.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at014_linha_sem_quem_quando_ou_motivo_nao_vale (test_f103_irpf_review.RegistroDoCpf.test_at014_linha_sem_quem_quando_ou_motivo_nao_vale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1119, in test_at014_linha_sem_quem_quando_ou_motivo_nao_vale
+    self.assertEqual(self.manter(d)[0], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 64 != 0
+
+======================================================================
+FAIL: test_at014_o_registro_de_um_cpf_nao_vale_para_outro (test_f103_irpf_review.RegistroDoCpf.test_at014_o_registro_de_um_cpf_nao_vale_para_outro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1128, in test_at014_o_registro_de_um_cpf_nao_vale_para_outro
+    self.assertEqual(self.manter(d)[0], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 64 != 0
+
+======================================================================
+FAIL: test_at014_o_registro_so_cresce (test_f103_irpf_review.RegistroDoCpf.test_at014_o_registro_so_cresce)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1185, in test_at014_o_registro_so_cresce
+    self.assertEqual(self.manter(d)[0], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 64 != 0
+
+======================================================================
+FAIL: test_at014_relatorio_decidido_com_cpf_nao_vai_ao_historico (test_f103_irpf_review.RegistroDoCpf.test_at014_relatorio_decidido_com_cpf_nao_vai_ao_historico)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1158, in test_at014_relatorio_decidido_com_cpf_nao_vai_ao_historico
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 1 : uso: irpf_review.py fronteira --snapshot <raiz> <arquivo-estado> [<relatorio>] | --comparar <raiz> <arquivo-estado> <relatorio> --selo <selo>
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at014_revisao_descartada_ou_refeita_nao_apaga_o_registro (test_f103_irpf_review.RegistroDoCpf.test_at014_revisao_descartada_ou_refeita_nao_apaga_o_registro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1166, in test_at014_revisao_descartada_ou_refeita_nao_apaga_o_registro
+    self.assertEqual(self.manter(d)[0], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 64 != 0
+
+======================================================================
+FAIL: test_at014_sem_cpf_nao_ha_o_que_manter (test_f103_irpf_review.RegistroDoCpf.test_at014_sem_cpf_nao_ha_o_que_manter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1196, in test_at014_sem_cpf_nao_ha_o_que_manter
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 1 : uso: verbo desconhecido: manter-cpf (use instalar · funil · alarme · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
+  → rode irpf_review.py --help para ver os verbos.
+RESULTADO: ERRO DE USO
+
+
+======================================================================
+FAIL: test_at014_sem_registro_ou_sem_a_linha_reprova (test_f103_irpf_review.RegistroDoCpf.test_at014_sem_registro_ou_sem_a_linha_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 1109, in test_at014_sem_registro_ou_sem_a_linha_reprova
+    out = self.reprova(d, self.dividendos(), "linha 3", mascara(N1), "manter-cpf")
+  File "<repo>/tests/test_f103_irpf_review.py", line 194, in reprova
+    rc, out = self.confere(define, **kw)
+              ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 185, in confere
+    return self.irpf("conferir", self.rel, define, "--fase", fase, "--hoje", hoje)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_f103_irpf_review.py", line 130, in irpf
+    self.assertNotIn("Traceback", out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Traceback' unexpectedly found in 'Traceback (most recent call last):\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 149, in <module>\n    main(sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/irpf_review.py", line 139, in main\n    _MOTOR.main(_TEMA, argv, doc=__doc__, skill=os.path.dirname(AQUI), entrada=os.path.abspath(__file__))\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 4215, in main\n    verbo(argv[1:])\n    ~~~~~^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1468, in cmd_conferir\n    prob, d = conferir(ler(relatorio), ler(define), bases, regras, pendentes, escopo, fase, ctx)\n              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 1119, in conferir\n    funil_ids = set(funil(regras, escopo))\n                    ~~~~~^^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 421, in funil\n    return {i: r for i, r in regras.items() if no_funil(r, escopo)}\n                                               ~~~~~~~~^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 404, in no_funil\n    if not no_periodo(regra, escopo):\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File "<repo>/.agents/skills/sdd-irpf-review/scripts/motor_revisao.py", line 388, in no_periodo\n    if de and escopo["ate"] and de > escopo["ate"]:\n              ~~~~~~^^^^^^^\nKeyError: \'ate\'\n'
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.411s
+
+FAILED (failures=14)
+[exit=1]

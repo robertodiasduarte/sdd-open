@@ -1,0 +1,30 @@
+feature_id: SDD_IRPF
+feature_codigo: F103.1
+slice_id: s2
+versao: 2.77.0
+data: 2026-12-30
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-014 com teste; 24 defeitos plantados em 11 critérios, todos acusados; gabarito em 10 de 10 casos, conferidos pelo Roberto como curador; Verify Gate exit 0 no código final (801 testes); as telas da NBC e da RTC iguais às da v2.76.0 em 62 de 62 comparações; revisão externa em 6 rodadas, sem achado pendente; semente igual à base irpf-legislacao; sdd-irpf-review 1.0.0, sdd-nbc-review 1.4.1 e sdd-rtc-review 1.4.1"
+descricao: "nova skill sdd-irpf-review: revisa o DEFINE do aluno contra as regras do imposto de renda da pessoa física e da retenção feita por quem paga a ela. Instala a base irpf-legislacao (246 regras, anos-calendário 2025 e 2026), filtra por período, residência fiscal e tipo de rendimento, e traz achados que o aluno decide um a um. Procura CPF no DEFINE antes de a IA ler, e nenhum arquivo é gravado com o número inteiro, fora o DEFINE em que o dono decidiu mantê-lo. As leituras do aluno ficam em irpf-proprio. O programa comum das três revisões foi ampliado; a NBC e a RTC seguem com as mesmas telas"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.77.0 no mesmo commit)
+trilha: completa
+review_externo: "dispensado — só a nova leitura do texto inteiro na versão final: o diff inteiro foi lido na rodada 4 (sdd/reports/reviews/EXTERNAL_REVIEW_20261229-200939), e as correções dela em diante, no programa e nos testes, nas rodadas 5 e 6 (sdd/reports/reviews/EXTERNAL_REVIEW_20261230-092431), a última sem achado do revisor e com 3 do auditor rebatidos por execução; depois da rodada 6 só um teste ficou mais exigente; escolha do Roberto em 2026-12-30"
+revisao_design: "concluída rodada=D4 design_sha256=04425377e6e5ca23b095c70a684e2634b8394ec06ccb83c6d9507833e181d500"
+avisos:
+  - "a base continua PENDENTE DE REVISÃO, de propósito: cada aluno contador revisa a sua cópia"
+  - "a skill ainda não é chamada sozinha no fim do Define, e a trava antes do Design não lê a linha Revisão IRPF: é a fatia 3"
+  - "a liminar dos lucros de 2025 (ADIs 7912 e 7914) precisa ser reconferida até 2027-03-01"
+  - "as 4 conferências da base valem até 2027-01-05; mudança publicada na base depois disso exige refazê-las"
+  - "CPF que passa sem ser achado: partido em duas linhas, colado a outro número por hífen ou ponto, logo depois de 0 e vírgula, sem pontuação e seguido de vírgula e 1 ou 2 algarismos, ou com dígito verificador errado; está escrito no manifest da skill"
+  - "a SD-COSIT-9-2012 segue sem ficha, por decisão do Roberto em 2026-12-28"
+  - "o texto que o aplicar grava no DEFINE pode acender o alarme das revisões NBC e RTC"
+  - "a RTC já publicada mantém dois defeitos de texto e três recusas que só a skill nova tem (achado em relatório sem revisão, id de achado repetido, gravação por link): correção à parte"
+  - "a revisão externa passou do limite do método com a liberação do Roberto em 2026-12-29 e 2026-12-30; custo total de US$ 8,17, dentro do limite de US$ 9"
+  - "o caso do aluguel do gabarito mudou de incompleto para divergente depois de ver o resultado, por decisão do Roberto em 2026-12-29"
+  - "raio de impacto por um leitor independente em 2026-12-29: nenhum consumidor quebra; as correções posteriores foram conferidas na própria sessão"
+  - "modelo sem preço em sdd/precos: claude-opus-5-6; o custo da sessão sai n/d"
+  - "suíte inteira sobre o código final: 5539 testes, 12 pulados e 1 falha, que não é do código: o test_python_resolver.Limpeza falha só na sessão do agente, pela proteção contra apagar arquivos"
+  - "sem Windows neste computador: ele roda na CI da tag, antes de a Release sair"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios"

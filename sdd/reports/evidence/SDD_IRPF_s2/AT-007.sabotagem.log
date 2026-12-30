@@ -1,0 +1,204 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at007
+# sabotagem: scripts/motor_revisao.py: «if escopo["ate"] is None or int(escopo["ate"][:4]) > ultimo:» → «if False:» (cópia de HEAD 753fdcba)
+# sem a sabotagem: exit 0
+  → ISEN-DOENCA-INICIO · Doença grave: a isenção começa na concessão do benefício, no laudo ou na data da doença que o laudo indicar · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-DOENCA-LAUDO · Doença grave: o laudo é de serviço médico oficial e não precisa provar sintoma atual · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-DOENCA-RESGATE · Doença grave: o resgate de previdência complementar, inclusive VGBL, também é isento · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-HERANCA-DOACAO · Herança e doação recebidas são isentas para quem recebe · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-INDENIZACOES · Indenizações isentas: acidente de trabalho, dano moral, dano material e desapropriação · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-PENSOES-ESPECIAIS · Pensões especiais isentas: talidomida, síndrome do vírus Zika e ex-combatente da FEB · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-RESCISAO · Rescisão do contrato: indenização e aviso prévio não trabalhado até o limite legal, e FGTS, são isentos · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-SEGUROS · Seguro de vida, sinistro e pecúlio por morte ou invalidez são isentos · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-SERVICOS-AMBIENTAIS · Pagamento por serviços ambientais é isento, com registro no cadastro nacional quando o contrato é particular · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-AJUSTE-2026 · Lucros e dividendos com retenção de 10%: o valor retido é acertado na declaração · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-ATE-2025-SEM-RETENCAO · Lucros e dividendos apurados até 2025 e aprovados até 31/12/2025: sem a retenção de 10% · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-CAPITALIZACAO-2026 · Lucros e dividendos incorporados ao capital desde 2026: a Receita aplica a retenção de 10% · premissa · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-EXCEDENTE · Lucros e dividendos acima do lucro apurado: a parte sem lastro é tributável · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-JCP-2026 · Juros sobre capital próprio desde 2026, pagos ao sócio à parte dos lucros e dividendos: 17,5% na fonte, definitivo · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-PRAZO-2026 · Lucros e dividendos: recolhimento da retenção pelo código 1841, até o último dia útil do 2º decêndio do mês seguinte · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-REINF · Lucros e dividendos distribuídos: a empresa informa na EFD-Reinf, mesmo sem retenção · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-RETENCAO-2026 · Lucros e dividendos pagos desde 2026: retenção de 10% quando a mesma empresa paga mais de R$ 50.000,00 no mês à mesma pessoa · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-SIMPLES-2026 · Lucros e dividendos pagos por empresa do Simples desde 2026: a Receita aplica a retenção de 10% · premissa · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-SIMPLES-LIMITE · Lucros e dividendos do sócio do Simples sem escrituração contábil: isenção limitada ao percentual de presunção · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-SOMA-MES-2026 · Lucros e dividendos em mais de um pagamento no mês: a retenção é recalculada sobre o total · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-AJUSTE · Tributação mínima: desconta a retenção de 10% dos dividendos e soma ao saldo da declaração · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-ALIQUOTA · Tributação mínima: alíquota de 0 a 10% entre R$ 600.000,00 e R$ 1.200.000,00, e de 10% daí em diante · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-BASE · Tributação mínima: a base soma também os rendimentos isentos e os de tributação exclusiva · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-DEDUCOES · Tributação mínima: o que se desconta do valor apurado · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-EXCLUSOES · Tributação mínima: lista fechada do que sai da base · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-LUCRO-ATE-2025 · Tributação mínima: lucros apurados até 2025 saem da base se aprovados até 31/12/2025 e pagos até 2028 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-QUEM · Tributação mínima: alcança quem recebe mais de R$ 600.000,00 no ano-calendário, desde 2026 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-REDUTOR · Tributação mínima: redutor quando empresa e sócio, somados, passam de 34%, 40% ou 45% · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-REDUTOR-SIMPLIFICADO · Tributação mínima: empresa fora do lucro real pode usar cálculo simplificado do lucro contábil no redutor · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-CODIGOS · Códigos de pagamento do imposto da pessoa física: 0190, 0246, 0211, 5320 e 7130 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-COMPLEMENTAR · Recolhimento complementar: antecipação facultativa até o último dia útil de dezembro, código 0246 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-DENUNCIA-ESPONTANEA · Imposto não declarado, pago com juros antes de procedimento fiscal: sem multa de mora · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-MINIMO-DARF · Imposto abaixo de R$ 10,00 não é recolhido: soma-se ao do período seguinte · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-MULTA-DECLARACAO · Multa por atraso na declaração: 1% ao mês sobre o imposto devido, no máximo 20% · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-MULTA-MORA · Pagamento em atraso: multa de 0,33% ao dia, até 20%, mais Selic e 1% · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-MULTA-OFICIO · Imposto cobrado em lançamento de ofício: multa de 75%, e de 50% pelo carnê-leão não pago · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-NAO-RETIDO · Imposto que a fonte deixou de reter: depois do prazo da declaração, a cobrança passa para quem recebeu · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-QUOTAS · Saldo do imposto: até 8 quotas, nenhuma abaixo de R$ 50,00, com 1% na segunda e Selic desde a terceira · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-RESTITUICAO · Restituição: Selic desde o prazo de entrega, com ordem de prioridade, em conta do próprio contribuinte · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-RETIFICACAO · Imposto que mudou na retificadora: mantém o número de quotas e acerta as vencidas · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RESID-AUSENCIA · Residência fiscal na ausência: até 12 meses continua residente, se não comunicou a saída · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RESID-CHEGADA · Residência fiscal adquirida no ano: deduções desde a data da mudança e bens pelo valor da chegada · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RESID-QUEM · Residência fiscal: quem é residente no Brasil para o imposto · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RESID-VISTO-TEMPORARIO · Residência fiscal com visto temporário: na chegada, se há emprego, ou ao completar 184 dias · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-ANOS-ANTERIORES · Rendimentos acumulados de anos anteriores: imposto só na fonte, com a tabela multiplicada pelos meses · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-DEDUCOES · Rendimentos acumulados: saem as despesas com a ação, a pensão alimentícia e a previdência oficial · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-JUROS-MORA · Rendimentos acumulados: juros de mora por atraso no pagamento da remuneração não são tributados · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-MESMO-ANO · Rendimentos acumulados do próprio ano: tributados no mês do recebimento, sobre o total · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-OPCAO · Rendimentos acumulados: opção por levar tudo ao ajuste anual, sem volta depois do prazo · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-PARCELAS · Rendimentos acumulados em parcelas: os meses são divididos na proporção de cada uma · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-REDUTOR-2026 · Rendimentos acumulados em 2026: a instrução manda observar a redução, sem dizer se multiplica pelos meses · nao-confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-SUCESSOR · Rendimentos acumulados pagos a herdeiro: vale o mesmo número de meses da pessoa falecida · confirmado · irpf-legislacao · data-base 2026-12-27
+  → SAIDA-SEM-COMUNICAR · Saída definitiva sem comunicação nem declaração: 12 meses tributado como residente · confirmado · irpf-legislacao · data-base 2026-12-27
+  → TAB-ANUAL-2026 · Tabela anual do ano-calendário 2026 (exercício 2027): isento até R$ 29.145,60 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → TAB-MENSAL-2025-MAI · Tabela progressiva mensal desde maio de 2025: isento até R$ 2.428,80 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → TAB-REDUTOR-ANUAL-2026 · Redutor anual do imposto desde o ano-calendário 2026: zera até R$ 60.000,00 e some acima de R$ 88.200,00 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → TAB-REDUTOR-MENSAL-2026 · Redutor mensal do imposto desde 2026: zera até R$ 5.000,00 e some acima de R$ 7.350,00 · confirmado · irpf-legislacao · data-base 2026-12-27
+RESULTADO: FUNIL — 112 de 246 regras (anos-calendário de 2026 até 2027 · residência residente · rendimentos lucros-dividendos)
+
+
+======================================================================
+FAIL: test_at007_periodo_alem_ou_antes_do_que_a_base_cobre (test_f103_irpf_review.Cobertura.test_at007_periodo_alem_ou_antes_do_que_a_base_cobre) [de 2026 até aberto]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 680, in test_at007_periodo_alem_ou_antes_do_que_a_base_cobre
+    self.assertEqual("**Anos cobertos:**" in out, aviso is not None, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True :   → CLEAO-AJUSTE · Carnê-leão: o imposto pago é antecipação e é descontado na declaração · confirmado · irpf-legislacao · data-base 2026-12-27
+  → CLEAO-CARTORIO · Carnê-leão: emolumentos de cartório são sempre do titular, mesmo pagos por empresa · confirmado · irpf-legislacao · data-base 2026-12-27
+  → CLEAO-CONVERSAO · Carnê-leão: rendimento em moeda estrangeira passa por dólar e pela cotação de compra da quinzena anterior · confirmado · irpf-legislacao · data-base 2026-12-27
+  → CLEAO-DEDUCOES · Carnê-leão: deduções do mês ou desconto simplificado, sem repetir o que já foi usado na fonte · confirmado · irpf-legislacao · data-base 2026-12-27
+  → CLEAO-DEPENDENTE · Carnê-leão: rendimento do dependente é tributado como dele, e não somado ao do titular · confirmado · irpf-legislacao · data-base 2026-12-27
+  → CLEAO-EXTERIOR · Carnê-leão e exterior: salário, aluguel e aposentadoria entram; aplicações e dividendos do exterior vão só para a declaração · confirmado · irpf-legislacao · data-base 2026-12-27
+  → CLEAO-IMPOSTO-EXTERIOR · Carnê-leão: imposto pago no exterior compensa se houver acordo ou reciprocidade, até um limite · confirmado · irpf-legislacao · data-base 2026-12-27
+  → CLEAO-LIVRO-CAIXA · Carnê-leão: excesso de livro-caixa passa para os meses seguintes, só até dezembro · confirmado · irpf-legislacao · data-base 2026-12-27
+  → CLEAO-PRAZO · Carnê-leão: vence no último dia útil do mês seguinte, com o código 0190 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → CLEAO-QUEM · Carnê-leão: recolhimento mensal de quem recebe de pessoa física ou do exterior · confirmado · irpf-legislacao · data-base 2026-12-27
+  → CLEAO-REDUTOR-2026 · Carnê-leão desde 2026: também tem o redutor mensal do imposto · confirmado · irpf-legislacao · data-base 2026-12-27
+  → CLEAO-SOMA-MES · Carnê-leão: soma tudo o que foi recebido no mês, com a tabela do mês do recebimento · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DAA-BASE · Declaração anual: a base soma os rendimentos tributáveis do ano e subtrai as deduções legais ou o desconto simplificado · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DAA-BENS · Declaração de bens: valores de aquisição, e não de mercado, em 31 de dezembro · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DAA-CASAL · Declaração do casal: em separado, com metade dos rendimentos comuns ou o total em um só, ou em conjunto · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DAA-DEPENDENTE-SOMA · Declaração anual: os rendimentos do dependente somam aos do titular · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DAA-DIVIDAS · Declaração de dívidas: informa-se a que passa de R$ 5.000,00 em 31 de dezembro · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DAA-ESPOLIO · Declaração de espólio: inicial, intermediárias e final, em nome de quem faleceu · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DAA-ESPOLIO-FINAL · Declaração final de espólio: último dia útil de abril do ano seguinte, sem quotas e sem desconto simplificado · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DAA-IMPOSTO-RETIDO · Declaração anual: imposto retido só é compensado com comprovante e com o rendimento declarado · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DAA-PATRIMONIO-DESCOBERTO · Declaração anual: aumento de patrimônio sem rendimento que o explique é tributável · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DAA-PRAZO-LEI · Declaração anual: o prazo da lei é o último dia útil de abril, e a Receita pode prorrogar dentro do ano · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DAA-RETIFICAR · Declaração retificadora: substitui a anterior por inteiro e exige o número do recibo · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DAA-RETIFICAR-5-ANOS · Declaração retificadora: com imposto antecipado, o direito de retificar acaba em cinco anos, contados de 31 de dezembro do ano-calendário · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DAA-RETIFICAR-OPCAO · Declaração retificadora: depois do prazo de entrega não se troca o desconto simplificado pelas deduções, nem o contrário · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DAA-RETIFICAR-SEM-ANTECIPACAO · Declaração retificadora: sem imposto antecipado, os cinco anos contam de 1º de janeiro do ano seguinte ao da entrega · premissa · irpf-legislacao · data-base 2026-12-27
+  → DED-DEPENDENTE-QUEM · Quem pode ser dependente: cônjuge, filhos até 21 ou 24 anos, pais e outros casos da lista · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DED-DEPENDENTE-UNICO · O mesmo dependente não pode ser deduzido por dois contribuintes ao mesmo tempo · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DED-DEPENDENTE-VALOR · Dedução por dependente: R$ 189,59 por mês e R$ 2.275,08 por ano · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DED-INCENTIVOS-LIMITE · Doações e incentivos deduzem do imposto até 6%, ou 7% quando há projeto esportivo · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DED-INSTRUCAO · Despesa com instrução é dedutível só na declaração, até R$ 3.561,50 por pessoa · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DED-LIVRO-CAIXA · Trabalho não assalariado deduz despesas de livro-caixa até o valor da receita do mês · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DED-MENSAL-LISTA · O que a fonte pagadora pode deduzir da base mensal do imposto · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DED-PENSAO-PAGA · Pensão alimentícia paga é dedutível se vier de decisão judicial, acordo homologado ou escritura · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DED-PREVIDENCIA-COMPLEMENTAR · Previdência complementar é dedutível até 12% dos rendimentos da declaração · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DED-PREVIDENCIA-OFICIAL · Contribuição à previdência oficial é dedutível, sem limite próprio, no mês e no ano · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DED-PRONON-PRONAS-2026 · Pronon e Pronas/PCD: a pessoa física não deduz a doação feita desde 2026 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DED-SAUDE · Despesa médica é dedutível só na declaração, sem limite de valor, do contribuinte e dos dependentes · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DED-SAUDE-COMPROVACAO · O comprovante de despesa médica identifica o prestador, quem pagou e quem foi tratado · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DED-SIMPLIF-ANUAL-2026 · Desconto simplificado anual desde o ano-calendário 2026: 20%, até R$ 17.640,00 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → DED-SIMPLIF-MENSAL-2025-MAI · Desconto simplificado mensal desde maio de 2025: R$ 607,20 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → FONTE-ADIANTAMENTO · Adiantamento não tem retenção se o rendimento for pago por inteiro no próprio mês · confirmado · irpf-legislacao · data-base 2026-12-27
+  → FONTE-MINIMO-10 · Dispensa de retenção quando o imposto é de até R$ 10,00 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → FONTE-OBRIGADOS · Quem retém: todo pagador de salário e a pessoa jurídica que paga qualquer rendimento a pessoa física · confirmado · irpf-legislacao · data-base 2026-12-27
+  → FONTE-PRAZO · Imposto retido de pessoa física é recolhido até o último dia útil do segundo decêndio do mês seguinte · confirmado · irpf-legislacao · data-base 2026-12-27
+  → FONTE-PRAZO-DOMESTICO · Imposto retido do empregado doméstico é recolhido até o dia 20 do mês seguinte · confirmado · irpf-legislacao · data-base 2026-12-27
+  → FONTE-REAJUSTE · Quando a fonte assume o imposto, o valor pago é líquido e o bruto é reajustado · confirmado · irpf-legislacao · data-base 2026-12-27
+  → FONTE-SOMA-MES · A retenção soma tudo o que a mesma fonte pagou à pessoa no mês, inclusive matriz e filiais · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-65-13 · Isenção dos 65 anos no 13º: outra parcela de R$ 1.903,98, só no cálculo do 13º · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-65-ANOS · Aposentadoria e pensão a partir dos 65 anos: isenção de até R$ 1.903,98 por mês · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-65-LIMITE · Isenção dos 65 anos: um só limite por mês, somadas todas as fontes, sem compensar entre meses · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-BENEFICIOS-PREVIDENCIA · Seguro-desemprego, auxílio-doença, auxílio-acidente e auxílio-funeral pagos pela previdência são isentos · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-BOLSA-ESTUDO · Bolsa de estudo ou pesquisa é isenta só quando é doação, sem contrapartida · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-CONDOMINIO · Condomínio residencial: até R$ 24.000,00 por ano de receitas próprias são isentos · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-DOENCA-GRAVE · Doença grave: isentos os proventos de aposentadoria, reforma e pensão, sem limite de valor · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-DOENCA-INICIO · Doença grave: a isenção começa na concessão do benefício, no laudo ou na data da doença que o laudo indicar · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-DOENCA-LAUDO · Doença grave: o laudo é de serviço médico oficial e não precisa provar sintoma atual · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-DOENCA-RESGATE · Doença grave: o resgate de previdência complementar, inclusive VGBL, também é isento · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-HERANCA-DOACAO · Herança e doação recebidas são isentas para quem recebe · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-INDENIZACOES · Indenizações isentas: acidente de trabalho, dano moral, dano material e desapropriação · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-PENSOES-ESPECIAIS · Pensões especiais isentas: talidomida, síndrome do vírus Zika e ex-combatente da FEB · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-RESCISAO · Rescisão do contrato: indenização e aviso prévio não trabalhado até o limite legal, e FGTS, são isentos · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-SEGUROS · Seguro de vida, sinistro e pecúlio por morte ou invalidez são isentos · confirmado · irpf-legislacao · data-base 2026-12-27
+  → ISEN-SERVICOS-AMBIENTAIS · Pagamento por serviços ambientais é isento, com registro no cadastro nacional quando o contrato é particular · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-AJUSTE-2026 · Lucros e dividendos com retenção de 10%: o valor retido é acertado na declaração · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-ATE-2025-SEM-RETENCAO · Lucros e dividendos apurados até 2025 e aprovados até 31/12/2025: sem a retenção de 10% · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-CAPITALIZACAO-2026 · Lucros e dividendos incorporados ao capital desde 2026: a Receita aplica a retenção de 10% · premissa · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-EXCEDENTE · Lucros e dividendos acima do lucro apurado: a parte sem lastro é tributável · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-JCP-2026 · Juros sobre capital próprio desde 2026, pagos ao sócio à parte dos lucros e dividendos: 17,5% na fonte, definitivo · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-PRAZO-2026 · Lucros e dividendos: recolhimento da retenção pelo código 1841, até o último dia útil do 2º decêndio do mês seguinte · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-REINF · Lucros e dividendos distribuídos: a empresa informa na EFD-Reinf, mesmo sem retenção · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-RETENCAO-2026 · Lucros e dividendos pagos desde 2026: retenção de 10% quando a mesma empresa paga mais de R$ 50.000,00 no mês à mesma pessoa · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-SIMPLES-2026 · Lucros e dividendos pagos por empresa do Simples desde 2026: a Receita aplica a retenção de 10% · premissa · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-SIMPLES-LIMITE · Lucros e dividendos do sócio do Simples sem escrituração contábil: isenção limitada ao percentual de presunção · confirmado · irpf-legislacao · data-base 2026-12-27
+  → LUCRO-SOMA-MES-2026 · Lucros e dividendos em mais de um pagamento no mês: a retenção é recalculada sobre o total · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-AJUSTE · Tributação mínima: desconta a retenção de 10% dos dividendos e soma ao saldo da declaração · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-ALIQUOTA · Tributação mínima: alíquota de 0 a 10% entre R$ 600.000,00 e R$ 1.200.000,00, e de 10% daí em diante · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-BASE · Tributação mínima: a base soma também os rendimentos isentos e os de tributação exclusiva · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-DEDUCOES · Tributação mínima: o que se desconta do valor apurado · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-EXCLUSOES · Tributação mínima: lista fechada do que sai da base · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-LUCRO-ATE-2025 · Tributação mínima: lucros apurados até 2025 saem da base se aprovados até 31/12/2025 e pagos até 2028 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-QUEM · Tributação mínima: alcança quem recebe mais de R$ 600.000,00 no ano-calendário, desde 2026 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-REDUTOR · Tributação mínima: redutor quando empresa e sócio, somados, passam de 34%, 40% ou 45% · confirmado · irpf-legislacao · data-base 2026-12-27
+  → MINIMA-REDUTOR-SIMPLIFICADO · Tributação mínima: empresa fora do lucro real pode usar cálculo simplificado do lucro contábil no redutor · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-CODIGOS · Códigos de pagamento do imposto da pessoa física: 0190, 0246, 0211, 5320 e 7130 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-COMPLEMENTAR · Recolhimento complementar: antecipação facultativa até o último dia útil de dezembro, código 0246 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-DENUNCIA-ESPONTANEA · Imposto não declarado, pago com juros antes de procedimento fiscal: sem multa de mora · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-MINIMO-DARF · Imposto abaixo de R$ 10,00 não é recolhido: soma-se ao do período seguinte · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-MULTA-DECLARACAO · Multa por atraso na declaração: 1% ao mês sobre o imposto devido, no máximo 20% · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-MULTA-MORA · Pagamento em atraso: multa de 0,33% ao dia, até 20%, mais Selic e 1% · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-MULTA-OFICIO · Imposto cobrado em lançamento de ofício: multa de 75%, e de 50% pelo carnê-leão não pago · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-NAO-RETIDO · Imposto que a fonte deixou de reter: depois do prazo da declaração, a cobrança passa para quem recebeu · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-QUOTAS · Saldo do imposto: até 8 quotas, nenhuma abaixo de R$ 50,00, com 1% na segunda e Selic desde a terceira · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-RESTITUICAO · Restituição: Selic desde o prazo de entrega, com ordem de prioridade, em conta do próprio contribuinte · confirmado · irpf-legislacao · data-base 2026-12-27
+  → PAG-RETIFICACAO · Imposto que mudou na retificadora: mantém o número de quotas e acerta as vencidas · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RESID-AUSENCIA · Residência fiscal na ausência: até 12 meses continua residente, se não comunicou a saída · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RESID-CHEGADA · Residência fiscal adquirida no ano: deduções desde a data da mudança e bens pelo valor da chegada · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RESID-QUEM · Residência fiscal: quem é residente no Brasil para o imposto · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RESID-VISTO-TEMPORARIO · Residência fiscal com visto temporário: na chegada, se há emprego, ou ao completar 184 dias · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-ANOS-ANTERIORES · Rendimentos acumulados de anos anteriores: imposto só na fonte, com a tabela multiplicada pelos meses · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-DEDUCOES · Rendimentos acumulados: saem as despesas com a ação, a pensão alimentícia e a previdência oficial · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-JUROS-MORA · Rendimentos acumulados: juros de mora por atraso no pagamento da remuneração não são tributados · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-MESMO-ANO · Rendimentos acumulados do próprio ano: tributados no mês do recebimento, sobre o total · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-OPCAO · Rendimentos acumulados: opção por levar tudo ao ajuste anual, sem volta depois do prazo · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-PARCELAS · Rendimentos acumulados em parcelas: os meses são divididos na proporção de cada uma · confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-REDUTOR-2026 · Rendimentos acumulados em 2026: a instrução manda observar a redução, sem dizer se multiplica pelos meses · nao-confirmado · irpf-legislacao · data-base 2026-12-27
+  → RRA-SUCESSOR · Rendimentos acumulados pagos a herdeiro: vale o mesmo número de meses da pessoa falecida · confirmado · irpf-legislacao · data-base 2026-12-27
+  → SAIDA-SEM-COMUNICAR · Saída definitiva sem comunicação nem declaração: 12 meses tributado como residente · confirmado · irpf-legislacao · data-base 2026-12-27
+  → TAB-ANUAL-2026 · Tabela anual do ano-calendário 2026 (exercício 2027): isento até R$ 29.145,60 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → TAB-MENSAL-2025-MAI · Tabela progressiva mensal desde maio de 2025: isento até R$ 2.428,80 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → TAB-REDUTOR-ANUAL-2026 · Redutor anual do imposto desde o ano-calendário 2026: zera até R$ 60.000,00 e some acima de R$ 88.200,00 · confirmado · irpf-legislacao · data-base 2026-12-27
+  → TAB-REDUTOR-MENSAL-2026 · Redutor mensal do imposto desde 2026: zera até R$ 5.000,00 e some acima de R$ 7.350,00 · confirmado · irpf-legislacao · data-base 2026-12-27
+RESULTADO: FUNIL — 112 de 246 regras (anos-calendário de 2026 até aberto · residência residente · rendimentos lucros-dividendos)
+
+
+======================================================================
+FAIL: test_at007_periodo_alem_ou_antes_do_que_a_base_cobre (test_f103_irpf_review.Cobertura.test_at007_periodo_alem_ou_antes_do_que_a_base_cobre) [de 2024 até aberto]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 681, in test_at007_periodo_alem_ou_antes_do_que_a_base_cobre
+    self.aprova(d, self.dividendos(anos=aviso))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>", line 210, in aprova
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → linha Anos cobertos: esperado '**Anos cobertos:** a base não cobre os anos antes de 2025.'
+RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.400s
+
+FAILED (failures=4)
+[exit=1]

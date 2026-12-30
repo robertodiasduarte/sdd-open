@@ -1,0 +1,108 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at010
+# sabotagem: scripts/motor_revisao.py: «erros += [e for e in limpar_textos({"--quem": quem, "--motivo": motivo})[0] if e not in erros]» → «pass» (cópia de HEAD 753fdcba)
+# sem a sabotagem: exit 0
+..FFFFFFFFF...
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--quem —]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 998, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → R-2 recusada: não volta enquanto o texto da semente for o mesmo; a sua base não foi alterada
+  → o motivo ficou em sdd/IRPF_SEMENTE.md
+RESULTADO: RECUSA REGISTRADA — R-2
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--motivo —]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 998, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ℹ️ esta versão de R-2 já foi decidida em 29/12/2026 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--quem -]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 998, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ℹ️ esta versão de R-2 já foi decidida em 29/12/2026 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--motivo -]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 998, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ℹ️ esta versão de R-2 já foi decidida em 29/12/2026 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--quem ...]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 998, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ℹ️ esta versão de R-2 já foi decidida em 29/12/2026 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--motivo ...]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 998, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ℹ️ esta versão de R-2 já foi decidida em 29/12/2026 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--quem n/a]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 998, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ℹ️ esta versão de R-2 já foi decidida em 29/12/2026 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava) [--motivo n/a]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 998, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → ℹ️ esta versão de R-2 já foi decidida em 29/12/2026 (recusar); nada foi gravado.
+RESULTADO: JÁ DECIDIDA
+
+
+======================================================================
+FAIL: test_at010_decidir_com_marcador_de_vazio_nao_grava (test_f103_irpf_review.Novidades.test_at010_decidir_com_marcador_de_vazio_nao_grava)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 1001, in test_at010_decidir_com_marcador_de_vazio_nao_grava
+    self.assertEqual(arvore(self.p), antes)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'sdd/IRPF_SEMENTE.md': '7930403b9e1117f4562719[1432 chars]fa7'} != {'sdd/kb/_index.yaml': '95821687d4c90d780980fc0[1341 chars]fa7'}
+Diff is 1629 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 6 tests in 8.790s
+
+FAILED (failures=9)
+[exit=1]
