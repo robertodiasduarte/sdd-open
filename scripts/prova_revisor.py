@@ -982,7 +982,7 @@ def ler_partes(med, registro_chave):
     for nome, itens_parte in (registro_chave.get("partes") or {"folha.md": list(chave)}).items():
         arq = os.path.join(med.pasta, nome)
         if not os.path.isfile(arq):
-            uso("falta uma folha da medida: %s" % nome, "recupere o arquivo em %s; sem ele, não há placar." % med.pasta)
+            uso("falta uma folha da medida: %s" % nome, "recupere o arquivo em %s, ou apague todas e rode `corrigir --id %s` para ler do zero." % (med.pasta, med.id))
         leitor, codigo, dito_parte, sem = ler_folha(arq)
         if set(dito_parte) != set(itens_parte):
             uso("a folha não tem os mesmos itens da chave: algum título `### Item` de %s foi apagado, ou o arquivo é de outra parte ou "
@@ -1158,7 +1158,7 @@ def limites(registro, numeros, altos):
 def cmd_placar(op, conj):
     med, registro = abre_medida(op, conj)
     arq_chave = os.path.join(med.pasta, "chave.json")
-    if not os.path.isfile(arq_chave) or not folhas_de(med):
+    if not os.path.isfile(arq_chave):
         uso("a medida %s ainda não tem folha" % med.id, "rode `corrigir --id %s` antes." % med.id)
     registro_chave = le_json(arq_chave)
     chave = registro_chave["itens"]

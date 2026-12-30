@@ -487,6 +487,12 @@ class Partes(s1.Base):
         rc, out = self.prova("placar", "--id", "m")
         self.assertEqual(rc, 64, out)
         self.assertIn("falta uma folha da medida: folha-2.md", out)
+        primeira = um.read_bytes()
+        um.unlink()   # todas sumiram: a recusa ainda diz o nome de uma
+        rc, out = self.prova("placar", "--id", "m")
+        self.assertEqual(rc, 64, out)
+        self.assertIn("falta uma folha da medida: folha-1.md", out)
+        um.write_bytes(primeira)
         dois.write_bytes(guardada)
         rc, out = self.reparte("1")
         self.assertEqual(rc, 64, out)
