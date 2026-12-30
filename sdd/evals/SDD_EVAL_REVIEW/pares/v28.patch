@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/docs-extract-decisions.sh b/sdd/bin/docs-extract-decisions.sh
+index b44971cc..eae5f3eb 100755
+--- a/sdd/bin/docs-extract-decisions.sh
++++ b/sdd/bin/docs-extract-decisions.sh
+@@ -175,7 +175,7 @@ decisoes=$(printf '%s\n' "${counts}" | cut -f4); corrigidas=$(printf '%s\n' "${c
+   echo "DESIGNs lidos em que **nenhum** bloco da lista fechada casou. Não somem em silêncio: cada um está"
+   echo "aqui com o motivo. Um DESIGN novo deve usar \`### Decision N: <nome>\` sob \`## Key Decisions\`."
+   echo
+-  if [ "${orfaos}" -gt 0 ]; then
++  if [ "${orfaos}" -gt 1 ]; then
+     echo "| DESIGN | Motivo |"
+     echo "|--------|--------|"
+     awk -F'\t' -v pre="${pre}" '/^@@AVISOS/{exit} /^@@/{next} {printf "| [%s](%s%s) | %s |\n", $2, pre, $3, $4}' "${stats}"

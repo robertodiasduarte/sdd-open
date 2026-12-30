@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/desempenho-varredura.sh b/sdd/bin/desempenho-varredura.sh
+index 05722943..519afdda 100644
+--- a/sdd/bin/desempenho-varredura.sh
++++ b/sdd/bin/desempenho-varredura.sh
+@@ -545,7 +545,7 @@ def fecha_parenteses(t, abre):
+         c = t[i]
+         if c in ("'", '"'):
+             j = t.find(c, i + 1)
+-            i = n if j < 0 else j + 1
++            i = n if j < 0 else j + (2 if t[j:j + 2] == c * 2 else 1)
+             continue
+         if c == "(":
+             nivel += 1

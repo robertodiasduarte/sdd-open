@@ -1,0 +1,13 @@
+diff --git a/bin/lib/assinatura.sh b/bin/lib/assinatura.sh
+index 0a13f487..56049324 100644
+--- a/bin/lib/assinatura.sh
++++ b/bin/lib/assinatura.sh
+@@ -44,7 +44,7 @@ conferiveis() {
+     for e in .agents/skills/sdd-*; do set -- "$@" "${e}"; done
+     # a lista tem 1 caminho por linha: um nome com quebra de linha se passaria por outros, e o pacote não tem nenhum
+     if find "$@" -name $'*\n*' 2>/dev/null | grep . >/dev/null; then echo "(nome de arquivo com quebra de linha)"; fi
+-    find "$@" ! \( -type f -name .DS_Store \) 2>/dev/null | while IFS= read -r e; do
++    find "$@" ! -name .DS_Store 2>/dev/null | while IFS= read -r e; do
+       if [ -L "${e}" ] || [ ! -d "${e}" ] || [ ! -r "${e}" ] || [ ! -x "${e}" ]; then printf '%s\n' "${e}"; fi
+     done | LC_ALL=C sort
+     exit 0 )

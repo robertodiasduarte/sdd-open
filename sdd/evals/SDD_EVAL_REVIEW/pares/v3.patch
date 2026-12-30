@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/seguranca-motor.py b/sdd/bin/seguranca-motor.py
+index 6f5f27e4..c0a157b9 100755
+--- a/sdd/bin/seguranca-motor.py
++++ b/sdd/bin/seguranca-motor.py
+@@ -976,7 +976,7 @@ def montar_relatorio(resumo, camadas, excecoes, anterior, data):
+         porque = "—" if not c["motivo"] else "%s → %s" % (causa, conserto)
+         l.append("| %s | %s | %s | %s |" % (n, CAMADA_NOME[n], ESTADO_PALAVRA[c["estado"]], porque.replace("|", "/")))
+     falharam = (camadas["2"]["detalhe"] or {}).get("falharam") or []
+-    if falharam:
++    if len(falharam) > LIMITE_ONDE:
+         l += ["", "Migrations que não aplicaram (%d de %d):" % (len(falharam), camadas["2"]["detalhe"]["migrations"])]
+         l += ["- `%s` — %s" % (f["migration"], f["classe"]) for f in falharam[:LIMITE_ONDE]]
+         if len(falharam) > LIMITE_ONDE:

@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/ledger-revisao-lint.sh b/sdd/bin/ledger-revisao-lint.sh
+index 0aed3f3e..14e1a7a1 100755
+--- a/sdd/bin/ledger-revisao-lint.sh
++++ b/sdd/bin/ledger-revisao-lint.sh
+@@ -304,7 +304,7 @@ for arq, texto in textos:
+         if not ACHADO_RE.match(achado):
+             acusa("achado `%s` fora do formato R<n> ou N<n>, com @<engine> opcional: copie o id do arquivo de "
+                   "vereditos" % achado)
+-        if sev not in SEV:
++        if not sev:
+             acusa("severidade `%s` fora de HIGH, MED, LOW" % sev)
+         if veredito not in VEREDITOS:
+             acusa("veredito `%s` fora de APLICADA, REBATIDA_EVIDENCIA, REBATIDA_ESCOPO" % veredito)

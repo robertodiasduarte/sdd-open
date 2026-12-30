@@ -1,0 +1,13 @@
+diff --git a/.agents/skills/sdd-release/scripts/deploy-espera-testes.py b/.agents/skills/sdd-release/scripts/deploy-espera-testes.py
+index 3a5c160f..46b58b15 100755
+--- a/.agents/skills/sdd-release/scripts/deploy-espera-testes.py
++++ b/.agents/skills/sdd-release/scripts/deploy-espera-testes.py
+@@ -224,8 +224,6 @@ def nome_do_passo(st):
+ def publica(st):
+     if not isinstance(st, dict):
+         return False
+-    if st.get("uses") and PUBLICA_USES.search(str(st["uses"])):
+-        return True
+     return any(PUBLICA_RUN.search(l) for l in linhas_de_comando(st.get("run")))
+ 
+ 

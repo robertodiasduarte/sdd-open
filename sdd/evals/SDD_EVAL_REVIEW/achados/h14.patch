@@ -1,0 +1,13 @@
+diff --git a/scripts/prova_revisor.py b/scripts/prova_revisor.py
+index abd9d088..6131a9c8 100644
+--- a/scripts/prova_revisor.py
++++ b/scripts/prova_revisor.py
+@@ -1001,7 +1001,7 @@ def ler_partes(med, registro_chave):
+ 
+ def concorda_bem(amostra):
+     """A leitura negou pelo menos 9 em 10 dos achados que o programa descartou sozinho."""
+-    return amostra.count("nao") * 10 >= len(amostra) * 9
++    return amostra.count("nao") * 10 >= len(amostra) * 8
+ 
+ 
+ def contar(conj, med, modelo, info, todas, lido):

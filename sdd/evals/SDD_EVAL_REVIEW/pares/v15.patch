@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/seguranca-app.sh b/sdd/bin/seguranca-app.sh
+index eefbdc88..fb03f285 100755
+--- a/sdd/bin/seguranca-app.sh
++++ b/sdd/bin/seguranca-app.sh
+@@ -623,7 +623,7 @@ def julgar_cabecalhos(r):
+             marca("A15-versao", escrever_valor("texto", "%s: %s" % (nome, v)))
+     for c in r.todos("set-cookie"):
+         flags = [p.strip().split("=", 1)[0].lower() for p in c.split(";")[1:]]
+-        if "secure" not in flags or "httponly" not in flags:
++        if "secure" in flags and "httponly" not in flags:
+             marca("A24-cookie", escrever_valor("cookie", c))
+ 
+ 

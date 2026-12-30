@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/desempenho-varredura.sh b/sdd/bin/desempenho-varredura.sh
+index 05722943..82827d5f 100644
+--- a/sdd/bin/desempenho-varredura.sh
++++ b/sdd/bin/desempenho-varredura.sh
+@@ -608,7 +608,7 @@ AUTH = re.compile(r"(?i)\bauth\s*\.\s*(?:uid|jwt|role)\s*\(\s*\)|\bcurrent_setti
+ ANTES_SELECT = re.compile(r"(?i)\(\s*select\s*$")
+ UID_COL = [re.compile(r"(?i)(?:\(\s*select\s+)?auth\s*\.\s*uid\s*\(\s*\)\s*\)?\s*=\s*(" + IDENT + r")"),
+            re.compile(r"(?i)(" + IDENT + r")\s*=\s*\(?\s*(?:select\s+)?auth\s*\.\s*uid\s*\(\s*\)")]
+-ILIKE_SQL = re.compile(r"(?i)(?:\bilike\b|~~\*)\s*'%")
++ILIKE_SQL = re.compile(r"(?i)(?:\bilike\b|~~\*)\s*'+%")
+ TRGM = re.compile(r"(?i)\bg(?:in|ist)_trgm_ops\b")
+ 
+ def analisar(textos):

@@ -1,0 +1,12 @@
+diff --git a/sdd/bin/roadmap-gravar.sh b/sdd/bin/roadmap-gravar.sh
+index ff44a102..3e77eb4d 100644
+--- a/sdd/bin/roadmap-gravar.sh
++++ b/sdd/bin/roadmap-gravar.sh
+@@ -352,7 +352,6 @@ if INVEST_NOVA is not None:
+ 
+ # F53: a conta da frente (sdd/contas/<ID>.md) vai no mesmo commit; "nao fazer" grava a decisão na frente
+ CONTA_NOVA = None
+-NAO_FAZER = None   # a decisão "não fazer: <motivo>; poupa <N> h", quando a escolha da conta é nao fazer
+ if VERBO == "conta":
+     CONTA_NOVA = ler_ficha_arquivo(OPC["--de"], "a conta")
+ elif VERBO == "incluir" and "--conta" in OPC:

@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/governanca-bloco.py b/sdd/bin/governanca-bloco.py
+index 13fce12d..f341cb7f 100755
+--- a/sdd/bin/governanca-bloco.py
++++ b/sdd/bin/governanca-bloco.py
+@@ -150,7 +150,7 @@ def main(argv: list) -> int:
+         gravou = any(mesmo(m, saida) for m in mudou)
+         if res == "REVISADO" and not gravou:
+             erros.append("REVISADO, mas a fronteira não mostra MUDOU: " + saida)
+-        if res != "REVISADO" and gravou:
++        if not res and gravou:
+             erros.append(res + ", mas o revisor gravou o relatório (MUDOU: " + saida + ")")
+ 
+     if erros or res not in RESULTADOS:

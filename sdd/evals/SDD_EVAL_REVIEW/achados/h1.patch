@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/design-lint.py b/sdd/bin/design-lint.py
+index b123e637..be866fcb 100644
+--- a/sdd/bin/design-lint.py
++++ b/sdd/bin/design-lint.py
+@@ -142,7 +142,7 @@ def lint_ferramentas(corpo: list, ferramentas: dict, numeros_prompt: set) -> lis
+             return "Ferramenta %d (%s) sem o campo %s" % (n, nome, campo)
+ 
+         for campo in CAMPOS_FERRAMENTA:
+-            if campo not in valores or vazio_ou_molde(valores[campo]):
++            if campo != "Reversível?" and (campo not in valores or vazio_ou_molde(valores[campo])):
+                 faltas.append(falta(campo))
+         reversivel = valores.get("Reversível?", "").strip("`* ").lower()
+         if "Reversível?" in valores and not vazio_ou_molde(valores["Reversível?"]) and reversivel not in ("sim", "não"):

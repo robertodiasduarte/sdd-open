@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/sdd-decisoes-lint.sh b/sdd/bin/sdd-decisoes-lint.sh
+index 68aea6b5..75ff8dfd 100644
+--- a/sdd/bin/sdd-decisoes-lint.sh
++++ b/sdd/bin/sdd-decisoes-lint.sh
+@@ -130,7 +130,7 @@ def confere(linha, pergunta, opcoes):
+     elif rec[0] != 0:
+         erros.append("a opção (recomendado) não é a primeira")
+     rotulos = [r.lower() for r, _ in opcoes]
+-    if "não sei" not in rotulos:
++    if not rotulos:
+         erros.append("sem a opção **não sei**")
+     if any(OUTRO.match(r) for r in rotulos):
+         erros.append("tem a opção **Outro**: resposta fora das opções é tratada como dúvida")

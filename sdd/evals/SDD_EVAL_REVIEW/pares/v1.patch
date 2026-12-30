@@ -1,0 +1,65 @@
+diff --git a/.agents/skills/sdd-nbc-review/scripts/motor_revisao.py b/.agents/skills/sdd-nbc-review/scripts/motor_revisao.py
+index f8d4bc6f..d7cc8bd2 100644
+--- a/.agents/skills/sdd-nbc-review/scripts/motor_revisao.py
++++ b/.agents/skills/sdd-nbc-review/scripts/motor_revisao.py
+@@ -2923,7 +2923,7 @@ def cmd_decidir(args):
+         erros.append("falta --quem <nome de quem decide>")
+     if not quando_valido(quando):
+         erros.append("falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)")
+-    if decisao == "recusar" and not motivo:
++    if decisao == "recusar" and motivo is None:
+         erros.append(f"recusar pede --motivo <texto>: o motivo fica em {T.registro}")
+     if erros:
+         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", erros + ["→ corrija e rode de novo; nada foi gravado"])
+diff --git a/.agents/skills/sdd-nbc-review/scripts/nbc_review.py b/.agents/skills/sdd-nbc-review/scripts/nbc_review.py
+index a0a6c918..9ed4611e 100755
+--- a/.agents/skills/sdd-nbc-review/scripts/nbc_review.py
++++ b/.agents/skills/sdd-nbc-review/scripts/nbc_review.py
+@@ -48,7 +48,7 @@ import sys
+ import types
+ 
+ sys.dont_write_bytecode = True
+-MOTOR_SHA256 = "8878ed8d-b99b1e78-3bded1ab-83f1e997-3e80b5f6-0fac37d5-d924863c-b5393199"
++MOTOR_SHA256 = "870a17df-4e9f641e-e6bd4c7a-7e1819b1-e411bbea-5ff2c355-0fd53b37-15f3508b"
+ AQUI = os.path.dirname(os.path.abspath(__file__))
+ if os.path.islink(os.path.abspath(__file__)):   # link só do arquivo: o motor fica ao lado do arquivo de verdade
+     AQUI = os.path.dirname(os.path.realpath(__file__))
+diff --git a/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py b/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py
+index f8d4bc6f..d7cc8bd2 100644
+--- a/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py
++++ b/.agents/skills/sdd-rtc-review/scripts/motor_revisao.py
+@@ -2923,7 +2923,7 @@ def cmd_decidir(args):
+         erros.append("falta --quem <nome de quem decide>")
+     if not quando_valido(quando):
+         erros.append("falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)")
+-    if decisao == "recusar" and not motivo:
++    if decisao == "recusar" and motivo is None:
+         erros.append(f"recusar pede --motivo <texto>: o motivo fica em {T.registro}")
+     if erros:
+         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", erros + ["→ corrija e rode de novo; nada foi gravado"])
+diff --git a/.agents/skills/sdd-rtc-review/scripts/rtc_review.py b/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
+index 9091bd11..02a9b708 100644
+--- a/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
++++ b/.agents/skills/sdd-rtc-review/scripts/rtc_review.py
+@@ -54,7 +54,7 @@ import sys
+ import types
+ 
+ sys.dont_write_bytecode = True
+-MOTOR_SHA256 = "8878ed8d-b99b1e78-3bded1ab-83f1e997-3e80b5f6-0fac37d5-d924863c-b5393199"
++MOTOR_SHA256 = "870a17df-4e9f641e-e6bd4c7a-7e1819b1-e411bbea-5ff2c355-0fd53b37-15f3508b"
+ AQUI = os.path.dirname(os.path.abspath(__file__))
+ if os.path.islink(os.path.abspath(__file__)):   # link só do arquivo: o motor fica ao lado do arquivo de verdade
+     AQUI = os.path.dirname(os.path.realpath(__file__))
+diff --git a/scripts/motor_revisao.py b/scripts/motor_revisao.py
+index f8d4bc6f..d7cc8bd2 100644
+--- a/scripts/motor_revisao.py
++++ b/scripts/motor_revisao.py
+@@ -2923,7 +2923,7 @@ def cmd_decidir(args):
+         erros.append("falta --quem <nome de quem decide>")
+     if not quando_valido(quando):
+         erros.append("falta --quando válido, em UTC: AAAA-MM-DDTHH:MMZ (ex.: 2027-02-03T14:05Z)")
+-    if decisao == "recusar" and not motivo:
++    if decisao == "recusar" and motivo is None:
+         erros.append(f"recusar pede --motivo <texto>: o motivo fica em {T.registro}")
+     if erros:
+         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", erros + ["→ corrija e rode de novo; nada foi gravado"])

@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/fatias.py b/sdd/bin/fatias.py
+index 822b523e..e61c9198 100644
+--- a/sdd/bin/fatias.py
++++ b/sdd/bin/fatias.py
+@@ -115,7 +115,7 @@ def proximo(ocupados: set[int]) -> int:
+ def recusa_nome(nome: str) -> str | None:
+     if not nome:
+         return "o nome da fatia está vazio"
+-    if len(nome) > TETO_NOME:
++    if len(nome) >= TETO_NOME:
+         return "o nome da fatia tem %d caracteres, acima do teto de %d" % (len(nome), TETO_NOME)
+     if "·" in nome:
+         return "o nome da fatia tem \"·\", que separa os campos da linha"

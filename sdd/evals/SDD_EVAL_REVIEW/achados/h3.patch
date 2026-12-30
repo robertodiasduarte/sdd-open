@@ -1,0 +1,15 @@
+diff --git a/sdd/bin/sdd-fluxo.sh b/sdd/bin/sdd-fluxo.sh
+index 3297007b..69c84d39 100644
+--- a/sdd/bin/sdd-fluxo.sh
++++ b/sdd/bin/sdd-fluxo.sh
+@@ -78,9 +78,7 @@ cmd_despachar() {
+   R="$(raiz)"
+   rel="sdd/reports/briefs/BRIEF_${papel}_${feat}.md"
+   mkdir -p "$R/sdd/reports/briefs" || exit 64
+-  if [ ! "$brief" -ef "$R/$rel" ]; then
+-    cp "$brief" "$R/$rel" || exit 64
+-  fi
++  cp "$brief" "$R/$rel" || exit 64
+   cmp -s "$brief" "$R/$rel" || { echo "🛑 sdd-fluxo: a cópia do brief não confere: $rel" >&2; exit 64; }
+   # texto por papel: o que o agente fresco lê, o bloco que volta e o que ainda não aconteceu
+   le='o DEFINE'; antes=''; nao_feito='nada foi publicado e o relatório não foi gravado.'

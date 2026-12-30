@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/playbook-curator.sh b/sdd/bin/playbook-curator.sh
+index 4262d4af..d15ded43 100644
+--- a/sdd/bin/playbook-curator.sh
++++ b/sdd/bin/playbook-curator.sh
+@@ -651,7 +651,7 @@ class Colheita:
+         elif "Do instead:" not in regra:
+             motivo = "regra: sem 'Do instead:'"
+         fp = self.digital(base, "cand", "\n".join(bloco))
+-        if self.ja_julgado(fp):
++        if not fp:
+             return
+         if motivo:
+             self.saida.append("REJEITADO candidato em %s:%d — %s · fp=%s" % (base, inicio, motivo, fp))

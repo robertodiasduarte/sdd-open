@@ -1,0 +1,13 @@
+diff --git a/.agents/skills/sdd-checar-ambiente/scripts/checar.sh b/.agents/skills/sdd-checar-ambiente/scripts/checar.sh
+index fd509046..233d8735 100644
+--- a/.agents/skills/sdd-checar-ambiente/scripts/checar.sh
++++ b/.agents/skills/sdd-checar-ambiente/scripts/checar.sh
+@@ -283,7 +283,7 @@ relatorio() {   # $1 = linha de resumo (sem o ✅)
+   [ -n "${EXPOSTO}" ] && printf '🔴 Dado exposto\n%s\n' "${EXPOSTO}"
+   [ -n "${IMPEDE}" ] && printf '🔴 Impede o trabalho\n%s\n' "${IMPEDE}"
+   [ -n "${ARRUMAR}" ] && printf '⚠️ Vale arrumar\n%s\n' "${ARRUMAR}"
+-  if [ -z "${EXPOSTO}" ] && [ -z "${IMPEDE}" ] && [ -z "${ARRUMAR}" ]; then
++  if [ -z "${EXPOSTO}" ] && [ -z "${IMPEDE}" ] && [ -z "${ARRUMAR_DADO}" ]; then
+     printf '✅ Pronto: %s%s\n' "$1" "${IDENT}"
+   else   # "✅ Repo …" (maiúscula; bash 3.2 não tem ${1^})
+     printf '✅ %s%s%s\n' "$(printf '%s' "$1" | cut -c1 | tr '[:lower:]' '[:upper:]')" "$(printf '%s' "$1" | cut -c2-)" "${IDENT}"

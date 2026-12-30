@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/deploy-do-sha.sh b/sdd/bin/deploy-do-sha.sh
+index 7264cbe4..8e482097 100755
+--- a/sdd/bin/deploy-do-sha.sh
++++ b/sdd/bin/deploy-do-sha.sh
+@@ -165,7 +165,7 @@ class Deploy:
+     def contem(self, y):
+         """True, False ou None (não dá para saber agora: o clone ainda não conhece o commit)."""
+         r = self.git("merge-base", "--is-ancestor", self.x, y)
+-        if r is not None and r.returncode in (0, 1):
++        if r is not None:
+             return r.returncode == 0
+         if time.time() - self.ultimo_fetch >= 60:
+             self.ultimo_fetch = time.time()

@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/ficha-publicado.py b/sdd/bin/ficha-publicado.py
+index 05b4444c..e75ca292 100755
+--- a/sdd/bin/ficha-publicado.py
++++ b/sdd/bin/ficha-publicado.py
+@@ -75,7 +75,7 @@ def le_ledger(caminho):
+         if m:
+             v = valor(m.group(2))
+             if v is None:
+-                return None
++                continue
+             d[m.group(1)] = v
+     if not d.get("feature_id") or not d.get("estado"):
+         return None

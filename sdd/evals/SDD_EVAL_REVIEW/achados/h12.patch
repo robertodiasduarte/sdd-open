@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/adversarial-review.sh b/sdd/bin/adversarial-review.sh
+index 004c1557..275328f9 100644
+--- a/sdd/bin/adversarial-review.sh
++++ b/sdd/bin/adversarial-review.sh
+@@ -1048,7 +1048,7 @@ M += [("revisor1_raso", "sim" if raso1 else "nao"), ("gatilho_2o_revisor", gatil
+ M += bloco_papel("revisor2", r2, [("revisor2_achados", str(r2.get("achados", 0)))] if r2 else [])
+ M += bloco_papel("auditor", aud, [("auditor_vereditos", str(aud.get("vereditos", 0)))]) if aud else \
+     [("auditor_exit", "-")]
+-M += [("convergencia_1o_passe", conv), ("desempate_alvo", des["alvo"]), ("desempate_engine", des["engine"]),
++M += [("convergencia_1o_passe", conv), ("desempate_alvo", des["alvo"]), ("desempate_engine_efetivo", des["engine"]),
+       ("desempate_decisao", des["decisao"])]
+ if des["reg"]:
+     M += [x for x in bloco_papel("desempate", des["reg"], []) if not x[0].startswith("desempate_engine")]

@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/seguranca-varredura.sh b/sdd/bin/seguranca-varredura.sh
+index 423c6beb..a8266013 100755
+--- a/sdd/bin/seguranca-varredura.sh
++++ b/sdd/bin/seguranca-varredura.sh
+@@ -417,7 +417,7 @@ for f in ATIVOS:
+                     n = t.count("\n", 0, m.start()) + 1
+                     linha = t.split("\n")[n - 1]
+                     col = m.start() - (t.rfind("\n", 0, m.start()) + 1)
+-                    if nm and nm not in com_rls and not comentado(linha, col, True):
++                    if nm and nm not in com_rls:
+                         achados.append((f, p, n))
+         else:
+             for p, t in migr.items():

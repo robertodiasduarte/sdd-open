@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/roadmap.sh b/sdd/bin/roadmap.sh
+index 2b315123..57a62f4e 100644
+--- a/sdd/bin/roadmap.sh
++++ b/sdd/bin/roadmap.sh
+@@ -579,7 +579,7 @@ def derivar(f):
+     tem_algo = any(feats[x].fases or feats[x].ledgers for x in feats)
+     pausa = any(u and u.get("estado") != "shipado" and u.get("estado") != "parcial" for u in ults.values())
+     todos_ship = bool(f.features) and all(ults.get(x) and ults[x].get("estado") == "shipado" for x, _ in f.features)
+-    encerrada = bool(f.decisao or todos_ship) and not disco and not pausa
++    encerrada = bool(f.decisao) or (todos_ship and not disco and not pausa)
+     comecada = tem_algo or bool(disco)
+     estado = "encerrada" if encerrada else ("aberta" if comecada else "sem começar")
+     # feature corrente (Decision 5): a mais avançada sem ledger; senão a de ledger mais recente

@@ -1,0 +1,12 @@
+diff --git a/sdd/bin/trilha.sh b/sdd/bin/trilha.sh
+index 359a028c..86bbfaf3 100755
+--- a/sdd/bin/trilha.sh
++++ b/sdd/bin/trilha.sh
+@@ -122,7 +122,6 @@ set -- ${resumo}
+ arq="${1:-0}"; lin="${2:-0}"; bin="${3:-0}"
+ 
+ motivo=""
+-[ "${bin}" -eq 0 ] || motivo="o diff tem ${bin} arquivo(s) binário(s)"
+ [ -n "${motivo}" ] || [ "${arq}" -le "${LIM_ARQ}" ] || motivo="o diff tem ${arq} arquivos (o limite é ${LIM_ARQ})"
+ [ -n "${motivo}" ] || [ "${lin}" -le "${LIM_LIN}" ] || motivo="o diff tem ${lin} linhas mudadas (o limite é ${LIM_LIN})"
+ 

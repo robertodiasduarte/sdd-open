@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/sdd-fluxo.sh b/sdd/bin/sdd-fluxo.sh
+index 869c7366..de15cce1 100644
+--- a/sdd/bin/sdd-fluxo.sh
++++ b/sdd/bin/sdd-fluxo.sh
+@@ -953,7 +953,7 @@ def cmd_revisao_design():
+     disp = re.match(r"^dispensada\s*(?:—|–|-{1,2})\s*(.*)$", lido)
+     if disp:
+         motivo = disp.group(1)
+-        if len(motivo.strip()) >= 3:
++        if motivo is not None:
+             print("✅ revisao_design: dispensada — " + motivo.strip())
+             sys.exit(0)
+         print("🛑 sdd-fluxo: revisao_design: dispensada sem motivo (3 caracteres ou mais)")

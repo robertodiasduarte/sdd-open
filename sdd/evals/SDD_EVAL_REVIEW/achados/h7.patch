@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/report-lint.py b/sdd/bin/report-lint.py
+index b2cda557..f74f1535 100644
+--- a/sdd/bin/report-lint.py
++++ b/sdd/bin/report-lint.py
+@@ -857,8 +857,6 @@ def conserto(classe, feature):
+ def imprimir_avisos(warnings):
+     vistos, ambiente = [], []
+     for w in warnings:
+-        if w in vistos:
+-            continue
+         vistos.append(w)
+         if w.startswith("PENDENTE: "):
+             print(f"⚠️  {w[len('PENDENTE: '):]}")

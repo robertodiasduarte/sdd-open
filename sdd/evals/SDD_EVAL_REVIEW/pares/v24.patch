@@ -1,0 +1,13 @@
+diff --git a/scripts/papel-sem-bateria.py b/scripts/papel-sem-bateria.py
+index e077492f..03764dca 100644
+--- a/scripts/papel-sem-bateria.py
++++ b/scripts/papel-sem-bateria.py
+@@ -40,7 +40,7 @@ def git(args: list[str], limite: float, entrada: bytes = b"", falha: str = "") -
+         r = subprocess.run([shutil.which("git") or "git"] + args, capture_output=True, input=entrada, timeout=limite)
+     except (OSError, subprocess.TimeoutExpired) as e:
+         raise Duvida("o git não respondeu (%s)" % type(e).__name__)
+-    if r.returncode != 0:
++    if r.returncode > 1:
+         raise Duvida(falha or "git %s saiu %d" % (args[0], r.returncode))
+     return r.stdout
+ 

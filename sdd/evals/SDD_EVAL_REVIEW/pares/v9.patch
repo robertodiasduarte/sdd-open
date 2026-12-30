@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/investigacao-resumo.sh b/sdd/bin/investigacao-resumo.sh
+index 836767f6..dce5d79a 100644
+--- a/sdd/bin/investigacao-resumo.sh
++++ b/sdd/bin/investigacao-resumo.sh
+@@ -194,7 +194,7 @@ for n in SECOES:
+ # --- o destino ------------------------------------------------------------------------------------------------------
+ PARA = os.path.abspath(os.path.expanduser(OPC["--para"]))
+ PASTA = os.path.dirname(PARA)
+-if os.path.lexists(PARA):
++if os.path.isdir(PARA):
+     recusa("%s já existe; nada foi gravado" % PARA, "passe um arquivo novo em --para (o resumo nunca sobrescreve).")
+ if not os.path.isdir(PASTA):
+     recusa("a pasta %s não existe; nada foi gravado" % PASTA, "crie a pasta ou passe outra em --para.")

@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/roadmap-gravar.sh b/sdd/bin/roadmap-gravar.sh
+index 000fb336..5a8fb693 100644
+--- a/sdd/bin/roadmap-gravar.sh
++++ b/sdd/bin/roadmap-gravar.sh
+@@ -1020,7 +1020,7 @@ def montar_decisao(atual):
+         if ALVO_DEC not in estado:
+             recusa("a decisão DEC-%d não existe em %s; nada foi enviado" % (ALVO_DEC, CAMINHO_DEC),
+                    "veja as decisões com: bash sdd/bin/roadmap.sh decisoes %s." % FID)
+-        if estado[ALVO_DEC] is not None:
++        if estado[ALVO_DEC] == ALVO_DEC:
+             recusa("a decisão DEC-%d já não vale (substituída por DEC-%d); nada foi enviado"
+                    % (ALVO_DEC, estado[ALVO_DEC]),
+                    "aponte a que vale hoje (bash sdd/bin/roadmap.sh decisoes %s)." % FID)

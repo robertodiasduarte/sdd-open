@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/revisoes-define.py b/sdd/bin/revisoes-define.py
+index 0b82a344..1b1cb7ef 100755
+--- a/sdd/bin/revisoes-define.py
++++ b/sdd/bin/revisoes-define.py
+@@ -172,7 +172,7 @@ def falta_na_decisao(a: dict, antigo: bool) -> str | None:
+     dec = a["decisao"]
+     if dec is None or dec["decisao"] not in ("aplicar", "recusar", "adiar"):
+         return "sem decisão"
+-    if vazio(dec["quem"]):
++    if dec["quem"] is None:
+         return "sem quem decidiu"
+     if not quando_valido(dec["quando"]):
+         return "sem data e hora em UTC"

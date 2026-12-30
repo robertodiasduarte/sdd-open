@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/sdd-drive.sh b/sdd/bin/sdd-drive.sh
+index aff70322..e3790c91 100755
+--- a/sdd/bin/sdd-drive.sh
++++ b/sdd/bin/sdd-drive.sh
+@@ -254,7 +254,7 @@ def limite(p, valor_flag):
+         origem = "drive.max_rounds em sdd/config.yaml"
+         if valor is None or valor == "":
+             return 3
+-    if not re.match(r"^[0-9]+$", valor) or int(valor) < 1:
++    if not re.match(r"^[0-9]+$", valor):
+         uso("%s precisa ser um inteiro a partir de 1: '%s'" % (origem, valor))
+     return int(valor)
+ 

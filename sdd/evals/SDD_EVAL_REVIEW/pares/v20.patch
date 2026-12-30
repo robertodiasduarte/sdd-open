@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/versao-nova.sh b/sdd/bin/versao-nova.sh
+index c8015f71..05363f09 100644
+--- a/sdd/bin/versao-nova.sh
++++ b/sdd/bin/versao-nova.sh
+@@ -45,7 +45,7 @@ diz() {
+ nao_conferida() { diz 'ℹ️  ' "versão nova: não conferida — ${1} (o resto do diagnóstico vale)" "${1}" 20; }
+ 
+ # Desligada: pela variável, ou pelo slot open.check_updates do config do projeto.
+-if [ "${SDD_OPEN_CHECK_UPDATES:-}" = "0" ]; then
++if [ "${SDD_OPEN_CHECK_UPDATES:-}" = "false" ]; then
+   diz 'ℹ️  ' "versão nova: checagem desligada (SDD_OPEN_CHECK_UPDATES=0 no ambiente)" "SDD_OPEN_CHECK_UPDATES=0 no ambiente" 30
+ fi
+ if [ -f "${RAIZ}/sdd/config.yaml" ]; then

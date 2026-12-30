@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/governanca-fronteira.sh b/sdd/bin/governanca-fronteira.sh
+index b254ad9c..f9e1b109 100755
+--- a/sdd/bin/governanca-fronteira.sh
++++ b/sdd/bin/governanca-fronteira.sh
+@@ -242,7 +242,7 @@ sys.stdout.write("".join(l + "\n" for l in sorted(set(saida))))
+         printf 'FORA: %s (virou ou deixou de ser link durante o despacho)\n' "${p}"; fora=1
+       elif [ "${ok}" = 1 ]; then printf 'MUDOU: %s\n' "${p}"; else printf 'FORA: %s\n' "${p}"; fora=1; fi
+     done < "${tmp}/mudou"
+-    if [ "${fora}" = 1 ]; then
++    if [ ! -s "${tmp}/mudou" ]; then
+       printf 'RESULTADO: ESCRITA FORA DO PERMITIDO\n→ não apague nada: liste os caminhos FORA para a pessoa conferir, regrave o DEFINE se ele mudou e conte como falha (1 redespacho).\n'
+     else
+       printf 'RESULTADO: SÓ O PERMITIDO MUDOU\n→ siga com o arquivo que o agente gravou.\n'

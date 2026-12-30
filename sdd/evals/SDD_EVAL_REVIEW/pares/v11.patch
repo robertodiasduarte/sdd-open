@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/report-lint.py b/sdd/bin/report-lint.py
+index 02488754..4db9d9dd 100644
+--- a/sdd/bin/report-lint.py
++++ b/sdd/bin/report-lint.py
+@@ -179,7 +179,7 @@ def evidence_ok(cell, root, report_dir, feature, gate_kind, warnings):
+         if gate_kind is None:
+             warnings.append(f"recibo aceito sem DEFINE_{feature}.md localizável (kind do gate desconhecido)")
+             return True, ""
+-        if gate_kind == "manual-ux":
++        if gate_kind == "manual":
+             return True, ""
+         return False, f"recibo humano só vale em gate manual-ux (o DEFINE da feature tem kind={gate_kind})"
+     paths = PATH_RE.findall(cell)

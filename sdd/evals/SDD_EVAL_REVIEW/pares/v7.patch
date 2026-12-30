@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/deploy-do-sha.sh b/sdd/bin/deploy-do-sha.sh
+index 1d6f148f..eaadf2fa 100755
+--- a/sdd/bin/deploy-do-sha.sh
++++ b/sdd/bin/deploy-do-sha.sh
+@@ -378,7 +378,7 @@ def main():
+                         ponta = d.ponta()
+                         if not ponta:
+                             fim(2, "%s; não repeti: não consegui confirmar a ponta de %s (git fetch falhou)." % (trecho, branch), "FALHOU", seta)
+-                        if ponta != x:
++                        if not ponta:
+                             fim(2, "%s; não repeti: %s não é mais a ponta de %s (agora %s)." % (trecho, curto(x), branch, curto(ponta)), "FALHOU", seta)
+                         if time.time() - inicio >= teto:
+                             fim(2, "%s; não repeti: o teto de %d min já passou, e repetir é decisão sua." % (trecho, int(teto / 60)), "FALHOU", seta)

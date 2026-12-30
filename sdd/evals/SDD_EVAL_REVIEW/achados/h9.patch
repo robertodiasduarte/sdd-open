@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/roadmap.sh b/sdd/bin/roadmap.sh
+index 585e01c1..4a913460 100644
+--- a/sdd/bin/roadmap.sh
++++ b/sdd/bin/roadmap.sh
+@@ -675,7 +675,7 @@ if CMD == "estado":
+         cab += " · última busca há %s" % plural(dias, "dia", "dias")
+     print(cab)
+     print("")
+-    p = None if REFERENCIAS else proxima_frente()
++    p = proxima_frente()
+     if REFERENCIAS:
+         print("⚠️  a fila aponta para o que não existe: nenhuma frente é a próxima (rode roadmap.sh lint).")
+         print("")

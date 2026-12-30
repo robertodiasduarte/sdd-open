@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/custo-feature.sh b/sdd/bin/custo-feature.sh
+index 368bb9ee..ca12d481 100755
+--- a/sdd/bin/custo-feature.sh
++++ b/sdd/bin/custo-feature.sh
+@@ -238,7 +238,7 @@ def custo_msg(engine, m):
+             SEM_PRECO.add("%s · %s (cache, precos-cache.tsv)" % (engine, m["modelo"]))
+             nominal = None
+         elif nominal is not None:
+-            nominal += (Decimal(m["cache_lido"]) * c[0] + Decimal(m["cache_criado"]) * c[1]) / MILHAO
++            nominal += Decimal(m["cache_lido"]) * c[0] / MILHAO
+     cob = COBRANCA.get(engine, "desconhecida")
+     if cob == "assinatura":
+         pago = Decimal(0)

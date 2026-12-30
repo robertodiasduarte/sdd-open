@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/handoff-lint.py b/sdd/bin/handoff-lint.py
+index 494381b2..c8c4bf8c 100644
+--- a/sdd/bin/handoff-lint.py
++++ b/sdd/bin/handoff-lint.py
+@@ -72,7 +72,7 @@ def lint(texto: str) -> list:
+     if ficha is None:
+         erros.append("falta a seção ## Ficha")
+     else:
+-        for campo in CAMPOS:
++        for campo in CAMPOS[:1]:
+             if not any(re.match(r"^\|\s*\**" + re.escape(campo) + r"\**\s*\|", ln) for ln in ficha):
+                 erros.append(f"## Ficha sem a linha {campo}")
+         status = next((ln for ln in ficha if re.match(r"^\|\s*\**Status\**\s*\|", ln)), "")

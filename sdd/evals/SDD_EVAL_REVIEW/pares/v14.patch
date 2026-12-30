@@ -1,0 +1,13 @@
+diff --git a/.agents/skills/sdd-nbc-review/scripts/nbc_review.py b/.agents/skills/sdd-nbc-review/scripts/nbc_review.py
+index 4c7c2276..81d0dee1 100755
+--- a/.agents/skills/sdd-nbc-review/scripts/nbc_review.py
++++ b/.agents/skills/sdd-nbc-review/scripts/nbc_review.py
+@@ -261,7 +261,7 @@ def ler_escopo(raiz):
+         v = campo(nome)
+         itens = [sem_acento(x).strip() for x in re.split(r"[,;]", v)] if v else []
+         itens = [x for x in itens if x]
+-        if not itens or any(x not in validos for x in itens):
++        if not itens:
+             faltas.append(f"{nome} ausente ou fora de {' · '.join(validos)}")
+         escopo[chave] = itens
+     v = campo("Ano")

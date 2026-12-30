@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/slot.sh b/sdd/bin/slot.sh
+index 062e1b93..b2c92a0c 100644
+--- a/sdd/bin/slot.sh
++++ b/sdd/bin/slot.sh
+@@ -137,7 +137,7 @@ except OSError:
+     print("AUSENTE"); sys.exit(0)
+ dentro = False
+ for n, l in enumerate(linhas, 1):
+-    if not l.strip() or l.lstrip().startswith("#"):
++    if not l.strip():
+         continue  # linha vazia ou comentário (inclusive na coluna 0) não fecha a seção
+     if re.match(r"^\S", l):
+         dentro = l.split("#", 1)[0].strip() == secao + ":"

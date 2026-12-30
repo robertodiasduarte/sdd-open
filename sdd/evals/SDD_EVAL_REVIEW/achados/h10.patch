@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/carteira.sh b/sdd/bin/carteira.sh
+index a1753b51..4a2784c4 100755
+--- a/sdd/bin/carteira.sh
++++ b/sdd/bin/carteira.sh
+@@ -447,7 +447,7 @@ def ler_tese(texto):
+             raise Invalida("falta %s em %s, na tese" % (", ".join(faltam), nome),
+                            "responda cada pergunta, nem que seja 'nao sei'.")
+         for k in TESE_CHAVES:
+-            if len(s[k]) > TETO_TEXTO:
++            if len(s[k]) > TETO_DA_TESE:
+                 raise Invalida("%s passa de %d caracteres em %s, na tese" % (k, TETO_TEXTO, nome), "resuma em uma frase.")
+         if not re.match(r"^\d{4}-\d{2}-\d{2}$", s["data"]):
+             raise Invalida("data fora do molde em %s, na tese: \"%s\"" % (nome, s["data"][:20]), "use - data: AAAA-MM-DD.")
