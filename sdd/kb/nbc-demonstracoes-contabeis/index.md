@@ -74,8 +74,8 @@ Para uma dúvida pontual, [quick-reference.md](quick-reference.md). Para saber o
 - patterns/revisar-conjunto.md — 2026-12-17 (ingerir)
 - quick-reference.md — 2026-12-17 (ingerir)
 - rules/TG03-34A-JUROS-ATE-2026.md — 2026-12-17 (ingerir)
-- index.md — 2026-12-29 (ingerir)
-- fontes/CATALOGO.md — 2026-12-29 (ingerir)
+- index.md — 2026-12-30 (ingerir)
+- fontes/CATALOGO.md — 2026-12-30 (ingerir)
 
 ## O que este domínio NÃO cobre
 

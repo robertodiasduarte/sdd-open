@@ -6,7 +6,7 @@
 - [x] sdd/kb/nbc-grupos-e-investimentos/
 - [x] sdd/kb/nbc-receitas-e-passivos/
 - [x] sdd/kb/nbc-quadro-geral/
-- [ ] sdd/kb/nbc-demonstracoes-contabeis/
+- [x] sdd/kb/nbc-demonstracoes-contabeis/
 - [ ] sdd/kb/nbc-ativos/
 - [ ] sdd/kb/_index.yaml
 - [ ] sdd/reports/evidence/KB_ACERTOS_s1/conferencia-14-regras.json
