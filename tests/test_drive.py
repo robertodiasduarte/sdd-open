@@ -60,7 +60,8 @@ class Base(Sandbox):
         super().setUp()
         self.r = self.repo()
         self.git(self.r, "symbolic-ref", "HEAD", "refs/heads/frente")
-        for s in ("sdd/bin/sdd-drive.sh", "sdd/bin/verify-gate.sh", "sdd/bin/sdd-fluxo.sh", "sdd/bin/design-lint.py"):
+        for s in ("sdd/bin/sdd-drive.sh", "sdd/bin/verify-gate.sh", "sdd/bin/sdd-fluxo.sh", "sdd/bin/design-lint.py",
+                  "sdd/bin/revisoes-define.py"):
             self.copia(s, self.r)
         self.escreve(self.r, "sdd/bin/report-lint.py",
                      "import os, sys\nrc = int(open('.lint-rc').read()) if os.path.exists('.lint-rc') else 0\nprint('lint ' + ' '.join(sys.argv[1:]))\nsys.exit(rc)\n"
@@ -182,7 +183,8 @@ class Recusas(Base):
                 self.assertSemEstado()
 
     def test_vizinho_antigo_sai_2_e_nao_acusa_o_define(self):
-        for arq, marca in (("sdd/bin/verify-gate.sh", "--checar"), ("sdd/bin/verify-gate.sh", "revisoes-define"), ("sdd/bin/sdd-fluxo.sh", "--drive")):
+        for arq, marca in (("sdd/bin/verify-gate.sh", "--checar"), ("sdd/bin/verify-gate.sh", "revisoes-define"), ("sdd/bin/sdd-fluxo.sh", "--drive"),
+                           ("sdd/bin/revisoes-define.py", "IRPF")):
             with self.subTest(arq=arq):
                 original = (self.r / arq).read_text(encoding="utf-8")
                 (self.r / arq).write_text(original.replace(marca, "--outra"), encoding="utf-8")

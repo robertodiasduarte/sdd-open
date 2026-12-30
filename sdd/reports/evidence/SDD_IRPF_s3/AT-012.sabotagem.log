@@ -1,0 +1,162 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at012
+# sabotagem: .agents/skills/sdd-irpf-review/scripts/motor_revisao.py: «    r = registro_que_cobre(raiz, define_rel, achados)
+    if r is None:
+        sair(EXIT_REPROVADO, f"CPF SEM» → «    r = registro_que_cobre(raiz, define_rel, achados)
+    if False:
+        sair(EXIT_REPROVADO, f"CPF SEM» (cópia de HEAD b0148dc7)
+# sem a sabotagem: exit 0
+FFFFFFFFFFFFF
+======================================================================
+FAIL: test_at012_cp1252_e_crlf (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_cp1252_e_crlf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.behapQ/copia/tests/test_f103_revisao_automatica.py", line 358, in test_at012_cp1252_e_crlf
+    self.assertEqual((rc, self.fim(out)), (1, "RESULTADO: CPF SEM DECISÃO — 1"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'RESULTADO: MOTOR ALTERADO') != (1, 'RESULTADO: CPF SEM DECISÃO — 1')
+
+First differing element 1:
+'RESULTADO: MOTOR ALTERADO'
+'RESULTADO: CPF SEM DECISÃO — 1'
+
+- (1, 'RESULTADO: MOTOR ALTERADO')
++ (1, 'RESULTADO: CPF SEM DECISÃO — 1') :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+======================================================================
+FAIL: test_at012_decisao_incompleta_nao_e_gravada (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_decisao_incompleta_nao_e_gravada) (quem='—')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.behapQ/copia/tests/test_f103_revisao_automatica.py", line 327, in test_at012_decisao_incompleta_nao_e_gravada
+    self.assertIn("DECISÃO NÃO GRAVADA", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DECISÃO NÃO GRAVADA' not found in '  → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill\nRESULTADO: MOTOR ALTERADO\n'
+
+======================================================================
+FAIL: test_at012_decisao_incompleta_nao_e_gravada (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_decisao_incompleta_nao_e_gravada) (quem='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.behapQ/copia/tests/test_f103_revisao_automatica.py", line 327, in test_at012_decisao_incompleta_nao_e_gravada
+    self.assertIn("DECISÃO NÃO GRAVADA", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DECISÃO NÃO GRAVADA' not found in '  → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill\nRESULTADO: MOTOR ALTERADO\n'
+
+======================================================================
+FAIL: test_at012_decisao_incompleta_nao_e_gravada (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_decisao_incompleta_nao_e_gravada) (quando='ontem')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.behapQ/copia/tests/test_f103_revisao_automatica.py", line 327, in test_at012_decisao_incompleta_nao_e_gravada
+    self.assertIn("DECISÃO NÃO GRAVADA", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DECISÃO NÃO GRAVADA' not found in '  → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill\nRESULTADO: MOTOR ALTERADO\n'
+
+======================================================================
+FAIL: test_at012_decisao_incompleta_nao_e_gravada (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_decisao_incompleta_nao_e_gravada) (motivo='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.behapQ/copia/tests/test_f103_revisao_automatica.py", line 327, in test_at012_decisao_incompleta_nao_e_gravada
+    self.assertIn("DECISÃO NÃO GRAVADA", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DECISÃO NÃO GRAVADA' not found in '  → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill\nRESULTADO: MOTOR ALTERADO\n'
+
+======================================================================
+FAIL: test_at012_decisao_incompleta_nao_e_gravada (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_decisao_incompleta_nao_e_gravada) (motivo='x | y')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.behapQ/copia/tests/test_f103_revisao_automatica.py", line 327, in test_at012_decisao_incompleta_nao_e_gravada
+    self.assertIn("DECISÃO NÃO GRAVADA", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DECISÃO NÃO GRAVADA' not found in '  → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill\nRESULTADO: MOTOR ALTERADO\n'
+
+======================================================================
+FAIL: test_at012_funciona_sem_a_base_e_vale_para_as_revisoes_seguintes (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_funciona_sem_a_base_e_vale_para_as_revisoes_seguintes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.behapQ/copia/tests/test_f103_revisao_automatica.py", line 277, in test_at012_funciona_sem_a_base_e_vale_para_as_revisoes_seguintes
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+======================================================================
+FAIL: test_at012_no_windows_a_trava_do_registro_e_uma_por_projeto (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_no_windows_a_trava_do_registro_e_uma_por_projeto)
+Com um msvcrt simulado: enquanto uma sessão grava, a outra é recusada, mesmo com outro DEFINE e sem base.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.behapQ/copia/tests/test_f103_revisao_automatica.py", line 373, in test_at012_no_windows_a_trava_do_registro_e_uma_por_projeto
+    self.assertEqual(dados["saidas"], [0, 1])   # o segundo encontra o byte travado pelo primeiro
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [1, 1] != [0, 1]
+
+First differing element 0:
+1
+0
+
+- [1, 1]
+?  ^
+
++ [0, 1]
+?  ^
+
+
+======================================================================
+FAIL: test_at012_numero_inteiro_no_registro_para (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_numero_inteiro_no_registro_para)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.behapQ/copia/tests/test_f103_revisao_automatica.py", line 332, in test_at012_numero_inteiro_no_registro_para
+    self.assertEqual(self.manter()[0], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_at012_o_que_nao_responde_nunca_sai_zero (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_o_que_nao_responde_nunca_sai_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.behapQ/copia/tests/test_f103_revisao_automatica.py", line 341, in test_at012_o_que_nao_responde_nunca_sai_zero
+    self.assertEqual(self.motor("irpf", "cpf", self.define.with_name("nao-existe.md"), "--exigir")[0], 64)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 64
+
+======================================================================
+FAIL: test_at012_registro_incompleto_nao_vale_e_diz_o_que_falta (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_registro_incompleto_nao_vale_e_diz_o_que_falta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.behapQ/copia/tests/test_f103_revisao_automatica.py", line 293, in test_at012_registro_incompleto_nao_vale_e_diz_o_que_falta
+    self.assertEqual(self.manter()[0], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_at012_segundo_cpf_ou_outro_define_pede_nova_decisao (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_segundo_cpf_ou_outro_define_pede_nova_decisao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.behapQ/copia/tests/test_f103_revisao_automatica.py", line 308, in test_at012_segundo_cpf_ou_outro_define_pede_nova_decisao
+    self.assertEqual(self.manter()[0], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_at012_sem_a_opcao_o_verbo_continua_como_era (test_f103_revisao_automatica.CpfAntesDoRevisor.test_at012_sem_a_opcao_o_verbo_continua_como_era)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.behapQ/copia/tests/test_f103_revisao_automatica.py", line 351, in test_at012_sem_a_opcao_o_verbo_continua_como_era
+    self.assertEqual((rc, self.fim(out)), (0, "RESULTADO: CPF NO DEFINE — 1"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'RESULTADO: MOTOR ALTERADO') != (0, 'RESULTADO: CPF NO DEFINE — 1')
+
+First differing element 0:
+1
+0
+
+- (1, 'RESULTADO: MOTOR ALTERADO')
++ (0, 'RESULTADO: CPF NO DEFINE — 1') :   → motor_revisao.py desta skill não é o publicado com ela; reinstale a skill
+RESULTADO: MOTOR ALTERADO
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.224s
+
+FAILED (failures=13)
+[exit=1]

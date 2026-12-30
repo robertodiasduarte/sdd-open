@@ -1,0 +1,21 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at006
+# sabotagem: .agents/skills/sdd-nbc-review/scripts/tema.json: «"Revisão IRPF"» → «"Revisão XRPF"» (cópia de HEAD b0148dc7)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at006_as_6_linhas_nao_contam_e_o_resto_conta (test_f103_revisao_automatica.LinhasIgnoradas.test_at006_as_6_linhas_nao_contam_e_o_resto_conta) (tema='nbc', linha='Revisão IRPF', caso='na tabela')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.YP51I5/copia/tests/test_f103_revisao_automatica.py", line 537, in test_at006_as_6_linhas_nao_contam_e_o_resto_conta
+    self.assertEqual(self.fim(self.motor(tema, "alarme", f)[1]), "RESULTADO: " + fim)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RESULTADO: ALARME — 1 termo(s)' != 'RESULTADO: SEM ALARME'
+- RESULTADO: ALARME — 1 termo(s)
++ RESULTADO: SEM ALARME
+
+
+----------------------------------------------------------------------
+Ran 1 test in 8.481s
+
+FAILED (failures=1)
+[exit=1]

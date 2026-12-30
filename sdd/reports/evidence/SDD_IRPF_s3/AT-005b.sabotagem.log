@@ -1,0 +1,23 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at005
+# sabotagem: sdd/bin/sdd-drive.sh: «("revisoes-define.py", "IRPF")» → «("revisoes-define.py", "NBC")» (cópia de HEAD b0148dc7)
+# sem a sabotagem: exit 0
+..F..
+======================================================================
+FAIL: test_at005_o_script_antigo_libera_sozinho_e_todo_caminho_recusa (test_f103_revisao_automatica.TravaAntiga.test_at005_o_script_antigo_libera_sozinho_e_todo_caminho_recusa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.N600pg/copia/tests/test_f103_revisao_automatica.py", line 475, in test_at005_o_script_antigo_libera_sozinho_e_todo_caminho_recusa
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 20 != 2 : motivo: clarificacao-pendente
+O DEFINE ainda tem dúvida aberta, ou uma revisão (governança, NBC, RTC ou IRPF) pendente.
+🛑 REVISÃO NÃO CONFERIDA (exit 5) — 'sdd/features/DEFINE_X.md' tem linha de revisão NBC, RTC ou IRPF, e sdd/bin/revisoes-define.py é de uma versão anterior e não conhece a revisão IRPF: atualize sdd/bin/ (rode o upgrade do pacote; o doctor diz o comando).
+RESULTADO: PARADA
+→ volte ao Define, resolva e use --resume (ou iniciar, se a execução ainda não começou); nada foi construído por cima da dúvida.
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.263s
+
+FAILED (failures=1)
+[exit=1]

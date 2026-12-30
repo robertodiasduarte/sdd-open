@@ -1,0 +1,204 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_revisao_automatica.py -k test_at003
+# sabotagem: sdd/bin/revisoes-define.py: «("IRPF", "/sdd-irpf-review")» → «("XRPF", "/sdd-irpf-review")» (cópia de HEAD b0148dc7)
+# sem a sabotagem: exit 0
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  revisão XRPF: o DEFINE não tem a linha; o gate segue. Peça /sdd-irpf-review <tmp>/sdd-open-5inae653/trava/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão XRPF** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) (valor='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f103_revisao_automatica.py", line 422, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  revisão XRPF: o DEFINE não tem a linha; o gate segue. Peça /sdd-irpf-review <tmp>/sdd-open-5inae653/trava/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão XRPF** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) (valor='ok')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f103_revisao_automatica.py", line 422, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  revisão XRPF: o DEFINE não tem a linha; o gate segue. Peça /sdd-irpf-review <tmp>/sdd-open-5inae653/trava/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão XRPF** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) (valor='IRPF_REVIEW_X.md · 0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f103_revisao_automatica.py", line 422, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  revisão XRPF: o DEFINE não tem a linha; o gate segue. Peça /sdd-irpf-review <tmp>/sdd-open-5inae653/trava/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão XRPF** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) (valor='IRPF_REVIEW_OUTRA.md · 0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f103_revisao_automatica.py", line 422, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  revisão XRPF: o DEFINE não tem a linha; o gate segue. Peça /sdd-irpf-review <tmp>/sdd-open-5inae653/trava/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão XRPF** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) (valor='RTC_REVIEW_X.md · 0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f103_revisao_automatica.py", line 422, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  revisão XRPF: o DEFINE não tem a linha; o gate segue. Peça /sdd-irpf-review <tmp>/sdd-open-5inae653/trava/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão XRPF** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) (valor='N.A.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f103_revisao_automatica.py", line 422, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  revisão XRPF: o DEFINE não tem a linha; o gate segue. Peça /sdd-irpf-review <tmp>/sdd-open-5inae653/trava/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão XRPF** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) [vazio]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f103_revisao_automatica.py", line 428, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF", "fora da forma")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  revisão XRPF: o DEFINE não tem a linha; o gate segue. Peça /sdd-irpf-review <tmp>/sdd-open-5inae653/trava/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão XRPF** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) [cortado]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f103_revisao_automatica.py", line 428, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF", "fora da forma")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  revisão XRPF: o DEFINE não tem a linha; o gate segue. Peça /sdd-irpf-review <tmp>/sdd-open-5inae653/trava/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão XRPF** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_linha_que_nao_fechou_ou_relatorio_errado (test_f103_revisao_automatica.Trava.test_at003_linha_que_nao_fechou_ou_relatorio_errado) [sem o tipo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f103_revisao_automatica.py", line 428, in test_at003_linha_que_nao_fechou_ou_relatorio_errado
+    self.para("revisão IRPF", "fora da forma")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f87_revisoes_automaticas.py", line 118, in para
+    self.assertEqual(rc, 5, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 5 : ⚠️  revisão XRPF: o DEFINE não tem a linha; o gate segue. Peça /sdd-irpf-review <tmp>/sdd-open-5inae653/trava/sdd/features/DEFINE_X.md, ou dispense no ## Technical Context: | **Revisão XRPF** | dispensada — <motivo> | <nome>, <data> |
+⚠️  investigação: linha ausente ou sem valor final (encontrado: ausente); o gate segue.
+   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;
+   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD).
+✅ DEFINE em condição de rodar o gate; o comando não foi executado.
+RESULTADO: VERDE
+→ siga para o próximo passo.
+
+
+======================================================================
+FAIL: test_at003_seguir_e_drive_param_e_depois_seguem (test_f103_revisao_automatica.Trava.test_at003_seguir_e_drive_param_e_depois_seguem)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/sdd-sabotagem.VMltMI/copia/tests/test_f103_revisao_automatica.py", line 434, in test_at003_seguir_e_drive_param_e_depois_seguem
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 : ✅ DEFINE pronto → seguindo para o DESIGN (encadeamento ligado em sdd/config.yaml)
+→ /sdd-design sdd/features/DEFINE_X.md
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.019s
+
+FAILED (failures=21)
+[exit=1]

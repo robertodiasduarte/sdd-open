@@ -374,7 +374,8 @@ class AT005Continua(Lint):
     def tarefas_do_drive(self, texto: str) -> int:
         r = self.repo("drive")
         self.git(r, "symbolic-ref", "HEAD", "refs/heads/frente")
-        for s in ("sdd/bin/sdd-drive.sh", "sdd/bin/verify-gate.sh", "sdd/bin/sdd-fluxo.sh", "sdd/bin/design-lint.py"):
+        for s in ("sdd/bin/sdd-drive.sh", "sdd/bin/verify-gate.sh", "sdd/bin/sdd-fluxo.sh", "sdd/bin/design-lint.py",
+                  "sdd/bin/revisoes-define.py"):
             self.copia(s, r)
         self.escreve(r, "sdd/bin/report-lint.py", "import sys\nsys.exit(0)\n" + ler(REPORT_LINT))
         self.escreve(r, ".gitignore", ".verde\ngate.calls\n")

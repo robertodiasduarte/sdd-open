@@ -1204,7 +1204,7 @@ Sem decisão real: é o self-test.
 def cmd_self_test(args):
     if args:
         uso("--self-test não aceita argumentos")
-    for arq in ("verify-gate.sh", "sdd-fluxo.sh", "design-lint.py"):
+    for arq in ("verify-gate.sh", "sdd-fluxo.sh", "design-lint.py", "revisoes-define.py"):
         if not os.path.isfile(os.path.join(BIN, arq)):
             falha("script ausente em sdd/bin/: " + arq, "atualize sdd/bin/: rode o upgrade do pacote (o doctor diz o comando).")
     tmp = tempfile.mkdtemp(prefix="sdd-drive-")
@@ -1227,7 +1227,7 @@ def cmd_self_test(args):
     def monta(nome, branch="frente", define=FIXTURE_DEFINE, ignora=True):
         r = os.path.join(tmp, nome)
         os.makedirs(os.path.join(r, "sdd/bin"))
-        for arq in ("verify-gate.sh", "sdd-fluxo.sh", "design-lint.py"):
+        for arq in ("verify-gate.sh", "sdd-fluxo.sh", "design-lint.py", "revisoes-define.py"):
             shutil.copy(os.path.join(BIN, arq), os.path.join(r, "sdd/bin", arq))
         shutil.copy(SELF, os.path.join(r, "sdd/bin/sdd-drive.sh"))
         # o report-lint de mentira sai 0, e as funções de camadas que o design-lint lê dele ficam (F88 s3)
