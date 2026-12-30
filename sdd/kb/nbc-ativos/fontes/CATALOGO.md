@@ -13,12 +13,16 @@
 | NBCTG28R4 | NBC TG 28 (R4) — Propriedade para Investimento | ato-normativo | efeitos desde 01/01/2018 | https://web.archive.org/web/20250526211834/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG28(R4).pdf | 2026-12-17 | — | dd1fe49a8b0667a0004b723988f314957b0b211adcca3a06ce3114cd2fccef33 |
 | NBCTG31R4 | NBC TG 31 (R4) — Ativo Não Circulante Mantido para Venda e Operação Descontinuada | ato-normativo | efeitos desde 01/01/2018 | https://web.archive.org/web/20250526211826/https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG31(R4).pdf | 2026-12-17 | — | 1f7c54181bd998aca7f6603a10c59b5509ab4d553f00cca646bb2c62d5fcfb34 |
 | REVNBC19 | Revisão NBC 19 (Revisão CPC 23) | ato-normativo | publicada em 30/10/2023; exercícios desde 01/01/2024 | https://www.legisweb.com.br/legislacao/?id=451334 | 2026-12-17 | — | 064f411414f2ffc782e008604e95458fd8149175d3dfb1e8c1508bff1eac197a |
-| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | exercícios desde 01/01/2027 | https://www.legisweb.com.br/legislacao/?id=488309 | 2026-12-17 | — | e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e |
+| REVNBC31 | Revisão NBC 31 (Revisão CPC 28) | ato-normativo | exercícios desde 01/01/2027 | https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf | 2026-12-30 | — | 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c |
 | CPC27 | CPC 27 — Ativo Imobilizado | ato-tecnico | rev 22 | CPC 27 em Documento/ da pasta local CPC- Completo | 2026-12-17 | — | 61f19d049222045d557c69e933f1d15057e767071f67ed7c10be819b84ca02eb |
 
 As cópias em `web.archive.org` são arquivos do servidor do CFC guardados pelo Internet Archive. Algumas são de 2025: a lista do CFC, lida em 2026-12-17, mostra a mesma sigla, mas a sigla não muda com Revisão NBC. Por isso as Revisões 19, 31 e 33 foram lidas à parte.
 
 **Atenção à NBC TG 27:** há duas cópias com a mesma sigla (R4) no CFC. A de nome simples não traz as Revisões NBC 12, 16 e 18. Esta base usa a que termina em `_rev18`.
+
+## Leitura de 2026-12-30
+
+- `REVNBC31`: método: SHA-256 do arquivo PDF como baixado, no servidor do CFC; lida em 2026-12-30; cópia permanente: não existe deste arquivo; o texto do Diário Oficial da União está em https://www.in.gov.br/web/dou/-/norma-brasileira-de-contabilidade-nbc-n-31-de-13-de-novembro-de-2025-676924051
 
 ## Comparação com o CPC
 

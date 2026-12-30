@@ -29,3 +29,11 @@
 
 - arquivos: index.md
 - mudança: só o link
+
+## [2026-12-30] ingerir | Acertos da F107 (s1)
+
+- fontes relidas: Revisão NBC 31, no CFC e no Diário Oficial
+- arquivos: fontes/CATALOGO.md, index.md
+- mudança `REVNBC31`: antes: origem https://www.legisweb.com.br/legislacao/?id=488309, lida em 2026-12-17, SHA-256 e0ba218e11a73f97f622dd3f16377b582ecf3efecee066301724244983f89a1e; depois: origem https://www1.cfc.org.br/sisweb/SRE/docs/RevisaoNBC31.pdf, lida em 2026-12-30, SHA-256 9f663ae3959e35b508f85d831c00fdd0705a8ec05f8db3fb58e7dd2b09d1921c; fonte: servidor de documentos do CFC e Diário Oficial da União; data: 2026-12-29; por: Roberto Dias Duarte; motivo: a fonte oficial substitui o site privado e entra na conferência mensal
+- conflitos abertos: nenhum novo
+- data-base e revisão: não mudam; a base segue PENDENTE DE REVISÃO

@@ -43,8 +43,9 @@ Para fechar o ano, vá às receitas. Para uma dúvida pontual, [quick-reference.
 
 ## Alterado desde a última revisão
 
-- index.md — 2026-12-17 (ingerir)
+- index.md — 2026-12-30 (ingerir)
 - rules/TG16-18-COMPRA-A-PRAZO.md — 2026-12-17 (ingerir)
+- fontes/CATALOGO.md — 2026-12-30 (ingerir)
 
 ## O que este domínio NÃO cobre
 
