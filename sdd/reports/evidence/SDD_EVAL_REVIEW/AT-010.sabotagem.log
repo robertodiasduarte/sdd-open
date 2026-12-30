@@ -1,5 +1,5 @@
 $ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at010_
-# sabotagem: scripts/prova_revisor.py: «if not ignorada(» → «if False and not ignorada(» (cópia de HEAD 2f0f3190)
+# sabotagem: scripts/prova_revisor.py: «if not ignorada(» → «if False and not ignorada(» (cópia de HEAD e63513df)
 # sem a sabotagem: exit 0
 F.F
 ======================================================================
@@ -7,10 +7,10 @@ FAIL: test_at010_medida_liberada_por_excecao_recusa (test_f106_prova_revisor.Rod
 A exceção pode ser da medida inteira ou de uma resposta só; com a pasta ignorada inteira, nenhuma vale.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<temporario>/copia/tests/test_f106_prova_revisor.py", line 545, in test_at010_medida_liberada_por_excecao_recusa
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.TRem67/copia/tests/test_f106_prova_revisor.py", line 546, in test_at010_medida_liberada_por_excecao_recusa
     self.assertEqual(rc, 64, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
-AssertionError: 0 != 64 : Medida m · 3 casos × 3 passadas · conjunto 591dfeb9f76b
+AssertionError: 0 != 64 : Medida m · 3 casos × 3 passadas · conjunto 990057910c20
 - openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 10.0000
 ✅ real-1: falha com o defeito e passa sem ele
 ✅ plantado-1: falha com o defeito e passa sem ele
@@ -33,10 +33,10 @@ RESULTADO: PRONTO
 FAIL: test_at010_pasta_que_o_git_veria_recusa (test_f106_prova_revisor.Rodar.test_at010_pasta_que_o_git_veria_recusa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<temporario>/copia/tests/test_f106_prova_revisor.py", line 533, in test_at010_pasta_que_o_git_veria_recusa
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.TRem67/copia/tests/test_f106_prova_revisor.py", line 534, in test_at010_pasta_que_o_git_veria_recusa
     self.assertEqual(rc, 64, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
-AssertionError: 0 != 64 : Medida m · 3 casos × 3 passadas · conjunto 01d7de2695f7
+AssertionError: 0 != 64 : Medida m · 3 casos × 3 passadas · conjunto c7c477ef423f
 - openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 10.0000
 ✅ real-1: falha com o defeito e passa sem ele
 ✅ plantado-1: falha com o defeito e passa sem ele
@@ -56,7 +56,7 @@ RESULTADO: PRONTO
 
 
 ----------------------------------------------------------------------
-Ran 3 tests in 7.033s
+Ran 3 tests in 15.595s
 
 FAILED (failures=2)
 [exit=1]

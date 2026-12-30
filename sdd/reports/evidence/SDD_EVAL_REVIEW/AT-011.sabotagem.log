@@ -1,15 +1,15 @@
 $ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at011_
-# sabotagem: scripts/prova_revisor.py: «parse_float=Decimal» → «parse_float=float» (cópia de HEAD 2f0f3190)
+# sabotagem: scripts/prova_revisor.py: «parse_float=Decimal» → «parse_float=float» (cópia de HEAD e63513df)
 # sem a sabotagem: exit 0
 .FF...
 ======================================================================
 FAIL: test_at011_gasto_igual_ao_teto_cabe (test_f106_prova_revisor.Rodar.test_at011_gasto_igual_ao_teto_cabe)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<temporario>/copia/tests/test_f106_prova_revisor.py", line 557, in test_at011_gasto_igual_ao_teto_cabe
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kL5MTM/copia/tests/test_f106_prova_revisor.py", line 558, in test_at011_gasto_igual_ao_teto_cabe
     self.assertEqual(len(self.srv.pedidos), 2, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 1 != 2 : Medida m · 3 casos × 3 passadas · conjunto e1219727b6e7
+AssertionError: 1 != 2 : Medida m · 3 casos × 3 passadas · conjunto e2d41a9535a1
 - openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0009 · pior caso de uma chamada: US$ 0.2000 · já gasto: US$ 0.0000 · teto: US$ 0.3000
 ✅ real-1: falha com o defeito e passa sem ele
 ✅ plantado-1: falha com o defeito e passa sem ele
@@ -24,13 +24,13 @@ RESULTADO: PAROU ANTES DO FIM
 FAIL: test_at011_soma_exata_e_custo_pequeno_nao_vira_zero (test_f106_prova_revisor.Rodar.test_at011_soma_exata_e_custo_pequeno_nao_vira_zero)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<temporario>/copia/tests/test_f106_prova_revisor.py", line 585, in test_at011_soma_exata_e_custo_pequeno_nao_vira_zero
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.kL5MTM/copia/tests/test_f106_prova_revisor.py", line 586, in test_at011_soma_exata_e_custo_pequeno_nao_vira_zero
     self.assertIn("custo: menos de US$ 0.0001", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 'custo: menos de US$ 0.0001' not found in 'Medida m · 3 casos × 3 passadas · conjunto baf3d45dfc48\n- openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 10.0000\n✅ real-1: falha com o defeito e passa sem ele\n✅ plantado-1: falha com o defeito e passa sem ele\n✅ limpo-1: limpo, testes passam\n✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.1063\n✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.1063\n✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.1063\n✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0000\n✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0000\n✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0000\n✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0000\n✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0000\n✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0000\n- openrouter:modelo/a: 9 de 9 respostas · custo: US$ 0.3188\nRESULTADO: PRONTO\n→ rode `python3 scripts/prova_revisor.py corrigir --id m`\n'
+AssertionError: 'custo: menos de US$ 0.0001' not found in 'Medida m · 3 casos × 3 passadas · conjunto 3a99db139628\n- openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 10.0000\n✅ real-1: falha com o defeito e passa sem ele\n✅ plantado-1: falha com o defeito e passa sem ele\n✅ limpo-1: limpo, testes passam\n✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.1063\n✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.1063\n✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.1063\n✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0000\n✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0000\n✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0000\n✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0000\n✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0000\n✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0000\n- openrouter:modelo/a: 9 de 9 respostas · custo: US$ 0.3188\nRESULTADO: PRONTO\n→ rode `python3 scripts/prova_revisor.py corrigir --id m`\n'
 
 ----------------------------------------------------------------------
-Ran 6 tests in 8.445s
+Ran 6 tests in 16.915s
 
 FAILED (failures=2)
 [exit=1]

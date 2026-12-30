@@ -1,15 +1,15 @@
 $ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at004_
-# sabotagem: scripts/prova_revisor.py: «if gasto + reservado + maximo > teto:» → «if False:» (cópia de HEAD 2f0f3190)
+# sabotagem: scripts/prova_revisor.py: «if gasto + reservado + maximo > teto:» → «if False:» (cópia de HEAD e63513df)
 # sem a sabotagem: exit 0
 F..F.F
 ======================================================================
 FAIL: test_at004_cobrada_sem_custo_conta_pelo_maximo (test_f106_prova_revisor.Rodar.test_at004_cobrada_sem_custo_conta_pelo_maximo)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<temporario>/copia/tests/test_f106_prova_revisor.py", line 367, in test_at004_cobrada_sem_custo_conta_pelo_maximo
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.GMlkVV/copia/tests/test_f106_prova_revisor.py", line 368, in test_at004_cobrada_sem_custo_conta_pelo_maximo
     self.assertEqual(rc, 4, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 4 : Medida m · 3 casos × 3 passadas · conjunto 15befe70f007
+AssertionError: 0 != 4 : Medida m · 3 casos × 3 passadas · conjunto f87983e81037
 - openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0009 · pior caso de uma chamada: US$ 0.2000 · já gasto: US$ 0.0000 · teto: US$ 0.4500
 ✅ real-1: falha com o defeito e passa sem ele
 ✅ plantado-1: falha com o defeito e passa sem ele
@@ -32,10 +32,10 @@ RESULTADO: PRONTO
 FAIL: test_at004_para_antes_de_passar_do_teto (test_f106_prova_revisor.Rodar.test_at004_para_antes_de_passar_do_teto)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<temporario>/copia/tests/test_f106_prova_revisor.py", line 351, in test_at004_para_antes_de_passar_do_teto
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.GMlkVV/copia/tests/test_f106_prova_revisor.py", line 352, in test_at004_para_antes_de_passar_do_teto
     self.assertEqual(rc, 4, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 4 : Medida m · 3 casos × 3 passadas · conjunto efb8a30d87ab
+AssertionError: 0 != 4 : Medida m · 3 casos × 3 passadas · conjunto 99b826a33aeb
 - openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0009 · pior caso de uma chamada: US$ 0.2000 · já gasto: US$ 0.0000 · teto: US$ 0.4500
 ✅ real-1: falha com o defeito e passa sem ele
 ✅ plantado-1: falha com o defeito e passa sem ele
@@ -58,18 +58,18 @@ RESULTADO: PRONTO
 FAIL: test_at004_varias_chamadas_ao_mesmo_tempo_nao_furam_o_teto (test_f106_prova_revisor.Rodar.test_at004_varias_chamadas_ao_mesmo_tempo_nao_furam_o_teto)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<temporario>/copia/tests/test_f106_prova_revisor.py", line 360, in test_at004_varias_chamadas_ao_mesmo_tempo_nao_furam_o_teto
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.GMlkVV/copia/tests/test_f106_prova_revisor.py", line 361, in test_at004_varias_chamadas_ao_mesmo_tempo_nao_furam_o_teto
     self.assertEqual(rc, 4, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 4 : Medida m · 3 casos × 3 passadas · conjunto 6f38d351d08a
+AssertionError: 0 != 4 : Medida m · 3 casos × 3 passadas · conjunto 701bcc5c54b6
 - openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0009 · pior caso de uma chamada: US$ 0.2000 · já gasto: US$ 0.0000 · teto: US$ 0.6000
 ✅ real-1: falha com o defeito e passa sem ele
 ✅ plantado-1: falha com o defeito e passa sem ele
 ✅ limpo-1: limpo, testes passam
-✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.2000
-✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.2000
-✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.2000
 ✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.2000
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.2000
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.2000
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.2000
 ✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.2000
 ✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.2000
 ✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.2000
@@ -81,7 +81,7 @@ RESULTADO: PRONTO
 
 
 ----------------------------------------------------------------------
-Ran 6 tests in 11.416s
+Ran 6 tests in 24.584s
 
 FAILED (failures=3)
 [exit=1]

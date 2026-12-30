@@ -1,7 +1,7 @@
 $ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at005_
 ........
 ----------------------------------------------------------------------
-Ran 8 tests in 24.291s
+Ran 8 tests in 43.611s
 
 OK
 [exit=0]
