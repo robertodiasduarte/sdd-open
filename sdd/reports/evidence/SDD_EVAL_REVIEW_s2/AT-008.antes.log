@@ -1,0 +1,40 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at008_
+FFF
+======================================================================
+FAIL: test_s2_at008_a_estimativa_mostra_o_teto_de_cada_um (test_f106_s2_recomendacao.Fluxo.test_s2_at008_a_estimativa_mostra_o_teto_de_cada_um)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 332, in test_s2_at008_a_estimativa_mostra_o_teto_de_cada_um
+    self.assertEqual(rc, 3, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 3 : 🛑 prova_revisor: --teto inválido: openrouter:modelo/a=12 (um valor em dólares, como 10 ou 7.50)
+RESULTADO: PAROU
+→ rode `python3 scripts/prova_revisor.py --help` para ver o uso.
+
+
+======================================================================
+FAIL: test_s2_at008_teto_errado_recusa_antes_de_chamar (test_f106_s2_recomendacao.Fluxo.test_s2_at008_teto_errado_recusa_antes_de_chamar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 326, in test_s2_at008_teto_errado_recusa_antes_de_chamar
+    self.assertIn(motivo, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'não está na medida: openrouter:modelo/ax' not found in '🛑 prova_revisor: --teto inválido: openrouter:modelo/ax=5 (um valor em dólares, como 10 ou 7.50)\nRESULTADO: PAROU\n→ rode `python3 scripts/prova_revisor.py --help` para ver o uso.\n'
+
+======================================================================
+FAIL: test_s2_at008_teto_por_modelo (test_f106_s2_recomendacao.Fluxo.test_s2_at008_teto_por_modelo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 314, in test_s2_at008_teto_por_modelo
+    self.assertEqual(rc, 4, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 64 != 4 : 🛑 prova_revisor: --teto inválido: openrouter:modelo/b=0.45 (um valor em dólares, como 10 ou 7.50)
+RESULTADO: PAROU
+→ rode `python3 scripts/prova_revisor.py --help` para ver o uso.
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 11.239s
+
+FAILED (failures=3)
+[exit=1]

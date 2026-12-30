@@ -1,0 +1,27 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at009_
+FE
+======================================================================
+ERROR: test_s2_at009_limites_preco_e_aviso_de_familia (test_f106_s2_recomendacao.Regra.test_s2_at009_limites_preco_e_aviso_de_familia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 217, in test_s2_at009_limites_preco_e_aviso_de_familia
+    t = self.secao(ms, leitor="Claude Opus; GPT-6")
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 161, in secao
+    return "\n".join(p.secao_recomendacao(conj, {"modelos": {m["modelo"]: {"preco": preco} for m in numeros}}, numeros, list(impedimentos), leitor))
+                     ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'prova_revisor' has no attribute 'secao_recomendacao'
+
+======================================================================
+FAIL: test_s2_at009_a_chamada_refeita_entra_no_custo (test_f106_s2_recomendacao.Fluxo.test_s2_at009_a_chamada_refeita_entra_no_custo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 344, in test_s2_at009_a_chamada_refeita_entra_no_custo
+    self.assertIn("**Modelo recomendado: %s.** Achou 2 defeitos e custou US$ 0.1000." % B, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '**Modelo recomendado: openrouter:modelo/b.** Achou 2 defeitos e custou US$ 0.1000.' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.1800 |\n| openrouter:modelo/b | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.1000 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura: GPT de teste, sem ver o modelo, a passada nem a origem. Ponto só com `sim` na leitura: o programa não dá ponto sozinho.\n- Dos 12 achados a até 10 linhas do defeito, a leitura confirmou 12.\n- Leitura e programa concordam em 0 de 0 da amostra (achados de outro arquivo, que o programa descarta sozinho).\n\nRESULTADO: PRONTO\n→ o placar está em <temporario>/repo/sdd/evals/F/runs/m/placar.md\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 17.983s
+
+FAILED (failures=1, errors=1)
+[exit=1]

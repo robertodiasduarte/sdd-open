@@ -1,0 +1,29 @@
+diff --git a/sdd/bin/docs-extract-decisions.sh b/sdd/bin/docs-extract-decisions.sh
+index 4c32b5a2..b44971cc 100755
+--- a/sdd/bin/docs-extract-decisions.sh
++++ b/sdd/bin/docs-extract-decisions.sh
+@@ -152,12 +152,6 @@ counts="$(grep '^@@COUNTS' "${stats}")"
+ extraidos=$(printf '%s\n' "${counts}" | cut -f2); orfaos=$(printf '%s\n' "${counts}" | cut -f3)
+ decisoes=$(printf '%s\n' "${counts}" | cut -f4); corrigidas=$(printf '%s\n' "${counts}" | cut -f5)
+ 
+-if [ $((extraidos + orfaos)) -ne "${lidos}" ]; then
+-  echo "🛑 docs-extract-decisions: conservação violada: extraídos (${extraidos}) + órfãos (${orfaos}) ≠ lidos (${lidos})" >&2
+-  printf 'RESULTADO: VERMELHO\n→ algum DESIGN sumiu do índice sem ir para Órfãos; isto é defeito do extrator, não do DESIGN.\n'
+-  exit 2
+-fi
+-
+ {
+   echo "# Índice de decisões (ADR)"
+   echo
+@@ -209,5 +203,11 @@ fi
+ 
+ mkdir -p "$(dirname "${out}")"
+ mv "${tmp}" "${out}"
++
++if [ $((extraidos + orfaos)) -ne "${lidos}" ]; then
++  echo "🛑 docs-extract-decisions: conservação violada: extraídos (${extraidos}) + órfãos (${orfaos}) ≠ lidos (${lidos})" >&2
++  printf 'RESULTADO: VERMELHO\n→ algum DESIGN sumiu do índice sem ir para Órfãos; isto é defeito do extrator, não do DESIGN.\n'
++  exit 2
++fi
+ echo "docs-extract-decisions: lidos=${lidos} extraidos=${extraidos} orfaos=${orfaos} decisoes=${decisoes} corrigidas=${corrigidas}"
+ printf 'RESULTADO: VERDE\n→ índice gravado em %s.\n' "${out}"

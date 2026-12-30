@@ -1,0 +1,18 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at007_
+# sabotagem: scripts/prova_revisor.py: «if set(dito_parte) != set(itens_parte):» → «if False:» (cópia de HEAD d8368596)
+# sem a sabotagem: exit 0
+...F..
+======================================================================
+FAIL: test_s2_at007_parte_faltando_trocada_ou_sem_leitor_recusa_com_o_nome (test_f106_s2_recomendacao.Partes.test_s2_at007_parte_faltando_trocada_ou_sem_leitor_recusa_com_o_nome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/copia/tests/test_f106_s2_recomendacao.py", line 429, in test_s2_at007_parte_faltando_trocada_ou_sem_leitor_recusa_com_o_nome
+    self.assertIn("### Item` de folha-2.md foi apagado, ou o arquivo é de outra parte", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '### Item` de folha-2.md foi apagado, ou o arquivo é de outra parte' not found in '🛑 prova_revisor: a folha não é desta leitura: folha-2.md veio de outra medida ou de um `corrigir` anterior\nRESULTADO: PAROU\n→ ponha de volta a folha certa, ou apague todas e rode `corrigir --id m` de novo.\n'
+
+----------------------------------------------------------------------
+Ran 6 tests in 21.650s
+
+FAILED (failures=1)
+[exit=1]

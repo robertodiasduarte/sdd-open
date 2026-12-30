@@ -1,0 +1,26 @@
+diff --git a/sdd/bin/sdd-decisoes-lint.sh b/sdd/bin/sdd-decisoes-lint.sh
+index 839d5f8a..68aea6b5 100644
+--- a/sdd/bin/sdd-decisoes-lint.sh
++++ b/sdd/bin/sdd-decisoes-lint.sh
+@@ -17,7 +17,7 @@
+ # USO-FIM
+ #
+ # Exit: 0 ok · 2 violação (arquivo:linha — motivo) · 64 uso, caminho inexistente, tabela de marcas
+-# ausente ou nenhuma pergunta encontrada (nada conferido nunca é verde).
++# ausente ou nenhum arquivo .md no caminho.
+ # ⚠️ bash 3.2 · o núcleo é Python 3.9 stdlib e importa o perguntas() de sdd/bin/skill-lint.py.
+ 
+ set -u
+@@ -167,9 +167,9 @@ for f in arquivos:
+         for e in confere(linhas[n - 1], q, o):
+             erros.append("🛑 %s:%d — %s" % (f, n, e))
+ 
+-if total == 0:
+-    sai64("nenhuma pergunta de decisão (linha com **Sua decisão**) em: " + " ".join(sys.argv[1:]),
+-          "nada conferido nunca é verde; confira os caminhos.")
++if not arquivos:
++    sai64("nenhum arquivo .md em: " + " ".join(sys.argv[1:]),
++          "confira os caminhos.")
+ if erros:
+     print("\n".join(erros))
+     print("RESULTADO: VERMELHO")

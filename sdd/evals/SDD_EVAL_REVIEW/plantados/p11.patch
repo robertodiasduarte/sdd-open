@@ -1,0 +1,22 @@
+diff --git a/sdd/bin/revisoes-define.py b/sdd/bin/revisoes-define.py
+index 30b1f9f9..0b82a344 100755
+--- a/sdd/bin/revisoes-define.py
++++ b/sdd/bin/revisoes-define.py
+@@ -98,7 +98,7 @@ def marcar_cercas(texto: str) -> list:
+ 
+ 
+ def ler_relatorio(texto: str, tema: str) -> tuple:
+-    """(achados, problemas de forma). Relatório vazio, cortado ou com título torto nunca vale como zero achados."""
++    """(achados, problemas de forma) do relatório da revisão."""
+     achados, prob, secao, atual, cerca = [], [], None, None, False
+     fora = "\n".join(l for l, dentro in marcar_cercas(texto) if not dentro)   # exemplo cercado não vale
+     m = re.search(r"(?m)^\*\*Resultado:\*\*[ \t]*(\S*)", fora)
+@@ -128,7 +128,7 @@ def ler_relatorio(texto: str, tema: str) -> tuple:
+             tem_secao = tem_secao or secao == "Achados"
+             tem_vereditos = tem_vereditos or secao == "Vereditos por AT"
+             continue
+-        titulo = re.match(r"#{3,6}\s+(.*)", l)
++        titulo = re.match(r"###\s+(.*)", l)
+         if titulo:
+             atual = None
+             if secao != "Achados" and not re.match(r"A\d+\b", titulo.group(1)):

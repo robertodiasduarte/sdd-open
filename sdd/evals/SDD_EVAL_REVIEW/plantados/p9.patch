@@ -1,0 +1,18 @@
+diff --git a/scripts/papel-sem-bateria.py b/scripts/papel-sem-bateria.py
+index c1348e73..e077492f 100644
+--- a/scripts/papel-sem-bateria.py
++++ b/scripts/papel-sem-bateria.py
+@@ -49,10 +49,10 @@ def mudancas(antes: str, sha: str, limite: float) -> tuple[int, list[tuple[str,
+     """(quantos commits o push traz, [(estado, modo novo, caminho)] de cada um deles)."""
+     git(["merge-base", "--is-ancestor", antes, sha], limite,
+         falha="o commit anterior não está no clone ou não é ancestral deste (push forçado?)")
+-    commits = git(["rev-list", "%s..%s" % (antes, sha)], limite)
+-    # -m: o merge aparece contra cada pai. --no-renames: código renomeado para papel sai como apagado e criado.
++    commits = git(["rev-list", "--no-merges", "%s..%s" % (antes, sha)], limite)
++    # --no-renames: código renomeado para papel sai como apagado e criado.
+     # --ignore-submodules=none: sem ele, um .gitmodules com ignore=all esconderia a troca do submódulo.
+-    campos = git(["diff-tree", "--stdin", "-r", "-m", "--root", "--no-commit-id", "--no-renames",
++    campos = git(["diff-tree", "--stdin", "-r", "--root", "--no-commit-id", "--no-renames",
+                   "--ignore-submodules=none", "--raw", "-z"], limite, commits).split(b"\0")
+     if campos.pop() != b"" or len(campos) % 2:
+         raise Duvida("resposta ilegível do git diff-tree")

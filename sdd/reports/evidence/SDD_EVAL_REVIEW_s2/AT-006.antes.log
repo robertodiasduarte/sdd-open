@@ -1,0 +1,19 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at006_
+E
+======================================================================
+ERROR: test_s2_at006_assinatura_e_alternativa_sem_custo (test_f106_s2_recomendacao.Regra.test_s2_at006_assinatura_e_alternativa_sem_custo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 209, in test_s2_at006_assinatura_e_alternativa_sem_custo
+    self.assertEqual(decide(ass, num("pago", 16, 6, "3")), ("modelo", ("pago",), None))
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 38, in decide
+    r = p.recomendar(list(numeros), graves)
+        ^^^^^^^^^^^^
+AttributeError: module 'prova_revisor' has no attribute 'recomendar'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+FAILED (errors=1)
+[exit=1]

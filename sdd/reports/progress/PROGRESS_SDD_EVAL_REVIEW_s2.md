@@ -1,0 +1,19 @@
+# PROGRESS: SDD_EVAL_REVIEW_s2
+
+- [x] sdd/evals/SDD_EVAL_REVIEW/plantados/p6.patch
+- [x] sdd/evals/SDD_EVAL_REVIEW/plantados/p7.patch
+- [x] sdd/evals/SDD_EVAL_REVIEW/plantados/p8.patch
+- [x] sdd/evals/SDD_EVAL_REVIEW/plantados/p9.patch
+- [x] sdd/evals/SDD_EVAL_REVIEW/plantados/p10.patch
+- [x] sdd/evals/SDD_EVAL_REVIEW/plantados/p11.patch
+- [x] sdd/evals/SDD_EVAL_REVIEW/plantados/p12.patch
+- [x] sdd/evals/SDD_EVAL_REVIEW/plantados/p13.patch
+- [x] sdd/evals/SDD_EVAL_REVIEW/plantados/p14.patch
+- [x] sdd/evals/SDD_EVAL_REVIEW/plantados/p15.patch
+- [x] sdd/evals/SDD_EVAL_REVIEW/precos.tsv
+- [x] scripts/prova_revisor.py
+- [x] sdd/evals/SDD_EVAL_REVIEW/cases.jsonl
+- [x] tests/test_f106_s2_recomendacao.py
+- [x] tests/test_f106_prova_revisor.py
+- [x] sdd/evals/SDD_EVAL_REVIEW/README.md
+- [x] MANIFEST.txt

@@ -1,0 +1,29 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at004_
+EE
+======================================================================
+ERROR: test_s2_at004_diferenca_comprovada (test_f106_s2_recomendacao.Regra.test_s2_at004_diferenca_comprovada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 155, in test_s2_at004_diferenca_comprovada
+    self.assertIs(p.comprovada(b, c), vale, (b, c))
+                  ^^^^^^^^^^^^
+AttributeError: module 'prova_revisor' has no attribute 'comprovada'
+
+======================================================================
+ERROR: test_s2_at004_o_placar_compara_cada_um_com_o_melhor (test_f106_s2_recomendacao.Regra.test_s2_at004_o_placar_compara_cada_um_com_o_melhor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 165, in test_s2_at004_o_placar_compara_cada_um_com_o_melhor
+    t = self.secao([num("caro", 18, 7, "9", achou=ids[:25], origem={"real": (14, 15), "plantado": (11, 15)}),
+                    num("barato", 15, 4, "1", achou=ids[:19], origem={"real": (6, 15), "plantado": (13, 15)}),
+                    num("medio", 17, 7, "8", achou=ids[1:25], origem={"real": (13, 15), "plantado": (11, 15)})])
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 161, in secao
+    return "\n".join(p.secao_recomendacao(conj, {"modelos": {m["modelo"]: {"preco": preco} for m in numeros}}, numeros, list(impedimentos), leitor))
+                     ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'prova_revisor' has no attribute 'secao_recomendacao'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.013s
+
+FAILED (errors=2)
+[exit=1]

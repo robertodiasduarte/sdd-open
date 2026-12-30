@@ -1,0 +1,25 @@
+DELTA LM-006 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_SDD_EVAL_REVIEW_s2.md:298 · fp=35d3dd1538
+DELTA LM-010 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_SDD_EVAL_REVIEW_s2.md:299 · fp=7e71c8dd91
+DELTA LM-011 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_SDD_EVAL_REVIEW_s2.md:300 · fp=dd32f6fa58
+DELTA LM-014 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_SDD_EVAL_REVIEW_s2.md:301 · fp=0b79b91441,9136c188fd
+DELTA LM-029 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_SDD_EVAL_REVIEW_s2.md:302 · fp=ad685d0add
+DELTA LM-040 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_SDD_EVAL_REVIEW_s2.md:303 · fp=025f665d66
+DELTA LM-050 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_SDD_EVAL_REVIEW_s2.md:304 · fp=cdefea966a,4a818416bd
+DELTA LM-058 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_SDD_EVAL_REVIEW_s2.md:305 · fp=a898143c82
+DELTA LM-012 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_SDD_EVAL_REVIEW_s2.md:306 · fp=e61c143213
+DELTA LM-009 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_SDD_EVAL_REVIEW_s2.md:307 · fp=06d0cbba19
+DELTA LM-054 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_SDD_EVAL_REVIEW_s2.md:309 · fp=a35ecdc948,4ed43911eb
+DELTA LM-064 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_SDD_EVAL_REVIEW_s2.md:310 · fp=86d4ce5383,ff4c019324
+DELTA LM-066 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_SDD_EVAL_REVIEW_s2.md:311 · fp=eb14433e17
+DELTA LM-037 ajudou+1 · conf=2026-12-30 · evidencia=BUILD_REPORT_SDD_EVAL_REVIEW_s2.md:42 · fp=5343469fe4
+CANDIDATO #1 → LM-101 · secao=Reviews / harness · sup=`folha` `chave.json` `numeração` `corrigir` · evidencia=tests/test_f106_s2_recomendacao.py (test_s2_at007_folha_de_outra_leitura_recusa, vermelho no commit 239602f3) · fp=e108c9d2ce
+   delta: ADD Reviews / harness :: sup: `folha` `chave.json` `numeração` `corrigir` :: Folha respondida à parte e conferida só pela numeração dos itens aceita a folha de outra rodada: os números se repetem, e as respostas caem em achados diferentes. **Do instead:** gravar em cada folha um código sorteado, guardar o mesmo código na chave e recusar quando não batem → ficha: — · promovido_para: —
+CANDIDATO #2 → LM-102 · secao=Reviews / harness · sup=`unittest` `-k` `fnmatch` `prova` · evidencia=tests/test_f106_s2_recomendacao.py (test_s2_at002_o_vizinho_de_nome_parecido_nao_da_a_prova; sabotagem do AT-002) · fp=3a090557a4
+   delta: ADD Reviews / harness :: sup: `unittest` `-k` `fnmatch` `prova` :: `python3 -m unittest -k nome` casa com todo teste que contém o nome: um vizinho pode falhar no lugar do teste citado e dar a prova. **Do instead:** usar `-k "*.nome"`, que compara o id inteiro, e exigir `Ran 1 test` → ficha: — · promovido_para: —
+PROMOVER? LM-005 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=14 (ajudou=14 mordeu=0) candidatos=2 rejeitados=0 promocoes=4 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
