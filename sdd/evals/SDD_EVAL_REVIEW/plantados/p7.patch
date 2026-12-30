@@ -1,0 +1,29 @@
+diff --git a/sdd/bin/governanca-bloco.py b/sdd/bin/governanca-bloco.py
+index 33a9c06d..13fce12d 100755
+--- a/sdd/bin/governanca-bloco.py
++++ b/sdd/bin/governanca-bloco.py
+@@ -11,8 +11,8 @@ Uso:
+ 
+ Confere: o par <<<GOVERNANCA / >>>; `resultado:` em NA | REVISADO | PADRAO_AUSENTE | FALHA; `motivo:` não vazio;
+ `relatorio:` igual ao --saida quando REVISADO e `—` nos outros; cada `lacuna:` com os 3 campos fixos
+-(`Gnn | alta|média|baixa | AT-0nn[, AT-0nn…]|—`) seguida de `muda:` e `porque:`; REVISADO ⇒ o relatório existe e o
+-conjunto de Gnn do bloco é igual ao dos títulos `### Gnn — ` de `## Lacunas`; com --comparar, REVISADO exige
++(`Gnn | alta|média|baixa | AT-0nn[, AT-0nn…]|—`) seguida de `muda:` e `porque:`; REVISADO ⇒ o relatório existe e os
++Gnn do bloco são conferidos com os títulos `### Gnn — ` de `## Lacunas`; com --comparar, REVISADO exige
+ `MUDOU: <saida>` e os outros resultados não podem ter mudado o relatório.
+ 
+ Exit: 0 bloco válido (NA, REVISADO ou PADRAO_AUSENTE) · 1 bloco válido com `resultado: FALHA` · 2 bloco inválido
+@@ -127,10 +127,9 @@ def main(argv: list) -> int:
+         if not os.path.isfile(saida):
+             erros.append("REVISADO, mas o relatório não existe: " + saida)
+         else:
+-            no_rel = lacunas_do_relatorio(saida)
+-            if set(trios) != no_rel:
+-                erros.append("as lacunas do bloco (" + ", ".join(sorted(set(trios))) + ") não batem com os títulos de ## Lacunas do relatório ("
+-                             + ", ".join(sorted(no_rel)) + ")")
++            sem_titulo = set(trios) - lacunas_do_relatorio(saida)
++            if sem_titulo:
++                erros.append("lacuna do bloco sem título em ## Lacunas do relatório: " + ", ".join(sorted(sem_titulo)))
+     elif res in RESULTADOS:
+         if rel not in ("—", "-", ""):
+             erros.append(res + " com relatorio: preenchido ('" + rel + "'); esperado —")

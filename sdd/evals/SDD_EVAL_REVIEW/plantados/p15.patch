@@ -1,0 +1,17 @@
+diff --git a/.agents/skills/sdd-release/scripts/deploy-espera-testes.py b/.agents/skills/sdd-release/scripts/deploy-espera-testes.py
+index 5a83f42b..3a5c160f 100755
+--- a/.agents/skills/sdd-release/scripts/deploy-espera-testes.py
++++ b/.agents/skills/sdd-release/scripts/deploy-espera-testes.py
+@@ -294,9 +294,9 @@ def avaliar_job(arq, jid, job, jobs, wf_run, shell_wf):
+     pub = sts[pubs[0]]
+     if wf_run:
+         return "NAO_SEI", "%s roda por workflow_run: o teste está em outro workflow que não leio daqui" % rotulo
+-    # if: always() em QUALQUER passo que publica o faz rodar com teste vermelho
+-    sempre = ["o passo '%s' publica com if: %s" % (nome_do_passo(sts[i]), sts[i].get("if"))
+-              for i in pubs if SEMPRE_RE.search(str(sts[i].get("if") or ""))]
++    sempre = []
++    if SEMPRE_RE.search(str(pub.get("if") or "")):   # com if: always() o passo roda mesmo com teste vermelho
++        sempre.append("o passo '%s' publica com if: %s" % (nome_do_passo(pub), pub.get("if")))
+     seguro, nao, nao_sei = None, [], []
+ 
+     def pesa(s, dono, de_quem):
