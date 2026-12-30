@@ -3,11 +3,18 @@
 Revisão do DESIGN (F106 s2): revisor openrouter:openai/gpt-6.1-sol (a conta do codex está sem crédito), auditor
 openrouter:deepseek/deepseek-v4-flash. Rodada D1 sobre o DEFINE e o DESIGN 1.0: 1 achado, com o acordo do auditor.
 Rodada D2 sobre a versão 1.1: 1 achado, com o acordo do auditor, que trouxe 1.
+Rodada D3 sobre a versão 1.2: 1 achado, com o acordo do auditor, que trouxe 2 médios.
+Pergunta D4, resposta do mantenedor em 2026-12-30: seguir para o código. A versão 1.3 do DESIGN não foi relida; a revisão do código lê o
+programa já com a correção da D3.
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
+revisor2: dispensado rodada=D3 — sem superfície de risco
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
 | R1 | HIGH | APLICADA | rodada=D1 | DESIGN Decision 3: o custo só impede a recomendação quando falta custo informado; com os dois informados e iguais, vale o desempate pelo total — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261230-140210 | contradiz-contexto |
 | R1 | HIGH | APLICADA | rodada=D2 | DESIGN Decision 3: a conta inteira é refeita com cada custo no mínimo e no máximo; o empate no limite segue o desempate — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261230-140827 | contradiz-contexto |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=D2 | `sdd/features/DESIGN_SDD_EVAL_REVIEW_s2.md:119`: os números são de defeitos (1 por caso), não de achados; o intervalo só conta o caso que chega a 2 de 3 passadas com os `não sei` valendo sim, e cada achado é de um caso só, então os casos viram de forma independente e todo par é possível | nao | EXTERNAL_REVIEW_20261230-140827 | — |
+| R1 | HIGH | APLICADA | rodada=D3 | DESIGN Decision 3: sem limite de combinações; cada leitura vira só o total ou "não passa", e todas as misturas são testadas — sem código ainda (Design) | nao | EXTERNAL_REVIEW_20261230-141154 | contradiz-contexto |
+| N1 | MED | REBATIDA_EVIDENCIA | rodada=D3 | `sdd/features/DEFINE_SDD_EVAL_REVIEW_s2.md:67`: os 20 `HIGH` são critério deste conjunto, e o teste do AT-001, que roda no Verify Gate, reprova com menos; o programa serve a conjuntos de outro tamanho | nao | EXTERNAL_REVIEW_20261230-141154 | — |
+| N2 | MED | REBATIDA_EVIDENCIA | rodada=D3 | `sdd/features/DESIGN_SDD_EVAL_REVIEW_s2.md:104`: teste herdado não servir de prova é a consequência escrita da decisão; a recusa sai na montagem do caso, com o motivo, e nenhum dos 40 usa teste herdado | nao | EXTERNAL_REVIEW_20261230-141154 | — |
