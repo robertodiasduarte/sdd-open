@@ -1,0 +1,19 @@
+DELTA LM-001 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_KB_ACERTOS_s1.md:246 · fp=cb31e413ed,b3b99bda69
+DELTA LM-002 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_KB_ACERTOS_s1.md:247 · fp=09e175c144,d0446162b1
+DELTA LM-012 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_KB_ACERTOS_s1.md:248 · fp=978a925b3c,c8ae329c0b
+DELTA LM-031 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_KB_ACERTOS_s1.md:249 · fp=017edf3259,3e6a4d74af
+DELTA LM-037 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_KB_ACERTOS_s1.md:250 · fp=f9d33c6d13,ffb184e288
+DELTA LM-061 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_KB_ACERTOS_s1.md:251 · fp=117a4891ca,fe1bf0a873
+DELTA LM-070 ajudou+1 · conf=2026-12-30 · evidencia=DESIGN_KB_ACERTOS_s1.md:252 · fp=b944995336,bb9264e431
+DELTA LM-009 ajudou+1 · conf=2026-12-30 · evidencia=BUILD_REPORT_KB_ACERTOS_s1.md:40 · fp=e70871188b
+CANDIDATO #1 → LM-101 · secao=Reviews / harness · sup=`sabotagem.sh` `export-ignore` `sdd/kb/` · evidencia=sdd/reports/evidence/KB_ACERTOS_s1/AT-001.sabotagem.log · fp=f2dd823a25
+   delta: ADD Reviews / harness :: sup: `sabotagem.sh` `export-ignore` `sdd/kb/` :: o `sabotagem.sh` monta a cópia com `git archive`, que deixa `sdd/kb/` de fora; a sabotagem de uma base sai como erro de uso ("não é um arquivo comum na cópia"), e parece chamada errada. **Do instead:** para arquivo fora do pacote, sabote num `git clone` do último commit, um por sabotagem, com a execução limpa antes. → ficha: — · promovido_para: —
+CANDIDATO #2 → LM-102 · secao=Reviews / harness · sup=`sdd/kb/` `conferencia` `ensaio` `DESIGN` · evidencia=sdd/reports/evidence/KB_ACERTOS_s1/conferencia-rodada-1.json · fp=71b87aaff7
+   delta: ADD Reviews / harness :: sup: `sdd/kb/` `conferencia` `ensaio` `DESIGN` :: ensaiar o texto de uma regra com a conferência simulada deixa a divergência aparecer só no Build, com o texto já decidido: aqui, 3 de 14 regras voltaram ao curador. **Do instead:** rode a conferência em contexto fresco contra o texto oficial ainda no Define, antes de pedir a decisão. → ficha: — · promovido_para: —
+PROMOVER? LM-005 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=8 (ajudou=8 mordeu=0) candidatos=2 rejeitados=0 promocoes=4 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
