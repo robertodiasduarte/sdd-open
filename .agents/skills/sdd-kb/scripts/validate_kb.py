@@ -319,12 +319,14 @@ def check_fichas(root, catalogo, rules):
             ok = fail(f"fontes/fichas/{CPF_CNPJ.sub('[…]', path.name)}: CPF or CNPJ in the record — remove it; cite only the number of the act")
             continue
         if re.search(r"[0-9]{11}", path.stem) and not re.search(r"cpf", path.stem, re.I):
-            corpo = texto.replace(path.stem, "")   # the id of the act, repeated in the record, is not a CPF
+            # The id of the act, repeated in the record, is not a CPF — unless the record itself calls it one.
+            corpo = re.sub(re.escape(path.stem), lambda m: m.group() if ROTULO_CPF.search(
+                texto[max(0, m.start() - 200):m.start()]) else "", texto)
         else:
             corpo = f"{path.stem}\n{texto}"
         n = cpf_sem_pontuacao(corpo)
         if n:
-            nome = ONZE.sub("[…]", path.name)
+            nome = re.sub(r"[0-9]{11,}", "[…]", path.name)   # any long number, even inside a code: it may be the CPF
             warn(f"fontes/fichas/{nome}: {n} number(s) of 11 digits in the record may be a CPF without dots — "
                  "if so, remove it before the commit; if it is the number of a case, write `processo nº` before it")
         if erro:

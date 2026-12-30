@@ -67,7 +67,7 @@ CALA = {
 }
 
 
-class Acertos(Sandbox):
+class ComExemplo(Sandbox):
     def setUp(self):
         super().setUp()
         self.base = Path(self.tmp) / "exemplo"
@@ -105,6 +105,8 @@ class Acertos(Sandbox):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         return r.stdout
 
+
+class Acertos(ComExemplo):
     # ── AT-001: o exemplo de NF-e ─────────────────────────────────────────────────────────────────────────────
 
     def test_f107s2_at001_regras_do_exemplo(self):
@@ -362,6 +364,32 @@ class RevisaoExterna2(unittest.TestCase):
 
     def test_r3_endereco_em_maiusculas(self):
         self.assertEqual(validate_kb.cpf_sem_pontuacao(f"HTTPS://x.gov.br/p?id={V}"), 0)
+
+
+class RevisaoExterna3(ComExemplo):
+    """Rodada 3: o nome da ficha e o id repetido no corpo."""
+
+    def renomeia(self, novo, corpo):
+        (self.base / FICHA).rename(self.base / f"fontes/fichas/{novo}.md")
+        rel = f"fontes/fichas/{novo}.md"
+        self.troca(rel, "ficha: ATO-FICTICIO-2026", f"ficha: {novo}")
+        self.troca(rel, "Não há. Ainda cabe recurso.", f"Não há. Ainda cabe recurso. {corpo}")
+        return [l for l in self.valida()[1].splitlines() if AVISO in l]
+
+    def test_r1_numero_no_nome_nunca_sai_no_aviso(self):
+        for i, nome in enumerate((f"CPF{V}-2026", f"CPF-{V}.1", f"X{V}Y", f"2026-{V}")):
+            with self.subTest(nome.replace(V, "<cpf>")):
+                shutil.rmtree(self.base)
+                shutil.copytree(EXEMPLO, self.base)
+                linhas = self.renomeia(nome, f"CPF {W}")
+                self.assertEqual(len(linhas), 1)
+                self.assertNotIn(V, linhas[0])
+
+    def test_r2_id_igual_ao_numero_nao_esconde_o_cpf(self):
+        self.assertEqual(len(self.renomeia(V, f"Parte: CPF {V}.")), 1)
+
+    def test_r2_id_repetido_sem_rotulo_segue_calado(self):
+        self.assertEqual(self.renomeia(V, f"Ver {V}."), [])
 
 
 if __name__ == "__main__":
