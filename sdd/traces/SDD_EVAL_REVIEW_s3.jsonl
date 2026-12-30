@@ -1,0 +1,4 @@
+{"ts":"2026-12-30T21:11:11Z","feature":"SDD_EVAL_REVIEW_s3","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-30T21:24:01Z","feature":"SDD_EVAL_REVIEW_s3","src":"fase","evento":"inicio","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-30T21:26:04Z","feature":"SDD_EVAL_REVIEW_s3","src":"fase","evento":"fim","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-30T21:26:04Z","feature":"SDD_EVAL_REVIEW_s3","src":"fase","evento":"fim","fase":"define"}
