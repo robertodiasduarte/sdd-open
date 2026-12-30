@@ -203,14 +203,14 @@ CPF_CNPJ = re.compile(r"(?<!\d)(?:\d{3}\.\d{3}\.\d{3}-\d{2}"
 # Eleven digits in a row, on their own: not part of a longer or formatted number, nor of a code such as AC12345.
 ONZE = re.compile(r"(?<![0-9])(?<![0-9][./-])(?:(?<![^\W\d_])|(?<=[Cc][Pp][Ff]))([0-9]{11})(?![0-9]|[./-][0-9]|[^\W\d_])")
 ROTULO_CPF = re.compile(r"cpf[^\w\n]*(?:n[ºo°.]*[^\w\n]*)?\Z", re.I)
-ENDERECO = re.compile(r"(?:https?://|www\.)\S*")
+ENDERECO = re.compile(r"(?:https?://|www\.)\S*", re.I)
 CAMPO_DO_ATO = re.compile(r"(?:ato|superada_por|base_do_vinculo)[ \t]*:")
-PEDACO = re.compile(r"[^\W\d_]+|[0-9][0-9./-]*|\n[ \t]*\n|[^\w\s]")
+PEDACO = re.compile(r"[^\W\d_]+|[0-9](?:[0-9./-]*[0-9])?|\n[ \t]*\n|[^\w\s]")
 # What a case or an act is called, and the words that may stand between that name and its number.
 NOME_DE_ATO = frozenset("""processo processos proc autos recurso recursos apelação apelações agravo agravos mandado embargos
     acórdão acórdãos súmula súmulas tema temas ação ações reclamação decisão despacho sentença resolução portaria parecer protocolo
     dossiê solução soluções resp aresp eresp re are adi adc ado adpf rcl hc ms rms ai agint agrg edcl sc""".split())
-LIGACAO = frozenset("""n nº no nos na nas em e ou o a os as de do da dos das sob número números nr num administrativo
+LIGACAO = frozenset("""n nº º no nos na nas em e ou o a os as de do da dos das sob número números nr num administrativo
     administrativa administrativos fiscal fiscais judicial judiciais eletrônico digital especial especiais extraordinário voluntário
     ordinário interno instrumento segurança declaração divergência consulta origem cível direta inconstitucionalidade vinculante
     cosit disit stf stj carf trf tst""".split())

@@ -349,5 +349,20 @@ class RevisaoExterna1(unittest.TestCase):
         self.assertEqual(validate_kb.cpf_sem_pontuacao(f"https://x.gov.br/busca CPF {V}"), 1)
 
 
+class RevisaoExterna2(unittest.TestCase):
+    def test_r1_ponto_final_depois_do_numero_do_processo(self):
+        for frase in ("processo nº 123.", "REsp 1.234.567.", "acórdão nº 9999-000.007."):
+            self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{frase} {V}"), 1, frase)
+            self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{frase[:-1]}, {V}"), 0, frase)
+
+    def test_r2_abreviaturas_de_numero(self):
+        for n in ("n.º", "nº", "n°", "n.°", "n.o", "n."):
+            self.assertEqual(validate_kb.cpf_sem_pontuacao(f"processo {n} {V}"), 0, n)
+            self.assertEqual(validate_kb.cpf_sem_pontuacao(f"processo do CPF {n} {V}"), 1, n)
+
+    def test_r3_endereco_em_maiusculas(self):
+        self.assertEqual(validate_kb.cpf_sem_pontuacao(f"HTTPS://x.gov.br/p?id={V}"), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

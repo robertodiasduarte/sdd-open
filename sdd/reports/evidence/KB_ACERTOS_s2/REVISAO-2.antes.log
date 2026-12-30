@@ -1,0 +1,34 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k RevisaoExterna2
+FFF
+======================================================================
+FAIL: test_r1_ponto_final_depois_do_numero_do_processo (test_f107_kb_s2.RevisaoExterna2.test_r1_ponto_final_depois_do_numero_do_processo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 355, in test_r1_ponto_final_depois_do_numero_do_processo
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{frase} {V}"), 1, frase)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : processo nº 123.
+
+======================================================================
+FAIL: test_r2_abreviaturas_de_numero (test_f107_kb_s2.RevisaoExterna2.test_r2_abreviaturas_de_numero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 360, in test_r2_abreviaturas_de_numero
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"processo {n} {V}"), 0, n)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : n.º
+
+======================================================================
+FAIL: test_r3_endereco_em_maiusculas (test_f107_kb_s2.RevisaoExterna2.test_r3_endereco_em_maiusculas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 364, in test_r3_endereco_em_maiusculas
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"HTTPS://x.gov.br/p?id={V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)
+[exit=1]
