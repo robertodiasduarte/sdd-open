@@ -1,0 +1,25 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at009_
+# sabotagem: sdd/kb/nbc-grupos-e-investimentos/log.md: «; motivo: evita contar opção sem efeito» → «» (clone de HEAD 15f6e949)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_f107s1_at009_log_de_cada_mudanca (test_f107_bases_s1.Acertos.test_f107s1_at009_log_de_cada_mudanca) [nbc-grupos-e-investimentos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_bases_s1.py", line 361, in test_f107s1_at009_log_de_cada_mudanca
+    self.assertEqual(faltas_do_log(b, antiga(b)["log.md"], atual(b)["log.md"], ids), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['nbc-grupos-e-investimentos: TG36-B35-MAIORIA: falta motivo'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'nbc-grupos-e-investimentos: TG36-B35-MAIORIA: falta motivo'
+
+- ['nbc-grupos-e-investimentos: TG36-B35-MAIORIA: falta motivo']
++ []
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.053s
+
+FAILED (failures=1)
+[exit=1]

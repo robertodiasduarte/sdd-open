@@ -1,0 +1,35 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at001_
+# sabotagem: sdd/kb/nbc-receitas-e-passivos/rules/TG25-45-VALOR-PRESENTE.md: «[NBCTG12R1]» → «[]» (clone de HEAD 15f6e949)
+# sem a sabotagem: exit 0
+.....F.......
+======================================================================
+FAIL: test_f107s1_at001_item_10_valor_presente (test_f107_bases_s1.Acertos.test_f107s1_at001_item_10_valor_presente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_bases_s1.py", line 209, in test_f107s1_at001_item_10_valor_presente
+    self.confere_item("10")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<copia>/tests/test_f107_bases_s1.py", line 191, in confere_item
+    self.assertEqual(a, d, f"{rid}: mudou mais que o localizador")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'reg[231 chars]': '[NBCTG12R1]', 'implementacao': {}, 'teste'[32 chars]: {}} != {'reg[231 chars]': '[]', 'implementacao': {}, 'teste': {}, 'se[23 chars]: {}}
+  {'codigo': {},
+-  'conflito_com': '[NBCTG12R1]',
+?                    ---------
+
++  'conflito_com': '[]',
+   'fonte': 'NBCTG25R2',
+   'implementacao': {},
+   'regra': 'TG25-45-VALOR-PRESENTE',
+   'severidade': {},
+   'status': 'confirmado',
+   'teste': {},
+   'titulo': 'Provisão de longo prazo é descontada a valor presente quando o '
+             'efeito é material',
+   'vigencia': {'ate': None, 'de': '2018-01-01'}} : TG25-45-VALOR-PRESENTE: mudou mais que o localizador
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.054s
+
+FAILED (failures=1)
+[exit=1]

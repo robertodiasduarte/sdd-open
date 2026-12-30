@@ -1,0 +1,33 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at001_
+# sabotagem: sdd/kb/nbc-instrumentos-financeiros/rules/TG40-35F-PERDA-ESPERADA.md: «status: confirmado» → «status: premissa» (clone de HEAD 15f6e949)
+# sem a sabotagem: exit 0
+...........F.
+======================================================================
+FAIL: test_f107s1_at001_item_18_perda_esperada (test_f107_bases_s1.Acertos.test_f107s1_at001_item_18_perda_esperada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_bases_s1.py", line 227, in test_f107s1_at001_item_18_perda_esperada
+    self.confere_item("18")
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "<copia>/tests/test_f107_bases_s1.py", line 191, in confere_item
+    self.assertEqual(a, d, f"{rid}: mudou mais que o localizador")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'reg[188 chars]s': 'confirmado', 'conflito_com': '[]', 'imple[54 chars]: {}} != {'reg[188 chars]s': 'premissa', 'conflito_com': '[]', 'impleme[52 chars]: {}}
+  {'codigo': {},
+   'conflito_com': '[]',
+   'fonte': 'NBCTG40R3',
+   'implementacao': {},
+   'regra': 'TG40-35F-PERDA-ESPERADA',
+   'severidade': {},
+-  'status': 'confirmado',
++  'status': 'premissa',
+   'teste': {},
+   'titulo': 'A nota mostra como a perda foi calculada e como a provisão se '
+             'moveu',
+   'vigencia': {'ate': None, 'de': '2018-01-01'}} : TG40-35F-PERDA-ESPERADA: mudou mais que o localizador
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.054s
+
+FAILED (failures=1)
+[exit=1]
