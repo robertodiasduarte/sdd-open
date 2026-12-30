@@ -10,5 +10,5 @@
 - [x] sdd/kb/nbc-ativos/
 - [x] sdd/kb/_index.yaml
 - [ ] sdd/reports/evidence/KB_ACERTOS_s1/conferencia-14-regras.json
-- [ ] .agents/skills/sdd-nbc-review/
-- [ ] MANIFEST.txt
+- [x] .agents/skills/sdd-nbc-review/
+- [x] MANIFEST.txt

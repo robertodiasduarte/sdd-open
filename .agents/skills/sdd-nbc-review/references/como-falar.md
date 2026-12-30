@@ -103,7 +103,7 @@ Situação: 1ª revisão do projeto; o script avisou que o escopo não existe. A
 
 **Status** — `Revisão NBC: ✅ 1 Base · ▶️ 2 Escopo · ⬜ 3 Funil · ⬜ 4 Foto de antes · ⬜ 5 Revisor · ⬜ 6 Foto de depois · ⬜ 7 Conferência · ⬜ 8 Suas decisões · ⬜ 9 Conferência final · ⬜ 10 Novidades`
 
-**O que foi feito** — ✅ base NBC instalada: 9 bases, 382 regras em sdd/kb/ — agora é sua; a skill nunca a
+**O que foi feito** — ✅ base NBC instalada: 9 bases, 383 regras em sdd/kb/ — agora é sua; a skill nunca a
 sobrescreve. As 9 chegam marcadas "PENDENTE DE REVISÃO": você as revisa quando quiser, pondo o seu nome no
 `index.md` de cada base; até lá, o relatório avisa.
 
