@@ -1,0 +1,75 @@
+$ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_KB_ACERTOS_s1.md
+▶ Verify Gate [test]: for n in 001 002 003 004 005 007 008 009 010; do grep -qE 'def test_f107s1_at'$n'_' tests/test_f107_bases_s1.py || { echo sem teste: AT-$n; exit 1; }; done && for i in 01 02 03 04 05 06 07 08 09 10 11 13 14 15 16 18 19; do grep -qE 'def test_f107s1_at[0-9]+_item_'$i'_' tests/test_f107_bases_s1.py || { echo sem teste: item $i; exit 1; }; done && { bash sdd/bin/roadmap.sh fatias F103 | grep -qE '^s2 · publicada' || { echo AT-006: a s2 da F103 nao esta publicada; exit 1; }; } && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- scripts/motor_revisao.py .agents/skills/sdd-kb .agents/skills/sdd-rtc-review .agents/skills/sdd-irpf-review sdd/kb/rtc-legislacao sdd/kb/rtc-documentos-fiscais sdd/kb/irpf-legislacao && for b in sdd/kb/*/; do python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b || exit 1; done && python3 -B .agents/skills/sdd-nbc-review/scripts/nbc_review.py semente . --conferir && python3 -B scripts/nbc_cfc.py vigencias . && echo test_f107_bases_s1 test_f93_bases_s4 test_f93_trazer_ficha test_f79_nbc_review test_f79_nbc_s2 test_sdd_kb_normativo | xargs -n 1 -P 3 sh -c 'python3 -B -m unittest discover -s tests -p $0.py' && python3 scripts/check-versions.py --base $(git describe --tags --abbrev=0 origin/main)
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: fontes/CATALOGO.md: SD-COSIT-9-2012: solucao-de-consulta without fontes/fichas/SD-COSIT-9-2012.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
+   │ PASS: KB lint passed (13 concept(s), 7 pattern(s); normativo: 246 rule(s), 126 source(s), 20 table(s), 13 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ PASS: KB lint passed (3 concept(s), 3 pattern(s); normativo: 29 rule(s), 8 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 3 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 53 rule(s), 11 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 30 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (4 concept(s), 2 pattern(s); normativo: 36 rule(s), 20 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ PASS: KB lint passed (3 concept(s), 2 pattern(s); normativo: 29 rule(s), 6 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 7 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 64 rule(s), 18 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 10 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 49 rule(s), 11 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 4 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (2 concept(s), 3 pattern(s); normativo: 46 rule(s), 5 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 13 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (2 concept(s), 2 pattern(s); normativo: 22 rule(s), 19 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 6 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 55 rule(s), 12 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 14 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (10 concept(s), 5 pattern(s); normativo: 43 rule(s), 44 source(s), 3 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 16 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (14 concept(s), 4 pattern(s); normativo: 53 rule(s), 39 source(s), 0 table(s), 0 case(s))
+   │ RESULTADO: SEMENTE IGUAL À BASE MÃE — 9 bases, 485 arquivos
+   │ RESULTADO: VIGENCIAS OK — 0 par(es) conferido(s)
+   │ ..........................ssssss...............................
+   │ ----------------------------------------------------------------------
+   │ Ran 25 tests in 11.723s
+   │ 
+   │ OK
+   │ .....................................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 51 tests in 13.009s
+   │ 
+   │ OK
+   │ ............................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 30 tests in 40.848s
+   │ 
+   │ OK (skipped=6)
+   │ ........................................................................................................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 112 tests in 13.797s
+   │ 
+   │ OK
+   │ ....................................................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 74 tests in 51.548s
+   │ 
+   │ OK
+   │ ...............................................
+   │ ----------------------------------------------------------------------
+   │ Ran 167 tests in 109.034s
+   │ 
+   │ OK
+   │ PASS: check-versions — 31 skills com versão coerente, comparadas a v2.77.0.
+   │ RESULTADO: VERDE
+   │ → siga para o próximo passo.
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]

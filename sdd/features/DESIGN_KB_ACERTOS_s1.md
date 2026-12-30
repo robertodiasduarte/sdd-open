@@ -403,6 +403,7 @@ N.A. — nada roda em servidor; o robô mensal do CFC já avisa quando um arquiv
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-29 | design-agent | Initial version, com o anexo ensaiado |
+| 1.1 | 2026-12-30 | build-agent | `TG12-26-QUANDO`, `TG25-45-VALOR-PRESENTE` e `TG36-4-DISPENSA` saíram diferentes do anexo, por decisão do Roberto depois da conferência; valem os textos das bases |
 
 ---
 

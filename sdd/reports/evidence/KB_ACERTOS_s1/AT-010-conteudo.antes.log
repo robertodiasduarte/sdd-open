@@ -1,0 +1,121 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at010_
+FFFFFFF.
+======================================================================
+FAIL: test_f107s1_at010_o_resto_fica_igual (test_f107_bases_s1.Acertos.test_f107s1_at010_o_resto_fica_igual) [nbc-ativos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 389, in test_f107s1_at010_o_resto_fica_igual
+    self.assertEqual(mudou, minhas | {"fontes/CATALOGO.md", "log.md"} | ({"RULE_MAP.md", "index.md"} & mudou)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if b in MUDAM else set())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'log.md'
+'fontes/CATALOGO.md'
+
+======================================================================
+FAIL: test_f107s1_at010_o_resto_fica_igual (test_f107_bases_s1.Acertos.test_f107s1_at010_o_resto_fica_igual) [nbc-demonstracoes-contabeis]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 389, in test_f107s1_at010_o_resto_fica_igual
+    self.assertEqual(mudou, minhas | {"fontes/CATALOGO.md", "log.md"} | ({"RULE_MAP.md", "index.md"} & mudou)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if b in MUDAM else set())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'log.md'
+'fontes/CATALOGO.md'
+
+======================================================================
+FAIL: test_f107s1_at010_o_resto_fica_igual (test_f107_bases_s1.Acertos.test_f107s1_at010_o_resto_fica_igual) [nbc-grupos-e-investimentos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 389, in test_f107s1_at010_o_resto_fica_igual
+    self.assertEqual(mudou, minhas | {"fontes/CATALOGO.md", "log.md"} | ({"RULE_MAP.md", "index.md"} & mudou)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if b in MUDAM else set())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'rules/TG36-20-PERIODO.md'
+'rules/TG36-7-CONTROLE.md'
+'rules/TG36-B35-MAIORIA.md'
+'log.md'
+'rules/TG36-4-DISPENSA.md'
+'fontes/CATALOGO.md'
+
+======================================================================
+FAIL: test_f107s1_at010_o_resto_fica_igual (test_f107_bases_s1.Acertos.test_f107s1_at010_o_resto_fica_igual) [nbc-instrumentos-financeiros]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 389, in test_f107s1_at010_o_resto_fica_igual
+    self.assertEqual(mudou, minhas | {"fontes/CATALOGO.md", "log.md"} | ({"RULE_MAP.md", "index.md"} & mudou)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if b in MUDAM else set())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'rules/TG40-14-GARANTIA-E-ATRASO.md'
+'rules/TG40-35F-PERDA-ESPERADA.md'
+'rules/TG40-25-VALOR-JUSTO.md'
+'log.md'
+'rules/TG40-7-SIGNIFICANCIA.md'
+'rules/TG40-19A-OPCAO-DE-VENDA.md'
+'rules/TG40-42D-TRANSFERENCIA.md'
+'fontes/CATALOGO.md'
+
+======================================================================
+FAIL: test_f107s1_at010_o_resto_fica_igual (test_f107_bases_s1.Acertos.test_f107s1_at010_o_resto_fica_igual) [nbc-quadro-geral]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 389, in test_f107s1_at010_o_resto_fica_igual
+    self.assertEqual(mudou, minhas | {"fontes/CATALOGO.md", "log.md"} | ({"RULE_MAP.md", "index.md"} & mudou)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if b in MUDAM else set())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'log.md'
+'fontes/CATALOGO.md'
+'rules/TG52-20-AO-OPTAR.md'
+
+======================================================================
+FAIL: test_f107s1_at010_o_resto_fica_igual (test_f107_bases_s1.Acertos.test_f107s1_at010_o_resto_fica_igual) [nbc-receitas-e-passivos]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 389, in test_f107s1_at010_o_resto_fica_igual
+    self.assertEqual(mudou, minhas | {"fontes/CATALOGO.md", "log.md"} | ({"RULE_MAP.md", "index.md"} & mudou)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     if b in MUDAM else set())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'rules/TG25-45-VALOR-PRESENTE.md'
+'rules/TG12-26-QUANDO.md'
+'log.md'
+'rules/TG12-13-REVERSAO.md'
+'fontes/CATALOGO.md'
+
+======================================================================
+FAIL: test_f107s1_at010_o_resto_fica_igual (test_f107_bases_s1.Acertos.test_f107s1_at010_o_resto_fica_igual)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_bases_s1.py", line 398, in test_f107s1_at010_o_resto_fica_igual
+    self.assertEqual((sum(len(regras(antiga(b))) for b in MUDAM + PARADAS), sum(len(regras(atual(b))) for b in MUDAM + PARADAS)),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     (382, 383))
+                     ^^^^^^^^^^^
+AssertionError: Tuples differ: (382, 382) != (382, 383)
+
+First differing element 1:
+382
+383
+
+- (382, 382)
+?         ^
+
++ (382, 383)
+?         ^
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.206s
+
+FAILED (failures=7)
+[exit=1]

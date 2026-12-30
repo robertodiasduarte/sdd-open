@@ -1,7 +1,15 @@
-$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at010_
-..
-----------------------------------------------------------------------
-Ran 2 tests in 0.224s
-
-OK
+$ for b in sdd/kb/*/; do python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b | tail -1; [ ${PIPESTATUS[0]} = 0 ] || exit 1; done && python3 -B .agents/skills/sdd-nbc-review/scripts/nbc_review.py semente . --conferir
+PASS: KB lint passed (13 concept(s), 7 pattern(s); normativo: 246 rule(s), 126 source(s), 20 table(s), 13 case(s))
+PASS: KB lint passed (3 concept(s), 3 pattern(s); normativo: 29 rule(s), 8 source(s), 0 table(s), 0 case(s))
+PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 53 rule(s), 11 source(s), 0 table(s), 0 case(s))
+PASS: KB lint passed (4 concept(s), 2 pattern(s); normativo: 36 rule(s), 20 source(s), 0 table(s), 0 case(s))
+PASS: KB lint passed (3 concept(s), 2 pattern(s); normativo: 29 rule(s), 6 source(s), 0 table(s), 0 case(s))
+PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 64 rule(s), 18 source(s), 0 table(s), 0 case(s))
+PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 49 rule(s), 11 source(s), 0 table(s), 0 case(s))
+PASS: KB lint passed (2 concept(s), 3 pattern(s); normativo: 46 rule(s), 5 source(s), 0 table(s), 0 case(s))
+PASS: KB lint passed (2 concept(s), 2 pattern(s); normativo: 22 rule(s), 19 source(s), 0 table(s), 0 case(s))
+PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 55 rule(s), 12 source(s), 0 table(s), 0 case(s))
+PASS: KB lint passed (10 concept(s), 5 pattern(s); normativo: 43 rule(s), 44 source(s), 3 table(s), 0 case(s))
+PASS: KB lint passed (14 concept(s), 4 pattern(s); normativo: 53 rule(s), 39 source(s), 0 table(s), 0 case(s))
+RESULTADO: SEMENTE IGUAL À BASE MÃE — 9 bases, 485 arquivos
 [exit=0]
