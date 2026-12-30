@@ -7,7 +7,9 @@ AT-001 a AT-010 do DEFINE_SDD_EVAL_REVIEW_s2.
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
+import random
 import re
 import shutil
 import sys
@@ -37,6 +39,20 @@ def num(modelo, graves, outros=0, custo="1", falhas=0, passadas=120, assinatura=
 def decide(*numeros, graves=20):
     r = p.recomendar(list(numeros), graves)
     return r["saida"], r["quem"], r["duvida"]
+
+
+def a_mao(modelos, graves):
+    """A regra do DEFINE escrita de novo, sem usar nada do programa: [(nome, assinatura, falhas, passadas, graves, outros, custo)]."""
+    vivos = [m for m in modelos if m[2] / m[3] <= 0.05 and m[4] >= graves / 2]
+    if not vivos:
+        return "nenhum", set()
+    alvo = max(m[4] + m[5] for m in vivos) - 3
+    perto = [m for m in vivos if m[4] + m[5] >= alvo]
+    pagos = sorted((m[6], -(m[4] + m[5]), m[0]) for m in perto if not m[1])
+    if not pagos:
+        return "assinatura", {m[0] for m in perto}
+    ganham = {nome for custo, total, nome in pagos if (custo, total) == pagos[0][:2]}
+    return ("modelo" if len(ganham) == 1 else "empate"), ganham
 
 
 class Conjunto(s1.Base):
@@ -197,6 +213,30 @@ class Regra(unittest.TestCase):
         self.assertEqual(decide(num("a", 20, (8, 10), ("1", "2")), num("b", (9, 20), (0, 10), "3"), num("c", (9, 20), (0, 10), ("4", "5"))),
                          ("modelo", ("a",), None))
 
+    def test_s2_at003_at005_a_regra_bate_com_a_conta_feita_a_forca(self):
+        """Em sorteios de semente fixa, a escolha é a da regra escrita à parte, e a dúvida aparece se, e só se, algum valor possível a muda."""
+        sorte, visto = random.Random(106), set()
+        for _ in range(1500):
+            ms = []
+            for nome in "abc"[:sorte.choice((2, 3, 3))]:
+                g, o = sorte.randint(2, 6), sorte.randint(0, 3)
+                custo = 0 if sorte.random() < 0.2 else sorte.randint(1, 4)
+                ms.append((nome, custo == 0, sorte.choice((0, 0, 1, 2)), 20, (g, g + sorte.choice((0, 0, 0, 1, 2))),
+                           (o, o + sorte.choice((0, 0, 0, 1))), (custo, custo + (sorte.choice((0, 0, 0, 2)) if custo else 0))))
+            faixa = lambda par: range(par[0], par[1] + 1)
+            base = a_mao([m[:4] + (m[4][0], m[5][0], m[6][1]) for m in ms], 8)
+
+            def muda(custos_de):
+                opcoes = [[m[:4] + v for v in itertools.product(faixa(m[4]), faixa(m[5]), custos_de(m))] for m in ms]
+                return any(a_mao(x, 8) != base for x in itertools.product(*opcoes))
+            espera = "leitura" if muda(lambda m: (m[6][1],)) else "custo" if muda(lambda m: faixa(m[6])) else None
+            saida, quem, duvida = decide(*[num(m[0], m[4], m[5], m[6], falhas=m[2], passadas=m[3], assinatura=m[1]) for m in ms], graves=8)
+            self.assertEqual((saida, set(quem), duvida), base + (espera,), ms)
+            visto.add((saida, duvida))
+        # o sorteio passou por todas as saídas e pelos dois tipos de dúvida
+        self.assertEqual({s for s, _ in visto}, {"modelo", "empate", "assinatura", "nenhum"})
+        self.assertEqual({d for _, d in visto}, {None, "leitura", "custo"})
+
     def test_s2_at005_ninguem_passa(self):
         self.assertEqual(decide(num("a", 9, 9), num("b", 20, 9, falhas=60)), ("nenhum", (), None))
         self.assertIn("Motivo: nenhum passou nos critérios", self.secao([num("a", 9, 9), num("b", 20, 9, falhas=60)]))
@@ -255,11 +295,27 @@ class Fluxo(s1.Base):
         rc, out = self.completo("placar", "--id", "m")
         self.assertEqual(rc, 0, out)
         self.assertIn("**Modelo recomendado: %s.** Achou 2 defeitos e custou US$ 0.0900." % B, out)
+        self.assertIn("- %s: 0 a menos que o melhor. Só o melhor achou 0; só ele achou 0: a diferença pode ser sorte." % B, out)
         self.assertNotIn("Este placar não escolhe modelo", out)
         self.assertIn("## Recomendação", (self.runs / "m" / "placar.md").read_text(encoding="utf-8"))
         rc, out = self.prova("placar", "--id", "m")   # o mesmo conjunto, sem ser o completo
         self.assertIn("Este placar não escolhe modelo", out)
         self.assertNotIn("Recomendação", out)
+
+    def test_s2_at006_assinatura_pela_linha_de_comando(self):
+        """Os dois por assinatura: nenhum pago para recomendar, e o custo nunca sai como US$ 0."""
+        reg = self.tmp / "registry.tsv"
+        reg.write_bytes((RAIZ / "sdd/review/registry.tsv").read_bytes().replace(b"pay-per-token", b"assinatura"))
+        self.serve(s1.acerta)
+        rc, out = self.prova("rodar", "--modelo", A, "--modelo", B, "--id", "m", "--chamadas", "9", "--ok-gasto", SDD_PROVA_REGISTRY=str(reg))
+        self.assertEqual(rc, 0, out)
+        self.le()
+        rc, out = self.completo("placar", "--id", "m")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("**Nenhum modelo pago recomendado.** Só modelo por assinatura ficou perto do melhor: ", out)
+        for m in (A, B):
+            self.assertIn("- %s roda por assinatura: é alternativa, e não entra na comparação de custo." % m, out)
+        self.assertNotIn("US$ 0", out)
 
     def test_s2_at005_o_que_impede_a_recomendacao(self):
         self.assertEqual(self.dois()[0], 0)
