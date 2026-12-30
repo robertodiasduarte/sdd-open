@@ -97,8 +97,8 @@ class Conferentes:
 
     def soma(self, bruto, itens):
         """O sha256 do arquivo, dos patches dele e dos casos da s2, de onde vêm o material e a prova."""
-        nomes = [(x.get("prova") or {}).get("patch") for x in itens if isinstance(x, dict)]
-        return base.sha(self.conj.digest.encode(), bruto, *[self.conj.patch(n) for n in nomes if n and os.path.isfile(
+        nomes = [x["prova"].get("patch") for x in itens if isinstance(x, dict) and isinstance(x.get("prova"), dict)]
+        return base.sha(self.conj.digest.encode(), bruto, *[self.conj.patch(n) for n in nomes if isinstance(n, str) and n and os.path.isfile(
             os.path.join(self.conj.pasta, n))])
 
     def texto(self, a):
@@ -409,7 +409,8 @@ def trocar(numeros, atual):
 def da_epoca(a, modelos):
     """Algum dos medidos produziu ou julgou o achado na época?"""
     ep = a["epoca"] or {}
-    return bool(set(modelos) & set((ep.get("produziu") or []) + (ep.get("julgou") or [])))
+    puro = lambda m: ":".join(m.split(":")[:2])   # `openrouter:x/y:floor` é o modelo x/y por outro caminho de cobrança
+    return bool({puro(m) for m in modelos} & {puro(m) for m in (ep.get("produziu") or []) + (ep.get("julgou") or [])})
 
 
 def epoca_incompleta(a):

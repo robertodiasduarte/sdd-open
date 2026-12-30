@@ -14,6 +14,9 @@ revisor2: dispensado rodada=1 — sem superfície de risco
 Rodada 2 do código: nenhum grave do revisor; 2 médios, com o acordo do auditor, conferidos por execução e aplicados. O grave novo do auditor não
 procede: a conta foi refeita e dá 6 a 0, não 3 a 0.
 revisor2: dispensado rodada=2 — sem superfície de risco
+Rodada 3 do código: 2 graves do revisor. O R1 repete o da rodada 1, e o desempate voltou a negá-lo. O R2 procede e foi aplicado. O R3, leve,
+também. Os 2 achados novos do auditor não procedem.
+revisor2: dispensado rodada=3 — sem superfície de risco
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -27,4 +30,9 @@ revisor2: dispensado rodada=2 — sem superfície de risco
 | R1 | MED | APLICADA | rodada=2 | `rodar --papel` confere também os pares antes da prova e do gasto; teste: test_s3_at007_pares_que_nao_servem, vermelho antes | sim | EXTERNAL_REVIEW_20261230-195217 | contradiz-contexto |
 | R2 | MED | APLICADA | rodada=2 | `mais_barato()` tira quem com certeza custou mais que outro; teste: test_s3_at005_mais_de_um_serve e a regra escrita à parte com 3 desafiantes, vermelho antes | nao | EXTERNAL_REVIEW_20261230-195217 | — |
 | N1 | HIGH | REBATIDA_EVIDENCIA | rodada=2 | `comprovada()` compara com o fator 20, e `pc.regra()` devolve `vantagem_minima` 6; teste: test_s3_at005_so_troca_com_diferenca_comprovada (5 a mais não basta) | nao | EXTERNAL_REVIEW_20261230-195217 | — |
+| R1 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | mesmo achado da rodada 1: DESIGN, Decision 3; o "motivo" do AT-008 é o da folha, conferido em `conferir()` | nao | EXTERNAL_REVIEW_20261230-200214 | — |
+| R2 | HIGH | APLICADA | rodada=3 | `rodar --papel` recusa apelido de modelo, e a época compara o modelo sem o sufixo de cobrança; testes: test_s3_at006_apelido_de_modelo_recusado e test_s3_at006_quem_conhecia_o_achado, vermelhos antes | sim | EXTERNAL_REVIEW_20261230-200214 | — |
+| R3 | LOW | APLICADA | rodada=3 | prova que não é um objeto reprova com o id; teste: test_s3_at002_prova_que_nao_e_um_objeto, vermelho antes | nao | EXTERNAL_REVIEW_20261230-200214 | — |
+| N1 | MED | REBATIDA_EVIDENCIA | rodada=3 | a resposta gravada traz todos os vereditos lidos, também o NOVO; `veredito()` só não o conta na nota | nao | EXTERNAL_REVIEW_20261230-200214 | — |
+| N2 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | `numeros` sai de `registro["modelos"]`, e não das respostas: o modelo de hoje sem resposta aparece com 0 e vira "faltam N chamadas" | nao | EXTERNAL_REVIEW_20261230-200214 | — |
 concluída: rodada=D3 design_sha256=d25f3fc57dab6605b3d5ca412def2b7e443dde07f80117b8e84047a801e6b876 EXTERNAL_REVIEW_20261230-185115

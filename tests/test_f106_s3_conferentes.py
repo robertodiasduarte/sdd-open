@@ -218,6 +218,10 @@ class Recusa(Base):
         del self.achados[0]["epoca"]
         self.reprova("a1", "campo ausente ou fora da forma")
 
+    def test_s3_at002_prova_que_nao_e_um_objeto(self):
+        self.achados[3]["prova"] = "invalida"
+        self.reprova("a4", "não tem prova")
+
     def test_s3_at007_pares_que_nao_servem(self):
         for muda, xid, motivo in (
                 (lambda x: x[0].update(prova=x[2]["prova"]), "p1", "o par sim não leva prova"),
@@ -270,6 +274,13 @@ class Pedido(Base):
         for arq in self.pasta.rglob("*"):
             if arq.is_file():
                 self.assertNotIn(s1.CHAVE.encode(), arq.read_bytes(), arq)
+
+    def test_s3_at006_apelido_de_modelo_recusado(self):
+        """`openrouter` sozinho vale por um modelo: medido pelo apelido, o que ele já conhecia passaria por desconhecido."""
+        self.serve(self.julga)
+        rc, out = self.roda_papel("auditor", "--ok-gasto", modelos=("openrouter",))
+        self.assertEqual((rc, self.srv.pedidos), (64, []), out)
+        self.assertIn("openrouter é um apelido: a medida precisa do nome inteiro do modelo", out)
 
     def test_s3_at003_o_mesmo_pedido_da_revisao(self):
         """Byte a byte, fora a marca e o nome da engine: o adversarial-review.sh com revisor, auditor e desempate, contra o mesmo servidor."""
@@ -453,6 +464,8 @@ class Regra(unittest.TestCase):
                                            ({"produziu": ["z"], "julgou": None}, False, True), ({"produziu": ["x"], "julgou": None}, True, True)):
             self.assertIs(pc.da_epoca({"epoca": epoca}, ["x", "y"]), conhece, epoca)
             self.assertIs(pc.epoca_incompleta({"epoca": epoca}), incompleta, epoca)
+        self.assertTrue(pc.da_epoca({"epoca": {"produziu": ["openrouter:x/y"], "julgou": []}}, ["openrouter:x/y:floor"]))
+        self.assertFalse(pc.da_epoca({"epoca": {"produziu": ["openrouter:x/y"], "julgou": []}}, ["openrouter:x/y-plus"]))
 
     def test_s3_at008_custo_nao_informado_que_muda_a_escolha(self):
         hoje = nota("hoje", sessenta({i: DUVIDA for i in range(20)}))

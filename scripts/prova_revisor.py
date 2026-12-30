@@ -801,6 +801,9 @@ def cmd_rodar(op, conj):
     precos, corridas = ler_precos(conj.pasta), []
     for mid in dict.fromkeys(op.modelo):
         d = e["resolve"](mid, op.papel or "reviewer")
+        inteiro = "%s:%s" % (d["engine"], d["modelo"])
+        if op.papel and d["modelo"] not in ("", "-", None) and mid != inteiro:   # um apelido esconderia o que o modelo já conhecia
+            uso("%s é um apelido: a medida precisa do nome inteiro do modelo" % mid, "troque por %s e rode de novo." % inteiro)
         preco = precos.get((d["engine"], d["modelo"]))
         guardado = registro["modelos"].get(mid)
         if guardado and guardado.get("preco"):   # a medida inteira usa o preço com que começou

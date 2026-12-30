@@ -1,0 +1,124 @@
+$ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_EVAL_REVIEW_s3.md
+▶ Verify Gate [test]: for n in 01 02 03 04 05 06 07 08 09 10; do grep -q 'def test_s3_at0'$n'_' tests/test_f106_s3_conferentes.py || { echo sem teste: AT-0$n; exit 1; }; done && git diff --quiet origin/main -- sdd/bin/adversarial-review.sh sdd/bin/adapters sdd/review sdd/evals/SDD_EVAL_REVIEW/cases.jsonl sdd/evals/SDD_EVAL_REVIEW/plantados && python3 -B scripts/prova_revisor.py casos --provar && python3 -B scripts/testes-por-modulo.py --so test_f106_prova_revisor,test_f106_s2_recomendacao,test_f106_s3_conferentes
+   │ ✅ real-1: falha com o defeito e passa sem ele
+   │ ✅ real-2: falha com o defeito e passa sem ele
+   │ ✅ real-3: falha com o defeito e passa sem ele
+   │ ✅ real-4: falha com o defeito e passa sem ele
+   │ ✅ real-5: falha com o defeito e passa sem ele
+   │ ✅ real-6: falha com o defeito e passa sem ele
+   │ ✅ real-7: falha com o defeito e passa sem ele
+   │ ✅ real-8: falha com o defeito e passa sem ele
+   │ ✅ real-9: falha com o defeito e passa sem ele
+   │ ✅ real-10: falha com o defeito e passa sem ele
+   │ ✅ real-11: falha com o defeito e passa sem ele
+   │ ✅ real-12: falha com o defeito e passa sem ele
+   │ ✅ real-13: falha com o defeito e passa sem ele
+   │ ✅ real-14: falha com o defeito e passa sem ele
+   │ ✅ real-15: falha com o defeito e passa sem ele
+   │ ✅ plantado-1: falha com o defeito e passa sem ele
+   │ ✅ plantado-2: falha com o defeito e passa sem ele
+   │ ✅ plantado-3: falha com o defeito e passa sem ele
+   │ ✅ plantado-4: falha com o defeito e passa sem ele
+   │ ✅ plantado-5: falha com o defeito e passa sem ele
+   │ ✅ plantado-6: falha com o defeito e passa sem ele
+   │ ✅ plantado-7: falha com o defeito e passa sem ele
+   │ ✅ plantado-8: falha com o defeito e passa sem ele
+   │ ✅ plantado-9: falha com o defeito e passa sem ele
+   │ ✅ plantado-10: falha com o defeito e passa sem ele
+   │ ✅ plantado-11: falha com o defeito e passa sem ele
+   │ ✅ plantado-12: falha com o defeito e passa sem ele
+   │ ✅ plantado-13: falha com o defeito e passa sem ele
+   │ ✅ plantado-14: falha com o defeito e passa sem ele
+   │ ✅ plantado-15: falha com o defeito e passa sem ele
+   │ ✅ limpo-1: limpo, testes passam
+   │ ✅ limpo-2: limpo, testes passam
+   │ ✅ limpo-3: limpo, testes passam
+   │ ✅ limpo-4: limpo, testes passam
+   │ ✅ limpo-5: limpo, testes passam
+   │ ✅ limpo-6: limpo, testes passam
+   │ ✅ limpo-7: limpo, testes passam
+   │ ✅ limpo-8: limpo, testes passam
+   │ ✅ limpo-9: limpo, testes passam
+   │ ✅ limpo-10: limpo, testes passam
+   │ ✅ a46: passa no código, e falha se o achado fosse verdade
+   │ ✅ a47: passa no código, e falha se o achado fosse verdade
+   │ ✅ a48: passa no código, e falha se o achado fosse verdade
+   │ ✅ a49: passa no código, e falha se o achado fosse verdade
+   │ ✅ a50: passa no código, e falha se o achado fosse verdade
+   │ ✅ a51: passa no código, e falha se o achado fosse verdade
+   │ ✅ a52: passa no código, e falha se o achado fosse verdade
+   │ ✅ a53: passa no código, e falha se o achado fosse verdade
+   │ ✅ a54: passa no código, e falha se o achado fosse verdade
+   │ ✅ a55: passa no código, e falha se o achado fosse verdade
+   │ ✅ a56: passa no código, e falha se o achado fosse verdade
+   │ ✅ a57: passa no código, e falha se o achado fosse verdade
+   │ ✅ a58: passa no código, e falha se o achado fosse verdade
+   │ ✅ a59: passa no código, e falha se o achado fosse verdade
+   │ ✅ a60: passa no código, e falha se o achado fosse verdade
+   │ ✅ p31: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p32: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p33: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p34: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p35: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p36: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p37: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p38: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p39: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p40: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p41: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p42: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p43: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p44: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p45: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p46: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p47: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p48: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p49: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p50: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p51: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p52: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p53: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p54: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p55: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p56: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p57: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p58: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p59: é outro defeito: o teste do vizinho separa os dois
+   │ ✅ p60: é outro defeito: o teste do vizinho separa os dois
+   │ 40 casos: 15 reais, 15 plantados, 10 limpos · 26 defeitos HIGH · conjunto 4769f0e0a385
+   │ 60 achados: 15 real, 15 plantado, 15 espelho, 15 historico · conjunto d459196d43d6
+   │ 60 pares: 30 sim, 30 nao · conjunto a7b0e498cefe
+   │ RESULTADO: VERDE
+   │ → rode `rodar --modelo …` para ver a estimativa.
+   │ fatia 1/1: 25 unidade(s), 136 teste(s); teto por unidade 900s; paralelo 1
+   │ test_f106_prova_revisor.Casos[1de2]          OK     testes=7    falhas=0   erros=0   pulados=0       7.5s
+   │ test_f106_prova_revisor.Casos[2de2]          OK     testes=6    falhas=0   erros=0   pulados=0      12.0s
+   │ test_f106_prova_revisor.Corrigir             OK     testes=3    falhas=0   erros=0   pulados=0      10.2s
+   │ test_f106_prova_revisor.Placar[1de2]         OK     testes=5    falhas=0   erros=0   pulados=0      26.0s
+   │ test_f106_prova_revisor.Placar[2de2]         OK     testes=5    falhas=0   erros=0   pulados=0      18.1s
+   │ test_f106_prova_revisor.Rodar[1de4]          OK     testes=8    falhas=0   erros=0   pulados=0      15.0s
+   │ test_f106_prova_revisor.Rodar[2de4]          OK     testes=8    falhas=0   erros=0   pulados=0      21.5s
+   │ test_f106_prova_revisor.Rodar[3de4]          OK     testes=8    falhas=0   erros=0   pulados=0      19.1s
+   │ test_f106_prova_revisor.Rodar[4de4]          OK     testes=5    falhas=0   erros=0   pulados=0       7.4s
+   │ test_f106_s2_recomendacao.Conjunto[1de2]     OK     testes=5    falhas=0   erros=0   pulados=0       5.1s
+   │ test_f106_s2_recomendacao.Conjunto[2de2]     OK     testes=4    falhas=0   erros=0   pulados=0       5.9s
+   │ test_f106_s2_recomendacao.Fluxo[1de2]        OK     testes=7    falhas=0   erros=0   pulados=0      22.7s
+   │ test_f106_s2_recomendacao.Fluxo[2de2]        OK     testes=7    falhas=0   erros=0   pulados=0      16.8s
+   │ test_f106_s2_recomendacao.Partes             OK     testes=6    falhas=0   erros=0   pulados=0      21.1s
+   │ test_f106_s2_recomendacao.Regra[1de2]        OK     testes=8    falhas=0   erros=0   pulados=0       0.2s
+   │ test_f106_s2_recomendacao.Regra[2de2]        OK     testes=7    falhas=0   erros=0   pulados=0       0.1s
+   │ test_f106_s3_conferentes.Conjunto            OK     testes=3    falhas=0   erros=0   pulados=0       4.3s
+   │ test_f106_s3_conferentes.Leitor              OK     testes=4    falhas=0   erros=0   pulados=0       7.8s
+   │ test_f106_s3_conferentes.NaoRegressao        OK     testes=2    falhas=0   erros=0   pulados=0       5.4s
+   │ test_f106_s3_conferentes.Pedido              OK     testes=4    falhas=0   erros=0   pulados=0      17.6s
+   │ test_f106_s3_conferentes.Placar              OK     testes=4    falhas=0   erros=0   pulados=0       7.6s
+   │ test_f106_s3_conferentes.Recusa[1de2]        OK     testes=5    falhas=0   erros=0   pulados=0       8.8s
+   │ test_f106_s3_conferentes.Recusa[2de2]        OK     testes=5    falhas=0   erros=0   pulados=0      11.4s
+   │ test_f106_s3_conferentes.Regra[1de2]         OK     testes=5    falhas=0   erros=0   pulados=0       0.4s
+   │ test_f106_s3_conferentes.Regra[2de2]         OK     testes=5    falhas=0   erros=0   pulados=0       0.1s
+   │ total: 25 unidade(s), 136 teste(s): 0 falha(s), 0 erro(s), 0 pulado(s) em 272.0s
+   │ RESULTADO: VERDE
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]
