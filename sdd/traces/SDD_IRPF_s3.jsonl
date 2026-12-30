@@ -9,3 +9,6 @@
 {"ts":"2026-12-30T18:33:42Z","feature":"SDD_IRPF_s3","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_SDD_IRPF_s3.md"}
 {"ts":"2026-12-30T18:34:22Z","feature":"SDD_IRPF_s3","src":"fase","evento":"fim","fase":"build"}
 {"ts":"2026-12-30T18:34:22Z","feature":"SDD_IRPF_s3","src":"fase","evento":"inicio","fase":"release"}
+{"ts":"2026-12-30T18:36:05Z","feature":"SDD_IRPF_s3","src":"curator","kind":"colher","exit":0,"deltas":33,"ajudou":33,"mordeu":0,"candidatos":1,"rejeitados":0,"promocoes":4,"sugestoes":0}
+{"ts":"2026-12-30T18:36:22Z","feature":"SDD_IRPF_s3","src":"curator","kind":"colher","exit":0,"deltas":33,"ajudou":33,"mordeu":0,"candidatos":1,"rejeitados":0,"promocoes":4,"sugestoes":0}
+{"ts":"2026-12-30T21:14:57Z","feature":"SDD_IRPF_s3","src":"fase","evento":"fim","fase":"release"}
