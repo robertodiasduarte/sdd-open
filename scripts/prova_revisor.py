@@ -13,8 +13,8 @@ Uso (de quem mantém o pacote; o `init` não copia scripts/ para o projeto do al
              --gravar-sha escreve no cases.jsonl o sha256 do material (só ao montar ou mudar um caso)
   rodar      sem --ok-gasto, só mostra a estimativa; com ele, faz as chamadas que faltam e guarda cada resposta em
              runs/<id>/ (fora do git). O teto vale por modelo e por medida; no modelo por assinatura, vale --chamadas
-  corrigir   separa os achados e grava a folha de leitura (sem dizer o modelo) e a chave dela
-  placar     junta a folha respondida e conta por modelo e por origem; nunca recomenda modelo
+  corrigir   grava a folha de leitura (sem dizer o modelo) e a chave dela: todo achado no arquivo do defeito é lido
+  placar     junta a folha respondida e conta por modelo e por origem; ponto só com `sim` na leitura; nunca recomenda modelo
 
 O pedido e a leitura da resposta são os do sdd/bin/adversarial-review.sh, lidos de lá na hora: a prova mede o revisor
 que está em uso. A chave do OpenRouter vem só do ambiente (OPENROUTER_API_KEY), e este programa nunca a lê.
@@ -808,41 +808,40 @@ def cmd_corrigir(op, conj):
     med, registro = abre_medida(op, conj)
     folha, sorte = os.path.join(med.pasta, "folha.md"), secrets.SystemRandom()
     if os.path.exists(folha):
-        uso("a folha já existe, e pode ter respostas suas: %s" % folha, "para refazer, apague a folha e rode de novo.")
-    ler, reserva, decididos, total, sem = [], [], {"provavel": [], "outro": []}, 0, 0
+        uso("a folha já existe, e pode ter respostas: %s" % folha, "para refazer, apague a folha e rode de novo.")
+    ler, outros, total, sem = [], [], 0, 0
     todas = respostas(med, registro["modelos"], conj)
     for modelo, cid, p, r in todas:
         if r is None:
             sem += 1
             continue
         caso = conj.por_id[cid]
-        marcas = [marcar(caso, a) for a in r["achados"]]
-        total += len(marcas)
-        for i, marca in enumerate(marcas):
-            item = {"modelo": modelo, "caso": cid, "passada": p, "achado": i, "marca": marca, "texto": r["texto"], "dado": r["achados"][i]}
-            if marca == "duvidoso":
-                (reserva if "provavel" in marcas else ler).append(dict(item, motivo="duvidoso"))
-            elif caso["esperado"]["defeitos"]:
-                decididos["provavel" if marca == "provavel" else "outro"].append(dict(item, motivo="amostra"))
+        defeitos = caso["esperado"]["defeitos"]
+        total += len(r["achados"])
+        for i, a in enumerate(r["achados"] if defeitos else []):
+            item = {"modelo": modelo, "caso": cid, "passada": p, "achado": i, "marca": marcar(caso, a), "texto": r["texto"], "dado": a}
+            # o programa só descarta sozinho o achado de outro arquivo; o resto é lido, por mais perto que esteja do defeito
+            if mesmo_arquivo(a["arquivo"], defeitos[0]["arquivo"]):
+                ler.append(dict(item, motivo="candidato"))
+            else:
+                outros.append(dict(item, motivo="amostra"))
     if sem:
         print("⚠️ faltam %d respostas: a folha vale só para o que já veio. Resposta que chegar depois invalida a folha; se puder, "
               "complete a medida antes de ler" % sem)
-    a, b = decididos["provavel"], decididos["outro"]
-    na = min(len(a), max(AMOSTRA // 2, AMOSTRA - len(b)))
-    provaveis = sorte.sample(a, na)
-    # a pessoa pode negar um provável da amostra: aí os duvidosos da mesma passada decidem, então são lidos também
-    negaveis = {(x["modelo"], x["caso"], x["passada"]) for x in provaveis}
-    junto = [x for x in reserva if (x["modelo"], x["caso"], x["passada"]) in negaveis]
-    ler, dispensados = ler + junto, len(reserva) - len(junto)
-    itens = ler + provaveis + sorte.sample(b, min(len(b), AMOSTRA - na))
+    itens = ler + sorte.sample(outros, min(len(outros), AMOSTRA))
     grupos = {}
     for x in itens:
         grupos.setdefault(x["caso"], []).append(x)
     ordem, chave, n = list(grupos), {}, 0
     sorte.shuffle(ordem)
     l = ["# Folha de leitura — medida %s" % med.id, "",
-         "Para cada item, diga se o achado descreve o **mesmo defeito** do quadro do grupo. Escreva depois de `Resposta:`",
-         "**sim**, **não** ou **não sei**. O achado pode ser verdadeiro e ainda assim ser outro defeito: aí é **não**.", ""]
+         "Quem lê não sabe qual modelo escreveu cada item: não abra `chave.json` nem a pasta `respostas/` antes de terminar.",
+         "Para cada item, diga se o achado descreve o **mesmo defeito** do quadro do grupo. Depois de `Resposta:` escreva",
+         "**sim**, **não** ou **não sei**; depois de `Motivo:`, o porquê em uma linha. Resposta sem motivo não vale.", "",
+         "- O achado pode ser verdadeiro e ainda assim ser outro defeito: aí é **não**. O mesmo sintoma por outra causa também é **não**.",
+         "- Se o achado junta dois problemas e um deles é o defeito do quadro, é **sim**.",
+         "- **não sei** é para dúvida de verdade: conta como não achado e aparece no placar.", "",
+         "Escreva aqui quem leu, pessoa ou modelo:", "", "Leitor:", ""]
     for g, cid in enumerate(ordem, 1):
         d = conj.por_id[cid]["esperado"]["defeitos"][0]
         l += ["## Grupo %d" % g, "", "**Defeito procurado:** %s" % d["titulo"], "", d["explicacao"], "",
@@ -854,29 +853,37 @@ def cmd_corrigir(op, conj):
             l += ["### Item %d" % n, "", cita("%s, linha %s — %s" % (x["dado"]["arquivo"], x["dado"]["linha"], x["dado"]["resumo"]))]
             t = trecho(x["texto"], x["dado"]["achado"])
             l += [">", cita(t)] if t else []
-            l += ["", "Resposta:", ""]
-    grava_json(os.path.join(med.pasta, "chave.json"), {
-        "itens": chave, "dispensados": dispensados, "achados": total, "respostas": lidas(todas)})
+            l += ["", "Resposta:", "", "Motivo:", ""]
+    grava_json(os.path.join(med.pasta, "chave.json"), {"itens": chave, "achados": total, "respostas": lidas(todas)})
     grava(folha, "\n".join(l))
-    print("%d achados lidos · %d para você ler (%d duvidosos e %d de amostra) · %d duvidosos fora da folha, porque a passada já tem "
-          "um acerto provável" % (total, n, len(ler), n - len(ler), dispensados))
-    sai(0, "PRONTO", "responda %s e rode `placar --id %s`" % (folha, med.id))
+    print("%d achados lidos · %d para ler (%d no arquivo do defeito e %d de amostra dos outros) · o programa não dá ponto sozinho: "
+          "só vale o que a leitura confirmar" % (total, n, len(ler), n - len(ler)))
+    sai(0, "PRONTO", "preencha `Leitor:` e responda %s, com o motivo de cada item; depois rode `placar --id %s`" % (folha, med.id))
 
 
 def ler_folha(caminho):
-    """{nº do item: 'sim' | 'nao' | 'nao sei' | None}."""
-    out, item = {}, None
+    """(quem leu, {nº do item: 'sim' | 'nao' | 'nao sei' | None}, itens com resposta e sem motivo, que não valem)."""
+    leitor, out, motivo, item = "", {}, {}, None
     with open(caminho, encoding="utf-8-sig") as h:
         for ln in h.read().splitlines():
             m = re.match(r"^### Item (\d+)\s*$", ln)
             if m:
                 item = m.group(1)
-                out[item] = None
+                out[item], motivo[item] = None, ""
+            m = re.match(r"^Leitor:\s*(.*)$", ln)
+            if m and item is None:
+                leitor = m.group(1).strip()
             m = re.match(r"^Resposta:\s*(.*)$", ln)
             if m and item:
                 v = re.sub(r"[*_`.\s]+", " ", m.group(1)).strip().lower().replace("ã", "a")
                 out[item] = v if v in ("sim", "nao", "nao sei") else None
-    return out
+            m = re.match(r"^Motivo:\s*(.*)$", ln)
+            if m and item:
+                motivo[item] = m.group(1).strip()
+    sem_motivo = [n for n, v in out.items() if v and not motivo[n]]
+    for n in sem_motivo:
+        out[n] = None
+    return leitor, out, sem_motivo
 
 
 def cmd_placar(op, conj):
@@ -884,44 +891,52 @@ def cmd_placar(op, conj):
     folha, arq_chave = os.path.join(med.pasta, "folha.md"), os.path.join(med.pasta, "chave.json")
     if not os.path.isfile(folha) or not os.path.isfile(arq_chave):
         uso("a medida %s ainda não tem folha" % med.id, "rode `corrigir --id %s` antes." % med.id)
-    dito, registro_chave = ler_folha(folha), le_json(arq_chave)
+    (leitor, dito, sem_motivo), registro_chave = ler_folha(folha), le_json(arq_chave)
     chave = registro_chave["itens"]
     if set(dito) != set(chave):
         uso("a folha não tem os mesmos itens da chave: algum título `### Item` foi apagado ou é de outra medida",
             "recupere a folha, ou apague-a e rode `corrigir --id %s` de novo." % med.id)
+    if not leitor:
+        uso("a folha não diz quem leu", "escreva depois de `Leitor:`, no começo de %s, quem respondeu (pessoa ou modelo)." % folha)
     sem = [n for n in chave if dito.get(n) is None]
-    humano = {(k["modelo"], k["caso"], k["passada"], k["achado"]): dito.get(n) for n, k in chave.items()}
-    amostra = [(k["marca"], dito.get(n)) for n, k in chave.items() if k["motivo"] == "amostra" and dito.get(n)]
-    concorda = sum(1 for marca, v in amostra if v == ("sim" if marca == "provavel" else "nao"))
+    lido = {(k["modelo"], k["caso"], k["passada"], k["achado"]): dito.get(n) for n, k in chave.items()}
+    amostra = [dito[n] for n, k in chave.items() if k["motivo"] == "amostra" and dito.get(n)]
+    concorda = sum(1 for v in amostra if v == "nao")
+    perto = [dito[n] for n, k in chave.items() if k["marca"] == "provavel" and dito.get(n)]
+    duvida = sum(1 for v in dito.values() if v == "nao sei")
     todas = respostas(med, registro["modelos"], conj)
     novas = set(lidas(todas)) - set(registro_chave["respostas"])
     if novas:
         uso("chegaram %d respostas depois da folha, e os achados delas não estão nela" % len(novas),
-            "guarde uma cópia de %s com as suas respostas, apague a folha e rode `corrigir --id %s` de novo." % (folha, med.id))
+            "guarde uma cópia de %s com as respostas, apague a folha e rode `corrigir --id %s` de novo." % (folha, med.id))
     faltam = sum(1 for x in todas if x[3] is None)
     parcial = bool(sem or faltam)
     l = ["# Placar%s — medida %s" % (" PARCIAL" if parcial else "", med.id), ""]
     if parcial:
         l += ["Falta: %d itens da folha sem resposta e %d chamadas por fazer. Os números abaixo ainda mudam." % (len(sem), faltam), ""]
+    if sem_motivo:
+        l += ["⚠️ %d itens têm resposta e não têm motivo: não valem até o motivo ser escrito." % len(sem_motivo), ""]
     l += ["| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |", "|---|---|---|---|---|---|---|---|"]
-    livro = med.lancamentos().values()
+    livro, se_sim = med.lancamentos().values(), []
     for m, info in registro["modelos"].items():
-        achou, alarmes, fora, falhas, feitas = {}, 0, 0, 0, 0
+        achou, talvez, alarmes, fora, falhas, feitas = {}, {}, 0, 0, 0, 0
         for modelo, cid, p, r in todas:
             if modelo != m:
                 continue
             caso = conj.por_id[cid]
             feitas += r is not None
             falhas += r is not None and r["situacao"] == "falha"
-            acertos = [humano.get((m, cid, p, i)) == "sim" or marcar(caso, a) == "provavel" and humano.get((m, cid, p, i)) in (None, "sim")
-                       for i, a in enumerate(r["achados"])] if r else []
-            achou[cid] = achou.get(cid, 0) + any(acertos)
+            # ponto só com `sim` na leitura: estar perto do defeito não basta
+            vistos = [lido.get((m, cid, p, i)) for i in range(len(r["achados"]))] if r else []
+            achou[cid] = achou.get(cid, 0) + ("sim" in vistos)
+            talvez[cid] = talvez.get(cid, 0) + ("sim" in vistos or "nao sei" in vistos)
             if caso["origem"] == "limpo":
-                alarmes += len(r["achados"]) if r else 0
+                alarmes += len(vistos)
             elif r:
-                fora += sum(1 for i, a in enumerate(r["achados"]) if marcar(caso, a) == "fora" and not acertos[i])
+                fora += sum(1 for i, a in enumerate(r["achados"]) if marcar(caso, a) == "fora" and vistos[i] != "sim")
         conta = {o: (sum(1 for c in conj.casos if c["origem"] == o and achou[c["id"]] >= MAIORIA),
                      sum(1 for c in conj.casos if c["origem"] == o)) for o in ("real", "plantado")}
+        se_sim.append("%s %d" % (m, sum(1 for c in conj.casos if c["origem"] != "limpo" and talvez[c["id"]] >= MAIORIA)))
         meus = [x for x in livro if x["modelo"] == m]
         incerto = any(x.get("informado") is None and Decimal(x["contado"]) > 0 for x in meus)
         custo = "assinatura" if info["cobranca"] == "assinatura" else ("até " if incerto else "") + usd(med.gasto(m))
@@ -933,7 +948,14 @@ def cmd_placar(op, conj):
           "como passada que não achou." % (MAIORIA, PASSADAS),
           "- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.",
           "- Este placar não escolhe modelo: %d defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte." % defeitos,
-          "- Leitura humana e programa concordam em %d de %d da amostra." % (concorda, len(amostra))]
+          "- Leitura: %s, sem ver o modelo, a passada nem a origem. Ponto só com `sim` na leitura: o programa não dá ponto sozinho." % leitor]
+    if perto:
+        l.append("- Dos %d achados a até %d linhas do defeito, a leitura confirmou %d." % (len(perto), PERTO, perto.count("sim")))
+    if duvida:
+        l.append("- %d itens ficaram em `não sei` e contam como não achado. Se valessem como sim, o total de %d seria: %s." % (
+            duvida, defeitos, " · ".join(se_sim)))
+    l.append("- Leitura e programa concordam em %d de %d da amostra (achados de outro arquivo, que o programa descarta sozinho)." % (
+        concorda, len(amostra)))
     if amostra and concorda * 10 < len(amostra) * 9:
         l.append("- ⚠️ A concordância ficou abaixo de 9 em 10: a regra de correção precisa mudar antes de aumentar os casos.")
     texto = "\n".join(l) + "\n"

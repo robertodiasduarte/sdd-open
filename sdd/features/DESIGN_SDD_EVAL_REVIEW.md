@@ -41,8 +41,8 @@
 |-----------|---------|------------|
 | `casos` | confere o conjunto, deriva o material e prova cada defeito | Python 3.9, git |
 | `rodar` | mostra a estimativa, pede OK, chama os modelos, para no teto, retoma | Python 3.9, adaptadores atuais |
-| `corrigir` | separa os achados e grava a folha às cegas e a chave | Python 3.9 |
-| `placar` | junta a leitura humana e conta por modelo e origem | Python 3.9 |
+| `corrigir` | grava a folha às cegas, com todo achado do arquivo do defeito, e a chave | Python 3.9 |
+| `placar` | junta a leitura e conta por modelo e origem; ponto só com `sim` | Python 3.9 |
 
 ---
 
@@ -208,43 +208,50 @@ falhou, como na revisão real.
 | **Status** | Accepted |
 | **Date** | 2026-12-29 |
 
-**Context:** a pessoa lê até 2 horas e não pode saber qual modelo escreveu.
+**Context:** quem lê não pode saber qual modelo escreveu. O piloto (2026-12-30) mostrou que a posição do achado não decide: cerca de
+um terço dos achados a até 10 linhas do defeito descrevia outro defeito.
 
 **Premissas:** nenhuma
 
-**Choice:** cada grupo mostra o defeito esperado uma vez e, abaixo, os achados a julgar com `Resposta:` para `sim`, `não` ou `não sei`.
-Entram os duvidosos das passadas sem provável, os duvidosos das passadas cujo provável caiu na amostra (a pessoa pode negá-lo, e aí
-eles decidem) e uma amostra de 10 dos decididos pelo programa nos casos com defeito: 5 prováveis e 5
-dos outros (conhecidos e fora); se um dos dois lados tem menos de 5, o outro completa os 10. Com menos de 10 decididos ao todo, entram
-todos, e o placar mostra a concordância sobre esse número. A ordem é sorteada com `secrets`. A ligação com modelo, passada e marca fica em `chave.json`. O
-programa avisa quantos duvidosos ficaram de fora. O `placar` recusa a folha que não tem os mesmos itens da chave.
+**Choice:** cada grupo mostra o defeito esperado uma vez e, abaixo, os achados a julgar, cada um com `Resposta:` (`sim`, `não` ou
+`não sei`) e `Motivo:` (uma linha). No começo da folha há um `Leitor:`, para quem leu se identificar, pessoa ou modelo. Entram todos
+os achados que citam o arquivo do defeito pontuado, perto ou longe, e uma amostra de até 10 dos achados de outro arquivo, que são os
+únicos que o programa descarta sozinho. A ordem é sorteada com `secrets`. A ligação com modelo, passada e marca fica em `chave.json`;
+a marca (provável, conhecido, duvidoso, fora) serve só de estatística. O `placar` recusa a folha que não tem os mesmos itens da chave.
 
 **Rationale:** ler o defeito uma vez por grupo encurta a leitura; amostra só de casos com defeito, porque num caso limpo não há o que
-comparar e o item denunciaria a origem.
+comparar e o item denunciaria a origem; ler tudo o que está no arquivo custa mais leitura, e é o preço de não dar ponto errado.
 
 **Alternatives Rejected:**
-1. Todos os duvidosos - rejeitada porque passa das 2 horas e não muda a nota.
-2. Uma página na internet - rejeitada porque o piloto é só o programa.
+1. Dar o ponto ao achado perto do defeito e conferir por amostra - era a escolha da versão 1.3; rejeitada depois do piloto, porque
+   deu ponto errado em 2 de 10 casos de um modelo.
+2. Ler os achados perto primeiro e os outros só se faltar ponto - rejeitada porque pede duas folhas e duas leituras.
+3. Uma página na internet - rejeitada porque o piloto é só o programa.
 
 **Consequences:**
 - o estilo de escrita ainda pode sugerir o modelo; a folha não tem como esconder isso
+- a folha do piloto passa de 61 para perto de 200 itens: é leitura para um agente, não para 2 horas de uma pessoa
+- quando quem lê é um modelo, ninguém técnico o confere nesta fatia; a prova do auditor (s3) é o lugar de medir esse leitor. Leitor
+  da mesma família de um modelo medido é um conflito a declarar no relatório
 
-### Decision 7: A leitura humana prevalece, e o placar não escolhe
+### Decision 7: Ponto só com `sim` na leitura, e o placar não escolhe
 
 | Attribute | Value |
 |-----------|-------|
 | **Status** | Accepted |
-| **Date** | 2026-12-29 |
+| **Date** | 2026-12-30 |
 
-**Context:** o programa e a pessoa podem discordar.
+**Context:** o programa sabe onde o achado aponta, não o que ele diz.
 
 **Premissas:** nenhuma
 
-**Choice:** passada acha o defeito quando tem um provável não negado pela pessoa ou um item com `sim`. Caso achado = 2 de 3 passadas ou
-mais. `não sei` conta como não achado e como discordância na amostra. O placar traz achados por origem e no total, achados nos casos
-limpos, falhas sobre as passadas feitas, custo e concordância, com a frase de que 10 defeitos não separam dois modelos.
+**Choice:** a passada acha o defeito quando um item dela tem `sim`. Caso achado = 2 de 3 passadas ou mais. `não sei` conta como não
+achado, e o placar diz qual seria o total se valesse como sim. Resposta sem motivo não vale, e a folha sai parcial; folha sem
+`Leitor:` é recusada. Na amostra, concordar é responder `não` ao achado de outro arquivo. O placar traz achados por origem e no
+total, achados nos casos limpos, falhas sobre as passadas feitas, custo, quem leu, quantos dos achados perto do defeito a leitura
+confirmou e a concordância, com a frase de que 10 defeitos não separam dois modelos.
 
-**Rationale:** é o que o mantenedor decidiu no Brainstorm; o placar fica igual para quem lê e para quem confere.
+**Rationale:** é o que o mantenedor decidiu depois do piloto; o motivo escrito deixa rastro para quem conferir a leitura depois.
 
 **Alternatives Rejected:**
 1. Ordenar os modelos pela nota - rejeitada porque vira recomendação.
@@ -380,7 +387,7 @@ exec(compile(ast.Module(nos, []), ADVERSARIAL, "exec"), espaco)
    ▼
 3. corrigir: separa os achados, grava folha.md e chave.json
    ▼
-4. a pessoa responde a folha
+4. quem lê (pessoa ou modelo) se identifica e responde a folha, com o motivo de cada item
    ▼
 5. placar: lê a folha e a chave, imprime e grava placar.md
 ```
@@ -420,6 +427,7 @@ N.A. — uma camada: ferramenta de linha de comando.
 | `AT-005` | `scripts/prova_revisor.py` | `if os.path.exists(destino):` | `if False:` | a retomada repete chamada paga |
 | `AT-010` | `scripts/prova_revisor.py` | `if not ignorada(` | `if False and not ignorada(` | grava em pasta que o git veria |
 | `AT-011` | `scripts/prova_revisor.py` | `parse_float=Decimal` | `parse_float=float` | o custo gravado deixa de ser exato |
+| `AT-008` | `scripts/prova_revisor.py` | `+ ("sim" in vistos)` | `+ bool(vistos)` | achado sem `sim` na leitura vale ponto |
 
 ---
 
@@ -487,6 +495,7 @@ N.A. — o andamento sai no terminal e em `medida.json`; ninguém acompanha mét
 | 1.2 | 2026-12-29 | design-agent | revisão D2: a explicação do gabarito também não pode estar no material (R1); duvidosos junto do provável que está na amostra (R2); `MANIFEST.txt` no manifest |
 | 1.3 | 2026-12-29 | design-agent | revisão D3: a explicação só existe no defeito pontuado (R1); a procura usa o gabarito de todos os casos (N1) |
 | 1.4 | 2026-12-29 | design-agent | revisão D4: 5xx fora dos documentados conta pelo máximo (R1); conferir e reservar na mesma trava (N1) |
+| 1.5 | 2026-12-30 | build-agent | depois do piloto: decisões 6 e 7 reescritas (todo achado do arquivo é lido; ponto só com `sim`; leitor e motivo); sabotagem do AT-008 |
 
 ---
 

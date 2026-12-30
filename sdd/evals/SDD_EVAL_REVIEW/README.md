@@ -40,13 +40,23 @@ casos não montam.
 
    Parou no meio? O mesmo comando faz só o que falta.
 
-4. Com a medida completa, separe os achados e responda a folha. Resposta que chega depois invalida a folha. Ela não diz qual modelo escreveu cada item:
+4. Com a medida completa, gere a folha de leitura. Resposta que chega depois invalida a folha. Ela não diz qual modelo escreveu cada item:
 
    ```bash
    python3 scripts/prova_revisor.py corrigir --id piloto
    ```
 
-   Abra `runs/piloto/folha.md` e escreva `sim`, `não` ou `não sei` depois de cada `Resposta:`.
+   A folha traz todo achado que cita o arquivo do defeito, mais uma amostra dos outros. O programa não dá ponto sozinho: estar perto
+   do defeito não é descrever o defeito (no piloto, um terço dos achados a até 10 linhas era outro problema).
+
+   Quem lê pode ser uma pessoa que conhece o código ou um agente. Em `runs/piloto/folha.md`:
+
+   - escreva quem leu depois de `Leitor:`;
+   - em cada item, `sim`, `não` ou `não sei` depois de `Resposta:`, e o porquê, em uma linha, depois de `Motivo:`;
+   - não abra `chave.json` nem a pasta `respostas/` antes de terminar: é lá que está o nome do modelo.
+
+   Quando o leitor é um modelo, ninguém o confere nesta fatia. Se ele for da mesma família de um modelo medido, diga isso junto do
+   resultado.
 
 5. Veja o placar:
 

@@ -1,7 +1,7 @@
 # DEFINE: Prova do papel de revisor, piloto de 12 casos (F106 s1)
 
-> O mantenedor mede dois modelos no papel de revisor contra 12 casos com gabarito provado por teste, lê às cegas os achados
-> duvidosos e recebe um placar por origem e no total, sem recomendação.
+> O mantenedor mede dois modelos no papel de revisor contra 12 casos com gabarito provado por teste. Todo achado no arquivo do
+> defeito é lido às cegas, por pessoa ou por modelo que se identifica, e sai um placar por origem e no total, sem recomendação.
 
 ## Metadata
 
@@ -28,7 +28,7 @@ modelos que acharam os defeitos. Sem casos fixos, correção repetível e custo 
 
 | User | Role | Pain Point |
 |------|------|------------|
-| Mantenedor do SDD Open | monta os casos, autoriza o gasto, lê os duvidosos | compara modelos à mão e não sabe quanto a própria correção erra |
+| Mantenedor do SDD Open | monta os casos, autoriza o gasto, decide os casos de fronteira da leitura | compara modelos à mão e não sabe quanto a própria correção erra |
 
 ---
 
@@ -38,7 +38,7 @@ modelos que acharam os defeitos. Sem casos fixos, correção repetível e custo 
 |----------|------|
 | **MUST** | 12 casos públicos (5 reais, 5 plantados, 2 limpos), cada defeito provado por teste |
 | **MUST** | executar 3 passadas por caso, com o pedido que o revisor recebe hoje, teto de gasto e retomada |
-| **MUST** | corrigir às cegas: programa separa, pessoa lê os duvidosos e uma amostra dos decididos |
+| **MUST** | corrigir às cegas: todo achado no arquivo do defeito é lido, com motivo; o programa não dá ponto sozinho |
 | **MUST** | placar por origem e no total, sem recomendar modelo |
 
 ---
@@ -53,8 +53,8 @@ Conferidos pelo Verify Gate:
 Conferidos na medida real, depois do Build, com o OK do mantenedor para o gasto:
 
 - [ ] 72 chamadas (2 modelos × 12 casos × 3) terminadas ou contadas como falha, até US$ 10 por modelo
-- [ ] a leitura humana concorda com o programa em pelo menos 9 de 10 da amostra
-- [ ] leitura humana de até 2 horas
+- [ ] a leitura concorda com o programa em pelo menos 9 de 10 da amostra (achados de outro arquivo, que o programa descarta)
+- [ ] o placar diz quem leu, e nenhum ponto vem de achado que a leitura não confirmou
 
 ---
 
@@ -68,8 +68,8 @@ Conferidos na medida real, depois do Build, com o OK do mantenedor para o gasto:
 | AT-004 | Unwanted | **If** falta o OK explícito do gasto, **then** `rodar` **shall** mostrar a estimativa e sair sem chamar modelo; **if** o gasto feito mais o custo máximo da próxima chamada passa do teto (padrão US$ 10 por modelo e medida), **then** **shall** parar antes dela, guardar o que já fez e dizer quantas faltam; chamada cobrada sem custo informado **shall** contar pelo custo máximo | test |
 | AT-005 | State-driven | **While** uma medida está incompleta, `rodar` **shall** fazer só as chamadas que faltam: a já respondida, inclusive a contada como falha do modelo, não se repete; falha de rede ou limite passageiro volta a ser tentada; credencial recusada ou falta de crédito para a medida e não conta como falha do modelo | test |
 | AT-006 | Unwanted | **If** a resposta vem vazia, sem o bloco de vereditos ou com linha do bloco inválida, **then** the system **shall** contá-la como falha do modelo, sem nova chamada, e o placar **shall** mantê-la no denominador | test |
-| AT-007 | Event-driven | **When** `corrigir` roda, the system **shall** marcar cada achado como provável (mesmo arquivo do gabarito, até 10 linhas da região), conhecido (outro defeito anotado do caso), duvidoso (mesmo arquivo, mais longe ou sem linha, ou perto do defeito pontuado e de um conhecido) ou fora (outro arquivo, ou caso limpo), e gravar uma folha de leitura, agrupada por defeito e em ordem sorteada, com todo duvidoso que pode mudar o resultado da passada (a que não tem provável, ou cujo provável está na amostra e pode ser negado) e 10 dos decididos pelo programa, sem modelo, passada, origem nem a marca do programa, dizendo quantos duvidosos ficaram fora por não mudarem o resultado | test |
-| AT-008 | Event-driven / Unwanted | **When** a folha está respondida, `placar` **shall** mostrar, por modelo, por origem e no total, defeitos achados (em 2 de 3 passadas ou mais), achados nos casos limpos, falhas, custo e a concordância na amostra, com a frase de que 10 defeitos não separam dois modelos; **if** há item sem resposta, **then** **shall** sair como parcial, com a contagem; **if** a concordância é menor que 9 em 10, **then** **shall** dizer que a regra de correção precisa mudar. O placar **shall** nunca citar um modelo como recomendado | test |
+| AT-007 | Event-driven | **When** `corrigir` roda, the system **shall** gravar uma folha de leitura, agrupada por defeito e em ordem sorteada, com todo achado que cita o arquivo do defeito pontuado (perto ou longe da região, com ou sem linha) e uma amostra de até 10 dos achados de outro arquivo, cada item com um campo `Resposta:` e um `Motivo:`, e um campo `Leitor:` no começo, sem modelo, passada, origem nem a marca do programa; a marca (provável: até 10 linhas da região; conhecido: junto de outro defeito anotado; duvidoso; fora) fica só na chave, para a estatística, e **shall** nunca valer ponto | test |
+| AT-008 | Event-driven / Unwanted | **When** a folha está respondida, `placar` **shall** contar o defeito como achado na passada só quando um item dela tem `sim` na leitura, e mostrar, por modelo, por origem e no total, defeitos achados (em 2 de 3 passadas ou mais), achados nos casos limpos, falhas, custo, quem leu, quantos dos achados perto do defeito a leitura confirmou e a concordância na amostra, com a frase de que 10 defeitos não separam dois modelos; **if** há `não sei`, **then** **shall** contá-lo como não achado e dizer qual seria o total se valesse como sim; **if** há item sem resposta ou com resposta sem motivo, **then** **shall** sair como parcial, com a contagem; **if** a folha não diz quem leu, **then** **shall** recusar sem gravar placar; **if** a concordância é menor que 9 em 10, **then** **shall** dizer que a regra de correção precisa mudar. O placar **shall** nunca citar um modelo como recomendado | test |
 | AT-009 | Optional | **Where** o modelo roda por assinatura, `rodar` **shall** limitar a medida pelo número de chamadas em vez de dólares e mostrar o custo como assinatura, nunca como zero | test |
 | AT-010 | Non-regression / Unwanted | A revisão adversarial **shall continue to** funcionar sem mudança: `adversarial-review.sh`, `registry.tsv`, os prompts e os adaptadores ficam iguais aos da main, e nenhum comando grava `sdd/config.yaml` ou `git config`; **if** a pasta das respostas não é ignorada pelo git, **then** `rodar` **shall** recusar gravar | test |
 | AT-011 | Unwanted | **If** um custo, o custo máximo ou o teto não é decimal válido, finito e não negativo, **then** the system **shall** recusar o número: teto inválido impede a medida antes da 1ª chamada, e custo inválido de chamada feita conta pelo custo máximo; soma, estimativa e comparação com o teto **shall** usar só decimal exato (gasto igual ao teto cabe), sem arredondar o valor gravado; ao mostrar, 4 casas, metade para cima, e custo maior que zero **shall** nunca aparecer como zero (governança G09) | test |
@@ -93,9 +93,13 @@ Conferidos na medida real, depois do Build, com o OK do mantenedor para o gasto:
 - [x] (gasto) a medida real do piloto pode rodar depois do Build, pelo OpenRouter? → Sim, até US$ 8 no total; estimativa
   acima disso pede novo OK. Decidido por Roberto Dias Duarte
 
-- [x] (escopo) a folha leva só os duvidosos que podem mudar o resultado: com um provável na mesma passada, o defeito já conta como
-  achado, e ler o resto passaria das 2 horas combinadas; o provável é conferido pela amostra. Decidido pelo agente no Design
-  [auto · de rotina]
+- [x] (escopo) ~~a folha leva só os duvidosos que podem mudar o resultado, e o provável vale ponto sem leitura~~ Revogada em
+  2026-12-30 pela decisão abaixo.
+- [x] (correção) o piloto mostrou que estar a até 10 linhas do defeito não basta: cerca de um terço desses achados era outro
+  defeito, e em 2 casos reais o ponto saiu errado; a amostra concordou em 8 de 10, abaixo da meta. Além disso, o mantenedor não tem
+  base técnica para julgar os achados. → O programa deixa de dar ponto sozinho: todo achado no arquivo do defeito é lido, por
+  pessoa ou modelo que se identifica na folha e escreve o motivo, sem ver o modelo; ao mantenedor vão só os casos de fronteira.
+  Decidido por Roberto Dias Duarte em 2026-12-30 (D2)
 
 ### Governança
 
@@ -209,6 +213,7 @@ None - ready for Design.
 | 1.1 | 2026-12-29 | define-agent | governança: G09 aplicada (AT-011); OK do gasto do piloto |
 | 1.2 | 2026-12-29 | design-agent | AT-007: a folha leva os duvidosos que podem mudar o resultado, agrupados por defeito |
 | 1.3 | 2026-12-29 | design-agent | AT-007: entram também os duvidosos da passada cujo provável está na amostra (revisão D2) |
+| 1.4 | 2026-12-30 | build-agent | depois do piloto: AT-007 e AT-008 mudam (todo achado do arquivo é lido; ponto só com `sim`; leitor e motivo na folha) |
 
 ---
 

@@ -1,0 +1,153 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k Corrigir -k Placar  # testes novos contra o programa de antes da regra nova (3c655cbc)
+FF.FFFF.FFF.F
+======================================================================
+FAIL: test_at007_achado_perto_do_defeito_tambem_e_lido (test_f106_prova_revisor.Corrigir.test_at007_achado_perto_do_defeito_tambem_e_lido)
+O piloto mostrou: perto do defeito não é o defeito. Nenhum achado do arquivo fica fora da folha.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 658, in test_at007_achado_perto_do_defeito_tambem_e_lido
+    self.assertIn("12 para ler (12 no arquivo do defeito e 0 de amostra dos outros)", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '12 para ler (12 no arquivo do defeito e 0 de amostra dos outros)' not found in '12 achados lidos · 10 para você ler (0 duvidosos e 10 de amostra) · 0 duvidosos fora da folha, porque a passada já tem um acerto provável\nRESULTADO: PRONTO\n→ responda <tmp>/repo/sdd/evals/F/runs/m/folha.md e rode `placar --id m`\n'
+
+======================================================================
+FAIL: test_at007_marcas_e_folha (test_f106_prova_revisor.Corrigir.test_at007_marcas_e_folha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 639, in test_at007_marcas_e_folha
+    self.assertEqual((len(cand), len(am)), (24, 6), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 10) != (24, 6)
+
+First differing element 0:
+0
+24
+
+- (0, 10)
++ (24, 6) : 36 achados lidos · 21 para você ler (11 duvidosos e 10 de amostra) · 1 duvidosos fora da folha, porque a passada já tem um acerto provável
+RESULTADO: PRONTO
+→ responda <tmp>/repo/sdd/evals/F/runs/m/folha.md e rode `placar --id m`
+
+
+======================================================================
+FAIL: test_at008_achado_de_outro_arquivo_com_sim_pesa_na_concordancia (test_f106_prova_revisor.Placar.test_at008_achado_de_outro_arquivo_com_sim_pesa_na_concordancia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 710, in test_at008_achado_de_outro_arquivo_com_sim_pesa_na_concordancia
+    self.assertIn("concordam em 0 de 6 da amostra", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'concordam em 0 de 6 da amostra' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 1 | 0 de 1 | 1 de 2 | 3 | 0 | 0 de 9 | US$ 0.0900 |\n| openrouter:modelo/b | 1 de 1 | 0 de 1 | 1 de 2 | 3 | 2 | 0 de 9 | US$ 0.0900 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura humana e programa concordam em 6 de 10 da amostra.\n- ⚠️ A concordância ficou abaixo de 9 em 10: a regra de correção precisa mudar antes de aumentar os casos.\n\nRESULTADO: PRONTO\n→ o placar está em <tmp>/repo/sdd/evals/F/runs/m/placar.md\n'
+
+======================================================================
+FAIL: test_at008_duvidoso_decide_quando_a_leitura_nega_o_de_perto (test_f106_prova_revisor.Placar.test_at008_duvidoso_decide_quando_a_leitura_nega_o_de_perto)
+1ª passada certa; 2ª com um achado perto que é outra coisa e um longe que é o defeito; 3ª sem nada: achado em 2 de 3.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 724, in test_at008_duvidoso_decide_quando_a_leitura_nega_o_de_perto
+    self.assertIn("3 para ler (3 no arquivo do defeito e 0 de amostra dos outros)", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '3 para ler (3 no arquivo do defeito e 0 de amostra dos outros)' not found in '3 achados lidos · 3 para você ler (1 duvidosos e 2 de amostra) · 0 duvidosos fora da folha, porque a passada já tem um acerto provável\nRESULTADO: PRONTO\n→ responda <tmp>/repo/sdd/evals/F/runs/m/folha.md e rode `placar --id m`\n'
+
+======================================================================
+FAIL: test_at008_folha_incompleta_sai_parcial (test_f106_prova_revisor.Placar.test_at008_folha_incompleta_sai_parcial)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 732, in test_at008_folha_incompleta_sai_parcial
+    self.assertEqual(rc, 3, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 3 : # Placar — medida m
+
+| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |
+|---|---|---|---|---|---|---|---|
+| openrouter:modelo/a | 0 de 1 | 0 de 1 | 0 de 2 | 3 | 3 | 0 de 9 | US$ 0.0900 |
+| openrouter:modelo/b | 0 de 1 | 0 de 1 | 0 de 2 | 3 | 3 | 0 de 9 | US$ 0.0900 |
+
+- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.
+- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.
+- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.
+- Leitura humana e programa concordam em 0 de 10 da amostra.
+- ⚠️ A concordância ficou abaixo de 9 em 10: a regra de correção precisa mudar antes de aumentar os casos.
+
+RESULTADO: PRONTO
+→ o placar está em <tmp>/repo/sdd/evals/F/runs/m/placar.md
+
+
+======================================================================
+FAIL: test_at008_folha_sem_leitor_recusa (test_f106_prova_revisor.Placar.test_at008_folha_sem_leitor_recusa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 751, in test_at008_folha_sem_leitor_recusa
+    self.assertEqual(rc, 64, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 64 : # Placar — medida m
+
+| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |
+|---|---|---|---|---|---|---|---|
+| openrouter:modelo/a | 0 de 1 | 0 de 1 | 0 de 2 | 3 | 3 | 0 de 9 | US$ 0.0900 |
+| openrouter:modelo/b | 0 de 1 | 0 de 1 | 0 de 2 | 3 | 3 | 0 de 9 | US$ 0.0900 |
+
+- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.
+- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.
+- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.
+- Leitura humana e programa concordam em 5 de 10 da amostra.
+- ⚠️ A concordância ficou abaixo de 9 em 10: a regra de correção precisa mudar antes de aumentar os casos.
+
+RESULTADO: PRONTO
+→ o placar está em <tmp>/repo/sdd/evals/F/runs/m/placar.md
+
+
+======================================================================
+FAIL: test_at008_nao_sei_nao_vale_ponto_e_aparece (test_f106_prova_revisor.Placar.test_at008_nao_sei_nao_vale_ponto_e_aparece)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 704, in test_at008_nao_sei_nao_vale_ponto_e_aparece
+    self.assertIn("3 itens ficaram em `não sei` e contam como não achado. Se valessem como sim, o total de 2 seria: %s 2." % A, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '3 itens ficaram em `não sei` e contam como não achado. Se valessem como sim, o total de 2 seria: openrouter:modelo/a 2.' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 0 de 1 | 1 de 1 | 1 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura humana e programa concordam em 3 de 6 da amostra.\n- ⚠️ A concordância ficou abaixo de 9 em 10: a regra de correção precisa mudar antes de aumentar os casos.\n\nRESULTADO: PRONTO\n→ o placar está em <tmp>/repo/sdd/evals/F/runs/m/placar.md\n'
+
+======================================================================
+FAIL: test_at008_perto_do_defeito_sem_sim_nao_vale_ponto (test_f106_prova_revisor.Placar.test_at008_perto_do_defeito_sem_sim_nao_vale_ponto)
+Todo achado cai na região do defeito; a leitura nega todos: nenhum ponto, e o placar diz quantos confirmou.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 694, in test_at008_perto_do_defeito_sem_sim_nao_vale_ponto
+    self.assertIn("Dos 6 achados a até 10 linhas do defeito, a leitura confirmou 0", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Dos 6 achados a até 10 linhas do defeito, a leitura confirmou 0' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 0 de 1 | 0 de 1 | 0 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura humana e programa concordam em 0 de 6 da amostra.\n- ⚠️ A concordância ficou abaixo de 9 em 10: a regra de correção precisa mudar antes de aumentar os casos.\n\nRESULTADO: PRONTO\n→ o placar está em <tmp>/repo/sdd/evals/F/runs/m/placar.md\n'
+
+======================================================================
+FAIL: test_at008_placar (test_f106_prova_revisor.Placar.test_at008_placar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 677, in test_at008_placar
+    self.assertIn("Leitura: Fulana de Tal, sem ver o modelo", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Leitura: Fulana de Tal, sem ver o modelo' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 1 | 1 de 1 | 2 de 2 | 3 | 3 | 0 de 9 | US$ 0.0900 |\n| openrouter:modelo/b | 1 de 1 | 1 de 1 | 2 de 2 | 3 | 3 | 0 de 9 | US$ 0.0900 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura humana e programa concordam em 10 de 10 da amostra.\n\nRESULTADO: PRONTO\n→ o placar está em <tmp>/repo/sdd/evals/F/runs/m/placar.md\n'
+
+======================================================================
+FAIL: test_at008_resposta_sem_motivo_nao_vale (test_f106_prova_revisor.Placar.test_at008_resposta_sem_motivo_nao_vale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 743, in test_at008_resposta_sem_motivo_nao_vale
+    self.assertEqual(rc, 3, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 3 : # Placar — medida m
+
+| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |
+|---|---|---|---|---|---|---|---|
+| openrouter:modelo/a | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |
+
+- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.
+- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.
+- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.
+- Leitura humana e programa concordam em 6 de 6 da amostra.
+
+RESULTADO: PRONTO
+→ o placar está em <tmp>/repo/sdd/evals/F/runs/m/placar.md
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 52.435s
+
+FAILED (failures=10)
+[exit=1]

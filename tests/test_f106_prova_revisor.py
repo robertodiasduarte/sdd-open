@@ -185,14 +185,15 @@ class Base(Sandbox):
     def livro(self):
         return [json.loads(x) for x in (self.runs / "m" / "chamadas.jsonl").read_text(encoding="utf-8").splitlines()]
 
-    def responde_folha(self, regra):
-        """Preenche a folha: regra(item da chave) devolve o texto da resposta."""
+    def responde_folha(self, regra, leitor="pessoa de teste", motivo=lambda k: "porque li"):
+        """Preenche a folha: regra(item da chave) devolve o texto da resposta; motivo(item), o da linha `Motivo:`."""
         arq = self.runs / "m" / "folha.md"
         chave = json.loads((self.runs / "m" / "chave.json").read_text(encoding="utf-8"))["itens"]
         partes = re.split(r"(?m)^### Item (\d+)$", arq.read_text(encoding="utf-8"))
-        t = partes[0]
+        t = re.sub(r"(?m)^Leitor:$", "Leitor: " + leitor, partes[0])
         for n, corpo in zip(partes[1::2], partes[2::2]):
-            t += "### Item %s%s" % (n, re.sub(r"(?m)^Resposta:$", "Resposta: " + regra(chave[n]), corpo))
+            corpo = re.sub(r"(?m)^Resposta:$", "Resposta: " + regra(chave[n]), corpo)
+            t += "### Item %s%s" % (n, re.sub(r"(?m)^Motivo:$", "Motivo: " + motivo(chave[n]), corpo))
         arq.write_bytes(t.encode("utf-8"))
         return chave
 
@@ -632,28 +633,29 @@ class Corrigir(ComRespostas):
         out = self.corrige()
         chave = json.loads((self.runs / "m" / "chave.json").read_text(encoding="utf-8"))
         itens = list(chave["itens"].values())
-        duv = [k for k in itens if k["motivo"] == "duvidoso"]
+        cand = [k for k in itens if k["motivo"] == "candidato"]
         am = [k for k in itens if k["motivo"] == "amostra"]
-        # y.py: 6 passadas sem provável, 1 duvidoso cada; x.py: 6 com provável, e 5 deles caem na amostra e trazem o duvidoso junto
-        self.assertEqual((len(duv), len(am), chave["dispensados"]), (11, 10, 1), out)
-        passada = lambda k: (k["modelo"], k["caso"], k["passada"])
-        self.assertEqual({passada(k) for k in duv if k["caso"] == "real-1"}, {passada(k) for k in am if k["marca"] == "provavel"})
-        self.assertTrue(all(k["marca"] == "duvidoso" for k in duv))
-        self.assertEqual(sorted({k["marca"] for k in am} - {"conhecido", "fora"}), ["provavel"])
-        self.assertEqual(sum(1 for k in am if k["marca"] == "provavel"), 5)
+        # x.py: 6 passadas com 3 achados no arquivo do defeito (perto, longe e junto de um conhecido); y.py: 6 com 1 sem linha
+        self.assertEqual((len(cand), len(am)), (24, 6), out)
+        self.assertEqual(sorted(k["marca"] for k in cand), ["conhecido"] * 6 + ["duvidoso"] * 12 + ["provavel"] * 6)
+        self.assertEqual({k["marca"] for k in am}, {"fora"})   # só o achado de outro arquivo fica para o programa decidir
         self.assertNotIn("limpo-1", {k["caso"] for k in itens})
-        self.assertIn("1 duvidosos fora da folha", out)
+        self.assertIn("30 para ler (24 no arquivo do defeito e 6 de amostra dos outros)", out)
+        self.assertIn("o programa não dá ponto sozinho", out)
         folha = (self.runs / "m" / "folha.md").read_text(encoding="utf-8")
-        self.assertEqual(folha.count("\nResposta:\n"), 21)   # a "Resposta: sim" que o modelo escreveu fica citada
+        self.assertEqual(folha.count("\nResposta:\n"), 30)   # a "Resposta: sim" que o modelo escreveu fica citada
+        self.assertEqual(folha.count("\nMotivo:\n"), 30)
+        self.assertEqual(folha.count("\nLeitor:\n"), 1)
         self.assertEqual(folha.count(TITULO), 1)
-        for segredo in ("modelo", "passada", "plantado", "real-1", "provavel", "provável", "duvidoso", "amostra", "conhecido\n"):
+        for segredo in ("modelo", "passada", "plantado", "real-1", "provavel", "provável", "duvidoso", "amostra", "candidato", "conhecido\n"):
             self.assertNotIn(segredo, folha.split("## Grupo 1", 1)[1])
 
-    def test_at007_so_provaveis_completam_a_amostra(self):
+    def test_at007_achado_perto_do_defeito_tambem_e_lido(self):
+        """O piloto mostrou: perto do defeito não é o defeito. Nenhum achado do arquivo fica fora da folha."""
         self.serve(acerta)
         self.assertEqual(self.prova("rodar", "--modelo", A, "--modelo", B, "--id", "m", "--ok-gasto")[0], 0)
         rc, out = self.prova("corrigir", "--id", "m")
-        self.assertIn("10 para você ler (0 duvidosos e 10 de amostra)", out)
+        self.assertIn("12 para ler (12 no arquivo do defeito e 0 de amostra dos outros)", out)
 
     def test_at007_nao_apaga_folha_respondida(self):
         self.corrige()
@@ -666,29 +668,50 @@ class Placar(ComRespostas):
     def test_at008_placar(self):
         self.corrige()
         certo = lambda k: "Sim" if k["marca"] == "provavel" or k["caso"] == "plantado-1" else "**não**"
-        self.responde_folha(certo)
+        self.responde_folha(certo, leitor="Fulana de Tal")
         rc, out = self.prova("placar", "--id", "m")
         self.assertEqual(rc, 0, out)
         for m in (A, B):
             linha = next(l for l in out.splitlines() if l.startswith("| %s |" % m))
             self.assertRegex(linha, r"\| 1 de 1 \| 1 de 1 \| 2 de 2 \| 3 \| 3 \| 0 de 9 \| US\$ 0\.0900 \|$")
-        self.assertIn("concordam em 10 de 10 da amostra", out)
+        self.assertIn("Leitura: Fulana de Tal, sem ver o modelo", out)
+        self.assertIn("Dos 6 achados a até 10 linhas do defeito, a leitura confirmou 6", out)
+        self.assertIn("concordam em 6 de 6 da amostra", out)
         self.assertIn("2 defeitos não separam dois modelos", out)
         self.assertNotIn("a regra de correção precisa mudar", out)
+        self.assertNotIn("não sei", out)
         self.assertNotRegex(out.lower(), r"recomend|melhor|vencedor")
 
-    def test_at008_a_leitura_da_pessoa_prevalece(self):
+    def test_at008_perto_do_defeito_sem_sim_nao_vale_ponto(self):
+        """Todo achado cai na região do defeito; a leitura nega todos: nenhum ponto, e o placar diz quantos confirmou."""
         self.serve(acerta)
         self.assertEqual(self.mede()[0], 0)
         self.prova("corrigir", "--id", "m")
-        self.responde_folha(lambda k: "não")   # 6 prováveis, todos na amostra, todos negados
+        self.responde_folha(lambda k: "não")
         rc, out = self.prova("placar", "--id", "m")
+        self.assertEqual(rc, 0, out)
         self.assertIn("| 0 de 1 | 0 de 1 | 0 de 2 |", out)
+        self.assertIn("Dos 6 achados a até 10 linhas do defeito, a leitura confirmou 0", out)
+
+    def test_at008_nao_sei_nao_vale_ponto_e_aparece(self):
+        self.serve(acerta)
+        self.assertEqual(self.mede()[0], 0)
+        self.prova("corrigir", "--id", "m")
+        self.responde_folha(lambda k: "não sei" if k["caso"] == "real-1" else "sim")
+        rc, out = self.prova("placar", "--id", "m")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("| 0 de 1 | 1 de 1 | 1 de 2 |", out)
+        self.assertIn("3 itens ficaram em `não sei` e contam como não achado. Se valessem como sim, o total de 2 seria: %s 2." % A, out)
+
+    def test_at008_achado_de_outro_arquivo_com_sim_pesa_na_concordancia(self):
+        self.corrige()
+        self.responde_folha(lambda k: "sim" if k["marca"] in ("provavel", "fora") else "não")
+        rc, out = self.prova("placar", "--id", "m")
         self.assertIn("concordam em 0 de 6 da amostra", out)
         self.assertIn("a regra de correção precisa mudar", out)
 
-    def test_at008_duvidoso_decide_quando_a_pessoa_nega_o_provavel(self):
-        """1ª passada certa; 2ª com provável errado e duvidoso certo; 3ª sem nada: achado em 2 de 3."""
+    def test_at008_duvidoso_decide_quando_a_leitura_nega_o_de_perto(self):
+        """1ª passada certa; 2ª com um achado perto que é outra coisa e um longe que é o defeito; 3ª sem nada: achado em 2 de 3."""
         def regra(corpo, n):
             if "b/src/x.py" not in corpo["messages"][0]["content"]:
                 return resposta(texto())
@@ -698,18 +721,36 @@ class Placar(ComRespostas):
         self.serve(regra)
         self.assertEqual(self.mede()[0], 0)
         rc, out = self.prova("corrigir", "--id", "m")
-        self.assertIn("3 para você ler (1 duvidosos e 2 de amostra) · 0 duvidosos fora", out)
+        self.assertIn("3 para ler (3 no arquivo do defeito e 0 de amostra dos outros)", out)
         self.responde_folha(lambda k: "não" if (k["passada"], k["achado"]) == (2, 0) else "sim")
         self.assertIn("| 1 de 1 | 0 de 1 | 1 de 2 |", self.prova("placar", "--id", "m")[1])
 
     def test_at008_folha_incompleta_sai_parcial(self):
         self.corrige()
-        chave = self.responde_folha(lambda k: "talvez" if k["motivo"] == "duvidoso" else "não sei")
+        chave = self.responde_folha(lambda k: "talvez" if k["motivo"] == "candidato" else "não sei")
         rc, out = self.prova("placar", "--id", "m")
         self.assertEqual(rc, 3, out)
-        self.assertIn("Falta: 11 itens da folha sem resposta e 0 chamadas por fazer", out)
+        self.assertIn("Falta: 24 itens da folha sem resposta e 0 chamadas por fazer", out)
         self.assertIn("Placar PARCIAL", out)
-        self.assertEqual(len(chave), 21)
+        self.assertEqual(len(chave), 30)
+
+    def test_at008_resposta_sem_motivo_nao_vale(self):
+        self.serve(acerta)
+        self.assertEqual(self.mede()[0], 0)
+        self.prova("corrigir", "--id", "m")
+        self.responde_folha(lambda k: "sim", motivo=lambda k: "" if k["caso"] == "real-1" else "é o defeito do quadro")
+        rc, out = self.prova("placar", "--id", "m")
+        self.assertEqual(rc, 3, out)
+        self.assertIn("3 itens têm resposta e não têm motivo", out)
+        self.assertIn("| 0 de 1 | 1 de 1 | 1 de 2 |", out)
+
+    def test_at008_folha_sem_leitor_recusa(self):
+        self.corrige()
+        self.responde_folha(lambda k: "não", leitor="")
+        rc, out = self.prova("placar", "--id", "m")
+        self.assertEqual(rc, 64, out)
+        self.assertIn("a folha não diz quem leu", out)
+        self.assertFalse((self.runs / "m" / "placar.md").exists())
 
     def test_at008_resposta_que_chega_depois_da_folha_recusa(self):
         """A folha saiu com a medida pela metade: o que veio depois não foi lido, e o placar não pode dizer PRONTO."""
