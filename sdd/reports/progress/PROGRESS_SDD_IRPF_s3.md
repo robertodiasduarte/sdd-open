@@ -46,7 +46,7 @@
 - [x] docs/pt-BR/guia-do-aluno.md
 - [x] scripts/starter/lista.txt
 - [x] scripts/starter/openai.tsv
-- [ ] scripts/starter/lint-aceitos.tsv
+- [x] scripts/starter/lint-aceitos.tsv (sem mudança: o lint do starter não pediu)
 - [x] scripts/starter/raiz/README.md
 - [x] scripts/starter/raiz/docs/quickstart.md
 - [x] scripts/starter/raiz/docs/quickstart.pt-BR.md

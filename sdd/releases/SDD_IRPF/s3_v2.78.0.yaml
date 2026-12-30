@@ -1,0 +1,29 @@
+feature_id: SDD_IRPF
+feature_codigo: F103.1
+slice_id: s3
+versao: 2.78.0
+data: 2026-12-30
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-012 com teste visto falhar antes; 8 defeitos plantados em 5 critérios, todos acusados; Verify Gate exit 0 no código final (799 testes); as telas da NBC e da RTC iguais às da v2.77.1 em 62 de 62 comparações; revisão externa em 5 rodadas do código, a última na versão final e sem achado; sdd-define 2.15.0, sdd-design 2.20.0, sdd-irpf-review 1.1.0, sdd-rtc-review 1.5.0, sdd-nbc-review 1.4.3 e sdd-new-session 1.16.3"
+descricao: "a revisão do IRPF passa a rodar sozinha no fim do Define, depois da NBC e da RTC, quando o texto fala do assunto, e o Design não começa com achado de IRPF sem decisão. Se o Define traz CPF, a pergunta vem uma vez, antes da primeira revisão que for rodar, com registro de quem decidiu, quando e por quê; funciona também sem a base do IRPF instalada. A sdd-rtc-review recusa traço no lugar do nome, id de achado repetido, achado em relatório sem revisão e gravação fora do projeto, e as três revisões limitam a 2 os revisores por rodada. O gerador do pacote inicial (sdd-starter) passa a montar 23 skills, com a sdd-irpf-review."
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.78.0 no mesmo commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261230-152953 sha256=994a6d9f69c97c03edfe4b18ba707f98fa39dfb0e2f950f63b6b302f8e47a2be diversidade=vendor"
+revisao_design: "dispensável — 1 arquivo(s) novo(s), sem superfície de segurança no manifest"
+avisos:
+  - "o próprio DEFINE desta fatia foi escrito antes da trava e não tem a linha Revisão IRPF: recebe só o aviso"
+  - "DEFINE de versão anterior, sem as linhas das revisões, só recebe aviso"
+  - "a IA que escreve o Define e o revisor de governança leem o texto antes da pergunta sobre o CPF; a NBC e a RTC pedidas à mão continuam sem a pergunta"
+  - "dois CPFs com os mesmos 2 dígitos finais se confundem no registro (1 em 100): o registro guarda só o final, por sigilo"
+  - "base do IRPF na pasta de cima e DEFINE num subprojeto com sdd/ próprio: use --raiz com a pasta da base"
+  - "a trava do registro do CPF no Windows foi provada por simulação; o Windows de verdade roda na CI da tag, antes de a Release sair"
+  - "a revisão externa passou do teto de 3 rodadas para casar com a versão final, depois das correções do leitor independente e da v2.77.1; custo total de US$ 0,50, mais uma rodada interrompida com menos de 1 minuto"
+  - "raio de impacto por um leitor independente em 2026-12-30: 4 quebras, todas corrigidas com teste"
+  - "o repositório público sdd-starter não é atualizado por esta release: a geração dele é um passo à parte"
+  - "pendência: sdd-build e sdd-iterate explicam o exit 5 sem citar as revisões, e o sdd-archive.py não conhece os relatórios das três; já era assim com a NBC e a RTC"
+  - "a liminar dos lucros de 2025 (ADIs 7912 e 7914) precisa ser reconferida até 2027-03-01; as 4 conferências da base valem até 2027-01-05, e esta fatia não muda a base"
+  - "modelo sem preço em sdd/precos: claude-opus-5-6; o custo da sessão sai n/d"
+  - "suíte inteira antes do último ajuste: 5671 testes, 18 pulados e 2 falhas. Uma era um teste antigo do limite de revisores da RTC, corrigido e conferido no Verify Gate; a outra não é do código: o test_python_resolver.Limpeza falha só na sessão do agente, pela proteção contra apagar arquivos"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios"

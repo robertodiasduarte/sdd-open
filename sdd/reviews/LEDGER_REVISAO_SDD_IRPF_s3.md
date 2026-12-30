@@ -9,6 +9,7 @@ revisor2: dispensado rodada=1 — sem superfície de risco
 revisor2: dispensado rodada=2 — sem superfície de risco
 revisor2: dispensado rodada=3 — sem superfície de risco
 revisor2: dispensado rodada=4 — sem superfície de risco
+revisor2: dispensado rodada=5 — sem superfície de risco
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -21,7 +22,8 @@ revisor2: dispensado rodada=4 — sem superfície de risco
 
 sem achados: rodada=3 EXTERNAL_REVIEW_20261230-143729
 sem achados: rodada=4 EXTERNAL_REVIEW_20261230-150749
+sem achados: rodada=5 EXTERNAL_REVIEW_20261230-152953
 
-A rodada 4 passa do teto de 3 para casar com a versão final: depois da rodada 3 entraram as quatro correções do leitor
-independente e a v2.77.1 da main. Nenhum achado dela mudou o código.
+As rodadas 4 e 5 passam do teto de 3 só para casar com a versão final. Antes da 4 entraram as quatro correções do leitor
+independente e a v2.77.1 da main; antes da 5, um teste antigo que a suíte completa acusou. Nenhuma trouxe achado.
 concluída: rodada=D2 design_sha256=aaef940aedd862d9e2638a337c2f76a197f6b1699b1f397b21371860a98ef033 EXTERNAL_REVIEW_20261230-141102
