@@ -179,7 +179,7 @@ medidas de mentira (sem rede). A prova dos 40 casos usa o histórico do git, ent
 
 | ID | Assumption | If Wrong, Impact | Validated? |
 |----|------------|------------------|------------|
-| A-001 | o histórico público tem mais 10 defeitos reais com versão anterior recuperável, teste que falha nela e material de até 250 KB | menos reais e mais plantados, com nova decisão do mantenedor | [ ] (Design; há 63 candidatos) |
+| A-001 | o histórico público traz outros 10 defeitos reais com versão anterior recuperável, teste que falha nela e material de até 250 KB | menos reais e mais plantados, com nova decisão do mantenedor | [ ] (Design; há 63 candidatos) |
 | A-002 | o custo por chamada nos 28 casos novos fica perto do medido no piloto (US$ 0,074 no gpt, US$ 0,020 no glm) | a estimativa muda; o teto segura | [ ] |
 | A-003 | os 30 defeitos são independentes o bastante para a comparação | a diferença comprovada fica otimista; por isso o limite por arquivo | [ ] |
 
