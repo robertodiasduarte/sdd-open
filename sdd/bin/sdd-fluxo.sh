@@ -918,7 +918,7 @@ def cmd_seguir():
     tem_linha = re.search(r"(?m)^\s*\|[\s*]*Revisão (NBC|RTC|IRPF)", ler(define))
     if os.path.isfile(revisoes):
         # o script de versão anterior ignora a linha da IRPF e diria "fechadas"
-        if re.search(r"(?m)^\s*\|[\s*]*Revisão IRPF", ler(define)) and "IRPF" not in ler(revisoes):
+        if re.search(r"(?m)^\s*\|[\s*]*Revisão IRPF", ler(define)) and "IRPF" not in (ler(revisoes) or ""):
             para("sdd/bin/revisoes-define.py é de uma versão anterior e não conhece a revisão IRPF: atualize sdd/bin/")
         r = subprocess.run([sys.executable, "-B", revisoes, os.path.abspath(define), "--raiz", raiz],
                            capture_output=True, text=True, encoding="utf-8", errors="replace")

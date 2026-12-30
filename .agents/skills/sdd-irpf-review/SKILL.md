@@ -73,8 +73,9 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 
 `/sdd-irpf-review sdd/features/DEFINE_{FEATURE}.md`
 
-No fim do Define, a `sdd-define` a chama sozinha quando o DEFINE fala do assunto, depois da NBC e da RTC, e o Design não
-começa com achado sem decisão. Peça à mão quando mudar o DEFINE depois, ou num DEFINE antigo.
+No fim do Define, a `sdd-define` do pacote completo a chama sozinha quando o DEFINE fala do assunto, depois da NBC e da
+RTC, e o Design não começa com achado sem decisão; no pacote inicial (sem `sdd/bin/`), ela só recomenda. Peça à mão nesse
+caso, quando mudar o DEFINE depois, ou num DEFINE antigo.
 
 ## Processo
 

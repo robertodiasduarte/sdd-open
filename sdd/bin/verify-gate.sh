@@ -30,7 +30,7 @@
 #   3  = INCONCLUSIVO (tool ausente ou ruído de infra) → o humano decide; NÃO é vermelho
 #   4  = manual-ux: exige ASSINATURA HUMANA (não auto-passa)
 #   5  = CLARIFICAR: DEFINE tem marcador ativo de ambiguidade → voltar ao Define;
-#        ou uma revisão NBC/RTC não fechou (linha pendente, ou achado sem decisão: sdd/bin/revisoes-define.py);
+#        ou uma revisão NBC/RTC/IRPF não fechou (linha pendente, ou achado sem decisão: sdd/bin/revisoes-define.py);
 #        ou não tem a linha `Governança` final no Technical Context (passo 11 do sdd-define não rodou)
 #   (a linha `Investigação` do Technical Context só AVISA quando falta: nunca muda o exit — F34)
 #   64 = erro de uso / bloco ausente ou malformado → DEFINE sem gate válido
@@ -43,8 +43,8 @@
 # `dispensada — <motivo>`. Ausente, vazia, `pendente` ou `falhou` ⇒ exit 5 (o passo 11 do sdd-define não
 # fechou). --print é isento, como no marcador.
 #
-# Linhas Revisão NBC e Revisão RTC (passo 14 do sdd-define): quem as lê é o revisoes-define.py, ao lado deste script.
-# DEFINE sem as duas linhas só recebe aviso. Conferidas antes da linha Governança: quem para por ela já fechou estas.
+# Linhas Revisão NBC, Revisão RTC e Revisão IRPF (passo 14 do sdd-define): quem as lê é o revisoes-define.py, ao lado deste script.
+# DEFINE sem as linhas só recebe aviso. Conferidas antes da linha Governança: quem para por ela já fechou estas.
 #
 # ⚠️ bash 3.2 · ${VAR} com chaves antes de não-ASCII.
 

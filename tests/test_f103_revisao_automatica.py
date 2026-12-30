@@ -197,6 +197,8 @@ class Passo14(Base):
                   "| **Revisão <TEMA>** | dispensada — <motivo> | <nome>, <data> |"):
             self.assertIn(t, ref)
         self.assertNotIn("4 por DEFINE", ref)
+        contrato = (RAIZ / "sdd/WORKFLOW_CONTRACTS.yaml").read_text(encoding="utf-8")
+        self.assertIn('revisores: "no máximo 2 por revisão, 6 por DEFINE"', contrato)
 
     def test_at007_a_falha_da_irpf_para_e_nao_desfaz_as_outras(self):
         self.trava()
@@ -244,7 +246,7 @@ class CpfAntesDoRevisor(Base):
                 self.assertIn("não despache o revisor", out)
                 tela = self.para(f"revisão {T}")
                 self.sem_numero(out, tela)
-                self.define.write_text(self.define.read_text(encoding="utf-8").replace(N1, "000.000.000-00"), encoding="utf-8")
+                self.define.write_text(self.define.read_text(encoding="utf-8").replace(N1, "[CPF]"), encoding="utf-8")
                 rc, out = self.exigir()
                 self.assertEqual((rc, self.fim(out)), (0, "RESULTADO: SEM CPF"), out)
 
@@ -559,6 +561,44 @@ class LinhasIgnoradas(Base):
                         f = self.tmp / "DEFINE_A.md"
                         f.write_text(texto, encoding="utf-8")
                         self.assertEqual(self.fim(self.motor(tema, "alarme", f)[1]), "RESULTADO: " + fim)
+
+    def marcador(self, tema: str, estado: str = "tentativa 1 de 2") -> str:
+        """O marcador como a referência do passo 14 manda gravar."""
+        ref = skill("sdd-define/references/revisoes-automaticas.md")
+        m = re.search(rf"(?m)^\[NEEDS CLARIFICATION: revisão {TEMAS[tema]} não rodou — tentativa 1 de 2;[^\]\n]*\]$", ref)
+        self.assertIsNotNone(m, tema)
+        return m.group(0).replace("tentativa 1 de 2", estado)
+
+    def test_at006_o_marcador_do_passo_14_nao_dispara_nenhuma_revisao(self):
+        for tema in TEMAS:
+            for estado in ("tentativa 1 de 2", "tentativa 2 de 2", "CPF sem decisão"):
+                m = self.marcador(tema, estado)
+                for alarme in TEMAS:
+                    for caso, texto, fim in (
+                            ("marcador", f"# D\n\n## Clarifications\n\n- {m}\n", "SEM ALARME"),
+                            ("termo ao lado", f"# D\n\n## Clarifications\n\n- {m} Ler o {TERMO[alarme]}.\n", "ALARME — 1 termo(s)"),
+                            ("outra dúvida", f"# D\n\n[NEEDS CLARIFICATION: qual {TERMO[alarme]}?]\n", "ALARME — 1 termo(s)")):
+                        with self.subTest(marcador=tema, estado=estado, alarme=alarme, caso=caso):
+                            f = self.tmp / "DEFINE_A.md"
+                            f.write_text(texto, encoding="utf-8")
+                            self.assertEqual(self.fim(self.motor(alarme, "alarme", f)[1]), "RESULTADO: " + fim)
+
+    def test_at006_o_na_da_pessoa_juridica_vale_com_o_marcador_aberto(self):
+        """O passo 14 grava o marcador antes de despachar: o revisor confere o relatório com ele no DEFINE."""
+        self.projeto("irpf", "sintetico-pessoa-juridica")
+        rel = self.relatorio("irpf", (evals("irpf") / "relatorios/sintetico-pessoa-juridica.md").read_text(encoding="utf-8"))
+        for marcado in (False, True):
+            if marcado:
+                with self.define.open("a", encoding="utf-8") as f:
+                    f.write(f"\n## Clarifications\n\n- {self.marcador('irpf')}\n")
+            rc, out = self.motor("irpf", "conferir", rel, self.define, "--raiz", self.p)
+            self.assertEqual(rc, 0, f"marcado={marcado}\n{out}")
+
+    def test_at006_o_molde_do_define_nao_dispara_nenhuma_revisao(self):
+        for tema in TEMAS:
+            with self.subTest(tema=tema):
+                out = self.motor(tema, "alarme", RAIZ / "sdd/templates/DEFINE_TEMPLATE.md")[1]
+                self.assertEqual(self.fim(out), "RESULTADO: SEM ALARME", out)
 
 
 # ── AT-008 · a NBC e a RTC continuam como estavam ────────────────────────────────────────────────────────────

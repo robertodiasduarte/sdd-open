@@ -49,6 +49,8 @@ MOTIVO_TRANSICAO = "regra que muda no período"
 # as linhas do Technical Context que os passos 11 a 14 da sdd-define escrevem: falam da revisão, não do sistema
 # as linhas que os passos 11 a 14 do sdd-define escrevem; as das revisões com relatório próprio vêm do tema.json
 LINHAS_DE_REVISAO = ("Governança", "Segurança", "Desempenho")
+# o marcador que o passo 14 grava antes do despacho: diz o nome da revisão, que pode ser termo do alarme dela
+RE_MARCADOR_DE_REVISAO = re.compile(r"\[NEEDS CLARIFICATION: revisão [A-Z]+ não rodou\b[^\]\n]*\]")
 PASTA_HISTORICO = ("sdd", "reviews", "historico")
 RE_DECIDIDO = re.compile(r"^\s*-\s*\*\*Decisão:\*\*\s*(?:" + "|".join(DECISOES) + r")\b", re.M)
 RE_REVISAO_ANTERIOR = re.compile(r"^\*\*Revisão anterior:\*\*[ \t]*(.*?)[ \t]*\r?$", re.M)
@@ -1145,7 +1147,8 @@ def ler_relatorio(texto):
 
 
 def sem_linhas_de_revisao(texto):
-    """O DEFINE sem as linhas que os passos 11 a 14 escrevem na tabela do Technical Context (fora de cerca)."""
+    """O DEFINE sem o que os passos 11 a 14 escrevem nele, fora de cerca: as linhas da tabela do Technical Context e o
+    marcador de revisão que não rodou."""
     out, cerca, secao = [], False, False
     for l in texto.splitlines(keepends=True):
         if re.match(r"\s*(```|~~~)", l):
@@ -1156,7 +1159,7 @@ def sem_linhas_de_revisao(texto):
             nome = l.strip().strip("|").split("|")[0].strip().strip("*").strip()
             if nome in T.linhas_de_revisao:
                 continue
-        out.append(l)
+        out.append(l if cerca else RE_MARCADOR_DE_REVISAO.sub("", l))
     return "".join(out)
 
 

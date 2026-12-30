@@ -175,7 +175,7 @@ Explicitly NOT included in this feature:
 - **IaC Impact** → Triggers infrastructure planning, avoids "works locally" failures
 - **CONTEXTO de domínio** → o Define e o Design partem das regras que o código já impõe, com arquivo:linha
 - **Governança** → nenhum DEFINE chega ao build sem a revisão de governança (ou sem a dispensa escrita)
-- **Revisão NBC, Revisão RTC e Revisão IRPF** → nenhum DEFINE chega ao Design com achado contábil ou tributário sem decisão
+- **Revisões do passo 14** → nenhum DEFINE chega ao Design com achado contábil ou tributário sem decisão
 - **Desempenho** → o Design escreve, na seção `## Desempenho`, as decisões das fichas listadas (índice, política, paginação)
 - **Segurança** → o Design escreve o "como evitar" de cada item aplicado, e o Build lista os recusados e adiados
 - **LLM Prompts** → Gate condicional para a etapa de engenharia de prompts; evita overhead em features sem LLM
