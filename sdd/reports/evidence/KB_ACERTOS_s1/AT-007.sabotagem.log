@@ -1,0 +1,25 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_bases_s1.py -k test_f107s1_at007_
+# sabotagem: sdd/kb/nbc-grupos-e-investimentos/rules/TG36-B35-MAIORIA.md: «tem 60%» → «tem 61%» (clone de HEAD 9ff93341)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_f107s1_at007_as_catorze_conferidas_no_texto_oficial (test_f107_bases_s1.Acertos.test_f107s1_at007_as_catorze_conferidas_no_texto_oficial)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_bases_s1.py", line 305, in test_f107s1_at007_as_catorze_conferidas_no_texto_oficial
+    self.assertEqual(s4.faltas_da_prova(lidas, textos), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['TG36-B35-MAIORIA: mudou depois da conferência'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'TG36-B35-MAIORIA: mudou depois da conferência'
+
+- ['TG36-B35-MAIORIA: mudou depois da conferência']
++ []
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.033s
+
+FAILED (failures=1)
+[exit=1]
