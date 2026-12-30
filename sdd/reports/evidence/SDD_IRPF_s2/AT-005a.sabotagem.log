@@ -1,12 +1,12 @@
 $ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at005
-# sabotagem: scripts/motor_revisao.py: «if not getattr(T, "cpf", False):» → «if True:» (cópia de HEAD 80635fab)
+# sabotagem: scripts/motor_revisao.py: «if not getattr(T, "cpf", False):» → «if True:» (cópia de HEAD 753fdcba)
 # sem a sabotagem: exit 0
 ..FFFFFFFF.F...
 ======================================================================
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [quem]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 546, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
     self.assertIn(mascara(N1), out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
 AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (Fulana <CPF fictício>): escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
@@ -15,7 +15,7 @@ AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (Fula
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [motivo]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 546, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
     self.assertIn(mascara(N1), out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
 AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (do <CPF fictício>): escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
@@ -24,7 +24,7 @@ AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (do <
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [nome do DEFINE]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 546, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
     self.assertIn(mascara(N1), out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
 AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<tmp> escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
@@ -33,7 +33,7 @@ AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<tmp
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [pasta]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 546, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
     self.assertIn(mascara(N1), out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
 AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<tmp> escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
@@ -42,7 +42,7 @@ AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<tmp
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [pasta do ano]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 546, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
     self.assertIn(mascara(N1), out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
 AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<tmp> escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
@@ -51,7 +51,7 @@ AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<tmp
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [ano dentro da pasta]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 546, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
     self.assertIn(mascara(N1), out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
 AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<tmp> escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
@@ -60,7 +60,7 @@ AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<tmp
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [item]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 546, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
     self.assertIn(mascara(N1), out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
 AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<CPF fictício>): escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
@@ -69,7 +69,7 @@ AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<CPF
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [verbo]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 546, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
     self.assertIn(mascara(N1), out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
 AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<CPF fictício>): escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
@@ -78,13 +78,13 @@ AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<CPF
 FAIL: test_at005_pasta_com_cpf_por_tras_de_link_recusa_a_foto (test_f103_irpf_review.CpfNoDefine.test_at005_pasta_com_cpf_por_tras_de_link_recusa_a_foto)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 560, in test_at005_pasta_com_cpf_por_tras_de_link_recusa_a_foto
+  File "<tmp>", line 577, in test_at005_pasta_com_cpf_por_tras_de_link_recusa_a_foto
     self.assertNotIn(N1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^
 AssertionError: '<CPF fictício>' unexpectedly found in '  → o comando traz um CPF (<tmp> escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → o comando traz um CPF (<tmp> escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → o comando traz um CPF (<tmp> escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
 
 ----------------------------------------------------------------------
-Ran 8 tests in 7.256s
+Ran 8 tests in 6.239s
 
 FAILED (failures=9)
 [exit=1]

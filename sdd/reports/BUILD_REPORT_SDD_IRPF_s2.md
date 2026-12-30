@@ -24,7 +24,7 @@
 | **Files Created** | 20 itens novos e 24 alterados no manifest, mais 4 alterados fora dele |
 | **Lines of Code** | `scripts/motor_revisao.py`: 1 file changed, 549 insertions(+), 84 deletions(-); `tests/test_f103_irpf_review.py`: 1343 linhas |
 | **Build Time** | 1 dia (2026-12-29) |
-| **Tests Passing** | Verify Gate exit 0, com 794 testes em 172 unidades; os 14 critérios verdes um a um |
+| **Tests Passing** | Verify Gate exit 0, com 801 testes em 172 unidades; os 14 critérios verdes um a um |
 | **Agents Used** | 11 revisores novos, só para os casos do gabarito |
 
 ---
@@ -225,8 +225,8 @@ Tipos, landmines, drift e smoke também estão sem comando configurado neste rep
 
 ### Testes
 
-- Verify Gate sobre o código final: exit 0, 794 testes, com as correções das três rodadas da revisão externa, 10 de 10 casos no gabarito e `publish-gate` verde sobre o pacote (`evidence/SDD_IRPF_s2/GATE.log`).
-- Suíte inteira: 5527 testes, 1351 das 1352 unidades verdes, com o código da rodada 2 (`evidence/SDD_IRPF_s2/SUITE.log`). A única vermelha é o `test_python_resolver.Limpeza`, que reprova só na sessão do agente, pela proteção contra apagar arquivos. Será repetida sobre a versão final antes da publicação.
+- Verify Gate sobre o código final: exit 0, 801 testes, com as correções das seis rodadas da revisão externa, 10 de 10 casos no gabarito e `publish-gate` verde sobre o pacote (`evidence/SDD_IRPF_s2/GATE.log`).
+- Suíte inteira: 5539 testes, 12 pulados, 1352 das 1353 unidades verdes, sobre o código final (`evidence/SDD_IRPF_s2/SUITE.log`). A única vermelha é o `test_python_resolver.Limpeza`, que reprova só na sessão do agente, pela proteção contra apagar arquivos.
 - NBC e RTC: 62 comandos com o motor da main e com o novo, com a mesma saída, o mesmo código e os mesmos arquivos (`evidence/SDD_IRPF_s2/caracterizacao.txt`). O número da versão, que aparece só na tela de novidades, foi igualado dos dois lados.
 - 24 sabotagens em 11 critérios, todas acusadas (`evidence/SDD_IRPF_s2/AT-nnn.sabotagem.log`). Os AT-002, AT-003 e AT-011 não têm sabotagem.
 - Gabarito: 10 de 10 casos. Cada relatório veio de um revisor novo, num projeto isolado sem o gabarito, e a conferência de fronteira mostrou que ele só gravou o próprio relatório. No `sintetico-aluguel` houve um segundo revisor, com o mesmo veredito; ficou o relatório do primeiro.

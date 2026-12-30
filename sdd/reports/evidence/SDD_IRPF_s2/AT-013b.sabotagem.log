@@ -1,5 +1,5 @@
 $ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at013
-# sabotagem: scripts/motor_revisao.py: «if ids.count(i) > 1})] if T.trilha_rigida else []» → «if ids.count(i) > 9})] if T.trilha_rigida else []» (cópia de HEAD 80635fab)
+# sabotagem: scripts/motor_revisao.py: «if ids.count(i) > 1})] if T.trilha_rigida else []» → «if ids.count(i) > 9})] if T.trilha_rigida else []» (cópia de HEAD 753fdcba)
 # sem a sabotagem: exit 0
 .F...
 ======================================================================
@@ -7,10 +7,10 @@ FAIL: test_at013_dois_achados_com_o_mesmo_id_reprovam_e_nao_se_decidem (test_f10
 O registrar só alcança o primeiro: o segundo ficaria sem decisão, com a fase final aprovada.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 1220, in test_at013_dois_achados_com_o_mesmo_id_reprovam_e_nao_se_decidem
+  File "<tmp>", line 1326, in test_at013_dois_achados_com_o_mesmo_id_reprovam_e_nao_se_decidem
     self.reprova(d, self.texto(dois, ats), "2 achados com o id A1")
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>", line 213, in reprova
+  File "<tmp>", line 215, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 1 :   → Resultado REVISADO · 2 achado(s) · 2 AT(s) com veredito
@@ -18,7 +18,7 @@ RESULTADO: APROVADO — fase revisor
 
 
 ----------------------------------------------------------------------
-Ran 5 tests in 3.862s
+Ran 5 tests in 4.540s
 
 FAILED (failures=1)
 [exit=1]

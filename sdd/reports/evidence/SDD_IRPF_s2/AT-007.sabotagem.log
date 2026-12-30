@@ -1,5 +1,5 @@
 $ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at007
-# sabotagem: scripts/motor_revisao.py: «if escopo["ate"] is None or int(escopo["ate"][:4]) > ultimo:» → «if False:» (cópia de HEAD 80635fab)
+# sabotagem: scripts/motor_revisao.py: «if escopo["ate"] is None or int(escopo["ate"][:4]) > ultimo:» → «if False:» (cópia de HEAD 753fdcba)
 # sem a sabotagem: exit 0
   → ISEN-DOENCA-INICIO · Doença grave: a isenção começa na concessão do benefício, no laudo ou na data da doença que o laudo indicar · confirmado · irpf-legislacao · data-base 2026-12-27
   → ISEN-DOENCA-LAUDO · Doença grave: o laudo é de serviço médico oficial e não precisa provar sintoma atual · confirmado · irpf-legislacao · data-base 2026-12-27
@@ -65,7 +65,7 @@ RESULTADO: FUNIL — 112 de 246 regras (anos-calendário de 2026 até 2027 · re
 FAIL: test_at007_periodo_alem_ou_antes_do_que_a_base_cobre (test_f103_irpf_review.Cobertura.test_at007_periodo_alem_ou_antes_do_que_a_base_cobre) [de 2026 até aberto]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 663, in test_at007_periodo_alem_ou_antes_do_que_a_base_cobre
+  File "<tmp>", line 680, in test_at007_periodo_alem_ou_antes_do_que_a_base_cobre
     self.assertEqual("**Anos cobertos:**" in out, aviso is not None, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: False != True :   → CLEAO-AJUSTE · Carnê-leão: o imposto pago é antecipação e é descontado na declaração · confirmado · irpf-legislacao · data-base 2026-12-27
@@ -187,10 +187,10 @@ RESULTADO: FUNIL — 112 de 246 regras (anos-calendário de 2026 até aberto · 
 FAIL: test_at007_periodo_alem_ou_antes_do_que_a_base_cobre (test_f103_irpf_review.Cobertura.test_at007_periodo_alem_ou_antes_do_que_a_base_cobre) [de 2024 até aberto]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 664, in test_at007_periodo_alem_ou_antes_do_que_a_base_cobre
+  File "<tmp>", line 681, in test_at007_periodo_alem_ou_antes_do_que_a_base_cobre
     self.aprova(d, self.dividendos(anos=aviso))
     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>", line 208, in aprova
+  File "<tmp>", line 210, in aprova
     self.assertEqual(rc, 0, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 1 != 0 :   → linha Anos cobertos: esperado '**Anos cobertos:** a base não cobre os anos antes de 2025.'
@@ -198,7 +198,7 @@ RESULTADO: REPROVADO — 1 problema(s) (fase revisor)
 
 
 ----------------------------------------------------------------------
-Ran 4 tests in 2.283s
+Ran 4 tests in 2.400s
 
 FAILED (failures=4)
 [exit=1]

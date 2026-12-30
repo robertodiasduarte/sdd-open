@@ -1,12 +1,12 @@
 $ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at005
-# sabotagem: scripts/motor_revisao.py: «for a in args if cpfs(a)]» → «for a in args if False]» (cópia de HEAD 80635fab)
+# sabotagem: scripts/motor_revisao.py: «for a in args if cpfs(a)]» → «for a in args if False]» (cópia de HEAD 753fdcba)
 # sem a sabotagem: exit 0
-..FFFFFFFFF.F...
+..FFFFFFFF.F...
 ======================================================================
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [quem]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 545, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 562, in test_at005_nenhum_comando_aceita_cpf
     self.assertIn("CPF NO COMANDO", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'CPF NO COMANDO' not found in '  → nenhum CPF válido no DEFINE: não há o que manter\n  → nada foi gravado\nRESULTADO: SEM CPF\n'
@@ -15,18 +15,16 @@ AssertionError: 'CPF NO COMANDO' not found in '  → nenhum CPF válido no DEFIN
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [motivo]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 544, in test_at005_nenhum_comando_aceita_cpf
-    self.assertEqual(rc, 1, out)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-AssertionError: 0 != 1 :   → a decisão ficou em sdd/reviews/IRPF_REVIEW_X.md
-RESULTADO: DECISÃO GRAVADA — A1 · recusar
-
+  File "<tmp>", line 562, in test_at005_nenhum_comando_aceita_cpf
+    self.assertIn("CPF NO COMANDO", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CPF NO COMANDO' not found in '  → sdd/reviews/IRPF_REVIEW_X.md traz um CPF inteiro (***.***.***-25)\n  → → apague o número desse arquivo e rode de novo; nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
 
 ======================================================================
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [nome do DEFINE]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 544, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 561, in test_at005_nenhum_comando_aceita_cpf
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 64 != 1 : uso: não consegui ler o DEFINE <tmp> [Errno 2] No such file or directory: '<tmp>'
@@ -38,7 +36,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [pasta]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 544, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 561, in test_at005_nenhum_comando_aceita_cpf
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 3 != 1 :   → sdd/IRPF_ESCOPO.md não existe
@@ -50,7 +48,7 @@ RESULTADO: ESCOPO AUSENTE
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [pasta do ano]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 544, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 561, in test_at005_nenhum_comando_aceita_cpf
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 3 != 1 :   → sdd/IRPF_ESCOPO.md não existe
@@ -62,7 +60,7 @@ RESULTADO: ESCOPO AUSENTE
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [ano dentro da pasta]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 544, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 561, in test_at005_nenhum_comando_aceita_cpf
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 3 != 1 :   → sdd/IRPF_ESCOPO.md não existe
@@ -74,7 +72,7 @@ RESULTADO: ESCOPO AUSENTE
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [item]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 545, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 562, in test_at005_nenhum_comando_aceita_cpf
     self.assertIn("CPF NO COMANDO", out)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'CPF NO COMANDO' not found in '  → ***.***.***-25 não está na lista das novidades desta semente\n  → → rode irpf_review.py novidades <raiz> e use um id da lista\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
@@ -83,7 +81,7 @@ AssertionError: 'CPF NO COMANDO' not found in '  → ***.***.***-25 não está n
 FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [verbo]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 544, in test_at005_nenhum_comando_aceita_cpf
+  File "<tmp>", line 561, in test_at005_nenhum_comando_aceita_cpf
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 64 != 1 : uso: verbo desconhecido: ***.***.***-25 (use instalar · funil · alarme · cpf · manter-cpf · conferir · fronteira · gabarito · semente · novidades · decidir · registrar · aplicar)
@@ -92,33 +90,23 @@ RESULTADO: ERRO DE USO
 
 
 ======================================================================
-FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<tmp>", line 548, in test_at005_nenhum_comando_aceita_cpf
-    self.assertEqual(arvore(self.p), antes)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: {'sdd[45345 chars]d': 'ede53994904c6ae53e83dd87986223a77e03f5b2d[20 chars]638'} != {'sdd[45345 chars]d': '233b7deb995abbafe7fd5b4b63b125970f2358340[20 chars]782'}
-Diff is 46634 characters long. Set self.maxDiff to None to see it.
-
-======================================================================
 FAIL: test_at005_pasta_com_cpf_por_tras_de_link_recusa_a_foto (test_f103_irpf_review.CpfNoDefine.test_at005_pasta_com_cpf_por_tras_de_link_recusa_a_foto)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 558, in test_at005_pasta_com_cpf_por_tras_de_link_recusa_a_foto
+  File "<tmp>", line 575, in test_at005_pasta_com_cpf_por_tras_de_link_recusa_a_foto
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 1 :   → 459 arquivo(s) no estado
   → pastas de skill vigiadas fora do projeto: <tmp> <tmp>
-  → selo: acb3a484b479ebac4a1419ed3cc8f6e4293fa65a683eef8101cc3200266287ab
-  → skill: 2a70375d6677affd488369ce1c6301a17763b728e936f2b212a4aa580fce3418
+  → selo: 572c5297fc4f8578b2003018124e491652c5a77e5fdd8866449c3ce56226351b
+  → skill: 5352a32f3ca9c7567a343d1c2e90d24da21fbf358675f58e284f10e178535c21
   → confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar
   → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor
 RESULTADO: SNAPSHOT GRAVADO
 
 
 ----------------------------------------------------------------------
-Ran 8 tests in 4.621s
+Ran 8 tests in 5.346s
 
-FAILED (failures=10)
+FAILED (failures=9)
 [exit=1]

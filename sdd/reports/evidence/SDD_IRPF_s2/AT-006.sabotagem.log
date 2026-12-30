@@ -1,17 +1,17 @@
 $ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at006
-# sabotagem: scripts/motor_revisao.py: «if situacao_da_ficha(raiz, r["base"], lid) == "provisoria" and FRASE_PROVISORIA not in sem_acento(texto):» → «if False:» (cópia de HEAD 80635fab)
+# sabotagem: scripts/motor_revisao.py: «if situacao_da_ficha(raiz, r["base"], lid) == "provisoria" and FRASE_PROVISORIA not in sem_acento(texto):» → «if False:» (cópia de HEAD 753fdcba)
 # sem a sabotagem: exit 0
 .F...
 ======================================================================
 FAIL: test_at006_decisao_provisoria_diz_que_ainda_nao_e_definitiva (test_f103_irpf_review.Relatorio.test_at006_decisao_provisoria_diz_que_ainda_nao_e_definitiva)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<tmp>", line 620, in test_at006_decisao_provisoria_diz_que_ainda_nao_e_definitiva
+  File "<tmp>", line 637, in test_at006_decisao_provisoria_diz_que_ainda_nao_e_definitiva
     out = self.reprova(d, self.liminar(leituras_da_liminar("a liminar aceita aprovação até 31/01/2026")),
           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                        "A1", "STF-ADI-7912-MC", "ainda não é definitiva")
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<tmp>", line 213, in reprova
+  File "<tmp>", line 215, in reprova
     self.assertEqual(rc, 1, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 0 != 1 :   → Resultado REVISADO · 1 achado(s) · 1 AT(s) com veredito
@@ -19,7 +19,7 @@ RESULTADO: APROVADO — fase revisor
 
 
 ----------------------------------------------------------------------
-Ran 5 tests in 3.256s
+Ran 5 tests in 3.719s
 
 FAILED (failures=1)
 [exit=1]

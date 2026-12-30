@@ -1,0 +1,54 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at005
+# sabotagem: scripts/motor_revisao.py: «(?(sep)|(?!,\d{1,2}(?!\d)))» → «(?!,\d)» (cópia de HEAD 753fdcba)
+# sem a sabotagem: exit 0
+FFFF....F..
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=18)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 475, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertIn("CPF NO DEFINE — 1", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CPF NO DEFINE — 1' not found in '  → nenhum CPF válido no DEFINE\nRESULTADO: SEM CPF\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=19)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 475, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertIn("CPF NO DEFINE — 1", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CPF NO DEFINE — 1' not found in '  → nenhum CPF válido no DEFINE\nRESULTADO: SEM CPF\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=20)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 475, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertIn("CPF NO DEFINE — 1", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CPF NO DEFINE — 1' not found in '  → nenhum CPF válido no DEFINE\nRESULTADO: SEM CPF\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=21)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 475, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertIn("CPF NO DEFINE — 1", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CPF NO DEFINE — 1' not found in '  → nenhum CPF válido no DEFINE\nRESULTADO: SEM CPF\n'
+
+======================================================================
+FAIL: test_at005_quantidade_e_linha_de_cada_um (test_f103_irpf_review.CpfNoDefine.test_at005_quantidade_e_linha_de_cada_um)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 495, in test_at005_quantidade_e_linha_de_cada_um
+    self.assertIn("CPF NO DEFINE — 2", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CPF NO DEFINE — 2' not found in '  → linha 3: ***.***.***-35\n  → → troque por um número fictício ou, para manter, registre quem decidiu: irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <texto>\nRESULTADO: CPF NO DEFINE — 1\n'
+
+----------------------------------------------------------------------
+Ran 8 tests in 6.749s
+
+FAILED (failures=5)
+[exit=1]
