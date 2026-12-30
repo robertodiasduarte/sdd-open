@@ -9,6 +9,7 @@ dod: "AT-001 a AT-010 com teste (99 nas duas fatias) e o antes gravado; 6 de 6 s
 descricao: "a prova dos revisores passa a ter 40 casos (15 reais, 15 plantados, 10 limpos) e a recomendar um modelo, ou nenhum, por uma regra fixa. Na primeira medida, o gpt-6.1-sol achou 20 de 30 defeitos, o deepseek-v4.1-flash 14 e o glm-5.3-flash 13; os dois baratos foram eliminados. Nenhum revisor configurado muda"
 deploy: no-op
 trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261230-175214 sha256=ef585dc16a67b28bc8196ef7c715b21a71cbdcb33456375682ea396a6dfe7c16 diversidade=vendor"
 revisao_design: "dispensada — a versão 1.3 seguiu para o código por decisão do Roberto em 2026-12-30, depois de 3 rodadas com 1 achado grave em cada, todos corrigidos; a versão final foi lida junto com o código nas 5 rodadas do código, e não numa revisão só do desenho"
 avisos:
   - "rodada 5 da revisão do código: 1 médio certo, anotado para a s3 (a frase da recomendação não diz até quando falta o valor cobrado de uma chamada); não atinge a medida1"
