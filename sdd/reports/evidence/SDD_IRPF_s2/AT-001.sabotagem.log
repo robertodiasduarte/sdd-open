@@ -1,0 +1,19 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at001
+# sabotagem: scripts/gerar-motor-revisao.py: «("sdd-irpf-review", "irpf_review.py")» → «("sdd-rtc-review", "rtc_review.py")» (cópia de HEAD 753fdcba)
+# sem a sabotagem: exit 0
+F...
+======================================================================
+FAIL: test_at001_as_tres_copias_sao_a_fonte_e_a_nova_e_vigiada (test_f103_irpf_review.MotorComum.test_at001_as_tres_copias_sao_a_fonte_e_a_nova_e_vigiada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 267, in test_at001_as_tres_copias_sao_a_fonte_e_a_nova_e_vigiada
+    self.assertEqual(rc, 1, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : RESULTADO: MOTOR IGUAL — 3 skills
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.457s
+
+FAILED (failures=1)
+[exit=1]

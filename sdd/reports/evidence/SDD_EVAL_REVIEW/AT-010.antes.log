@@ -1,0 +1,12 @@
+$ python3 -B -m unittest discover -s tests -p test_revisao*.py
+....................................................................................................⏱ 10.2 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_aval1_l2_sinal_de_credencial_de_cada_engine)
+.⏱ 10.7 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_aval1_m1_parser_que_so_aceita_agree_e_pego)
+....⏱ 10.0 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_extracao_nula_derruba_uma_assercao_de_cada_engine)
+..⏱ 10.8 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_preco_atualizado_no_projeto_nao_quebra_o_gate)
+..........⏱ 11.0 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_sabotagem_tarifa_do_modelo_configurado)
+.....
+----------------------------------------------------------------------
+Ran 122 tests in 248.470s
+
+OK
+[exit=0]

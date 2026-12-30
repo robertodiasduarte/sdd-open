@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/kb-dominios.py b/sdd/bin/kb-dominios.py
+index a8ccfa29..cf881070 100644
+--- a/sdd/bin/kb-dominios.py
++++ b/sdd/bin/kb-dominios.py
+@@ -26,7 +26,7 @@ from pathlib import Path
+ CERCA = re.compile(r"^(```|~~~).*?^\1[^\n]*$", re.M | re.S)
+ LINHA = re.compile(r"^\|\s*\*\*KB Domains\*\*\s*\|([^|]*)\|")
+ NAO_LISTA = ("", "n/a", "na", "—", "-", "tbd")
+-CELULA = re.compile(r"(?<!\\)\|")
++CELULA = re.compile(r"\|")
+ MAX_NOMES = 10
+ 
+ 

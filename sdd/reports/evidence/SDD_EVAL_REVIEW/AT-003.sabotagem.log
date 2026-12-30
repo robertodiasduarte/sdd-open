@@ -1,0 +1,18 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at003_
+# sabotagem: scripts/prova_revisor.py: «PASSADAS = 3» → «PASSADAS = 2» (cópia de HEAD 2cad7a87)
+# sem a sabotagem: exit 0
+F.
+======================================================================
+FAIL: test_at003_nove_pedidos_sem_gabarito (test_f106_prova_revisor.Rodar.test_at003_nove_pedidos_sem_gabarito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.XYECIJ/copia/tests/test_f106_prova_revisor.py", line 310, in test_at003_nove_pedidos_sem_gabarito
+    self.assertEqual(len(self.srv.pedidos), 9)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 9
+
+----------------------------------------------------------------------
+Ran 2 tests in 9.981s
+
+FAILED (failures=1)
+[exit=1]

@@ -1,0 +1,20 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at014
+# sabotagem: scripts/motor_revisao.py: «        if cpfs(texto):
+            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"{T.registro_cpf} traz» → «        if False:
+            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"{T.registro_cpf} traz» (cópia de HEAD 82050c6d)
+# sem a sabotagem: exit 0
+...........F....
+======================================================================
+FAIL: test_at014_registro_com_cpf_escrito_a_mao_nao_e_regravado (test_f103_irpf_review.RegistroDoCpf.test_at014_registro_com_cpf_escrito_a_mao_nao_e_regravado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 1474, in test_at014_registro_com_cpf_escrito_a_mao_nao_e_regravado
+    self.assertIn("IRPF_CPF_MANTIDO.md traz um CPF inteiro, escrito à mão", out)   # diz onde o número está
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'IRPF_CPF_MANTIDO.md traz um CPF inteiro, escrito à mão' not found in '  → não consegui gravar sdd/IRPF_CPF_MANTIDO.md: o texto de IRPF_CPF_MANTIDO.md traz um CPF inteiro (***.***.***-25)\n  → nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
+
+----------------------------------------------------------------------
+Ran 16 tests in 9.130s
+
+FAILED (failures=1)
+[exit=1]

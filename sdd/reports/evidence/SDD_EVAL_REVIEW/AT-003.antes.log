@@ -1,0 +1,34 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at003_
+FF
+======================================================================
+FAIL: test_at003_nove_pedidos_sem_gabarito (test_f106_prova_revisor.Rodar.test_at003_nove_pedidos_sem_gabarito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 128, in setUp
+    self.grava_casos()
+    ~~~~~~~~~~~~~~~~^^
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/prova_revisor.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_at003_o_mesmo_pedido_da_revisao (test_f106_prova_revisor.Rodar.test_at003_o_mesmo_pedido_da_revisao)
+Byte a byte, fora a marca: o adversarial-review.sh, no commit com o defeito, contra o mesmo servidor.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 128, in setUp
+    self.grava_casos()
+    ~~~~~~~~~~~~~~~~^^
+  File "<projeto>/tests/test_f106_prova_revisor.py", line 158, in grava_casos
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '<projeto>/scripts/prova_revisor.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.886s
+
+FAILED (failures=2)
+[exit=1]

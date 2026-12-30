@@ -1,0 +1,27 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at014
+# sabotagem: scripts/motor_revisao.py: «for b in blocos for _, m in cpfs(b)] if T.cpf else []» → «for b in blocos for _, m in cpfs(b)] if False else []» (cópia de HEAD 82050c6d)
+# sem a sabotagem: exit 0
+..FF.............
+======================================================================
+FAIL: test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro (test_f103_irpf_review.Novidades.test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro) [R-2]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 1017, in test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro
+    self.assertIn(f"o texto que sairia de {iid} traz um CPF inteiro", out)   # diz onde o número está
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'o texto que sairia de R-2 traz um CPF inteiro' not found in '  → sdd/IRPF_SEMENTE.md traz um CPF inteiro (***.***.***-25)\n  → → apague o número desse arquivo e rode de novo; nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
+
+======================================================================
+FAIL: test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro (test_f103_irpf_review.Novidades.test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro) [irpf-legislacao/fontes/fichas/DEC-1.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 1017, in test_at014_o_texto_que_sai_da_base_nao_leva_cpf_ao_registro
+    self.assertIn(f"o texto que sairia de {iid} traz um CPF inteiro", out)   # diz onde o número está
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'o texto que sairia de irpf-legislacao/fontes/fichas/DEC-1.md traz um CPF inteiro' not found in '  → sdd/IRPF_SEMENTE.md traz um CPF inteiro (***.***.***-25)\n  → → apague o número desse arquivo e rode de novo; nada foi gravado\nRESULTADO: DECISÃO NÃO GRAVADA\n'
+
+----------------------------------------------------------------------
+Ran 16 tests in 10.647s
+
+FAILED (failures=2)
+[exit=1]

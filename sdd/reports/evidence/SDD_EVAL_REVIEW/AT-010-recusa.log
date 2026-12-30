@@ -1,0 +1,26 @@
+$ python3 -B -m unittest discover -s tests -p test_revisao*.py
+...................................................................................................⏱ 12.6 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_aval1_l1_custo_do_claude_lido_do_modelusage_e_pego)
+.⏱ 13.0 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_aval1_l2_sinal_de_credencial_de_cada_engine)
+.⏱ 17.7 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_aval1_m1_parser_que_so_aceita_agree_e_pego)
+.⏱ 12.9 s: /bin/bash <projeto>/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_aval2_h1_git_dir_herdado_de_um_hook_nao_toca_o_repositorio_do_usuario)
+.⏱ 11.2 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_aval2_l1_severidade_do_novo_e_conferida)
+.⏱ 12.4 s: /bin/bash <projeto>/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_bash_env_e_funcao_exportada_nao_chamam_a_cli_real)
+⏱ 11.3 s: /bin/bash <projeto>/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_bash_env_e_funcao_exportada_nao_chamam_a_cli_real)
+.⏱ 12.9 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_extracao_nula_derruba_uma_assercao_de_cada_engine)
+.⏱ 11.5 s: /bin/bash <projeto>/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_pacote_intacto_sai_0_sem_rede)
+.⏱ 12.2 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_preco_atualizado_no_projeto_nao_quebra_o_gate)
+.⏱ 11.8 s: /bin/bash <temporario>/pkg $ZZ_NAO_DEFINIDA `x` 'a'/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_real1_caminho_com_metacaractere_de_shell)
+..⏱ 11.3 s: /bin/bash <projeto>/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_real2_anel_confere_auditor_exit)
+...⏱ 11.8 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_sabotagem_custo_da_openrouter)
+.⏱ 10.9 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_sabotagem_custo_do_claude)
+.⏱ 10.9 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_sabotagem_exclusao_dentro_do_papel)
+.⏱ 11.2 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_sabotagem_modelo_do_gemini)
+.⏱ 10.7 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_sabotagem_tarifa_do_modelo_configurado)
+.⏱ 10.2 s: /bin/bash <temporario>/pkg/sdd/bin/adversarial-review-gate.sh (test_revisao_gate.Gate.test_sabotagem_tokens_do_codex)
+...⏱ 10.8 s: /bin/bash <projeto>/sdd/bin/adversarial-review-gate.sh -v (test_revisao_gate.Gate.test_verboso_mostra_o_valor_lido)
+.
+----------------------------------------------------------------------
+Ran 122 tests in 310.457s
+
+OK
+[exit=0]

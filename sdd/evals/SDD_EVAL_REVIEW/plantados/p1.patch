@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/fatias.py b/sdd/bin/fatias.py
+index 291cf66c..822b523e 100644
+--- a/sdd/bin/fatias.py
++++ b/sdd/bin/fatias.py
+@@ -186,7 +186,7 @@ def trocar(antigo: str, m: int, linha: str) -> str:
+ def mover(antigo: str, m: int, antes_de: int | None) -> str:
+     """O arquivo com a linha s<m> logo antes da s<antes_de>, ou depois da última fatia (antes_de None)."""
+     ls, eol = _linhas(antigo)
+-    linha = ls.pop(_indices(ls)[m])
+     idx = _indices(ls)
++    linha = ls.pop(idx[m])
+     ls.insert(idx[antes_de] if antes_de is not None else max(idx.values() or [len(ls) - 1]) + 1, linha)
+     return _juntar(ls, eol)

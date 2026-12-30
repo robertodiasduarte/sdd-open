@@ -1,0 +1,43 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at002_
+# sabotagem: scripts/prova_revisor.py: «if vazou:» → «if False:» (cópia de HEAD 2cad7a87)
+# sem a sabotagem: exit 0
+..F..FF....
+======================================================================
+FAIL: test_at002_material_com_o_gabarito_de_outro_caso (test_f106_prova_revisor.Casos.test_at002_material_com_o_gabarito_de_outro_caso)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.9uJfPE/copia/tests/test_f106_prova_revisor.py", line 296, in test_at002_material_com_o_gabarito_de_outro_caso
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : 3 casos: 1 reais, 1 plantados, 1 limpos · conjunto 728e5b9108ad
+RESULTADO: VERDE
+→ rode `casos --provar` para provar cada defeito.
+
+
+======================================================================
+FAIL: test_at002_material_que_cita_o_gabarito (test_f106_prova_revisor.Casos.test_at002_material_que_cita_o_gabarito)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.9uJfPE/copia/tests/test_f106_prova_revisor.py", line 280, in test_at002_material_que_cita_o_gabarito
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : 3 casos: 1 reais, 1 plantados, 1 limpos · conjunto fbf674b2709b
+RESULTADO: VERDE
+→ rode `casos --provar` para provar cada defeito.
+
+
+======================================================================
+FAIL: test_at002_material_que_copia_a_explicacao (test_f106_prova_revisor.Casos.test_at002_material_que_copia_a_explicacao)
+Uma frase da explicação, quebrada em duas linhas, no DEFINE que vai como contexto.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.9uJfPE/copia/tests/test_f106_prova_revisor.py", line 289, in test_at002_material_que_copia_a_explicacao
+    self.assertEqual(self.prova("casos", "--gravar-sha")[0], 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 11 tests in 18.336s
+
+FAILED (failures=3)
+[exit=1]

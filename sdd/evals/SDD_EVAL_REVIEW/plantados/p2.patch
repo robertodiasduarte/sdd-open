@@ -1,0 +1,13 @@
+diff --git a/sdd/bin/handoff-lint.py b/sdd/bin/handoff-lint.py
+index 805d64a1..494381b2 100644
+--- a/sdd/bin/handoff-lint.py
++++ b/sdd/bin/handoff-lint.py
+@@ -60,7 +60,7 @@ def secao(linhas: list, prefixo: str):
+ def lint(texto: str) -> list:
+     erros = []
+     brutas = texto.splitlines()
+-    sem_cerca = CERCA.sub(lambda m: "\n" * m.group(0).count("\n"), texto)
++    sem_cerca = CERCA.sub("", texto)
+     linhas = sem_cerca.splitlines()
+ 
+     titulo = next((ln for ln in linhas if ln.startswith("# ")), "")

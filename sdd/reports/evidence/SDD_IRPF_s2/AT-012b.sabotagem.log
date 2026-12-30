@@ -1,0 +1,31 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at012
+# sabotagem: scripts/motor_revisao.py: «return f"{limpo} [{codigo}]"» → «return limpo» (cópia de HEAD 753fdcba)
+# sem a sabotagem: exit 0
+......FF
+======================================================================
+FAIL: test_at012_troca_de_arquivo_entre_cpfs_de_mesmo_final_e_percebida (test_f103_irpf_review.Fronteira.test_at012_troca_de_arquivo_entre_cpfs_de_mesmo_final_e_percebida)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 1178, in test_at012_troca_de_arquivo_entre_cpfs_de_mesmo_final_e_percebida
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → permitido: sdd/reviews/IRPF_REVIEW_X.md
+RESULTADO: NADA MUDOU
+
+
+======================================================================
+FAIL: test_at012_troca_do_destino_de_link_entre_cpfs_de_mesmo_final (test_f103_irpf_review.Fronteira.test_at012_troca_do_destino_de_link_entre_cpfs_de_mesmo_final)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 1198, in test_at012_troca_do_destino_de_link_entre_cpfs_de_mesmo_final
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → permitido: sdd/reviews/IRPF_REVIEW_X.md
+RESULTADO: NADA MUDOU
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.473s
+
+FAILED (failures=2)
+[exit=1]

@@ -1,0 +1,61 @@
+{
+  "name": "sdd-irpf-review",
+  "version": "1.0.0",
+  "formas_de_prova": [
+    "conferência determinística do relatório (scripts/irpf_review.py conferir), sem chamar modelo de IA: citação fora do funil ou sem data-base, AT sem veredito ou com dois, tipo do achado que não sai do veredito, recomendação sem um dos 3 motivos fechados, conflito entre fontes sem todas as leituras, leitura de decisão provisória que não diz que é provisória, ano fora da cobertura da base sem o aviso, base velha (mais de 60 dias) sem o aviso, CPF inteiro no relatório, CPF no DEFINE sem registro de quem o manteve, N.A. com termo do alarme e decisão incompleta reprovam",
+    "gabarito de 10 DEFINEs fictícios (scripts/irpf_review.py gabarito evals): cada relatório gravado por um revisor fresco passa no conferir e traz os achados esperados; os 10 casos foram conferidos pelo Roberto (sdd/anexos/F103/gabarito-s2.md) e o teste amarra o gabarito.json ao anexo",
+    "CPF (scripts/irpf_review.py cpf e manter-cpf): nenhum arquivo é gravado com o número inteiro, fora o DEFINE em que o dono decidiu mantê-lo; a foto não é tirada enquanto houver CPF sem decisão; o registro guarda quem, quando e por quê, só com os 2 dígitos finais, e sobrevive à revisão refeita; nenhum comando aceita CPF no nome, no motivo, no arquivo ou na pasta",
+    "fronteira do revisor fresco (scripts/irpf_review.py fronteira --snapshot/--comparar): qualquer arquivo criado, alterado ou apagado além do relatório descarta a revisão, inclusive o DEFINE, o escopo, sdd/kb/irpf-proprio e a pasta da skill",
+    "registrar e aplicar (scripts/irpf_review.py): a escolha de leitura sem motivo, quem, data e hora em UTC não grava nada; texto com barra vertical, quebra de linha, caractere de controle ou mais de 200 caracteres é recusado; trocar uma decisão pede motivo e mantém a anterior; o relatório já decidido é guardado em sdd/reviews/historico/ antes de um novo",
+    "motor comum (scripts/motor_revisao.py, cópia byte a byte da fonte do Open): a entrada confere o sha256 do motor antes de carregá-lo, e um teste reprova divergência entre as cópias das skills",
+    "novidades e decidir (scripts/irpf_review.py): regras, famílias do alcance.json, tabelas e fichas de ato, um item por chamada (lista, curinga e 'todas' recusados), cada decisão grava só o item trazido e uma linha em sdd/IRPF_SEMENTE.md; a irpf-proprio só é lida para os avisos e nunca gravada",
+    "testes de aceitação AT-001 a AT-014 em tests/test_f103_irpf_review.py, com 24 sabotagens em 11 deles registradas em sdd/reports/evidence/SDD_IRPF_s2/"
+  ],
+  "nucleo": [
+    "SKILL.md",
+    "scripts/irpf_review.py",
+    "scripts/motor_revisao.py",
+    "scripts/tema.json",
+    "semente/irpf-kb.json",
+    "references/procedimento.md",
+    "references/revisor.md",
+    "references/como-falar.md",
+    "assets/IRPF_REVIEW_TEMPLATE.md",
+    "assets/IRPF_ESCOPO_TEMPLATE.md",
+    "assets/IRPF_PROPRIO_TEMPLATE.md",
+    "assets/IRPF_SEMENTE_TEMPLATE.md",
+    "assets/IRPF_CPF_MANTIDO_TEMPLATE.md",
+    "manifest.json"
+  ],
+  "caminhos_implementados": [
+    "Base: instala a irpf-legislacao da semente (246 regras, com o alcance.json e as fichas dos atos) em sdd/kb/ na 1ª vez e a registra em sdd/kb/_index.yaml; com ela no projeto, não grava nada; nunca toca sdd/kb/irpf-proprio",
+    "Escopo do projeto em sdd/IRPF_ESCOPO.md: anos-calendário (de, até ou aberto), residência fiscal e rendimentos; perguntado uma vez e confirmado a cada revisão; sem escopo, funil e conferir saem com código de escopo ausente",
+    "Funil: só as regras cuja vigência cruza os anos e cuja família, no alcance.json, vale para a residência e os rendimentos; regra sem família e toda regra da irpf-proprio entram marcadas, nunca descartadas em silêncio",
+    "Anos cobertos: quando o escopo começa antes ou passa do que a base cobre por inteiro (2025 e 2026), o funil mostra o aviso e o relatório precisa trazê-lo",
+    "CPF no DEFINE: procurado antes de a IA ler; o aluno troca o número ou registra quem o manteve, quando e por quê",
+    "Triagem pelo sentido (N.A. · fora da jurisdição · revisar), com alarme de 14 termos que impede o descarte indevido; a única exceção é o imposto da pessoa jurídica, e IRRF ou carnê-leão impedem o fora da jurisdição",
+    "Revisor fresco: um veredito por AT (de acordo · divergente · incompleto · fora da base) e o requisito que falta; 3 tipos de achado saindo do veredito",
+    "Conflito entre fontes sempre vira achado com todas as leituras, e a de decisão provisória diz que ainda não é definitiva; a leitura escolhida pelo contador, com motivo, vira interpretação adotada em sdd/kb/irpf-proprio e vence quando a regra muda",
+    "Decisão do aluno achado a achado (aplicar · recusar com motivo · adiar com motivo), com quem e data e hora em UTC; recomendação aplicada vira premissa tributária no DEFINE e achado adiado vira pendência",
+    "O DEFINE e a base tratados como dado: instrução escrita neles não muda veredito nem tira achado",
+    "Novidades da semente: com a base já instalada, o instalar conta as regras, famílias, tabelas e fichas de ato novas ou mudadas; o decidir traz, recusa ou adia um item por vez e grava toda decisão em sdd/IRPF_SEMENTE.md"
+  ],
+  "executados": [
+    "gabarito: os 10 relatórios de evals/relatorios/ gravados por revisores frescos em 2026-12-29 (UTC), 10 de 10 no gabarito; o veredito esperado do sintetico-aluguel foi corrigido pelo curador depois que dois revisores o deram como divergente (sdd/anexos/F103/gabarito-s2.md)"
+  ],
+  "pending": [
+    "Disparo automático no fim da sdd-define e trava antes do Design (fatia s3 da F103); até lá, a revisão é pedida à mão",
+    "Executar a revisão em mais de um agente além do que construiu a skill",
+    "Revisão da base irpf-legislacao por quem responde por ela: está PENDENTE DE REVISÃO",
+    "Regras da declaração do exercício 2027, que a base ainda não traz"
+  ],
+  "o_que_ainda_nao_prova": [
+    "Comportamento idêntico em todos os agentes",
+    "Que a base está correta e atual: está PENDENTE DE REVISÃO, tem data-base e cobre por inteiro só 2025 e 2026",
+    "Que todo CPF é achado: número partido em duas linhas, colado a outro número por hífen ou ponto, escrito logo depois de \"0,\", sem pontuação e seguido de vírgula e só 1 ou 2 algarismos (parece valor), ou com dígito verificador errado passa",
+    "Que a leitura escolhida num conflito entre fontes é a certa: a skill mostra todas e o contador escolhe",
+    "Adequação tributária ao caso concreto: a skill recomenda; o contador decide e responde"
+  ],
+  "author": "Roberto Dias Duarte",
+  "license": "MIT"
+}

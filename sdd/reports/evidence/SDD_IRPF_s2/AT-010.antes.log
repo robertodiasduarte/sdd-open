@@ -1,0 +1,127 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at010
+FFFFFFFFF
+======================================================================
+FAIL: test_at010_retomada_com_a_skill_atualizada_acerta_o_historico (test_f103_irpf_review.Novidades.test_at010_retomada_com_a_skill_atualizada_acerta_o_historico) [fichas/DEC-1.md]
+Decision 8: a queda, a skill nova com outra versão do ato, e o mesmo comando: o 'depois' é o que ficou.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 820, in test_at010_retomada_com_a_skill_atualizada_acerta_o_historico
+    self.assertEqual(self.troca_no_log(self.iid("DEC-1"), "DEC-1"), self.esperada("DEC-1", f0, l0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DEC-[71 chars]ae → 51d0fe6b99e504c856ca3c33f503d8229db59f44d[171 chars]75e)' != 'DEC-[71 chars]ae → 4d119ac8e13029daf96aa71e591b92eaaf832b79a[171 chars]54b)'
+- DEC-1 (ficha e090ffa4efc3abcd5b88164c73667d2b98c2ad85307859b95fbe6241cfda22ae → 51d0fe6b99e504c856ca3c33f503d8229db59f44d85299a457eb057e59471469; linha do catálogo 3dc84bd3eea1b4217da88bdecede6f73b5eca874bd39cda43324147122139854 → cb1e969325f03547b6a15fc4c80669cb5414217fa2126473cc847d72cc15975e)
++ DEC-1 (ficha e090ffa4efc3abcd5b88164c73667d2b98c2ad85307859b95fbe6241cfda22ae → 4d119ac8e13029daf96aa71e591b92eaaf832b79a9c96ddb1ba5e3c19a953aa4; linha do catálogo 3dc84bd3eea1b4217da88bdecede6f73b5eca874bd39cda43324147122139854 → 5b074b191cbce5cc472729c9144527f323d19c2b0d2a9df80944454c9541454b)
+
+
+======================================================================
+FAIL: test_at010_retomada_com_a_skill_atualizada_acerta_o_historico (test_f103_irpf_review.Novidades.test_at010_retomada_com_a_skill_atualizada_acerta_o_historico) [CATALOGO.md]
+Decision 8: a queda, a skill nova com outra versão do ato, e o mesmo comando: o 'depois' é o que ficou.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 820, in test_at010_retomada_com_a_skill_atualizada_acerta_o_historico
+    self.assertEqual(self.troca_no_log(self.iid("DEC-1"), "DEC-1"), self.esperada("DEC-1", f0, l0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DEC-[71 chars]ae → 51d0fe6b99e504c856ca3c33f503d8229db59f44d[171 chars]75e)' != 'DEC-[71 chars]ae → 4d119ac8e13029daf96aa71e591b92eaaf832b79a[171 chars]54b)'
+- DEC-1 (ficha e090ffa4efc3abcd5b88164c73667d2b98c2ad85307859b95fbe6241cfda22ae → 51d0fe6b99e504c856ca3c33f503d8229db59f44d85299a457eb057e59471469; linha do catálogo 3dc84bd3eea1b4217da88bdecede6f73b5eca874bd39cda43324147122139854 → cb1e969325f03547b6a15fc4c80669cb5414217fa2126473cc847d72cc15975e)
++ DEC-1 (ficha e090ffa4efc3abcd5b88164c73667d2b98c2ad85307859b95fbe6241cfda22ae → 4d119ac8e13029daf96aa71e591b92eaaf832b79a9c96ddb1ba5e3c19a953aa4; linha do catálogo 3dc84bd3eea1b4217da88bdecede6f73b5eca874bd39cda43324147122139854 → 5b074b191cbce5cc472729c9144527f323d19c2b0d2a9df80944454c9541454b)
+
+
+======================================================================
+FAIL: test_at010_retomada_com_a_skill_atualizada_acerta_o_historico (test_f103_irpf_review.Novidades.test_at010_retomada_com_a_skill_atualizada_acerta_o_historico) [index.md]
+Decision 8: a queda, a skill nova com outra versão do ato, e o mesmo comando: o 'depois' é o que ficou.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 820, in test_at010_retomada_com_a_skill_atualizada_acerta_o_historico
+    self.assertEqual(self.troca_no_log(self.iid("DEC-1"), "DEC-1"), self.esperada("DEC-1", f0, l0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DEC-[71 chars]ae → 51d0fe6b99e504c856ca3c33f503d8229db59f44d[171 chars]75e)' != 'DEC-[71 chars]ae → 4d119ac8e13029daf96aa71e591b92eaaf832b79a[171 chars]54b)'
+- DEC-1 (ficha e090ffa4efc3abcd5b88164c73667d2b98c2ad85307859b95fbe6241cfda22ae → 51d0fe6b99e504c856ca3c33f503d8229db59f44d85299a457eb057e59471469; linha do catálogo 3dc84bd3eea1b4217da88bdecede6f73b5eca874bd39cda43324147122139854 → cb1e969325f03547b6a15fc4c80669cb5414217fa2126473cc847d72cc15975e)
++ DEC-1 (ficha e090ffa4efc3abcd5b88164c73667d2b98c2ad85307859b95fbe6241cfda22ae → 4d119ac8e13029daf96aa71e591b92eaaf832b79a9c96ddb1ba5e3c19a953aa4; linha do catálogo 3dc84bd3eea1b4217da88bdecede6f73b5eca874bd39cda43324147122139854 → 5b074b191cbce5cc472729c9144527f323d19c2b0d2a9df80944454c9541454b)
+
+
+======================================================================
+FAIL: test_at010_retomada_com_a_skill_atualizada_acerta_o_historico (test_f103_irpf_review.Novidades.test_at010_retomada_com_a_skill_atualizada_acerta_o_historico) [IRPF_SEMENTE.md]
+Decision 8: a queda, a skill nova com outra versão do ato, e o mesmo comando: o 'depois' é o que ficou.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 820, in test_at010_retomada_com_a_skill_atualizada_acerta_o_historico
+    self.assertEqual(self.troca_no_log(self.iid("DEC-1"), "DEC-1"), self.esperada("DEC-1", f0, l0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DEC-[71 chars]ae → 51d0fe6b99e504c856ca3c33f503d8229db59f44d[171 chars]75e)' != 'DEC-[71 chars]ae → 4d119ac8e13029daf96aa71e591b92eaaf832b79a[171 chars]54b)'
+- DEC-1 (ficha e090ffa4efc3abcd5b88164c73667d2b98c2ad85307859b95fbe6241cfda22ae → 51d0fe6b99e504c856ca3c33f503d8229db59f44d85299a457eb057e59471469; linha do catálogo 3dc84bd3eea1b4217da88bdecede6f73b5eca874bd39cda43324147122139854 → cb1e969325f03547b6a15fc4c80669cb5414217fa2126473cc847d72cc15975e)
++ DEC-1 (ficha e090ffa4efc3abcd5b88164c73667d2b98c2ad85307859b95fbe6241cfda22ae → 4d119ac8e13029daf96aa71e591b92eaaf832b79a9c96ddb1ba5e3c19a953aa4; linha do catálogo 3dc84bd3eea1b4217da88bdecede6f73b5eca874bd39cda43324147122139854 → 5b074b191cbce5cc472729c9144527f323d19c2b0d2a9df80944454c9541454b)
+
+
+======================================================================
+FAIL: test_at010_retomada_da_regra_com_o_ato_de_outra_versao (test_f103_irpf_review.Novidades.test_at010_retomada_da_regra_com_o_ato_de_outra_versao) [rules/R-1.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 838, in test_at010_retomada_da_regra_com_o_ato_de_outra_versao
+    self.assertEqual(self.troca_no_log("R-1", "DEC-1"),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"DEC-1 (ficha {sha(f0)} → {sha(self.le('fontes/fichas/DEC-1.md'))}; "
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"linha do catálogo {sha(l0)} → {sha(self.catalogo()['DEC-1'])})")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DEC-[71 chars]ae → 51d0fe6b99e504c856ca3c33f503d8229db59f44d[171 chars]75e)' != 'DEC-[71 chars]ae → 4d119ac8e13029daf96aa71e591b92eaaf832b79a[171 chars]75e)'
+Diff is 893 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_at010_retomada_da_regra_com_o_ato_de_outra_versao (test_f103_irpf_review.Novidades.test_at010_retomada_da_regra_com_o_ato_de_outra_versao) [CATALOGO.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 838, in test_at010_retomada_da_regra_com_o_ato_de_outra_versao
+    self.assertEqual(self.troca_no_log("R-1", "DEC-1"),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"DEC-1 (ficha {sha(f0)} → {sha(self.le('fontes/fichas/DEC-1.md'))}; "
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"linha do catálogo {sha(l0)} → {sha(self.catalogo()['DEC-1'])})")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DEC-[71 chars]ae → 51d0fe6b99e504c856ca3c33f503d8229db59f44d[171 chars]75e)' != 'DEC-[71 chars]ae → 4d119ac8e13029daf96aa71e591b92eaaf832b79a[171 chars]75e)'
+Diff is 893 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_at010_retomada_da_regra_com_o_ato_de_outra_versao (test_f103_irpf_review.Novidades.test_at010_retomada_da_regra_com_o_ato_de_outra_versao) [index.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 838, in test_at010_retomada_da_regra_com_o_ato_de_outra_versao
+    self.assertEqual(self.troca_no_log("R-1", "DEC-1"),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"DEC-1 (ficha {sha(f0)} → {sha(self.le('fontes/fichas/DEC-1.md'))}; "
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"linha do catálogo {sha(l0)} → {sha(self.catalogo()['DEC-1'])})")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DEC-[71 chars]ae → 51d0fe6b99e504c856ca3c33f503d8229db59f44d[171 chars]75e)' != 'DEC-[71 chars]ae → 4d119ac8e13029daf96aa71e591b92eaaf832b79a[171 chars]75e)'
+Diff is 893 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_at010_retomada_da_regra_com_o_ato_de_outra_versao (test_f103_irpf_review.Novidades.test_at010_retomada_da_regra_com_o_ato_de_outra_versao) [IRPF_SEMENTE.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 838, in test_at010_retomada_da_regra_com_o_ato_de_outra_versao
+    self.assertEqual(self.troca_no_log("R-1", "DEC-1"),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"DEC-1 (ficha {sha(f0)} → {sha(self.le('fontes/fichas/DEC-1.md'))}; "
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"linha do catálogo {sha(l0)} → {sha(self.catalogo()['DEC-1'])})")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DEC-[71 chars]ae → 51d0fe6b99e504c856ca3c33f503d8229db59f44d[171 chars]75e)' != 'DEC-[71 chars]ae → 4d119ac8e13029daf96aa71e591b92eaaf832b79a[171 chars]75e)'
+Diff is 893 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_at010_um_item_por_vez_sem_tocar_na_propria (test_f103_irpf_review.Novidades.test_at010_um_item_por_vez_sem_tocar_na_propria)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 784, in test_at010_um_item_por_vez_sem_tocar_na_propria
+    self.valida()
+    ~~~~~~~~~~~^^
+  File "<repo>/tests/test_f93_trazer_ficha.py", line 146, in valida
+    self.assertEqual(rc, espera, "\n".join(l for l in (out + err).splitlines() if "FAIL" in l) or out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : FAIL: tabelas/2026-01-01/faixas.json: vigencia.de None differs from the folder 2026-01-01 — the folder is the start date
+
+----------------------------------------------------------------------
+Ran 3 tests in 9.393s
+
+FAILED (failures=9)
+[exit=1]

@@ -240,7 +240,7 @@ o Build e a Release rodam. Ele devolve um número, e a skill traduz:
 
 ## 4. O mapa do caminho
 
-As 30 skills se dividem em quatro blocos, na ordem em que você vai usá-las.
+As 31 skills se dividem em quatro blocos, na ordem em que você vai usá-las.
 
 ```text
 PREPARAR (uma vez por computador e por projeto; a new-session, a cada frente)
@@ -255,6 +255,7 @@ CRIAR (uma vez por feature — o fluxo SDD)
   o contexto"                    governança dentro) mensagem)
    No fim do sdd-define, se o texto fala do assunto, ele chama sozinho: sdd-nbc-review (normas contábeis) e depois
    sdd-rtc-review (reforma tributária). Você decide cada achado antes do Design.
+   Também opcional, e só quando você pede: sdd-irpf-review ("conferir o imposto de renda da pessoa física")
    Antes do brainstorm, também opcional: sdd-engenharia-reversa-saas ("estudar um sistema que já existe")
 
 FECHAR (no fim de cada sessão e de cada frente)
@@ -452,6 +453,17 @@ está começando não sabe o nome da skill, sabe em que momento está.
 | **Como pedir** | *"use a skill sdd-rtc-review com sdd/features/DEFINE_EMISSOR.md"* |
 | **O que produz** | Na 1ª vez, as 2 bases RTC em `sdd/kb/rtc-legislacao` e `sdd/kb/rtc-documentos-fiscais`, que passam a ser suas e nunca são sobrescritas; o escopo em `sdd/RTC_ESCOPO.md`; e `sdd/reviews/RTC_REVIEW_NOME.md`. Quando duas fontes discordam, o achado traz as duas leituras e a que você escolher fica em `sdd/kb/rtc-proprio`, com o seu motivo, até a regra mudar. A recomendação aplicada vira premissa no Define e o achado adiado vira pendência. A base envelhece rápido: com mais de 60 dias, o relatório avisa. |
 | **O que vai perguntar** | Na 1ª vez, o escopo numa mensagem só: período (de, até ou aberto), regimes (regular, Simples, Simples por fora, MEI) e documentos; depois, só "mudou alguma coisa?". Achado a achado: aplicar, recusar ou adiar (os dois últimos com motivo); no conflito, qual leitura e por quê. Não é parecer: a skill recomenda; o contador decide e responde. |
+
+#### sdd-irpf-review
+
+| | |
+|---|---|
+| **Para que serve** | Confere o Define contra o **imposto de renda da pessoa física (IRPF)** e a **retenção na fonte de quem paga pessoa física** (IRRF): folha, pró-labore, aluguel, lucros e dividendos, ganho de capital, aplicações, rendimentos do exterior e a declaração anual. Um revisor que não viu a conversa dá um veredito por teste de aceitação e cada achado sai como **correção** (o requisito contraria a regra), **aprimoramento** (falta algo) ou **recomendação** (só quando há conflito entre fontes, premissa ou data não confirmada, ou regra que muda dentro do período). Cada citação leva a data-base e é conferida por um programa. |
+| **Quando usar** | Peça à mão, depois do Define, quando o sistema calcula, retém, recolhe ou informa imposto de renda de pessoa física. O `sdd-define` ainda não a chama sozinho, e um achado do IRPF sem decisão ainda não segura o Design: decida todos antes de seguir. |
+| **Quando não usar** | Define sem imposto de renda de pessoa física (ela responde "não se aplica" em uma linha); imposto da empresa, como IRPJ e CSLL; tributo sobre o consumo (isso é a `sdd-rtc-review`); regra contábil (isso é a `sdd-nbc-review`); atualizar a base (isso é a `sdd-kb`). Sem acesso aos arquivos do projeto (claude.ai, ChatGPT), ela não revisa de memória. |
+| **Como pedir** | *"use a skill sdd-irpf-review com sdd/features/DEFINE_FOLHA.md"* |
+| **O que produz** | Na 1ª vez, a base em `sdd/kb/irpf-legislacao`, que passa a ser sua e nunca é sobrescrita; o escopo em `sdd/IRPF_ESCOPO.md`; e `sdd/reviews/IRPF_REVIEW_NOME.md`. Quando duas fontes discordam, o achado traz todas as leituras e a que você escolher fica em `sdd/kb/irpf-proprio`, com o seu motivo, até a regra mudar. A base cobre por inteiro os anos-calendário de 2025 e 2026: fora deles, ou com mais de 60 dias, o relatório avisa. |
+| **O que vai perguntar** | Na 1ª vez, o escopo numa mensagem só: anos-calendário, residência fiscal e rendimentos; depois, só "mudou alguma coisa?". Se o Define tiver um **CPF** válido, ela pede a troca por um número fictício antes de a IA ler; quem o mantiver registra o motivo. Achado a achado: aplicar, recusar ou adiar (os dois últimos com motivo). Não é parecer: a skill recomenda; o contador decide e responde. |
 
 #### sdd-seguranca
 

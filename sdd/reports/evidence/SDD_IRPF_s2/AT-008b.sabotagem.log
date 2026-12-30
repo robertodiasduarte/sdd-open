@@ -1,0 +1,61 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at008
+# sabotagem: scripts/motor_revisao.py: «if T.trilha_rigida and res in ("NAO_SE_APLICA", "FORA_DA_JURISDICAO") and d["achados"]:» → «if False:» (cópia de HEAD 753fdcba)
+# sem a sabotagem: exit 0
+....FFFF
+======================================================================
+FAIL: test_at008_sem_revisao_nao_ha_achado (test_f103_irpf_review.Alarme.test_at008_sem_revisao_nao_ha_achado) [N.A.] (forma='requisito novo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 776, in test_at008_sem_revisao_nao_ha_achado
+    self.reprova(d, self.texto(**corpo, **kw), "A1", "não traz achado")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>", line 218, in reprova
+    self.assertIn(t, out)
+    ~~~~~~~~~~~~~^^^^^^^^
+AssertionError: 'não traz achado' not found in "  → A1 (novo): requisito que falta precisa citar regra do funil de uma base que algum AT toca (nenhuma base tocada)\n  → A1 (novo): o requisito que falta (AT novo) é sempre 'incompleto · aprimoramento', não 'divergente · correção'\nRESULTADO: REPROVADO — 2 problema(s) (fase revisor)\n"
+
+======================================================================
+FAIL: test_at008_sem_revisao_nao_ha_achado (test_f103_irpf_review.Alarme.test_at008_sem_revisao_nao_ha_achado) [N.A.] (forma='AT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 776, in test_at008_sem_revisao_nao_ha_achado
+    self.reprova(d, self.texto(**corpo, **kw), "A1", "não traz achado")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>", line 215, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado NAO_SE_APLICA · 1 achado(s) · 1 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at008_sem_revisao_nao_ha_achado (test_f103_irpf_review.Alarme.test_at008_sem_revisao_nao_ha_achado) [outro país] (forma='requisito novo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 776, in test_at008_sem_revisao_nao_ha_achado
+    self.reprova(d, self.texto(**corpo, **kw), "A1", "não traz achado")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>", line 218, in reprova
+    self.assertIn(t, out)
+    ~~~~~~~~~~~~~^^^^^^^^
+AssertionError: 'não traz achado' not found in "  → A1 (novo): requisito que falta precisa citar regra do funil de uma base que algum AT toca (nenhuma base tocada)\n  → A1 (novo): o requisito que falta (AT novo) é sempre 'incompleto · aprimoramento', não 'divergente · correção'\nRESULTADO: REPROVADO — 2 problema(s) (fase revisor)\n"
+
+======================================================================
+FAIL: test_at008_sem_revisao_nao_ha_achado (test_f103_irpf_review.Alarme.test_at008_sem_revisao_nao_ha_achado) [outro país] (forma='AT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 776, in test_at008_sem_revisao_nao_ha_achado
+    self.reprova(d, self.texto(**corpo, **kw), "A1", "não traz achado")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmp>", line 215, in reprova
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado FORA_DA_JURISDICAO · 1 achado(s) · 1 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.720s
+
+FAILED (failures=4)
+[exit=1]

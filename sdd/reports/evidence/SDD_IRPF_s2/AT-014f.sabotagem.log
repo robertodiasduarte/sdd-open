@@ -1,0 +1,19 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at014
+# sabotagem: scripts/motor_revisao.py: «achados = [] if cpf_decidido or not getattr(T, "cpf", False) else cpfs(texto)» → «achados = []» (cópia de HEAD 82050c6d)
+# sem a sabotagem: exit 0
+....F...........
+======================================================================
+FAIL: test_at014_a_gravacao_recusa_cpf_inteiro_em_qualquer_arquivo (test_f103_irpf_review.RegistroDoCpf.test_at014_a_gravacao_recusa_cpf_inteiro_em_qualquer_arquivo) (skill='sdd-irpf-review', decidido='nao')
+A porta de saída: quem esquecer de conferir antes ainda para aqui. A NBC e a RTC gravam como antes.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 1515, in test_at014_a_gravacao_recusa_cpf_inteiro_em_qualquer_arquivo
+    self.assertEqual(r.returncode, rc, r.stdout + r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : 
+
+----------------------------------------------------------------------
+Ran 16 tests in 8.676s
+
+FAILED (failures=1)
+[exit=1]

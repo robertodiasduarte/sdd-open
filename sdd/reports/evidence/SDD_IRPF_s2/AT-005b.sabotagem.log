@@ -1,0 +1,204 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at005
+# sabotagem: scripts/motor_revisao.py: «(?P<final>\d{2})» → «(?P<final>\d)\d» (cópia de HEAD 753fdcba)
+# sem a sabotagem: exit 0
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 476, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertRegex(out, rf"linha 3\b.*{re.escape(mascara(N1))}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'linha 3\\b.*\\*\\*\\*\\.\\*\\*\\*\\.\\*\\*\\*\\-25' not found in '  → linha 3: ***.***.***-2\n  → → troque por um número fictício ou, para manter, registre quem decidiu: irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <texto>\nRESULTADO: CPF NO DEFINE — 1\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 476, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertRegex(out, rf"linha 3\b.*{re.escape(mascara(N1))}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'linha 3\\b.*\\*\\*\\*\\.\\*\\*\\*\\.\\*\\*\\*\\-25' not found in '  → linha 3: ***.***.***-2\n  → → troque por um número fictício ou, para manter, registre quem decidiu: irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <texto>\nRESULTADO: CPF NO DEFINE — 1\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 476, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertRegex(out, rf"linha 3\b.*{re.escape(mascara(N1))}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'linha 3\\b.*\\*\\*\\*\\.\\*\\*\\*\\.\\*\\*\\*\\-25' not found in '  → linha 3: ***.***.***-2\n  → → troque por um número fictício ou, para manter, registre quem decidiu: irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <texto>\nRESULTADO: CPF NO DEFINE — 1\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 476, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertRegex(out, rf"linha 3\b.*{re.escape(mascara(N1))}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'linha 3\\b.*\\*\\*\\*\\.\\*\\*\\*\\.\\*\\*\\*\\-25' not found in '  → linha 3: ***.***.***-2\n  → → troque por um número fictício ou, para manter, registre quem decidiu: irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <texto>\nRESULTADO: CPF NO DEFINE — 1\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=13)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 476, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertRegex(out, rf"linha 3\b.*{re.escape(mascara(N1))}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'linha 3\\b.*\\*\\*\\*\\.\\*\\*\\*\\.\\*\\*\\*\\-25' not found in '  → linha 3: ***.***.***-2\n  → → troque por um número fictício ou, para manter, registre quem decidiu: irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <texto>\nRESULTADO: CPF NO DEFINE — 1\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 476, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertRegex(out, rf"linha 3\b.*{re.escape(mascara(N1))}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'linha 3\\b.*\\*\\*\\*\\.\\*\\*\\*\\.\\*\\*\\*\\-25' not found in '  → linha 3: ***.***.***-2\n  → → troque por um número fictício ou, para manter, registre quem decidiu: irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <texto>\nRESULTADO: CPF NO DEFINE — 1\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=15)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 476, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertRegex(out, rf"linha 3\b.*{re.escape(mascara(N1))}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'linha 3\\b.*\\*\\*\\*\\.\\*\\*\\*\\.\\*\\*\\*\\-25' not found in '  → linha 3: ***.***.***-2\n  → → troque por um número fictício ou, para manter, registre quem decidiu: irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <texto>\nRESULTADO: CPF NO DEFINE — 1\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 476, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertRegex(out, rf"linha 3\b.*{re.escape(mascara(N1))}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'linha 3\\b.*\\*\\*\\*\\.\\*\\*\\*\\.\\*\\*\\*\\-25' not found in '  → linha 3: ***.***.***-2\n  → → troque por um número fictício ou, para manter, registre quem decidiu: irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <texto>\nRESULTADO: CPF NO DEFINE — 1\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=17)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 476, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertRegex(out, rf"linha 3\b.*{re.escape(mascara(N1))}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'linha 3\\b.*\\*\\*\\*\\.\\*\\*\\*\\.\\*\\*\\*\\-25' not found in '  → linha 3: ***.***.***-2\n  → → troque por um número fictício ou, para manter, registre quem decidiu: irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <texto>\nRESULTADO: CPF NO DEFINE — 1\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=18)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 476, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertRegex(out, rf"linha 3\b.*{re.escape(mascara(N1))}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'linha 3\\b.*\\*\\*\\*\\.\\*\\*\\*\\.\\*\\*\\*\\-25' not found in '  → linha 3: ***.***.***-2\n  → → troque por um número fictício ou, para manter, registre quem decidiu: irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <texto>\nRESULTADO: CPF NO DEFINE — 1\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=19)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 476, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertRegex(out, rf"linha 3\b.*{re.escape(mascara(N1))}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'linha 3\\b.*\\*\\*\\*\\.\\*\\*\\*\\.\\*\\*\\*\\-25' not found in '  → linha 3: ***.***.***-2\n  → → troque por um número fictício ou, para manter, registre quem decidiu: irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <texto>\nRESULTADO: CPF NO DEFINE — 1\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=20)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 476, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertRegex(out, rf"linha 3\b.*{re.escape(mascara(N1))}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'linha 3\\b.*\\*\\*\\*\\.\\*\\*\\*\\.\\*\\*\\*\\-25' not found in '  → linha 3: ***.***.***-2\n  → → troque por um número fictício ou, para manter, registre quem decidiu: irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <texto>\nRESULTADO: CPF NO DEFINE — 1\n'
+
+======================================================================
+FAIL: test_at005_cada_forma_e_achada_e_mascarada (test_f103_irpf_review.CpfNoDefine.test_at005_cada_forma_e_achada_e_mascarada) (forma=21)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 476, in test_at005_cada_forma_e_achada_e_mascarada
+    self.assertRegex(out, rf"linha 3\b.*{re.escape(mascara(N1))}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'linha 3\\b.*\\*\\*\\*\\.\\*\\*\\*\\.\\*\\*\\*\\-25' not found in '  → linha 3: ***.***.***-2\n  → → troque por um número fictício ou, para manter, registre quem decidiu: irpf_review.py manter-cpf <define> --quem <nome> --quando <AAAA-MM-DDTHH:MMZ> --motivo <texto>\nRESULTADO: CPF NO DEFINE — 1\n'
+
+======================================================================
+FAIL: test_at005_mantido_registra_quem_quando_e_motivo_no_relatorio (test_f103_irpf_review.CpfNoDefine.test_at005_mantido_registra_quem_quando_e_motivo_no_relatorio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 520, in test_at005_mantido_registra_quem_quando_e_motivo_no_relatorio
+    self.assertIn(f"| {QUANDO} | sdd/features/DEFINE_X.md | 1: {mascara(N1)} | {QUEM} | massa de teste fictícia |", registro)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '| 2026-12-29T14:05Z | sdd/features/DEFINE_X.md | 1: ***.***.***-25 | Contadora Exemplo | massa de teste fictícia |' not found in '# CPF mantido no DEFINE — quem decidiu\n\n> Este arquivo diz quem decidiu manter um CPF num DEFINE revisado, quando e por quê. Quem grava é o programa de\n> conferência da skill (`irpf_review.py manter-cpf`), uma linha por decisão. Não apague nem edite linhas: sem quem,\n> quando ou motivo, a linha não vale, e a revisão volta a pedir a decisão. O arquivo fica no projeto mesmo que a\n> revisão seja descartada ou refeita.\n>\n> O CPF inteiro nunca é escrito aqui: só os 2 dígitos finais. A linha vale enquanto o DEFINE tiver só os números que\n> ela lista; um CPF novo pede uma decisão nova.\n\n| Quando (UTC) | DEFINE | Números | Quem | Motivo |\n|---|---|---|---|---|\n| 2026-12-29T14:05Z | sdd/features/DEFINE_X.md | 1: ***.***.***-2 | Contadora Exemplo | massa de teste fictícia |\n'
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [quem]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
+    self.assertIn(mascara(N1), out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (Fulana ***.***.***-2): escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [motivo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
+    self.assertIn(mascara(N1), out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (do ***.***.***-2): escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [nome do DEFINE]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
+    self.assertIn(mascara(N1), out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<tmp> escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [pasta]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
+    self.assertIn(mascara(N1), out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<tmp> escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [pasta do ano]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
+    self.assertIn(mascara(N1), out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<tmp> escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [ano dentro da pasta]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
+    self.assertIn(mascara(N1), out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (<tmp> escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [item]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
+    self.assertIn(mascara(N1), out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (***.***.***-2): escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
+
+======================================================================
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [verbo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 563, in test_at005_nenhum_comando_aceita_cpf
+    self.assertIn(mascara(N1), out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '***.***.***-25' not found in '  → o comando traz um CPF (***.***.***-2): escreva sem ele, ou troque o nome do arquivo ou da pasta\n  → nada foi gravado\nRESULTADO: CPF NO COMANDO\n'
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.217s
+
+FAILED (failures=31)
+[exit=1]

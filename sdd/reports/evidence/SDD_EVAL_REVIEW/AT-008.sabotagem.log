@@ -1,0 +1,37 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_prova_revisor.py -k test_at008_
+# sabotagem: scripts/prova_revisor.py: «+ ("sim" in vistos)» → «+ bool(vistos)» (cópia de HEAD 2cad7a87)
+# sem a sabotagem: exit 0
+.....FF..F
+======================================================================
+FAIL: test_at008_nao_sei_nao_vale_ponto_e_aparece (test_f106_prova_revisor.Placar.test_at008_nao_sei_nao_vale_ponto_e_aparece)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.HdJpFt/copia/tests/test_f106_prova_revisor.py", line 710, in test_at008_nao_sei_nao_vale_ponto_e_aparece
+    self.assertIn("| 0 de 1 | 1 de 1 | 1 de 2 |", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '| 0 de 1 | 1 de 1 | 1 de 2 |' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura: pessoa de teste, sem ver o modelo, a passada nem a origem. Ponto só com `sim` na leitura: o programa não dá ponto sozinho.\n- Dos 6 achados a até 10 linhas do defeito, a leitura confirmou 3.\n- 3 itens ficaram em `não sei` e contam como não achado. Se valessem como sim, o total de 2 seria: openrouter:modelo/a 2.\n- Leitura e programa concordam em 0 de 0 da amostra (achados de outro arquivo, que o programa descarta sozinho).\n\nRESULTADO: PRONTO\n→ o placar está em /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-h0f389qm/repo/sdd/evals/F/runs/m/placar.md\n'
+
+======================================================================
+FAIL: test_at008_perto_do_defeito_sem_sim_nao_vale_ponto (test_f106_prova_revisor.Placar.test_at008_perto_do_defeito_sem_sim_nao_vale_ponto)
+Todo achado cai na região do defeito; a leitura nega todos: nenhum ponto, e o placar diz quantos confirmou.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.HdJpFt/copia/tests/test_f106_prova_revisor.py", line 700, in test_at008_perto_do_defeito_sem_sim_nao_vale_ponto
+    self.assertIn("| 0 de 1 | 0 de 1 | 0 de 2 |", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '| 0 de 1 | 0 de 1 | 0 de 2 |' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura: pessoa de teste, sem ver o modelo, a passada nem a origem. Ponto só com `sim` na leitura: o programa não dá ponto sozinho.\n- Dos 6 achados a até 10 linhas do defeito, a leitura confirmou 0.\n- Leitura e programa concordam em 0 de 0 da amostra (achados de outro arquivo, que o programa descarta sozinho).\n\nRESULTADO: PRONTO\n→ o placar está em /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-db8vjb_8/repo/sdd/evals/F/runs/m/placar.md\n'
+
+======================================================================
+FAIL: test_at008_resposta_sem_motivo_nao_vale (test_f106_prova_revisor.Placar.test_at008_resposta_sem_motivo_nao_vale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.HdJpFt/copia/tests/test_f106_prova_revisor.py", line 752, in test_at008_resposta_sem_motivo_nao_vale
+    self.assertIn("| 0 de 1 | 1 de 1 | 1 de 2 |", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '| 0 de 1 | 1 de 1 | 1 de 2 |' not found in '# Placar PARCIAL — medida m\n\nFalta: 3 itens da folha sem resposta e 0 chamadas por fazer. Os números abaixo ainda mudam.\n\n⚠️ 3 itens têm resposta e não têm motivo: não valem até o motivo ser escrito.\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura: pessoa de teste, sem ver o modelo, a passada nem a origem. Ponto só com `sim` na leitura: o programa não dá ponto sozinho.\n- Dos 3 achados a até 10 linhas do defeito, a leitura confirmou 3.\n- Leitura e programa concordam em 0 de 0 da amostra (achados de outro arquivo, que o programa descarta sozinho).\n\nRESULTADO: PARCIAL\n→ complete a folha ou a medida e rode o placar de novo.\n'
+
+----------------------------------------------------------------------
+Ran 10 tests in 38.882s
+
+FAILED (failures=3)
+[exit=1]

@@ -316,6 +316,15 @@
       "motivo": "os títulos da família dizem 'Saída definitiva'"
     },
     {
+      "prefixo": "SAIDA-SEM-COMUNICAR",
+      "residencia": [
+        "residente",
+        "saida-definitiva"
+      ],
+      "rendimentos": "todos",
+      "motivo": "o título diz 'Saída definitiva' e '12 meses tributado como residente'"
+    },
+    {
       "prefixo": "TAB",
       "residencia": "todos",
       "rendimentos": "todos",

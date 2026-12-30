@@ -1,0 +1,257 @@
+{
+  "formato": 1,
+  "nomes": {
+    "skill": "sdd-irpf-review",
+    "script": "irpf_review.py",
+    "escopo": "sdd/IRPF_ESCOPO.md",
+    "relatorio": "IRPF_REVIEW",
+    "semente": "semente/irpf-kb.json",
+    "variavel_semente": "IRPF_SEMENTE",
+    "tmp": "irpf-",
+    "tema": "IRPF",
+    "bases_glob": "sdd/kb/irpf-legislacao",
+    "n_bases": 1,
+    "registro": "sdd/IRPF_SEMENTE.md",
+    "registro_template": "assets/IRPF_SEMENTE_TEMPLATE.md",
+    "registro_cpf": "sdd/IRPF_CPF_MANTIDO.md",
+    "registro_cpf_template": "assets/IRPF_CPF_MANTIDO_TEMPLATE.md"
+  },
+  "bases": {
+    "lista": [
+      "irpf-legislacao"
+    ],
+    "propria": "irpf-proprio"
+  },
+  "escopo": {
+    "campos": [
+      {
+        "nome": "Anos-calendário",
+        "chave": "anos",
+        "rotulo": "anos-calendário",
+        "tipo": "anos"
+      },
+      {
+        "nome": "Residência",
+        "chave": "residencia",
+        "rotulo": "residência",
+        "tipo": "lista",
+        "valores": [
+          "residente",
+          "nao-residente",
+          "saida-definitiva"
+        ]
+      },
+      {
+        "nome": "Rendimentos",
+        "chave": "rendimentos",
+        "rotulo": "rendimentos",
+        "tipo": "lista",
+        "valores": [
+          "trabalho",
+          "aluguel",
+          "lucros-dividendos",
+          "aplicacoes",
+          "ganho-de-capital",
+          "exterior",
+          "rural",
+          "outros"
+        ]
+      }
+    ],
+    "pergunta": "faça as 3 perguntas (anos-calendário, que é o ano em que a pessoa recebeu, e não o ano da entrega; residência; rendimentos), grave sdd/IRPF_ESCOPO.md e rode de novo"
+  },
+  "funil": {
+    "modo": "periodo-e-familia"
+  },
+  "cobertura": {
+    "marcadoras": {
+      "2025": "TAB-ANUAL-2025",
+      "2026": "TAB-ANUAL-2026"
+    }
+  },
+  "alarme": {
+    "termos": [
+      [
+        "IRPF",
+        "irpf"
+      ],
+      [
+        "IRRF",
+        "irrf"
+      ],
+      [
+        "imposto de renda",
+        "impostos? de renda"
+      ],
+      [
+        "carnê-leão",
+        "carnes?(?:-|\\s)(?:leao|leoes)"
+      ],
+      [
+        "tabela progressiva",
+        "tabelas? progressivas?"
+      ],
+      [
+        "ganho de capital",
+        "ganhos? de capital"
+      ],
+      [
+        "folha de pagamento",
+        "folhas? (?:de pagamentos?|de salarios?|salaria(?:l|is))"
+      ],
+      [
+        "holerite",
+        "holerites?"
+      ],
+      [
+        "contracheque",
+        "contra(?:-|\\s)?cheques?"
+      ],
+      [
+        "13º salário",
+        "(?:13\\.?[ºo°]? salarios?|decimo(?:-|\\s)terceiro(?: salarios?)?)"
+      ],
+      [
+        "pró-labore",
+        "pro(?:-|\\s)?labore"
+      ],
+      [
+        "dividendos",
+        "dividendos?"
+      ],
+      [
+        "distribuição de lucros",
+        "(?:distribuic(?:ao|oes) de lucros?|lucros? distribuidos?)"
+      ],
+      [
+        "juros sobre capital próprio",
+        "(?:juros sobre (?:o )?capital proprio|jcp)"
+      ]
+    ],
+    "excecao_motivo": {
+      "motivo": "imposto da pessoa jurídica",
+      "exige": [
+        "irpj",
+        "csll"
+      ],
+      "comuns": [
+        "imposto de renda",
+        "ganho de capital"
+      ]
+    }
+  },
+  "jurisdicoes": [
+    "Portugal",
+    "Angola",
+    "Moçambique",
+    "Cabo Verde",
+    "Guiné-Bissau",
+    "São Tomé",
+    "Timor-Leste",
+    "Espanha",
+    "França",
+    "Itália",
+    "Alemanha",
+    "Reino Unido",
+    "Irlanda",
+    "Estados Unidos",
+    "EUA",
+    "Canadá",
+    "México",
+    "Argentina",
+    "Chile",
+    "Uruguai",
+    "Paraguai",
+    "Bolívia",
+    "Peru",
+    "Colômbia",
+    "Venezuela",
+    "China",
+    "Japão",
+    "Índia",
+    "União Europeia",
+    "SNC",
+    "US GAAP",
+    "HMRC",
+    "IRS"
+  ],
+  "homonimos": [
+    "Peru",
+    "Angola",
+    "Chile",
+    "China",
+    "Índia"
+  ],
+  "forma_de_pais": [
+    "em",
+    "no",
+    "na",
+    "do",
+    "da",
+    "ao",
+    "a",
+    "pelo",
+    "pela",
+    "para",
+    "republica"
+  ],
+  "jurisdicao_recusa": [
+    "IRRF",
+    "carnê-leão"
+  ],
+  "base_sempre_tocada": null,
+  "linhas_de_revisao": [
+    "Revisão NBC",
+    "Revisão RTC",
+    "Revisão IRPF"
+  ],
+  "recursos": {
+    "tipos": true,
+    "conflito": true,
+    "data_base": true,
+    "aviso_base_velha_dias": 60,
+    "frase_final": true,
+    "conferido": true,
+    "vigia_tudo": true,
+    "cpf": true,
+    "provisoria": true,
+    "trilha_rigida": true
+  },
+  "verbos": [
+    "instalar",
+    "funil",
+    "alarme",
+    "cpf",
+    "manter-cpf",
+    "conferir",
+    "fronteira",
+    "gabarito",
+    "semente",
+    "novidades",
+    "decidir",
+    "registrar",
+    "aplicar"
+  ],
+  "novidades": {
+    "familias": "alcance.json",
+    "tabelas": "tabelas"
+  },
+  "textos": {
+    "falta_bases": "falta a linha **Bases:** (se você já revisou a base do imposto de renda)",
+    "ja_instalada": "o projeto já tem a base do imposto de renda: a skill nunca sobrescreve a sua base; nada foi copiado",
+    "termos_juris": "de imposto de renda",
+    "o_que_sai_de_novo": "norma nova",
+    "cobertura": "a base cobre por inteiro até {ultimo}; de {seguinte} só tem o que já foi publicado, e a declaração do exercício {seguinte} não está nela.",
+    "cobertura_antes": "a base não cobre os anos antes de {primeiro}.",
+    "cobertura_desconhecida": "não foi possível conferir até que ano a base cobre: faltam nela as regras que marcam isso.",
+    "cobertura_declaracao": "a declaração do ano-calendário {ultimo}, entregue em {seguinte}, ainda não está na base: ela traz as regras do imposto de {ultimo}, e não as da entrega.",
+    "rotulo_premissa": "Premissa tributária",
+    "marcador_define": "revisao-irpf",
+    "secao_define": "## Revisão IRPF — premissas e pendências",
+    "propria_template": "assets/IRPF_PROPRIO_TEMPLATE.md",
+    "interpretacoes_titulo": "# Interpretações adotadas — IRPF\n\n> Gravado por `irpf_review.py registrar`, uma linha por leitura escolhida num conflito entre fontes. Não apague linhas: a leitura trocada fica marcada como substituída.",
+    "propria_dominio": "  irpf-proprio:\n    name: Regras e interpretações próprias do escritório (imposto de renda da pessoa física)\n    description: Regras que o escritório acrescentou e as leituras adotadas quando as fontes do imposto de renda divergem; criada pela sdd-irpf-review na 1ª leitura escolhida.\n    path: irpf-proprio/\n    perfil: normativo\n    updated: {quando}\n",
+    "registro_titulo": "# IRPF_SEMENTE — as suas decisões sobre as novidades da semente do imposto de renda",
+    "registro_cpf_titulo": "# CPF mantido no DEFINE — quem decidiu"
+  }
+}

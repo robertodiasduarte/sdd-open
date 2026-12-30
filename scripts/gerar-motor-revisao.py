@@ -16,7 +16,8 @@ import os
 import re
 import sys
 
-SKILLS = (("sdd-nbc-review", "nbc_review.py"), ("sdd-rtc-review", "rtc_review.py"))
+SKILLS = (("sdd-nbc-review", "nbc_review.py"), ("sdd-rtc-review", "rtc_review.py"),
+          ("sdd-irpf-review", "irpf_review.py"))
 RE_LINHA_SHA = re.compile(r'^MOTOR_SHA256 = "[^"\n]*"$', re.M)
 
 

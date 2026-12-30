@@ -1,0 +1,19 @@
+$ python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at002
+F..
+======================================================================
+FAIL: test_at002_instala_a_base_inteira_e_valida (test_f103_irpf_review.Instalar.test_at002_instala_a_base_inteira_e_valida)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f103_irpf_review.py", line 284, in test_at002_instala_a_base_inteira_e_valida
+    self.assertEqual(set(arvore(copia)), set(arvore(MAE)) - {k for k in arvore(MAE) if k.endswith(".txt")})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'fontes/registro-captura-2026-12-29.txt'
+'fontes/registro-captura-2026-12-28.txt'
+'fontes/registro-captura-2026-12-27.txt'
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.665s
+
+FAILED (failures=1)
+[exit=1]

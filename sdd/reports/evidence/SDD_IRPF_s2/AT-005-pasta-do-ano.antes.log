@@ -1,0 +1,6 @@
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [pasta do ano]
+AssertionError: 3 != 1 :   → sdd/IRPF_ESCOPO.md não existe
+FAIL: test_at005_nenhum_comando_aceita_cpf (test_f103_irpf_review.CpfNoDefine.test_at005_nenhum_comando_aceita_cpf) [ano dentro da pasta]
+AssertionError: 3 != 1 :   → sdd/IRPF_ESCOPO.md não existe
+Ran 1 test in 0.893s
+FAILED (failures=2)

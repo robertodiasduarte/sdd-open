@@ -1,0 +1,25 @@
+diff --git a/sdd/bin/apontamentos.py b/sdd/bin/apontamentos.py
+index 2904c522..c1f42105 100644
+--- a/sdd/bin/apontamentos.py
++++ b/sdd/bin/apontamentos.py
+@@ -49,16 +49,13 @@ def montar(alvo: str, texto: str) -> str:
+ 
+ def data_conferida(texto: str) -> str | None:
+     """A data do "Conferido em: AAAA-MM-DD" do cabeçalho (antes do 1º título "## "), ou None. Fora de cerca de código."""
+-    aberta = None   # revisão do código, rodada 2, R3: a cerca fecha só com o mesmo caractere, igual ou maior, sem texto
++    dentro = False
+     for l in texto.splitlines():
+         s = l.strip()
+-        m = MARCA.match(l)
+-        if aberta is None and m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
+-            aberta = m.group(1)
++        if MARCA.match(l):
++            dentro = not dentro
+             continue
+-        if aberta is not None:
+-            if m and m.group(1)[0] == aberta[0] and len(m.group(1)) >= len(aberta) and not m.group(2).strip():
+-                aberta = None
++        if dentro:
+             continue
+         if s.startswith("## "):
+             return None

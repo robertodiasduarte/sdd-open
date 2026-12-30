@@ -1,0 +1,45 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f103_irpf_review.py -k test_at009
+# sabotagem: scripts/motor_revisao.py: «for c in escritas if not dentro(c, raiz)] if T.trilha_rigida else []» → «for c in escritas if not dentro(c, raiz)] if False else []» (cópia de HEAD 753fdcba)
+# sem a sabotagem: exit 0
+FEF..
+======================================================================
+ERROR: test_at009_base_propria_por_link_nao_grava_fora_do_projeto (test_f103_irpf_review.Escolha.test_at009_base_propria_por_link_nao_grava_fora_do_projeto) [a tabela]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 840, in test_at009_base_propria_por_link_nao_grava_fora_do_projeto
+    (propria / "interpretacoes.md").symlink_to(fora / "interpretacoes.md")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 1414, in symlink_to
+    os.symlink(target, self, target_is_directory)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '<tmp>' -> '<tmp>'
+
+======================================================================
+FAIL: test_at009_base_propria_por_link_nao_grava_fora_do_projeto (test_f103_irpf_review.Escolha.test_at009_base_propria_por_link_nao_grava_fora_do_projeto) [a pasta]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 847, in test_at009_base_propria_por_link_nao_grava_fora_do_projeto
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → interpretação adotada gravada em sdd/kb/irpf-proprio/interpretacoes.md: LUCRO-ATE-2025-SEM-RETENCAO → leitura LUCRO-ATE-2025-SEM-RETENCAO
+  → a decisão ficou em sdd/reviews/IRPF_REVIEW_X.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+======================================================================
+FAIL: test_at009_base_propria_por_link_nao_grava_fora_do_projeto (test_f103_irpf_review.Escolha.test_at009_base_propria_por_link_nao_grava_fora_do_projeto) [o índice das bases]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>", line 847, in test_at009_base_propria_por_link_nao_grava_fora_do_projeto
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → interpretação adotada gravada em sdd/kb/irpf-proprio/interpretacoes.md: LUCRO-ATE-2025-SEM-RETENCAO → leitura LUCRO-ATE-2025-SEM-RETENCAO
+  → a decisão ficou em sdd/reviews/IRPF_REVIEW_X.md
+RESULTADO: DECISÃO GRAVADA — A1 · aplicar
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.780s
+
+FAILED (failures=2, errors=1)
+[exit=1]

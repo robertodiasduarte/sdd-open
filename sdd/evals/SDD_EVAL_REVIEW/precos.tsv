@@ -1,0 +1,7 @@
+# precos.tsv — o que cada modelo pago pode custar na prova de revisores (F106). 8 colunas separadas por TAB:
+#   engine · modelo · US$ por milhão de tokens de entrada · de saída · máximo de tokens de saída · saída típica suposta · fonte · conferido em
+# Preço: o mais alto entre os provedores que o OpenRouter lista para o modelo, sem as filas prioritárias (que o adaptador não pede).
+#   Na entrada, vale o da gravação de cache quando for maior: no gpt-6.1-sol é ele que se paga (piloto de 2026-12-29).
+# É dele que sai a reserva do teto. A saída típica só serve para a estimativa. Preço muda: confira na fonte e atualize a data.
+openrouter	openai/gpt-6.1-sol	2.5	10	128000	10000	https://openrouter.ai/api/v1/models/openai/gpt-6.1-sol/endpoints	2026-12-29
+openrouter	z-ai/glm-5.3-flash	0.4	1.3	943718	60000	https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash/endpoints	2026-12-29
