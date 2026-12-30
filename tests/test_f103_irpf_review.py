@@ -15,6 +15,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
@@ -1013,6 +1014,7 @@ class Novidades(Cenario, Sandbox):
                 rc, out = self.decidir(iid, "trazer")
                 self.assertEqual(rc, 1, out)
                 self.assertIn("DECISÃO NÃO GRAVADA", out)
+                self.assertIn(f"o texto que sairia de {iid} traz um CPF inteiro", out)   # diz onde o número está
                 self.assertIn(mascara(N1), out)
                 self.assertNotIn(N1, out)
                 self.assertEqual(arvore(self.p), antes)
@@ -1021,13 +1023,14 @@ class Novidades(Cenario, Sandbox):
                 self.assertIn("Nota do escritório sobre o titular [CPF].", self.registro())
 
     def test_at014_cpf_escrito_a_mao_no_que_a_decisao_regrava(self):
-        """O registro da semente e o log e o índice da base são regravados pela decisão: com um número neles, nada é gravado."""
+        """O registro da semente e o log, o índice e o catálogo da base são regravados pela decisão: com um número neles, nada é gravado."""
         self.com_ato_instalado()
-        self.regras["R-2"] = regra("R-2", fonte="LEI-2", corpo="Texto novo da R-2.")
+        self.fontes["LEI-9"] = linha("LEI-9", "lei-ordinaria")   # fonte nova: o catálogo também é regravado
+        self.regras["R-2"] = regra("R-2", fonte="LEI-9", corpo="Texto novo da R-2.")
         self.publica()
         registro = self.escreve(self.p, "sdd/IRPF_SEMENTE.md", "# Decisões\n")
         for f, decisoes in ((registro, ("adiar", "recusar", "trazer")), (self.kb / "log.md", ("trazer",)),
-                            (self.kb / "index.md", ("trazer",))):
+                            (self.kb / "index.md", ("trazer",)), (self.kb / "fontes" / "CATALOGO.md", ("trazer",))):
             limpo = f.read_text(encoding="utf-8")
             f.write_text(limpo + f"\nanotação: {N1}\n", encoding="utf-8")
             antes = arvore(self.p)
@@ -1471,6 +1474,47 @@ class RegistroDoCpf(Irpf):
         self.assertIn(mascara(N1), out)
         self.assertEqual(arvore(self.p), antes)
         self.sem_o_numero(out, fora=(d, self.registro))
+
+    def test_at014_cpf_no_motivo_do_registro_nao_chega_ao_relatorio(self):
+        d = self.com_cpf()
+        self.assertEqual(self.manter(d)[0], 0)
+        limpo = self.registro.read_text(encoding="utf-8")
+        sujo = limpo.replace("massa de teste fictícia", f"massa de teste do titular {N1}")
+        self.assertNotEqual(sujo, limpo)
+        self.registro.write_text(sujo, encoding="utf-8")   # antes da foto: o revisor nem é despachado
+        rc, out, estado, _ = self.foto(d)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("IRPF_CPF_MANTIDO.md traz um CPF inteiro", out)
+        self.assertFalse(estado.exists())
+        self.sem_o_numero(out, fora=(d, self.registro))
+        self.registro.write_text(limpo, encoding="utf-8")
+        rc, out, estado, selo = self.foto(d)
+        self.assertEqual(rc, 0, out)
+        self.registro.write_text(sujo, encoding="utf-8")   # entre a foto e a comparação
+        self.grava(self.dividendos())
+        rc, out = self.compara(estado, selo)
+        self.assertEqual(rc, 1, out)
+        self.assertNotIn(N1, self.rel.read_text(encoding="utf-8"))
+        self.sem_o_numero(out, fora=(d, self.registro))
+
+    def test_at014_a_gravacao_recusa_cpf_inteiro_em_qualquer_arquivo(self):
+        """A porta de saída: quem esquecer de conferir antes ainda para aqui. A NBC e a RTC gravam como antes."""
+        codigo = ("import json, sys; sys.path.insert(0, sys.argv[1] + '/scripts'); import motor_revisao as m\n"
+                  "with open(sys.argv[1] + '/scripts/tema.json', encoding='utf-8') as f: tema = json.load(f)\n"
+                  "m.configurar(tema, sys.argv[1], sys.argv[1])\n"
+                  "try: m.gravar(sys.argv[2], sys.stdin.read(), cpf_decidido=sys.argv[3] == 'sim')\n"
+                  "except OSError as e: print(e); sys.exit(1)\n")
+        for skill, decidido, rc in (("sdd-irpf-review", "nao", 1), ("sdd-irpf-review", "sim", 0),
+                                    ("sdd-nbc-review", "nao", 0), ("sdd-rtc-review", "nao", 0)):
+            with self.subTest(skill=skill, decidido=decidido):
+                alvo = self.tmp / f"{skill}-{decidido}.md"
+                alvo.write_text("antes\n", encoding="utf-8")
+                r = subprocess.run([PYTHON, "-B", "-c", codigo, str(SKILLS / skill), str(alvo), decidido],
+                                   input=f"titular {N1}\n", capture_output=True, text=True, encoding="utf-8")
+                self.assertEqual(r.returncode, rc, r.stdout + r.stderr)
+                self.assertEqual(alvo.read_text(encoding="utf-8"), "antes\n" if rc else f"titular {N1}\n")
+                self.assertNotIn(N1, r.stdout + r.stderr)
+                self.assertEqual(list(self.tmp.glob("*.tmp")), [])
 
     def test_at014_copia_do_historico_apagada_e_acusada_sem_erro_bruto(self):
         d = self.com_cpf("Dividendos do mês.")

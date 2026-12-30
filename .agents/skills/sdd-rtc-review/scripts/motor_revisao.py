@@ -283,9 +283,17 @@ def pode_gravar(caminho):
     return os.access(pasta, os.W_OK | os.X_OK)
 
 
-def gravar(caminho, texto):
+class CpfInteiro(OSError):
+    """O texto que iria para o disco traz CPF inteiro: gravá-lo espalharia o número."""
+
+
+def gravar(caminho, texto, cpf_decidido=False):
     """Grava num arquivo ao lado e troca de uma vez: um disco cheio no meio deixa o arquivo como estava, nunca
-    cortado."""
+    cortado. Com `recursos.cpf`, nenhum texto com CPF inteiro passa daqui: só o DEFINE em que o dono decidiu mantê-lo
+    (`cpf_decidido`)."""
+    achados = [] if cpf_decidido or not getattr(T, "cpf", False) else cpfs(texto)
+    if achados:
+        raise CpfInteiro(f"o texto de {os.path.basename(caminho)} traz um CPF inteiro ({', '.join(m for _, m in achados)})")
     os.makedirs(os.path.dirname(caminho) or ".", exist_ok=True)
     tmp = f"{caminho}.{os.getpid()}.tmp"
     try:
@@ -1841,6 +1849,11 @@ def exigir_cpf_decidido(raiz, define, alvo):
     recusar_cpf_no_comando([raiz, canon(define)] + ([canon(alvo)] if alvo else []) + [p for _, p in pastas_skill(raiz)])
     define_rel = caminho_no_projeto(define, raiz)
     achados = cpfs(ler_define(define))
+    no_registro = cpfs_do_arquivo(caminho_cpf_mantido(raiz))   # o motivo dele vai para o relatório
+    if no_registro:
+        sair(EXIT_REPROVADO, "CPF NO REGISTRO", [f"{T.registro_cpf} traz um CPF inteiro, escrito à mão"]
+             + linhas_dos_cpfs(no_registro) + ["→ apague o número desse arquivo e rode de novo; a foto não foi tirada: não "
+                                               "despache o revisor"])
     if achados and registro_que_cobre(raiz, define_rel, achados) is None:
         sair(EXIT_REPROVADO, "CPF SEM DECISÃO", linhas_dos_cpfs(achados) + [
             como_manter(), "a foto não foi tirada: não despache o revisor"])
@@ -2039,10 +2052,6 @@ def guardar_decididos(raiz, relatorio=None):
                 pass
         raise
     return novas
-
-
-class CpfInteiro(OSError):
-    """O relatório já decidido traz CPF inteiro: a cópia dele no histórico espalharia o número."""
 
 
 def _guardar(raiz, alvos, novas, criadas):
@@ -4687,7 +4696,7 @@ def cmd_aplicar(args):
     if texto == define_txt:
         sair(EXIT_OK, "NADA A APLICAR", ["nenhuma recomendação aplicada nem achado adiado neste relatório; "
                                          "o DEFINE não mudou"])
-    gravar(define, texto)
+    gravar(define, texto, cpf_decidido=True)
     sair(EXIT_OK, f"DEFINE ATUALIZADO — {len(linhas)} linha(s)", [
         f"{sum(1 for l in linhas if l.startswith('- Premissa'))} premissa(s) e "
         f"{sum(1 for l in linhas if l.startswith('- Pendência'))} pendência(s) em '{secao[3:]}'",

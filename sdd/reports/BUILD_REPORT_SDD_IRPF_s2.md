@@ -33,7 +33,7 @@
 
 | Superfície | LM-nnn | Veredito | Como / onde |
 |------------|--------|----------|-------------|
-| gate que só confere o texto passa com `if (true)` | LM-001 | ✔ tratado | os testes rodam o programa como o aluno; 22 sabotagens abaixo |
+| gate que só confere o texto passa com `if (true)` | LM-001 | ✔ tratado | os testes rodam o programa como o aluno; 24 sabotagens abaixo |
 | asserção que não avalia nada sai verde | LM-002 | ✔ tratado | cada teste novo roda antes contra o motor da main e precisa falhar |
 | revisão sobre diff vazio | LM-003 | ✔ tratado | commit antes de qualquer revisão externa |
 | 11 dígitos seguidos barrados no pacote | LM-012 | ✔ tratado | sha em grupos de 8; nenhum CPF em arquivo; o teste monta o número |
@@ -156,6 +156,7 @@ mordeu_antes: —
 | 18 | `scripts/motor_revisao.py`, `registrar`, `decidir` e `instalar` | com a base, a `irpf-proprio` ou `sdd/kb` como link, a gravação saía do projeto | achado da rodada 4 | recusado com `trilha_rigida`, só no IRPF (AT-001) |
 | 19 | `scripts/motor_revisao.py`, `RE_CPF` | CPF entre vírgulas sem espaço (`Maria,<CPF>,5000.00`) não era achado | achado da rodada 4 | agora é; `0,<CPF>` e o número sem pontuação seguido de vírgula e 1 ou 2 algarismos continuam lidos como valor |
 | 20 | `references/procedimento.md`, escopo | o DESIGN fala em 3 perguntas, uma por vez; a skill as faz numa mensagem só | notado por um revisor na rodada 4 | fica como está: é o mesmo formato da RTC |
+| 21 | `scripts/motor_revisao.py`, `gravar` e `fronteira --snapshot` | o motivo do registro de CPF mantido, com um número escrito à mão, era copiado para o relatório | achado da rodada 5, contra o AT-014 | a função que grava recusa CPF inteiro em qualquer arquivo, fora o DEFINE em que o dono decidiu mantê-lo; a foto recusa o registro com número |
 
 A premissa da Decision 9 (os 10 casos conferidos antes do Build) foi atendida pelo Roberto em 2026-12-29.
 
@@ -227,7 +228,7 @@ Tipos, landmines, drift e smoke também estão sem comando configurado neste rep
 - Verify Gate sobre o código final: exit 0, 794 testes, com as correções das três rodadas da revisão externa, 10 de 10 casos no gabarito e `publish-gate` verde sobre o pacote (`evidence/SDD_IRPF_s2/GATE.log`).
 - Suíte inteira: 5527 testes, 1351 das 1352 unidades verdes, com o código da rodada 2 (`evidence/SDD_IRPF_s2/SUITE.log`). A única vermelha é o `test_python_resolver.Limpeza`, que reprova só na sessão do agente, pela proteção contra apagar arquivos. Será repetida sobre a versão final antes da publicação.
 - NBC e RTC: 62 comandos com o motor da main e com o novo, com a mesma saída, o mesmo código e os mesmos arquivos (`evidence/SDD_IRPF_s2/caracterizacao.txt`). O número da versão, que aparece só na tela de novidades, foi igualado dos dois lados.
-- 22 sabotagens em 11 critérios, todas acusadas (`evidence/SDD_IRPF_s2/AT-nnn.sabotagem.log`). Os AT-002, AT-003 e AT-011 não têm sabotagem.
+- 24 sabotagens em 11 critérios, todas acusadas (`evidence/SDD_IRPF_s2/AT-nnn.sabotagem.log`). Os AT-002, AT-003 e AT-011 não têm sabotagem.
 - Gabarito: 10 de 10 casos. Cada relatório veio de um revisor novo, num projeto isolado sem o gabarito, e a conferência de fronteira mostrou que ele só gravou o próprio relatório. No `sintetico-aluguel` houve um segundo revisor, com o mesmo veredito; ficou o relatório do primeiro.
 - `prompt-drift-scan.sh` em cada arquivo novo da skill e no teste: nada achado.
 
@@ -288,7 +289,7 @@ Tipos, landmines, drift e smoke também estão sem comando configurado neste rep
 **Contrato de aceite (passo 1.5 da `sdd-build`):** N.A. (1 camada)
 **Veredito do avaliador (C1):** N.A. (1 camada)
 
-A revisão externa do código está no ledger: rodada 1 em parte do diff, rodadas 2, 3 e 4 no diff inteiro.
+A revisão externa do código está no ledger: rodada 1 em parte do diff, rodadas 2, 3 e 4 no diff inteiro, rodada 5 no programa e nos testes.
 
 ---
 
@@ -329,7 +330,8 @@ O `Antes` roda os testes contra o motor da main. O AT-001 já estava verde nele:
 - [x] Revisão externa do diff inteiro, rodada 2: 8 linhas no ledger, que são 4 problemas; 3 aplicados e 1 rebatido
 - [x] Revisão externa do diff inteiro, rodada 3: 8 achados, 6 aplicados e 2 rebatidos
 - [x] Revisão externa do diff inteiro, rodada 4: 5 linhas no ledger, que são 4 problemas; 3 aplicados e 1 rebatido
-- [ ] Revisão externa do programa e dos testes sobre as correções da rodada 4: antes da publicação
+- [x] Revisão externa do programa e dos testes, rodada 5: 1 achado, aplicado
+- [ ] Revisão externa do programa e dos testes, rodada 6, sobre a correção da rodada 5: antes da publicação
 
 ---
 

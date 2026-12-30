@@ -154,6 +154,8 @@ python3 .agents/skills/sdd-irpf-review/scripts/irpf_review.py fronteira --snapsh
 
 - `CPF SEM DECISÃO` (exit 1) ⇒ o DEFINE traz CPF sem registro que o cubra; a foto não foi tirada. Volte à pergunta acima
   e não despache o revisor.
+- `CPF NO REGISTRO` (exit 1) ⇒ alguém escreveu um CPF inteiro à mão em `sdd/IRPF_CPF_MANTIDO.md`, e o motivo de lá iria
+  para o relatório; a foto não foi tirada. Peça que ele troque o número por `[CPF]` naquele arquivo e rode de novo.
 - **O relatório anterior não se perde.** Com o relatório como 3º argumento, se ele já tem achado decidido, o script
   guarda antes da foto uma cópia fiel em `sdd/reviews/historico/`. Diga em 1 frase: `↻ a revisão anterior, com as suas
   decisões, ficou guardada em <caminho>.` `RESULTADO: DECISÃO ANTERIOR NÃO GUARDADA` (exit 1) ⇒ nada foi gravado: pare,
