@@ -541,7 +541,7 @@ corte: v2.31.1
 ## F103 Revisor do IRPF no DEFINE (sdd-irpf-review)
 - features: SDD_IRPF
 - branch: kb-irpf
-- proxima: s4: a declaração do exercício 2027, na worktree kb-irpf, começando pelo Define. Espera a Receita publicar a instrução normativa e o Perguntas e Respostas de 2027. A s3 saiu na v2.78.0. Reconferir a liminar dos lucros de 2025 até 2027-03-01
+- proxima: s4: a declaração do exercício 2027, na worktree kb-irpf, começando pelo Define. Espera a Receita publicar a instrução normativa e o Perguntas e Respostas de 2027. A s3 saiu na v2.78.0, e o sdd-starter 1.6.2, de 2026-12-31, já leva a revisão. Antes de publicar mudança na base, refazer as 4 conferências do index.md se passar de 2027-01-05. Reconferir a liminar dos lucros de 2025 até 2027-03-01
 - por que: o aluno contador não tem como conferir o DEFINE contra as regras do IRPF; a sdd-nbc-review e a sdd-rtc-review deixam o imposto de renda da pessoa física de fora
 - esforco: elefante
 - depois de: F93
