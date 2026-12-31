@@ -1,0 +1,25 @@
+DELTA LM-009 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_SDD_EVAL_REVIEW_s3.md:308 · fp=f68210aeba,44ae6c44a5
+DELTA LM-010 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_SDD_EVAL_REVIEW_s3.md:309 · fp=cf03e8540b,38348066ff
+DELTA LM-012 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_SDD_EVAL_REVIEW_s3.md:310 · fp=6ae6af208f
+DELTA LM-014 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_SDD_EVAL_REVIEW_s3.md:311 · fp=b55fe66bcc,ee1610c079
+DELTA LM-021 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_SDD_EVAL_REVIEW_s3.md:312 · fp=a8169ba401,c2c01084fc
+DELTA LM-029 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_SDD_EVAL_REVIEW_s3.md:313 · fp=286281bc83,79ee54c138
+DELTA LM-040 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_SDD_EVAL_REVIEW_s3.md:315 · fp=6cf74a8c2a,0d3b6b8ae2
+DELTA LM-054 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_SDD_EVAL_REVIEW_s3.md:316 · fp=362045fa11,b2fc9febbe
+DELTA LM-058 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_SDD_EVAL_REVIEW_s3.md:318 · fp=9eb68b01ca
+DELTA LM-064 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_SDD_EVAL_REVIEW_s3.md:319 · fp=31f7d8b71a
+DELTA LM-068 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_SDD_EVAL_REVIEW_s3.md:321 · fp=26ef7c1053
+DELTA LM-080 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_SDD_EVAL_REVIEW_s3.md:322 · fp=0774136ec2
+DELTA LM-089 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_SDD_EVAL_REVIEW_s3.md:323 · fp=ca50e6d2e5
+DELTA LM-094 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_SDD_EVAL_REVIEW_s3.md:324 · fp=9ed4da2e7c
+CANDIDATO #1 → LM-101 · secao=Reviews / harness · sup=`git merge` `__main__` `main` · evidencia=tests/test_f16w2_saida.py (test_todo_script_com_main_troca_a_saida_antes_de_tudo, vermelho no commit d518b21a e verde no cafd97f4) · fp=9895d29952
+   delta: ADD Reviews / harness :: sup: `git merge` `__main__` `main` :: Quando a branch removeu linhas que a main depois confirmou no lugar, a junção sai sem conflito e as linhas somem. **Do instead:** depois de juntar a main, rodar a suíte inteira antes do envio, e não só os testes da frente → ficha: — · promovido_para: —
+CANDIDATO #2 → LM-102 · secao=Reviews / harness · sup=`claude` `modelo_informado` `medida` · evidencia=evidence/SDD_EVAL_REVIEW_s3/PLACAR-desempate2.md (a medida anterior tinha 7 respostas de um modelo e 53 de outro) · fp=9096b5473e
+   delta: ADD Reviews / harness :: sup: `claude` `modelo_informado` `medida` :: Medir pelo nome genérico da engine (`claude`) mede o modelo padrão da máquina, que pode mudar no meio. **Do instead:** fixar o modelo inteiro (`claude:claude-opus-5-5`) e conferir `modelo_informado` em todas as respostas antes de dar a nota → ficha: — · promovido_para: —
+PROMOVER? LM-005 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=14 (ajudou=14 mordeu=0) candidatos=2 rejeitados=0 promocoes=4 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
