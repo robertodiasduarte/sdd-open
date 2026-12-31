@@ -200,7 +200,7 @@ N/A: slot vazio.
 | módulos ligados à mudança, no cafd97f4 | 145 | VERDE · `evidence/SDD_EVAL_REVIEW_s3/SUITE.log` |
 | Verify Gate da s3 e da s2, no cafd97f4 | — | exit 0 nos dois · `evidence/SDD_EVAL_REVIEW_s3/GATE.log` |
 
-A suíte inteira não foi repetida depois do cafd97f4, que devolve 5 linhas iguais às da `main`.
+A suíte inteira rodou de novo no cafd97f4, a versão final do código (depois dele só mudaram documentos): 5.795 testes, e só a `test_python_resolver.Limpeza` falhou.
 
 O `test-baseline.sh` foi pulado (`project.test_cmd` vazio). O `gate-baseline.sh` deu inconclusivo: a cópia que ele cria não tem a `origin/main`, que o
 gate compara (`evidence/SDD_EVAL_REVIEW_s3/BASELINE-gate.log`).

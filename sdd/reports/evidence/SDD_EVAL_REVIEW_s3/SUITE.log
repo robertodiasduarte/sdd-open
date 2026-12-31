@@ -35,3 +35,8 @@ test_f106_s3_conferentes.Pedido              OK     testes=5    falhas=0   erros
 test_f106_s3_conferentes.Recusa[2de2]        OK     testes=5    falhas=0   erros=0   pulados=0      18.3s
 total: 28 unidade(s), 145 teste(s): 0 falha(s), 0 erro(s), 0 pulado(s) em 78.5s
 RESULTADO: VERDE
+== suíte inteira de novo, na versão final do código (cafd97f4) ==
+test_python_resolver.Limpeza                 FALHOU testes=1    falhas=1   erros=0   pulados=0       7.7s
+total: 1401 unidade(s), 5795 teste(s): 1 falha(s), 0 erro(s), 18 pulado(s) em 2062.5s
+unidades com problema: test_python_resolver.Limpeza (FALHOU)
+RESULTADO: VERMELHO

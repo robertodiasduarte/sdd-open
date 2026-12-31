@@ -90,32 +90,32 @@
    │ RESULTADO: VERDE
    │ → rode `rodar --modelo …` para ver a estimativa.
    │ fatia 1/1: 25 unidade(s), 140 teste(s); teto por unidade 900s; paralelo 1
-   │ test_f106_prova_revisor.Casos[1de2]          OK     testes=7    falhas=0   erros=0   pulados=0       8.7s
-   │ test_f106_prova_revisor.Casos[2de2]          OK     testes=6    falhas=0   erros=0   pulados=0      12.7s
-   │ test_f106_prova_revisor.Corrigir             OK     testes=3    falhas=0   erros=0   pulados=0      12.7s
-   │ test_f106_prova_revisor.Placar[1de2]         OK     testes=5    falhas=0   erros=0   pulados=0      20.6s
-   │ test_f106_prova_revisor.Placar[2de2]         OK     testes=5    falhas=0   erros=0   pulados=0      17.7s
-   │ test_f106_prova_revisor.Rodar[1de4]          OK     testes=8    falhas=0   erros=0   pulados=0      16.6s
-   │ test_f106_prova_revisor.Rodar[2de4]          OK     testes=8    falhas=0   erros=0   pulados=0      22.5s
-   │ test_f106_prova_revisor.Rodar[3de4]          OK     testes=8    falhas=0   erros=0   pulados=0      21.2s
-   │ test_f106_prova_revisor.Rodar[4de4]          OK     testes=5    falhas=0   erros=0   pulados=0       8.1s
-   │ test_f106_s2_recomendacao.Conjunto[1de2]     OK     testes=5    falhas=0   erros=0   pulados=0       6.1s
-   │ test_f106_s2_recomendacao.Conjunto[2de2]     OK     testes=4    falhas=0   erros=0   pulados=0       8.1s
-   │ test_f106_s2_recomendacao.Fluxo[1de2]        OK     testes=8    falhas=0   erros=0   pulados=0      32.9s
-   │ test_f106_s2_recomendacao.Fluxo[2de2]        OK     testes=7    falhas=0   erros=0   pulados=0      20.9s
-   │ test_f106_s2_recomendacao.Partes             OK     testes=6    falhas=0   erros=0   pulados=0      25.3s
+   │ test_f106_prova_revisor.Casos[1de2]          OK     testes=7    falhas=0   erros=0   pulados=0       9.2s
+   │ test_f106_prova_revisor.Casos[2de2]          OK     testes=6    falhas=0   erros=0   pulados=0      14.3s
+   │ test_f106_prova_revisor.Corrigir             OK     testes=3    falhas=0   erros=0   pulados=0      13.6s
+   │ test_f106_prova_revisor.Placar[1de2]         OK     testes=5    falhas=0   erros=0   pulados=0      21.7s
+   │ test_f106_prova_revisor.Placar[2de2]         OK     testes=5    falhas=0   erros=0   pulados=0      18.2s
+   │ test_f106_prova_revisor.Rodar[1de4]          OK     testes=8    falhas=0   erros=0   pulados=0      18.6s
+   │ test_f106_prova_revisor.Rodar[2de4]          OK     testes=8    falhas=0   erros=0   pulados=0      24.6s
+   │ test_f106_prova_revisor.Rodar[3de4]          OK     testes=8    falhas=0   erros=0   pulados=0      22.5s
+   │ test_f106_prova_revisor.Rodar[4de4]          OK     testes=5    falhas=0   erros=0   pulados=0       9.0s
+   │ test_f106_s2_recomendacao.Conjunto[1de2]     OK     testes=5    falhas=0   erros=0   pulados=0       6.3s
+   │ test_f106_s2_recomendacao.Conjunto[2de2]     OK     testes=4    falhas=0   erros=0   pulados=0       8.7s
+   │ test_f106_s2_recomendacao.Fluxo[1de2]        OK     testes=8    falhas=0   erros=0   pulados=0      32.1s
+   │ test_f106_s2_recomendacao.Fluxo[2de2]        OK     testes=7    falhas=0   erros=0   pulados=0      21.4s
+   │ test_f106_s2_recomendacao.Partes             OK     testes=6    falhas=0   erros=0   pulados=0      25.9s
    │ test_f106_s2_recomendacao.Regra[1de2]        OK     testes=8    falhas=0   erros=0   pulados=0       0.2s
    │ test_f106_s2_recomendacao.Regra[2de2]        OK     testes=7    falhas=0   erros=0   pulados=0       0.1s
-   │ test_f106_s3_conferentes.Conjunto            OK     testes=3    falhas=0   erros=0   pulados=0       5.8s
-   │ test_f106_s3_conferentes.Leitor              OK     testes=4    falhas=0   erros=0   pulados=0      11.0s
-   │ test_f106_s3_conferentes.NaoRegressao        OK     testes=2    falhas=0   erros=0   pulados=0       8.4s
-   │ test_f106_s3_conferentes.Pedido              OK     testes=5    falhas=0   erros=0   pulados=0      24.5s
-   │ test_f106_s3_conferentes.Placar              OK     testes=5    falhas=0   erros=0   pulados=0      11.7s
-   │ test_f106_s3_conferentes.Recusa[1de2]        OK     testes=6    falhas=0   erros=0   pulados=0      13.3s
-   │ test_f106_s3_conferentes.Recusa[2de2]        OK     testes=5    falhas=0   erros=0   pulados=0      17.0s
-   │ test_f106_s3_conferentes.Regra[1de2]         OK     testes=5    falhas=0   erros=0   pulados=0       0.5s
-   │ test_f106_s3_conferentes.Regra[2de2]         OK     testes=5    falhas=0   erros=0   pulados=0       0.1s
-   │ total: 25 unidade(s), 140 teste(s): 0 falha(s), 0 erro(s), 0 pulado(s) em 326.7s
+   │ test_f106_s3_conferentes.Conjunto            OK     testes=3    falhas=0   erros=0   pulados=0       7.2s
+   │ test_f106_s3_conferentes.Leitor              OK     testes=4    falhas=0   erros=0   pulados=0      10.9s
+   │ test_f106_s3_conferentes.NaoRegressao        OK     testes=2    falhas=0   erros=0   pulados=0       7.5s
+   │ test_f106_s3_conferentes.Pedido              OK     testes=5    falhas=0   erros=0   pulados=0      23.8s
+   │ test_f106_s3_conferentes.Placar              OK     testes=5    falhas=0   erros=0   pulados=0      12.4s
+   │ test_f106_s3_conferentes.Recusa[1de2]        OK     testes=6    falhas=0   erros=0   pulados=0      13.6s
+   │ test_f106_s3_conferentes.Recusa[2de2]        OK     testes=5    falhas=0   erros=0   pulados=0      13.5s
+   │ test_f106_s3_conferentes.Regra[1de2]         OK     testes=5    falhas=0   erros=0   pulados=0       0.6s
+   │ test_f106_s3_conferentes.Regra[2de2]         OK     testes=5    falhas=0   erros=0   pulados=0       0.2s
+   │ total: 25 unidade(s), 140 teste(s): 0 falha(s), 0 erro(s), 0 pulado(s) em 336.2s
    │ RESULTADO: VERDE
 ✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
 RESULTADO: VERDE
