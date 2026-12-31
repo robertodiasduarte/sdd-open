@@ -541,7 +541,7 @@ corte: v2.31.1
 ## F103 Revisor do IRPF no DEFINE (sdd-irpf-review)
 - features: SDD_IRPF
 - branch: kb-irpf
-- proxima: s4: a declaração do exercício 2027, na worktree kb-irpf, começando pelo Define. Espera a Receita publicar a instrução normativa e o Perguntas e Respostas de 2027. A s3 saiu na v2.78.0. Reconferir a liminar dos lucros de 2025 até 2027-03-01
+- proxima: s4: a declaração do exercício 2027, na worktree kb-irpf, começando pelo Define. Espera a Receita publicar a instrução normativa e o Perguntas e Respostas de 2027. A s3 saiu na v2.78.0, e o sdd-starter 1.6.2, de 2026-12-31, já leva a revisão. Antes de publicar mudança na base, refazer as 4 conferências do index.md se passar de 2027-01-05. Reconferir a liminar dos lucros de 2025 até 2027-03-01
 - por que: o aluno contador não tem como conferir o DEFINE contra as regras do IRPF; a sdd-nbc-review e a sdd-rtc-review deixam o imposto de renda da pessoa física de fora
 - esforco: elefante
 - depois de: F93
@@ -565,7 +565,7 @@ corte: v2.31.1
 
 ## F106 Eval dos revisores externos (sdd-eval-review)
 - features: SDD_EVAL_REVIEW
-- proxima: /sdd-brainstorm: conjunto de casos e prova do papel de revisor; decidir o que compartilhar com a F90
+- proxima: /sdd-define da s4: conversa guiada para medir e escolher os modelos da revisão; só depois da F108
 - por que: trocar o modelo de um revisor hoje depende de teste à mão: em 10 diffs, os modelos baratos quase não reencontraram os defeitos conhecidos, e nada no método mede isso
 - esforco: elefante
 - branch: sdd-eval-review
@@ -583,3 +583,4 @@ corte: v2.31.1
 - proxima: /sdd-brainstorm: caminho do meio, reserva por papel, limite mensal e trava do revisor pago; preços e par sugerido esperam a F106
 - por que: quem tem um agente só não vê o caminho mais barato, e um revisor pago no comando passa por cima da configuração sem avisar
 - esforco: girafa
+- branch: revisores-economicos
