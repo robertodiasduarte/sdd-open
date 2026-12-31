@@ -1,0 +1,124 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at007_
+# números fictícios de 11 dígitos ou mais ocultados neste log, para a varredura de CPF do repositório público
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if p in NOME_DE_ATO:» → «if False:» (clone de HEAD 4b72e95f)
+# sem a sabotagem: exit 0
+FFFFFFFFFFF
+======================================================================
+FAIL: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='processo <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 267, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='Processo nº <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 267, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='processo n. <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 267, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='processos [número fictício oculto], <cpf> e [número fictício oculto]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 267, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0
+
+======================================================================
+FAIL: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='REsp <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 267, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='AgInt no AREsp nº <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 267, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='acórdão nº <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 267, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='| Processo | <cpf> |')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 267, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='processo\n<cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 267, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='solução de consulta Cosit nº <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 267, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_f107s2_at007_na_ficha_de_verdade (test_f107_kb_s2.Acertos.test_f107s2_at007_na_ficha_de_verdade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 274, in test_f107s2_at007_na_ficha_de_verdade
+    self.assertEqual(self.valida(), limpa)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, '[115 chars]ARN: fontes/fichas/ATO-FICTICIO-2026.md: 1 num[406 chars])\n') != (0, '[115 chars]ARN: log.md: last revisar/lint (or first entry[199 chars])\n')
+
+First differing element 1:
+'WARN[111 chars]ARN: fontes/fichas/ATO-FICTICIO-2026.md: 1 num[405 chars]))\n'
+'WARN[111 chars]ARN: log.md: last revisar/lint (or first entry[198 chars]))\n'
+
+  (0,
+   'WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB '
+   'before review (validate with --strict)\n'
+-  'WARN: fontes/fichas/ATO-FICTICIO-2026.md: 1 number(s) of 11 digits in the '
+-  'record may be a CPF without dots — if so, remove it before the commit; if it '
+-  'is the number of a case, write `processo nº` before it\n'
+   'WARN: log.md: last revisar/lint (or first entry) on 2026-09-27, 95 days ago '
+   '(limit 90) — offer the Revisar mode (references/manutencao.md)\n'
+   'PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 6 '
+   'source(s), 1 table(s), 1 case(s))\n')
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.234s
+
+FAILED (failures=11)
+exit 1

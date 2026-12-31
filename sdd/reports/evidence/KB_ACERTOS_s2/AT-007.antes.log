@@ -1,0 +1,206 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at007
+# números fictícios de 11 dígitos ou mais ocultados neste log, para a varredura de CPF do repositório público
+EEEEEEEEEEEEEEEEEEEEEE.
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='processo <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='Processo nº <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='processo n. <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='processos [número fictício oculto], <cpf> e [número fictício oculto]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='REsp <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='AgInt no AREsp nº <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='acórdão nº <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='| Processo | <cpf> |')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='processo\n<cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='solução de consulta Cosit nº <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [campo do número do ato] (texto='ato: Coisa <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [campo do número do ato] (texto='superada_por: TRF <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [campo do número do ato] (texto='base_do_vinculo: art. 1º, <cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [verificador inválido ou repetido] (texto='[número fictício oculto]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [verificador inválido ou repetido] (texto='[número fictício oculto]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [número maior, código ou endereço] (texto='1<cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [número maior, código ou endereço] (texto='<cpf>1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [número maior, código ou endereço] (texto='<cpf>-10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [número maior, código ou endereço] (texto='<cpf>/2020')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [número maior, código ou endereço] (texto='1.<cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [número maior, código ou endereço] (texto='NT<cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+======================================================================
+ERROR: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [número maior, código ou endereço] (texto='https://x.jus.br/p?id=<cpf>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 260, in test_f107s2_at007_fica_calado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'validate_kb' has no attribute 'cpf_sem_pontuacao'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.118s
+
+FAILED (errors=22)
+[exit=1]

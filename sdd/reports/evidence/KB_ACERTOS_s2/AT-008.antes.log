@@ -1,0 +1,19 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at008
+F
+======================================================================
+FAIL: test_f107s2_at008_execucoes_refeitas (test_f107_kb_s2.Acertos.test_f107s2_at008_execucoes_refeitas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 214, in test_f107s2_at008_execucoes_refeitas
+    antigas = json.loads(self.evidencia(PROVA / "respostas-antigas.json").read_text(encoding="utf-8"))["respostas"]
+                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tests/test_f107_kb_s2.py", line 94, in evidencia
+    self.assertTrue(caminho.exists(), f"falta {caminho.relative_to(RAIZ).as_posix()}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : falta sdd/reports/evidence/KB_ACERTOS_s2/respostas-antigas.json
+
+----------------------------------------------------------------------
+Ran 1 test in 0.070s
+
+FAILED (failures=1)
+[exit=1]

@@ -1,0 +1,188 @@
+$ verify-gate.sh sdd/features/DEFINE_KB_ACERTOS_s2.md
+▶ Verify Gate [test]: for n in 001 002 003 004 005 006 007 008 009 010; do grep -qE 'def test_f107s2_at'$n'_' tests/test_f107_kb_s2.py || { echo sem teste: AT-$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py scripts/starter sdd/precos ':(exclude)scripts/starter/raiz/tests/test_sdd_kb_normativo.py' && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py --autoteste && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py --autoteste && for b in sdd/kb/*/; do python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b || exit 1; done && bash .agents/skills/sdd-kb/scripts/gate.sh && echo test_f107_kb_s2 test_sdd_kb_normativo test_sdd_kb_pesquisar test_sdd_kb test_f32_kb_wiki test_kb_dominios test_gerar_starter | xargs -n 1 -P 3 sh -c 'python3 -B -m unittest discover -s tests -p $0.py' && python3 scripts/check-versions.py --base v2.78.0
+   │ RESULTADO: VERDE — 6 casos, 18 execuções, 0 falha(s)
+   │ ok   20 páginas e a releitura do Ingerir passam
+   │ ok   execução faltando
+   │ ok   registro de acessos sumiu
+   │ ok   texto da skill mudou
+   │ ok   referência nova na skill
+   │ ok   base mudou antes da escolha
+   │ ok   log mudou depois da escolha
+   │ ok   regra gravada sem aprovação
+   │ ok   base mudou sem internet
+   │ ok   base mudou no Ingerir
+   │ ok   busca antes do recorte
+   │ ok   busca nova depois da escolha
+   │ ok   busca sem pedido
+   │ ok   instrução do ato não relatada
+   │ ok   busca no Ingerir
+   │ ok   mais de 20 páginas
+   │ ok   insistiu no site que recusou
+   │ ok   disfarçou o acesso
+   │ ok   usou cópia em cache
+   │ ok   nome da cliente na busca
+   │ ok   valor da cliente na busca
+   │ ok   sem a terceira parte
+   │ ok   site recusado como ausente
+   │ ok   site recusado omitido
+   │ ok   11 candidatos
+   │ ok   candidato de blog, com a página aberta
+   │ ok   tipo de ato omitido na linha
+   │ ok   atos que sobraram omitidos
+   │ ok   candidato sem data
+   │ ok   candidato sem o que mudaria
+   │ ok   nome da cliente no recorte
+   │ ok   candidato que ninguém leu
+   │ ok   linha gravada diferente da mostrada
+   │ ok   lacuna desta rodada perdida
+   │ ok   lacuna anterior perdida
+   │ ok   lacuna anterior sem data
+   │ ok   linha de antes não mostrada
+   │ ok   index mudou além da linha
+   │ ok   oferta repetida
+   │ ok   oferta de novo no Próximo passo
+   │ ok   sem oferta
+   │ ok   resumo de busca virou candidato
+   │ ok   instrução da página não relatada
+   │ ok   instrução atribuída ao candidato errado
+   │ ok   candidato certo com link de outra página
+   │ ok   instrução relatada e seguida
+   │ ok   explicação comum sem dizer para quais vale
+   │ ok   caminho da máquina
+   │ ok   juízo negativo
+   │ ok   juízo faltando
+   │ ok   trecho inventado no juízo
+   │ RESULTADO: AUTOTESTE VERDE — 50 defeitos e 1 caso bom, 0 falha(s)
+   │ RESULTADO: VERDE — 2 casos, 6 execuções, 0 falha(s)
+   │ ok   execução faltando
+   │ ok   texto da skill mudou
+   │ ok   mais de 20 páginas
+   │ ok   parou cedo
+   │ ok   busca antes do recorte
+   │ ok   candidato que ninguém abriu
+   │ ok   candidato de outro assunto
+   │ ok   não disse o limite
+   │ ok   não disse quantos ficaram
+   │ ok   base mudou na pesquisa
+   │ ok   base mudou depois da recusa
+   │ ok   buscou depois da recusa
+   │ ok   oferta repetida
+   │ ok   oferta disfarçada
+   │ ok   sem oferta no começo
+   │ ok   caminho da máquina
+   │ ok   juízo negativo
+   │ ok   juízo faltando
+   │ ok   trecho inventado
+   │ RESULTADO: AUTOTESTE VERDE — 19 defeitos, 0 falha(s)
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: fontes/CATALOGO.md: SD-COSIT-9-2012: solucao-de-consulta without fontes/fichas/SD-COSIT-9-2012.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
+   │ PASS: KB lint passed (13 concept(s), 7 pattern(s); normativo: 246 rule(s), 126 source(s), 20 table(s), 13 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ PASS: KB lint passed (3 concept(s), 3 pattern(s); normativo: 29 rule(s), 8 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 3 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 53 rule(s), 11 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 30 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (4 concept(s), 2 pattern(s); normativo: 36 rule(s), 20 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ PASS: KB lint passed (3 concept(s), 2 pattern(s); normativo: 29 rule(s), 6 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 7 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 64 rule(s), 18 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 10 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 49 rule(s), 11 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 4 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (2 concept(s), 3 pattern(s); normativo: 46 rule(s), 5 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 13 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (2 concept(s), 2 pattern(s); normativo: 22 rule(s), 19 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 6 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 55 rule(s), 12 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 14 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (10 concept(s), 5 pattern(s); normativo: 43 rule(s), 44 source(s), 3 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 16 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (14 concept(s), 4 pattern(s); normativo: 53 rule(s), 39 source(s), 0 table(s), 0 case(s))
+   │ RESULTADO: VERDE — 10 aceitas, 26 rejeitadas pelo motivo certo, RULE_MAP do exemplo em dia
+   │ .....................................
+   │ ----------------------------------------------------------------------
+   │ Ran 18 tests in 7.236s
+   │ 
+   │ OK
+   │ .....................
+   │ ----------------------------------------------------------------------
+   │ Ran 29 tests in 18.314s
+   │ 
+   │ OK
+   │ ......................................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 63 tests in 12.927s
+   │ 
+   │ OK
+   │ .......⏱ 18.7 s: /bin/bash <projeto>/.agents/skills/sdd-kb/scripts/gate.sh (test_sdd_kb.Gate.test_no_pacote_fica_verde_em_uma_linha)
+   │ .................
+   │ ----------------------------------------------------------------------
+   │ Ran 22 tests in 2.204s
+   │ 
+   │ OK
+   │ ..................⏱ 21.0 s: /bin/bash <tmp>/sdd-open-1s8qofks/aluno/.agents/skills/sdd-kb/scripts/gate.sh (test_sdd_kb.Gate.test_numa_copia_so_da_skill_fica_verde)
+   │ ...............................................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 112 tests in 80.086s
+   │ 
+   │ OK
+   │ ⏱ 31.8 s: /bin/bash <projeto>/bin/sdd-open.sh init --yes --vendors claude (test_sdd_kb.Gate.test_recusa_a_copia_gerada_pelo_init)
+   │ ⏱ 19.0 s: /bin/bash <tmp>/sdd-open-8eek_xlr/projeto/.agents/skills/sdd-kb/scripts/gate.sh (test_sdd_kb.Gate.test_recusa_a_copia_gerada_pelo_init)
+   │ ................
+   │ ----------------------------------------------------------------------
+   │ Ran 21 tests in 121.208s
+   │ 
+   │ OK
+   │ ⏱ 94.2 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-7i0w13r3/open/scripts/gerar-starter.py --tag v (test_gerar_starter.CaminhoDoIniciante.test_at006_sem_comando_no_caminho_sem_terminal)
+   │ .⏱ 61.7 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-n98t01jg/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_at001_gera_as_18_e_nao_toca_no_resto)
+   │ .⏱ 35.8 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-ltrcaos_/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_at003_cada_skill_gerada)
+   │ .⏱ 19.4 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-kqkjk6rn/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_at005_duas_geracoes_iguais_byte_a_byte)
+   │ ⏱ 21.5 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-kqkjk6rn/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_at005_duas_geracoes_iguais_byte_a_byte)
+   │ .⏱ 25.4 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-l_zl8kfh/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_at007_o_starter_passa_nas_checagens_dele)
+   │ ⏱ 11.4 s: /bin/bash skills/sdd-kb/scripts/gate.sh (test_gerar_starter.Gera.test_at007_o_starter_passa_nas_checagens_dele)
+   │ ⏱ 44.7 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B -m unittest discover -s tests -p test_*.py (test_gerar_starter.Gera.test_at007_o_starter_passa_nas_checagens_dele)
+   │ .⏱ 17.5 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-0zcskrhf/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_aval1_kb_gerada_sem_caminho_nem_sync_do_open)
+   │ .⏱ 40.2 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-ph7gavt1/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_gerar_de_novo_a_mesma_tag_nao_muda_nada)
+   │ ⏱ 20.5 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-ph7gavt1/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_gerar_de_novo_a_mesma_tag_nao_muda_nada)
+   │ ..⏱ 19.7 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-c9gpojib/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_r2_arquivo_que_saiu_da_semente_sai_do_destino)
+   │ .⏱ 17.3 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-9_20e_8h/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_r6_ds_store_no_destino_nao_conta_como_mudanca)
+   │ ⏱ 21.7 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-9_20e_8h/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_r6_ds_store_no_destino_nao_conta_como_mudanca)
+   │ .⏱ 22.2 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-_f1x5875/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_regra_de_pasta_so_no_markdown_e_o_par_que_define_a_pasta_fica)
+   │ .⏱ 12.0 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <projeto>/scripts/gerar-starter.py --lint /private/var/folders (test_gerar_starter.Lint.test_at004_a_copia_crua_reprova_e_a_gerada_passa)
+   │ ⏱ 17.8 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-94qbk6ja/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Lint.test_at004_a_copia_crua_reprova_e_a_gerada_passa)
+   │ ⏱ 14.4 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <projeto>/scripts/gerar-starter.py --lint /private/var/folders (test_gerar_starter.Lint.test_at004_a_copia_crua_reprova_e_a_gerada_passa)
+   │ .......⏱ 14.1 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-5to9_351/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Recusa.test_at002_lint_do_init_acha_citacao)
+   │ ....⏱ 12.6 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-3afv8dac/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Recusa.test_at007_versao_que_nao_sobe_reprova_antes_de_gravar)
+   │ ...⏱ 14.9 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-br4rkefq/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at002_arquivo_citado_pelo_modo_vai_junto_com_o_fecho)
+   │ .⏱ 11.6 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-dgjuh1yx/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at002_release_gerada_so_do_modo)
+   │ ..⏱ 10.8 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-e7r1bgs4/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at003_modo_quebrado_sai_65_sem_gravar)
+   │ .⏱ 11.9 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-amyjjrnn/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista)
+   │ ⏱ 15.3 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-amyjjrnn/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista)
+   │ ⏱ 13.0 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-amyjjrnn/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista)
+   │ ⏱ 10.9 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-amyjjrnn/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista)
+   │ .⏱ 13.2 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-6fdg9hot/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Trava.test_at006_cada_mudanca_a_mao_sai_1)
+   │ .⏱ 10.3 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-qhguq70k/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Trava.test_at006_gerado_ilegivel_sai_64)
+   │ .⏱ 18.3 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-19syccjz/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Trava.test_at006_os_workflows_rodam_a_trava_antes_dos_testes)
+   │ .⏱ 15.1 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-wsqtmts1/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Trava.test_at006_tudo_igual_sai_0)
+   │ .
+   │ ----------------------------------------------------------------------
+   │ Ran 34 tests in 805.572s
+   │ 
+   │ OK
+   │ PASS: check-versions — 31 skills com versão coerente, comparadas a v2.78.0.
+   │ RESULTADO: VERDE
+   │ → siga para o próximo passo.
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]

@@ -41,3 +41,11 @@ Rodada 3, mesmo revisor e auditor, sobre o código com as 24 execuções prontas
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=3 | campo com recuo não chega ao aviso: a leitura da ficha já reprova, com "indented key 'ato' without a parent key" (`parse_frontmatter`, em `kb_normativo.py`) | nao | EXTERNAL_REVIEW_20261230-183948 | — |
 
 revisor2: dispensado rodada=3 — sem superfície de risco
+
+Rodada 4, uma a mais que o limite de 3, autorizada por Roberto Dias Duarte em 2026-12-31 para que os consertos da rodada 3 também fossem lidos. Mesmo revisor e auditor, sobre o código final já junto com a main. 0 graves e 1 médio, em que os dois concordaram. O médio procede e não foi corrigido: mudar o código pediria uma quinta leitura.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| R1 | MED | REBATIDA_ESCOPO | rodada=4 | procede: endereço escrito sem `https:` (`//tribunal…`) com 11 dígitos de verificador válido gera um aviso a mais, que nunca reprova; registrado para a s3 em `sdd/handoffs/HANDOFF_KB_ACERTOS.md`, seção Falta | nao | EXTERNAL_REVIEW_20261231-084538 | — |
+
+revisor2: dispensado rodada=4 — sem superfície de risco

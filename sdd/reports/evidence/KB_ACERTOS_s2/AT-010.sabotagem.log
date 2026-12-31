@@ -1,0 +1,21 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at010_
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if CPF_CNPJ.search(» → «if False and CPF_CNPJ.search(» (clone de HEAD 4b72e95f)
+# sem a sabotagem: exit 0
+.F
+======================================================================
+FAIL: test_f107s2_at010_cpf_e_cnpj_com_pontuacao_reprovam (test_f107_kb_s2.Acertos.test_f107s2_at010_cpf_e_cnpj_com_pontuacao_reprovam)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 300, in test_f107s2_at010_cpf_e_cnpj_com_pontuacao_reprovam
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+WARN: log.md: last revisar/lint (or first entry) on 2026-09-27, 95 days ago (limit 90) — offer the Revisar mode (references/manutencao.md)
+PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 6 source(s), 1 table(s), 1 case(s))
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.543s
+
+FAILED (failures=1)
+exit 1

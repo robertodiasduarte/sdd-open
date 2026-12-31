@@ -1,0 +1,16 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at009
+F
+======================================================================
+FAIL: test_f107s2_at009_versao_e_historico (test_f107_kb_s2.Acertos.test_f107s2_at009_versao_e_historico)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 274, in test_f107s2_at009_versao_e_historico
+    self.assertGreaterEqual(tuple(map(int, v.split("."))), (2, 6, 0))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2, 5, 0) not greater than or equal to (2, 6, 0)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (failures=1)
+[exit=1]

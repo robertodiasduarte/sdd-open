@@ -1,0 +1,23 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at008_
+# sabotagem: .agents/skills/sdd-kb/references/pesquisar.md: «até 20 páginas» → «até 30 páginas» (clone de HEAD 4b72e95f)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_f107s2_at008_execucoes_refeitas (test_f107_kb_s2.Acertos.test_f107s2_at008_execucoes_refeitas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 220, in test_f107s2_at008_execucoes_refeitas
+    self.assertIn("RESULTADO: VERDE", self.conferidor(F93))
+                                      ~~~~~~~~~~~~~~~^^^^^
+  File "<copia>/tests/test_f107_kb_s2.py", line 105, in conferidor
+    self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : FALHA texto da skill: mudou depois das execuções: references/pesquisar.md
+RESULTADO: VERMELHO — 6 casos, 18 execuções, 1 falha(s)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.166s
+
+FAILED (failures=1)
+exit 1

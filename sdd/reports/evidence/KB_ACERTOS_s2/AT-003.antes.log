@@ -1,0 +1,28 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at003
+FF
+======================================================================
+FAIL: test_f107s2_at003_tabela_de_atos (test_f107_kb_s2.Acertos.test_f107s2_at003_tabela_de_atos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 176, in test_f107s2_at003_tabela_de_atos
+    self.assertIn(a, linhas[ato][1], ato)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Regimento Interno do CARF, art. 99' not found in ' os mesmos artigos, que exigem a manifestação ' : Repercussão geral ou recurso repetitivo sem essa manifestação
+
+======================================================================
+FAIL: test_f107s2_at003_trechos_oficiais_guardados (test_f107_kb_s2.Acertos.test_f107s2_at003_trechos_oficiais_guardados)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 184, in test_f107s2_at003_trechos_oficiais_guardados
+    fontes = json.loads(self.evidencia(PROVA / "fontes-oficiais.json").read_text(encoding="utf-8"))["fontes"]
+                        ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tests/test_f107_kb_s2.py", line 94, in evidencia
+    self.assertTrue(caminho.exists(), f"falta {caminho.relative_to(RAIZ).as_posix()}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : falta sdd/reports/evidence/KB_ACERTOS_s2/fontes-oficiais.json
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.017s
+
+FAILED (failures=2)
+[exit=1]
