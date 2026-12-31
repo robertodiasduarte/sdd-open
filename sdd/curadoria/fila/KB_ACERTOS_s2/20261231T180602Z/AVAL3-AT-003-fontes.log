@@ -1,0 +1,43 @@
+$ curl -sSL <endereço oficial> -o <tmp>/arquivo.pdf; shasum -a 256; pdftotext -layout (baixados em 2026-12-31, só leitura)
+nt151.pdf sha256 a4aaaa181522b43c
+nt161.pdf sha256 33ad7fa015878a9e
+nt162.pdf sha256 31e2a73c09055732
+ato.pdf sha256 4a76f0afbf306557
+--- v1.51, p. 42
+ UB12-10     55/65 Não informado grupo de imposto IBS e CBS (grupo: det/imposto/IBSCBS)                           Obrig. 1115 Rejeição: Grupo IBSCBS não informado [nItem: 999]
+                   Exceção 1: Não se aplica à NFe de devolução de mercadorias (tag: finNFe = 4) ou NFe
+                       complementar (tag: finNFe = 2) que referencia NFe com data de emissão anterior a
+                       2026 2027.
+                   Exceção 2: Não se aplica caso informado campo cProdANP (id: LA02) e produto está
+                       presente na Tabela de Combustíveis Sujeitos à Tributação Monofásica (coluna
+                       cProdANP).
+                   Observação 1: implementação em homologação para NFe com data de emissão maior
+                       ou igual a 01/07/2026 e emitente com CRT 3=Regime Normal.
+                   Observação 2: implementação em produção para NFe com data de emissão maior ou
+                       igual a 03/08/2026 e emitente com CRT 3=Regime Normal.
+                   Observação 3: implementação em produção para emitente com CRT com 1=Simples
+                       Nacional, 2=Simples Nacional, excesso sublimite de receita bruta ou 4=Simples
+                       Nacional - Microempreendedor Individual – MEI a partir 04/01/2027.
+                   Observação 2: implementação futura para produção.
+                   Observação 3: Tabela de Combustíveis Sujeitos à Tributação Monofásica publicada na
+                       aba “Documentos”, opção “Diversos” do Portal Nacional da Nota Fiscal Eletrônica.
+(na imagem da página, as Observações 2 e 3 de produção e o ano 2026 estão riscados; na p. 7, a linha 03/08/2026 também)
+--- v1.61, p. 51
+ UB12-10     55/65 Não informado grupo de imposto IBS e CBS (grupo: det/imposto/IBSCBS)                      Obrig. 1115 Rejeição: Grupo IBSCBS não informado [nItem: 999]
+                   Exceção 1: Não se aplica à NFe de devolução de mercadorias (tag: finNFe = 4) ou NFe
+                       complementar (tag: finNFe = 2) que referencia NFe com data de emissão anterior a
+                       2027.
+                       Nota: No caso de NF-e de Devolução de mercadorias (tag: finNFe = 4), a chave de
+                           acesso pode estar referenciada no cabeçalho (grupo: NFref, id: BA01) ou no item
+                           (grupo: DFeReferenciado, id: VC01).
+                   Exceção 2: Não se aplica caso informado campo cProdANP (id: LA02) e produto está
+                       presente na Tabela de Combustíveis Sujeitos à Tributação Monofásica (coluna
+                       cProdANP).
+                   Observação 1: implementação em homologação para NFe com data de emissão maior
+                       ou igual a 01/07/2026 e emitente com CRT 3=Regime Normal.
+                   Observação 2: implementação futura para produção.
+--- Ato Conjunto 4/2026
+              I - Nota Fiscal Eletrônica - NF-e, modelo 55: 3 de agosto de 2026;
+            § 1º Para os contribuintes optantes pelo Simples Nacional, a obrigatoriedade de emissão
+dos documentos de que tratam os incisos do caput deste artigo iniciar-se-á em 1º de janeiro de 2027.
+--- CARF: o PDF do Regimento em gov.br/carf respondeu com página HTML, sem o texto; a consulta de normas da Receita só abre com navegador

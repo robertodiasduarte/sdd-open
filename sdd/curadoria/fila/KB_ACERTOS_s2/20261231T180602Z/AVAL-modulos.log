@@ -1,0 +1,82 @@
+$ echo test_f107_kb_s2 test_sdd_kb_normativo test_sdd_kb_pesquisar test_sdd_kb test_f32_kb_wiki test_kb_dominios test_gerar_starter | xargs -n 1 -P 3 sh -c 'python3 -B -m unittest discover -s tests -p $0.py'
+== test_f107_kb_s2
+.............................
+----------------------------------------------------------------------
+Ran 29 tests in 7.917s
+
+OK
+exit 0
+== test_f32_kb_wiki
+...............................................................
+----------------------------------------------------------------------
+Ran 63 tests in 7.035s
+
+OK
+exit 0
+== test_gerar_starter
+⏱ 16.4 s: python3 -B <tmp> --tag v (test_gerar_starter.CaminhoDoIniciante.test_at006_sem_comando_no_caminho_sem_terminal)
+.⏱ 14.7 s: python3 -B <tmp> --tag v (test_gerar_starter.Gera.test_at001_gera_as_18_e_nao_toca_no_resto)
+.⏱ 10.5 s: python3 -B <tmp> --tag v (test_gerar_starter.Gera.test_at003_cada_skill_gerada)
+.⏱ 10.4 s: python3 -B <tmp> --tag v (test_gerar_starter.Gera.test_at005_duas_geracoes_iguais_byte_a_byte)
+⏱ 11.7 s: python3 -B <tmp> --tag v (test_gerar_starter.Gera.test_at005_duas_geracoes_iguais_byte_a_byte)
+.⏱ 16.2 s: python3 -B <tmp> --tag v (test_gerar_starter.Gera.test_at007_o_starter_passa_nas_checagens_dele)
+⏱ 22.9 s: python3 -B -m unittest discover -s tests -p test_*.py (test_gerar_starter.Gera.test_at007_o_starter_passa_nas_checagens_dele)
+.⏱ 11.4 s: python3 -B <tmp> --tag v (test_gerar_starter.Gera.test_aval1_kb_gerada_sem_caminho_nem_sync_do_open)
+.⏱ 10.7 s: python3 -B <tmp> --tag v (test_gerar_starter.Gera.test_gerar_de_novo_a_mesma_tag_nao_muda_nada)
+⏱ 12.5 s: python3 -B <tmp> --tag v (test_gerar_starter.Gera.test_gerar_de_novo_a_mesma_tag_nao_muda_nada)
+..⏱ 11.0 s: python3 -B <tmp> --tag v (test_gerar_starter.Gera.test_r2_arquivo_que_saiu_da_semente_sai_do_destino)
+.⏱ 11.8 s: python3 -B <tmp> --tag v (test_gerar_starter.Gera.test_r6_ds_store_no_destino_nao_conta_como_mudanca)
+⏱ 13.5 s: python3 -B <tmp> --tag v (test_gerar_starter.Gera.test_r6_ds_store_no_destino_nao_conta_como_mudanca)
+.⏱ 13.0 s: python3 -B <tmp> --tag v (test_gerar_starter.Gera.test_regra_de_pasta_so_no_markdown_e_o_par_que_define_a_pasta_fica)
+.⏱ 14.0 s: python3 -B <tmp> --tag v (test_gerar_starter.Lint.test_at004_a_copia_crua_reprova_e_a_gerada_passa)
+⏱ 12.1 s: python3 -B <projeto>/scripts/gerar-starter.py --lint <tmp> (test_gerar_starter.Lint.test_at004_a_copia_crua_reprova_e_a_gerada_passa)
+.......⏱ 14.4 s: python3 -B <tmp> --tag v (test_gerar_starter.Recusa.test_at002_lint_do_init_acha_citacao)
+....⏱ 14.6 s: python3 -B <tmp> --tag v (test_gerar_starter.Recusa.test_at007_versao_que_nao_sobe_reprova_antes_de_gravar)
+...⏱ 12.9 s: python3 -B <tmp> --tag v (test_gerar_starter.SkillDeModo.test_at002_arquivo_citado_pelo_modo_vai_junto_com_o_fecho)
+.⏱ 14.4 s: python3 -B <tmp> --tag v (test_gerar_starter.SkillDeModo.test_at002_release_gerada_so_do_modo)
+..⏱ 15.9 s: python3 -B <tmp> --tag v (test_gerar_starter.SkillDeModo.test_at003_modo_quebrado_sai_65_sem_gravar)
+.⏱ 22.4 s: python3 -B <tmp> --tag v (test_gerar_starter.SkillDeModo.test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista)
+⏱ 18.5 s: python3 -B <tmp> --tag v (test_gerar_starter.SkillDeModo.test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista)
+⏱ 19.5 s: python3 -B <tmp> --tag v (test_gerar_starter.SkillDeModo.test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista)
+⏱ 17.4 s: python3 -B <tmp> --tag v (test_gerar_starter.SkillDeModo.test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista)
+⏱ 16.8 s: python3 -B <tmp> --tag v (test_gerar_starter.SkillDeModo.test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista)
+.⏱ 16.8 s: python3 -B <tmp> --tag v (test_gerar_starter.Trava.test_at006_cada_mudanca_a_mao_sai_1)
+.⏱ 13.9 s: python3 -B <tmp> --tag v (test_gerar_starter.Trava.test_at006_gerado_ilegivel_sai_64)
+.⏱ 11.1 s: python3 -B <tmp> --tag v (test_gerar_starter.Trava.test_at006_os_workflows_rodam_a_trava_antes_dos_testes)
+.⏱ 10.7 s: python3 -B <tmp> --tag v (test_gerar_starter.Trava.test_at006_tudo_igual_sai_0)
+.
+----------------------------------------------------------------------
+Ran 34 tests in 526.644s
+
+OK
+exit 0
+== test_kb_dominios
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 1.544s
+
+OK
+exit 0
+== test_sdd_kb
+...⏱ 10.4 s: /bin/bash <projeto>/.agents/skills/sdd-kb/scripts/gate.sh (test_sdd_kb.Gate.test_no_pacote_fica_verde_em_uma_linha)
+..⏱ 15.4 s: /bin/bash <projeto>/bin/sdd-open.sh init --yes --vendors claude (test_sdd_kb.Gate.test_recusa_a_copia_gerada_pelo_init)
+................
+----------------------------------------------------------------------
+Ran 21 tests in 55.600s
+
+OK
+exit 0
+== test_sdd_kb_normativo
+................................................................................................................
+----------------------------------------------------------------------
+Ran 112 tests in 36.551s
+
+OK
+exit 0
+== test_sdd_kb_pesquisar
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 1.117s
+
+OK
+exit 0

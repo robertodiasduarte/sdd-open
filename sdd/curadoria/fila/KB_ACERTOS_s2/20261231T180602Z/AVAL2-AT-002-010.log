@@ -1,0 +1,10 @@
+$ python3 -B <tmp>/av2prog/sonda_strict.py .agents/skills/sdd-kb
+assinada, sem linha: saída 0 []
+STJ pendente de revisão: saída 2 ['FAIL: index.md: base marked PENDENTE DE REVISÃO — --strict refuses an unreviewed normative KB; the professional reviews and signs first']
+STJ PENDENTE DE REVISÃO: saída 2 ['FAIL: index.md: base marked PENDENTE DE REVISÃO — --strict refuses an unreviewed normative KB; the professional reviews and signs first']
+não abriu: STJ: saída 0 []
+não procurado: normas: saída 0 []
+CPF com pontuação: saída 2; número repetido: False
+CNPJ com pontuação: saída 2; número repetido: False
+CNPJ com letra: saída 2; número repetido: False
+exit 0

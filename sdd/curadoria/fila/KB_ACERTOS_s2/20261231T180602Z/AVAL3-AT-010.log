@@ -1,0 +1,12 @@
+$ M=$(git merge-base HEAD origin/main); git diff --stat $M -- sdd/kb scripts/motor_revisao.py scripts/starter sdd/precos; bash .agents/skills/sdd-kb/scripts/gate.sh | tail -2; python3 -B -m unittest discover -v -s tests -p test_f107_kb_s2.py -k at010
+ .../starter/raiz/tests/test_sdd_kb_normativo.py    | 28 +++++++++++-----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
+RESULTADO: VERDE — 10 aceitas, 26 rejeitadas pelo motivo certo, RULE_MAP do exemplo em dia
+test_f107s2_at010_bases_com_a_mesma_saida (test_f107_kb_s2.Acertos.test_f107s2_at010_bases_com_a_mesma_saida) ... ok
+test_f107s2_at010_cpf_e_cnpj_com_pontuacao_reprovam (test_f107_kb_s2.Acertos.test_f107s2_at010_cpf_e_cnpj_com_pontuacao_reprovam) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.232s
+
+OK
+[rc 0]

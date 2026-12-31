@@ -1,0 +1,13 @@
+$ bash <tmp>/sab.sh <tmp>
+at001 · UB12-10-EXC1.md · '(`finNFe` 2)' -> '(`finNFe` 3)' · VERMELHO · FAILED (failures=1)
+at001 · quick-reference.md · 'sem data (implementação futura)' -> 'desde 2026-08-03' · VERMELHO · FAILED (failures=1)
+at001 · ano-teste-2026.md · 'não está regular só por isso' -> 'está regular' · VERMELHO · FAILED (failures=1)
+at002 · normativo.md · 'recusa uma base já assinada' -> 'não muda nada' · VERMELHO · FAILED (failures=1)
+at003 · normativo.md · 'art. 123, § 4º' -> 'art. 122, § 4º' · VERMELHO · FAILED (failures=1)
+at003 · normativo.md · 'art. 99' -> 'art. 98' · VERMELHO · FAILED (failures=1)
+at006 · validate_kb.py · '            warn(f"fontes/fichas/{nome}: {n} number' -> '            fail(f"fontes/fichas/{nome}: {n} number' · VERMELHO · FAILED (failures=1)
+at007 · validate_kb.py · 'len(set(d)) > 1 and ' -> '' · VERMELHO · FAILED (failures=1)
+at008 · textos.json · '": "' -> '": "0' · VERMELHO · FAILED (failures=1)
+at009 · cases.json · '2.6.0' -> '2.5.0' · VERMELHO · FAILED (failures=1)
+at010 · validate_kb.py · 'if n:' -> 'if True:' · VERMELHO · FAILED (failures=1)
+exit 0

@@ -1,0 +1,151 @@
+$ python3 -B <tmp>/av2prog/sonda_cpf.py .agents/skills/sdd-kb
+sem mudança: [(0, [], False), (0, [], False)]
+== tem de avisar
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | Parte: <cpf>.
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | CPF <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | CPF: <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | CPF nº <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | C.P.F. <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | Contribuinte <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | O autor, Fulano, <cpf>, recorreu.
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | - titular: <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | processo nº 55. CPF <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | Acórdão nº 7, CPF <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | processo do contribuinte de CPF <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | Fulana de Tal (<cpf>)
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | O recurso foi negado. <cpf>
+== tem de calar
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | processo nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Processo nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | PROCESSO Nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | processo n° <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | processo no <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | processo <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | acórdão <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Acórdão nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | REsp <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | REsp nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | AREsp <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | EREsp nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | AgInt no REsp nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Processo SEI nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | processo judicial eletrônico (PJe) nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Processo administrativo fiscal nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | PAF nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Auto de infração nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Instrução normativa nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | RHC nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | HC <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | RE nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | ARE <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | ADI nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Rcl nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Apelação cível nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Agravo de instrumento nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Ação rescisória nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Ação civil pública nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Mandado de segurança nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | MS nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Embargos de divergência nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Embargos de declaração em agravo regimental nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Parecer PGFN nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Parecer normativo Cosit nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Solução de consulta nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Solução de Consulta Cosit nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Solução de divergência nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Portaria MF nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Decreto nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Lei complementar nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Súmula CARF nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Resolução nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Ato declaratório interpretativo nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Nota técnica nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Tema repetitivo nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Conflito de competência nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Reexame necessário nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Remessa necessária nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Suspensão de liminar nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | PUIL nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Processo eletrônico 1ª Vara Federal nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | processo de origem: <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Processo TRF4 nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Processo principal nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | processo conexo <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Processos apensados: <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | número do processo: <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Autos nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Despacho decisório nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | PER/DCOMP nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | **Processo:** <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | processo `<cpf>`
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | | Processo nº | <cpf> |
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Processo nº⏎<cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | processos nº <cpf> e <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | processo RUIM <verificador ruim>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Parte: <verificador ruim>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Parte: <onze iguais>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Parte: 9<cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Parte: <cpf>9
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Parte: <cpf>/2026-11
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | https://scon.stj.jus.br/doc/<cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | https://x.gov.br/a?b=<cpf>&c=1
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | [ato](https://x.gov.br/<cpf>)
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | <https://x.gov.br/<cpf>>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | www.stj.jus.br/doc/<cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | scon.stj.jus.br/doc/<cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | //scon.stj.jus.br/doc/<cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | processo.stj.jus.br/x/<cpf>.pdf
+== campos e id
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | ato: Acórdão <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | ato: Coisa <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | superada_por: TRF <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | base_do_vinculo: art. 1º, <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | orgao: Tribunal <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | ato: Acórdão, CPF <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | id do ato = ACORDAO-<cpf>
+texto do aviso: WARN: fontes/fichas/ATO-FICTICIO-2026.md: 1 number(s) of 11 digits in the record may be a CPF without dots — if so, remove it before the commit; if it is the number of a case, write `processo nº` before it
+falhas: 9
+exit 0
+$ python3 -B <tmp>/av2prog/sonda_cpf2.py .agents/skills/sdd-kb
+sem mudança: [(0, [], False), (0, [], False)]
+== tem de avisar
+FALHA avisa=não/não esperado=sim saída=0/0 vazou=False | Autor: João da Silva, de Florianópolis/SC, <cpf>.
+FALHA avisa=não/não esperado=sim saída=0/0 vazou=False | Fulana de Tal, Campo Grande/MS, <cpf>
+FALHA avisa=não/não esperado=sim saída=0/0 vazou=False | João (Joinville, SC) <cpf>
+FALHA avisa=não/não esperado=sim saída=0/0 vazou=False | Contribuinte domiciliado em SC: <cpf>
+FALHA avisa=não/não esperado=sim saída=0/0 vazou=False | Advogado OAB/SC, <cpf>
+FALHA avisa=não/não esperado=sim saída=0/0 vazou=False | Interessado: Fulano, residente em Dourados - MS, <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | Fulano, <cpf>, é autor da ação.
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | recorrente: Fulano - <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | Fulano, de Curitiba/PR, <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | Parte inscrita sob nº <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | documento <cpf>
+ok    avisa=sim/sim esperado=sim saída=0/0 vazou=False | identificação do sócio <cpf>
+== tem de calar
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Processos apensados: <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | processo apenso nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | processo conexo <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | processo relacionado: <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | processo físico <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | Processo CARF <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | processo antigo nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | processo de cobrança nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Processo originário: <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Processo paradigma: <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | processo piloto: <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Processo RFB <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Processo (número antigo): <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Ato declaratório interpretativo nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Ato declaratório executivo nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | ato nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Conflito de competência nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Remessa necessária nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Reexame necessário nº <cpf>
+ok    avisa=não/não esperado=não saída=0/0 vazou=False | acórdão recorrido nº <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | acórdão paradigma <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | Acórdão DRJ <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | acórdão da 3ª Turma <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | REsp repetitivo <cpf>
+FALHA avisa=sim/sim esperado=não saída=0/0 vazou=False | recurso repetitivo <cpf>
+falhas: 25
+exit 0

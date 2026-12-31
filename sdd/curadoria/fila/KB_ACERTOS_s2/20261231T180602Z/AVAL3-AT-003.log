@@ -1,0 +1,18 @@
+$ grep -nE '^\| (Reperc|Solu|Súmula)|^\(a\)' .agents/skills/sdd-kb/references/normativo.md; git show v2.78.0:.agents/skills/sdd-kb/references/normativo.md | grep -E '^\| (Reperc|Solu|Súmula)'; python3 -B -c "import json;[print(f['texto'],'|',f['endereco'],'|',f['lida_em'],'|',f['sha256_inicio'],'|',[t['onde'] for t in f['trechos']]) for f in json.load(open('sdd/reports/evidence/KB_ACERTOS_s2/fontes-oficiais.json',encoding='utf-8'))['fontes']]"
+81:| Repercussão geral ou recurso repetitivo com manifestação da PGFN | `administracao` | Lei 10.522/2002, arts. 19 e 19-A |
+82:| Repercussão geral ou recurso repetitivo sem essa manifestação | `julgadores` | os mesmos artigos, que exigem a manifestação; Regimento Interno do CARF, art. 99: os conselheiros reproduzem a decisão de mérito transitada em julgado (a) |
+83:| Solução de Consulta Cosit e Solução de Divergência | `administracao` | IN RFB 2.058/2021, arts. 33, I, e 39, § 2º: efeito vinculante no âmbito da Receita Federal (a) |
+84:| Súmula do CARF com ato do Ministro da Fazenda | `administracao` | Regimento Interno do CARF, art. 129: obriga a administração tributária federal, desde a publicação do ato no Diário Oficial (a) |
+85:| Súmula do CARF sem esse ato | `julgadores` | Regimento Interno do CARF, art. 123, § 4º: observada pelos órgãos que julgam o processo administrativo fiscal (a) |
+88:(a) Redação vigente lida em 2026-12-30 na consulta de normas da Receita Federal: [IN RFB 2.058/2021](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/122079) e [Regimento Interno do CARF, Portaria MF 1.634/2023](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/135413). Os dois mudam: confira a redação atual do artigo antes de escrever `base_do_vinculo`.
+| Repercussão geral ou recurso repetitivo com manifestação da PGFN | `administracao` | Lei 10.522/2002, arts. 19 e 19-A |
+| Repercussão geral ou recurso repetitivo sem essa manifestação | `julgadores` | os mesmos artigos, que exigem a manifestação |
+| Solução de Consulta Cosit e Solução de Divergência | `administracao` | IN RFB 2.058/2021 (a) |
+| Súmula do CARF com ato do Ministro da Fazenda | `administracao` | Regimento Interno do CARF (a) |
+| Súmula do CARF sem esse ato | `julgadores` | Regimento Interno do CARF (a) |
+NT 2025.002-RTC, v1.51 | https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=04BIflQt1aY= | 2026-12-30 | a4aaaa181522b43c | ['p. 42, UB12-10, Exceção 1', 'p. 42, UB12-10, Observação 1', 'p. 42, UB12-10, Observação 2']
+NT 2025.002-RTC, v1.61 | https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=04BIflQt1aY= | 2026-12-30 | 33ad7fa015878a9e | ['campo B25, finNFe', 'p. 51, UB12-10, Observação 2']
+Ato Conjunto RFB/CGIBS nº 4/2026 | https://www.cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf | 2026-12-30 | 4a76f0afbf306557 | ['art. 1º, I', 'art. 1º, § 1º']
+IN RFB 2.058/2021 | https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/122079 | 2026-12-30 | 7d6eec03a58900eb | ['art. 33, I', 'art. 39, § 2º']
+Regimento Interno do CARF, Portaria MF 1.634/2023 | https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/135413 | 2026-12-30 | c322b483a56e9698 | ['art. 99', 'art. 123, § 4º', 'art. 129', 'art. 129, § 2º']
+[rc 0]

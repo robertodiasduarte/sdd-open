@@ -1,0 +1,12 @@
+$ python3 -B <tmp>/sonda4.py <projeto>/.agents/skills/sdd-kb <tmp>/sc
+ok    processo nº <cpf válido>                             exit=0 aviso=False esperado=False
+FALHA Processo SEI nº <cpf válido>                         exit=0 aviso=True esperado=False
+FALHA processo judicial eletrônico (PJe) nº <cpf válido>   exit=0 aviso=True esperado=False
+FALHA Auto de infração nº <cpf válido>                     exit=0 aviso=True esperado=False
+FALHA Instrução normativa nº <cpf válido>                  exit=0 aviso=True esperado=False
+FALHA RHC nº <cpf válido>                                  exit=0 aviso=True esperado=False
+ok    https://scon.stj.jus.br/doc/<cpf válido>             exit=0 aviso=False esperado=False
+ok    www.stj.jus.br/doc/<cpf válido>                      exit=0 aviso=False esperado=False
+FALHA scon.stj.jus.br/doc/<cpf válido>                     exit=0 aviso=True esperado=False
+FALHA //scon.stj.jus.br/doc/<cpf válido>                   exit=0 aviso=True esperado=False
+exit 0
