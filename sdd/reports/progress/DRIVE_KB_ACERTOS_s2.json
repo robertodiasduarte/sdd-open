@@ -53,6 +53,14 @@
    "exit": 0,
    "log": "sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r5.log",
    "impressao": "104a406aa1e833a95fb4f992e6f4a7f599593624bdd5ff367fe6c017a476ba9c"
+  },
+  {
+   "n": 6,
+   "rodada": 2,
+   "commit": "6b2826fc6ab6209c32694790ff5db48d5af97d9d",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r6.log",
+   "impressao": "104a406aa1e833a95fb4f992e6f4a7f599593624bdd5ff367fe6c017a476ba9c"
   }
  ],
  "trocas_gate": [
@@ -65,13 +73,20 @@
    ]
   }
  ],
- "recibos": [],
+ "recibos": [
+  "Revisões NBC e RTC só no que a mudança toca; desfazer: rodar as revisões inteiras",
+  "Revisão externa antes de refazer as 24 execuções, para não refazê-las duas vezes; desfazer: nada a desfazer",
+  "Conferidor da F93 aceita a página citada pelo número do candidato; desfazer: git revert do conferir.py e refazer a execução",
+  "Título da UB12-10-EXC1 mantido com 'não exige'; desfazer: mudar o título e refazer as 24 execuções",
+  "Achado grave da 5ª leitura externa rebatido com execução, sem mudar o código; desfazer: reabrir a linha N1 da rodada 5 no ledger",
+  "Aviso às sessões da F106 e do IRPF sobre o prova_revisor.py, sem mexer no arquivo; desfazer: nada a desfazer"
+ ],
  "repeticao": {
   "chave": "",
   "n": 0
  },
- "motivo": "",
- "detalhe": "",
+ "motivo": "gate-verde",
+ "detalhe": "Rodadas vermelhas: 1 de 3.",
  "parada_gate": "",
  "avisou_paradas": false
 }

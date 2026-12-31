@@ -28,3 +28,9 @@ rodada: 2/3
 O teste final passou (log: sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r5.log). Ainda não publiquei nada.
 RESULTADO: CONTINUAR
 → rode o avaliador de contexto fresco, grave o BUILD_REPORT e chame concluir.
+▶ rodando o teste final; isso pode levar alguns minutos.
+ACAO: AVALIAR_E_RELATAR
+rodada: 2/3
+O teste final passou (log: sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r6.log). Ainda não publiquei nada.
+RESULTADO: CONTINUAR
+→ rode o avaliador de contexto fresco, grave o BUILD_REPORT e chame concluir.

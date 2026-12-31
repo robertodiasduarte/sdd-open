@@ -122,7 +122,7 @@ lint: slot vazio
 | Test | Result |
 |------|--------|
 | Verify Gate, rodada 1 | ❌ exit 2: o teste espelho do Starter esperava as datas antigas (`evidence/KB_ACERTOS_s2/DRIVE-gate-r1.log`) |
-| Verify Gate, 2ª à 5ª execuções | ✅ exit 0 (`evidence/KB_ACERTOS_s2/DRIVE-gate-r5.log`) |
+| Verify Gate, 2ª à 6ª execuções | ✅ exit 0 (`evidence/KB_ACERTOS_s2/DRIVE-gate-r6.log`) |
 | `docs-varredura` | ✅ verde |
 | Suíte inteira, sobre o código final junto com a main e com a correção da saída do `prova_revisor.py` (2026-12-31) | 5755 testes: 5736 verdes, 18 pulados, 1 falha conhecida, que não é desta fatia: `test_python_resolver.Limpeza` reprova só na sessão do agente |
 
@@ -130,7 +130,7 @@ lint: slot vazio
 
 ## Qualidade (avisos)
 
-> Só o código novo ou alterado desde `origin/main` (6651a19). Aviso: não reprova.
+> Só o código novo ou alterado desde `origin/main` (3851849). Aviso: não reprova.
 
 ### Complexidade
 
@@ -216,7 +216,7 @@ avaliador: PASS no 4º ciclo, `sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-1006
 | AT-009 | A versão da skill **shall** ser 2.6.0 nos lugares que a declaram, e o `CHANGELOG.md` **shall** trazer o antes, o depois e a fonte das correções dos itens 1 e 3 | `evidence/KB_ACERTOS_s2/AT-009.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-009.log`, `evidence/KB_ACERTOS_s2/AT-009.sabotagem.log` |
 | AT-010 | The system **shall continue to** reprovar CPF e CNPJ com pontuação, dar às 12 bases de `sdd/kb/` a mesma saída do validador da v2.78.0, e manter sem mudança `sdd/kb/`, `scripts/motor_revisao.py`, `sdd/precos/` e `scripts/starter/`, fora o teste espelho da `sdd-kb` | `evidence/KB_ACERTOS_s2/AT-010.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-010.log`, `evidence/KB_ACERTOS_s2/AT-010.sabotagem.log` |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 · `evidence/KB_ACERTOS_s2/DRIVE-gate-r5.log`
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 · `evidence/KB_ACERTOS_s2/DRIVE-gate-r6.log`
 
 ---
 

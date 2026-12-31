@@ -1,15 +1,15 @@
 # DRIVE_REPORT: KB_ACERTOS_s2
 
-A construção parou e precisa de você. Nada foi publicado. Rodadas vermelhas: 1 de 3.
+O teste final passou e os relatórios estão prontos. Nada foi publicado. Rodadas vermelhas: 1 de 3.
 
 | Campo | Valor |
 |---|---|
-| Motivo | bloqueio-humano |
+| Motivo | gate-verde |
 | DEFINE | `sdd/features/DEFINE_KB_ACERTOS_s2.md` |
 | Commit inicial | `9d81fe84d7a4` |
 | Teste final | `for n in 001 002 003 004 005 006 007 008 009 010; do grep -qE 'def test_f107s2_at'$n'_' tests/test_f107_kb_s2.py \|\| { echo sem teste: AT-$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py scripts/starter sdd/precos ':(exclude)scripts/starter/raiz/tests/test_sdd_kb_normativo.py' && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py --autoteste && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py --autoteste && for b in sdd/kb/*/; do python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b \|\| exit 1; done && bash .agents/skills/sdd-kb/scripts/gate.sh && echo test_f107_kb_s2 test_sdd_kb_normativo test_sdd_kb_pesquisar test_sdd_kb test_f32_kb_wiki test_kb_dominios test_gerar_starter \| xargs -n 1 -P 3 sh -c 'python3 -B -m unittest discover -s tests -p $0.py' && python3 scripts/check-versions.py --base v2.78.0` |
 
-o avaliador reprovou também no 3º ciclo, por abreviaturas de número; falta a decisão de corrigir e conferir de novo
+Rodadas vermelhas: 1 de 3.
 
 ## Testes finais
 
@@ -19,10 +19,23 @@ o avaliador reprovou também no 3º ciclo, por abreviaturas de número; falta a 
 | 2 | 2 | `4b72e95f316f` | 0 | `sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r2.log` |
 | 3 | 2 | `10d75158407c` | 0 | `sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r3.log` |
 | 4 | 2 | `63cc0ad915bf` | 0 | `sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r4.log` |
+| 5 | 2 | `c5e9bf04afa8` | 0 | `sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r5.log` |
+| 6 | 2 | `6b2826fc6ab6` | 0 | `sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r6.log` |
 
 ## Commits desde o início
 
+- 6b2826fc Merge remote-tracking branch 'origin/main' into kb-acertos
+- de3a17be docs(F107 s2): resultado da suíte inteira sobre o código final
+- 320e551a docs(F107 s2): BUILD_REPORT completo, avaliador aprovado no 4º ciclo
+- 38518499 fix(PROVA_SAIDA_WINDOWS): o ajuste da saída também no __main__, como a guarda da F16W exige
+- f5565295 docs(F107 s2): 5ª leitura da revisão externa, sobre o diff inteiro, sem grave aberto
+- 61b3dd09 Merge remote-tracking branch 'origin/main' into kb-acertos
+- d2dd6f69 test(F107 s2): avaliação do ciclo 4 aprovada, provas e teste final sobre o conserto do ciclo 3
+- c5e9bf04 fix(sdd-kb): "número" abreviado não gera aviso de CPF; o aceite é a lista de formas testadas (F107 s2)
+- 78f110f6 docs(sdd): avaliação do ciclo 3 e construção parada à espera de decisão (F107 s2)
+- 6651a19a release(PROVA_SAIDA_WINDOWS): a prova dos revisores imprime em UTF-8 no Windows quando importada
 - 7455fa89 test(F107 s2): provas, 14 sabotagens e teste final sobre o conserto do ciclo 2
+- dfa57ece fix(PROVA_SAIDA_WINDOWS): a prova dos revisores imprime em UTF-8 também quando outro programa a importa
 - 63cc0ad9 fix(sdd-kb): SC e MS como estados não calam o aviso de CPF; mais nomes de processo e limite escrito (F107 s2)
 - 1f91b637 docs(sdd): avaliação do ciclo 2 e construção bloqueada à espera de decisão (F107 s2)
 - 76fa03ab test(F107 s2): provas, 13 sabotagens e teste final sobre o código corrigido
@@ -79,6 +92,11 @@ o avaliador reprovou também no 3º ciclo, por abreviaturas de número; falta a 
 
 ## Decidi sozinho
 
-Nada.
+- Revisões NBC e RTC só no que a mudança toca; desfazer: rodar as revisões inteiras
+- Revisão externa antes de refazer as 24 execuções, para não refazê-las duas vezes; desfazer: nada a desfazer
+- Conferidor da F93 aceita a página citada pelo número do candidato; desfazer: git revert do conferir.py e refazer a execução
+- Título da UB12-10-EXC1 mantido com 'não exige'; desfazer: mudar o título e refazer as 24 execuções
+- Achado grave da 5ª leitura externa rebatido com execução, sem mudar o código; desfazer: reabrir a linha N1 da rodada 5 no ledger
+- Aviso às sessões da F106 e do IRPF sobre o prova_revisor.py, sem mexer no arquivo; desfazer: nada a desfazer
 
 Nada foi publicado: publicar é decisão da pessoa, pela sdd-release.
