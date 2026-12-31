@@ -1,5 +1,5 @@
 $ python3 -B -m unittest discover -s tests -p test_f106_s3_conferentes.py -k test_s3_at009_
-# sabotagem: scripts/prova_revisor.py: «return ("até " if m["incertas"] else "") + usd(m["custo"][1])» → «return usd(m["custo"][1])» (cópia de HEAD 4352e620)
+# sabotagem: scripts/prova_revisor.py: «return ("até " if m["incertas"] else "") + usd(m["custo"][1])» → «return usd(m["custo"][1])» (cópia de HEAD 029228de)
 # sem a sabotagem: exit 0
 F
 ======================================================================
@@ -7,13 +7,13 @@ FAIL: test_s3_at009_custou_ate_quando_falta_valor (test_f106_s3_conferentes.Regr
 A frase do revisor (achado R1 da rodada 5 da s2) e a dos outros papéis dizem o mesmo que a tabela.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.WF2bDe/copia/tests/test_f106_s3_conferentes.py", line 466, in test_s3_at009_custou_ate_quando_falta_valor
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.8vLKuz/copia/tests/test_f106_s3_conferentes.py", line 479, in test_s3_at009_custou_ate_quando_falta_valor
     self.assertIn("**Modelo recomendado: bom.** Achou 25 defeitos e custou até US$ 3.0000.", t)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '**Modelo recomendado: bom.** Achou 25 defeitos e custou até US$ 3.0000.' not found in '\n## Recomendação\n\n**Modelo recomendado: bom.** Achou 25 defeitos e custou US$ 3.0000.\n\n- Eliminado: ruim, porque achou 9 dos 20 defeitos graves, menos da metade.\n- Quem mais achou: bom, com 25 defeitos.\n- Regra: até 5% de falhas; pelo menos metade dos 20 defeitos graves; até 3 defeitos a menos que o melhor; entre esses, o menor custo. Os achados nos casos limpos não entram na conta.\n- Preço usado, bom: US$ 2.5 por milhão de tokens de entrada e US$ 10 de saída, conferido em 2026-12-30.\n- Preço usado, ruim: US$ 2.5 por milhão de tokens de entrada e US$ 10 de saída, conferido em 2026-12-30.\n\nNada foi mudado. Quem troca o revisor é você, pela skill `sdd-configurar-revisores`.'
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.008s
+Ran 1 test in 0.096s
 
 FAILED (failures=1)
 [exit=1]

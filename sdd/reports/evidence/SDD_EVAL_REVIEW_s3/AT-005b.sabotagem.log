@@ -1,12 +1,12 @@
 $ python3 -B -m unittest discover -s tests -p test_f106_s3_conferentes.py -k test_s3_at005_
-# sabotagem: scripts/prova_conferentes.py: «n["derrubou"] * 10 > n["certos"]» → «n["derrubou"] * 5 > n["certos"]» (cópia de HEAD 4352e620)
+# sabotagem: scripts/prova_conferentes.py: «n["derrubou"] * 10 > n["certos"]» → «n["derrubou"] * 5 > n["certos"]» (cópia de HEAD 029228de)
 # sem a sabotagem: exit 0
 .FE...
 ======================================================================
 ERROR: test_s3_at005_fronteiras_dos_cortes (test_f106_s3_conferentes.Regra.test_s3_at005_fronteiras_dos_cortes)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.GuYC1h/copia/tests/test_f106_s3_conferentes.py", line 389, in test_s3_at005_fronteiras_dos_cortes
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.6fdm9R/copia/tests/test_f106_s3_conferentes.py", line 400, in test_s3_at005_fronteiras_dos_cortes
     self.assertIn("derrubou 4 dos 30", corta({i: NEGA for i in range(4)}))
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/case.py", line 1213, in assertIn
@@ -18,14 +18,14 @@ TypeError: argument of type 'NoneType' is not a container or iterable
 FAIL: test_s3_at005_a_regra_contra_a_escrita_a_parte (test_f106_s3_conferentes.Regra.test_s3_at005_a_regra_contra_a_escrita_a_parte)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.GuYC1h/copia/tests/test_f106_s3_conferentes.py", line 436, in test_s3_at005_a_regra_contra_a_escrita_a_parte
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.6fdm9R/copia/tests/test_f106_s3_conferentes.py", line 447, in test_s3_at005_a_regra_contra_a_escrita_a_parte
     self.assertEqual(set(quem), a_mao([(n, [(o in pc.CERTAS, v) for _, o, v in r], int(c)) for n, r, c in ms]))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Items in the first set but not the second:
 'y'
 
 ----------------------------------------------------------------------
-Ran 6 tests in 5.395s
+Ran 6 tests in 6.647s
 
 FAILED (failures=1, errors=1)
 [exit=1]

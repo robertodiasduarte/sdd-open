@@ -17,6 +17,7 @@ revisor2: dispensado rodada=2 — sem superfície de risco
 Rodada 3 do código: 2 graves do revisor. O R1 repete o da rodada 1, e o desempate voltou a negá-lo. O R2 procede e foi aplicado. O R3, leve,
 também. Os 2 achados novos do auditor não procedem.
 revisor2: dispensado rodada=3 — sem superfície de risco
+Limite de 3 rodadas (D4): Roberto escolheu "mais 1 rodada" em 2026-12-31, sem grave em aberto e com a correção do R2 por reler.
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
