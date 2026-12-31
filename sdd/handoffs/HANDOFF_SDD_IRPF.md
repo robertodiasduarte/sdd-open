@@ -9,8 +9,8 @@
 | **Feature** | SDD_IRPF |
 | **Código** | F103 |
 | **Objetivo** | o aluno contador ter, no fim do Define, uma revisão dos requisitos contra as regras do imposto de renda da pessoa física e da retenção feita por quem paga a ela, com achados que ele decide um a um |
-| **Status** | 🚢 s1 (a base) publicada em 2026-12-29 e s2 (a skill `sdd-irpf-review` 1.0.0) publicada na v2.77.0 em 2026-12-30. A s3, a revisão automática no fim do Define com a trava antes do Design, saiu na v2.78.0 em 2026-12-30. A s4 espera a Receita |
-| **Última sessão** | 2026-12-30 |
+| **Status** | 🚢 s1 (a base) publicada em 2026-12-29 e s2 (a skill `sdd-irpf-review` 1.0.0) publicada na v2.77.0 em 2026-12-30. A s3, a revisão automática no fim do Define com a trava antes do Design, saiu na v2.78.0 em 2026-12-30. O pacote inicial (`sdd-starter` 1.6.2) leva a skill desde 2026-12-31. A s4 espera a Receita |
+| **Última sessão** | 2026-12-31 |
 | **Branch / pasta** | `kb-irpf` · worktree `kb-irpf` (livre desde a s3; a s4 pode usá-la) |
 | **Artefatos** | `sdd/features/BRAINSTORM_SDD_IRPF.md` · `sdd/kb/irpf-legislacao/` · `tests/test_f103_irpf_base.py` · `sdd/features/DEFINE_SDD_IRPF.md` · `sdd/features/DESIGN_SDD_IRPF.md` · `scripts/kb-frescor.py` · `sdd/reports/BUILD_REPORT_SDD_IRPF.md` · `sdd/reviews/GOVERNANCA_REVIEW_SDD_IRPF.md` · `sdd/reviews/LEDGER_REVISAO_SDD_IRPF.md` · `.agents/skills/sdd-irpf-review/` · `sdd/reports/BUILD_REPORT_SDD_IRPF_s2.md` · `sdd/features/DEFINE_SDD_IRPF_s3.md` |
 | **Verify Gate** | s1 verde em 2026-12-29 e s2 em 2026-12-30 (`sdd/reports/evidence/SDD_IRPF_s2/GATE.log`); s3 em 2026-12-30 (`sdd/reports/evidence/SDD_IRPF_s3/GATE.log`). O da s1 volta a reprovar 7 dias depois da última conferência, de propósito |
@@ -33,6 +33,8 @@
 - **Define da s3 (2026-12-30):** 12 ATs, governança com 1 lacuna aplicada, NBC sem alarme e RTC dispensada pelo Roberto. Dois furos de hoje reproduzidos: a trava dá "revisões fechadas" com achado de IRPF sem decisão, e a linha `Revisão IRPF` dispara os alarmes da NBC e da RTC.
 - **Design, Build e publicação da s3 (2026-12-30):** a IRPF roda no passo 14 da `sdd-define`, depois da NBC e da RTC; o `revisoes-define.py` lê a linha `Revisão IRPF` e o relatório; a pergunta do CPF vem antes do primeiro revisor e funciona sem a base. A `sdd-rtc-review` 1.5.0 ganhou as recusas que só a IRPF tinha. Cinco rodadas de revisão externa do código, a última sem achado, e 8 defeitos plantados, todos acusados. Desvios do Design no `BUILD_REPORT_SDD_IRPF_s3.md`.
 - **Pacote da v2.78.0 conferido (2026-12-30):** soma e atestado válidos; num projeto novo, a linha pendente para na trava (exit 5), a pergunta do CPF funciona sem a base e sem mostrar o número, e os três gabaritos passam.
+- **Pacote inicial (2026-12-31):** o `sdd-starter` 1.6.2 saiu da v2.78.2, com 23 skills; as novas são a `sdd-irpf-review` 1.1.0 e a `sdd-rtc-review` 1.5.0. Somas e atestados conferidos nos 23 zips; num projeto fictício, a base foi instalada com 246 regras, o CPF foi barrado sem mostrar o número e os três gabaritos passaram. No starter a revisão não roda sozinha: a `sdd-define` recomenda e o aluno pede.
+- **v2.78.1 sem Release:** a tag existe, mas os testes do Windows reprovaram por um defeito que já estava na main (saída fora de UTF-8 em `scripts/prova_revisor.py`). A v2.78.2 a substitui.
 - **Fila:** 4 fatias, a dependência da F93 e as decisões da F103 estão na main. Conferir: `bash sdd/bin/roadmap.sh decisoes F103`.
 
 ## Falta
@@ -41,7 +43,7 @@
 2. ✨ **Reconferir a liminar dos lucros de 2025 até 2027-03-01**, mesmo sem publicação nova. O site do STF recusa o acesso do agente: quem abre os andamentos é o Roberto.
 3. ✨ **Antes de publicar mudança na base:** refazer as 4 conferências de "O que ainda pode mudar", no `index.md`. As atuais, de 2026-12-29, valem até 2027-01-05.
 4. ✨ `sdd-build` e `sdd-iterate` explicam o exit 5 do Verify Gate sem citar as três revisões, e o `sdd-archive.py` não conhece os relatórios `NBC_REVIEW`, `RTC_REVIEW` e `IRPF_REVIEW`.
-5. ✨ **Pacote inicial:** o gerador já monta 23 skills, com a `sdd-irpf-review`; o repositório público `sdd-starter` só muda quando for gerado e publicado à parte.
+5. ✨ **Próxima geração do `sdd-starter`:** a 1.6.2 leva a `sdd-kb` 2.5.0; a 2.6.0 (F107, v2.79.0) entra quando ele for gerado de novo.
 6. 🐛 A tela do `cpf --exigir` mostra a seta repetida ("→ → troque por um número fictício"). Só aparência.
 7. ✨ Modelo sem preço em `sdd/precos/`: claude-opus-5-6 e claude-haiku-5-5; o custo sai `n/d`.
 
@@ -59,10 +61,12 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_IRPF/`, `sdd/curadoria/fila/SDD_IRPF
 - [x] s2 publicada na v2.77.0 em 2026-12-30
 - [x] Define da s3
 - [x] Design, Build e publicação da s3 na v2.78.0 em 2026-12-30
+- [x] `sdd-starter` 1.6.2 publicado com a skill em 2026-12-31
 - [ ] s4 publicada
 
 ## ⛔ Landmines desta feature
 
+- Antes de enviar uma tag, confira se a main está verde no GitHub. Um defeito que já está nela reprova a sua versão e gasta o número.
 - O exercício 2026 é o ano-calendário 2025. Prazo e limite da declaração de 2026 não valem para 2027, que segue como lacuna.
 - LCI, LCA, CRI, CRA e LIG passam a pagar 5% desde 2027-01-01 (Lei 15.588/2026). O título emitido e integralizado até 2026-12-31 continua isento.
 - Apostas de 2026 (MP 1.394/2026) estão como `premissa`. Conferir se o Congresso votou a MP antes de publicar.
@@ -128,7 +132,7 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_IRPF/`, `sdd/curadoria/fila/SDD_IRPF
 ```text
 Retomar a feature SDD_IRPF (F103, o revisor do IRPF no DEFINE) no SDD Open. Responda em português.
 
-Contexto: a s1 (a base sdd/kb/irpf-legislacao) está na main desde 2026-12-29, a s2 (a skill sdd-irpf-review) saiu na v2.77.0 e a s3 (a revisão roda sozinha no fim da sdd-define, e a trava impede que o DEFINE vá ao Design com achado sem decisão) saiu na v2.78.0, em 2026-12-30. Falta a s4: as regras da declaração do exercício 2027, que esperam a instrução da Receita.
+Contexto: a s1 (a base sdd/kb/irpf-legislacao) está na main desde 2026-12-29, a s2 (a skill sdd-irpf-review) saiu na v2.77.0 e a s3 (a revisão roda sozinha no fim da sdd-define, e a trava impede que o DEFINE vá ao Design com achado sem decisão) saiu na v2.78.0, em 2026-12-30. O sdd-starter 1.6.2 leva a skill desde 2026-12-31. Falta a s4: as regras da declaração do exercício 2027, que esperam a instrução da Receita.
 Pasta: a worktree kb-irpf · branch kb-irpf. Abra a sessão dentro dela.
 Leia primeiro: sdd/handoffs/HANDOFF_SDD_IRPF.md, sdd/kb/irpf-legislacao/index.md (o que falta de 2027) e .agents/skills/sdd-kb/SKILL.md com references/normativo.md.
 
