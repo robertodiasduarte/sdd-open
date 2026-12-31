@@ -5,3 +5,28 @@ Ran 2 tests in 6.097s
 
 OK
 [exit=0]
+
+$ python3 -B scripts/testes-por-modulo.py --paralelo 6 --so test_f16w2_saida,test_f106_s2_recomendacao,test_f106_prova_revisor,test_f106_s3_conferentes   # no cafd97f4
+fatia 1/1: 28 unidade(s), 145 teste(s); teto por unidade 900s; paralelo 6
+test_f106_prova_revisor.Casos[1de2]          OK     testes=7    falhas=0   erros=0   pulados=0      10.6s
+test_f106_prova_revisor.Casos[2de2]          OK     testes=6    falhas=0   erros=0   pulados=0      16.3s
+test_f106_prova_revisor.Corrigir             OK     testes=3    falhas=0   erros=0   pulados=0      16.6s
+test_f106_prova_revisor.Placar[2de2]         OK     testes=5    falhas=0   erros=0   pulados=0      22.8s
+test_f106_prova_revisor.Rodar[1de4]          OK     testes=8    falhas=0   erros=0   pulados=0      22.9s
+test_f106_prova_revisor.Rodar[4de4]          OK     testes=5    falhas=0   erros=0   pulados=0      10.6s
+test_f106_prova_revisor.Placar[1de2]         OK     testes=5    falhas=0   erros=0   pulados=0      28.3s
+test_f106_s2_recomendacao.Conjunto[1de2]     OK     testes=5    falhas=0   erros=0   pulados=0       8.7s
+test_f106_s2_recomendacao.Conjunto[2de2]     OK     testes=4    falhas=0   erros=0   pulados=0      11.1s
+test_f106_s2_recomendacao.Regra[1de2]        OK     testes=8    falhas=0   erros=0   pulados=0       0.4s
+test_f106_s2_recomendacao.Regra[2de2]        OK     testes=7    falhas=0   erros=0   pulados=0       0.3s
+test_f106_prova_revisor.Rodar[2de4]          OK     testes=8    falhas=0   erros=0   pulados=0      33.7s
+test_f106_prova_revisor.Rodar[3de4]          OK     testes=8    falhas=0   erros=0   pulados=0      32.5s
+test_f106_s2_recomendacao.Fluxo[2de2]        OK     testes=7    falhas=0   erros=0   pulados=0      30.7s
+test_f106_s2_recomendacao.Partes             OK     testes=6    falhas=0   erros=0   pulados=0      39.4s
+test_f16w2_saida.Guarda                      OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
+test_f16w2_saida.GuardaEmbutidos             OK     testes=1    falhas=0   erros=0   pulados=0       0.2s
+test_f106_s2_recomendacao.Fluxo[1de2]        OK     testes=8    falhas=0   erros=0   pulados=0      45.5s
+test_f16w2_saida.SaidaCp1252                 OK     testes=3    falhas=0   erros=0   pulados=0       0.7s
+total: 28 unidade(s), 145 teste(s): 0 falha(s), 0 erro(s), 0 pulado(s) em 78.5s
+RESULTADO: VERDE
+[exit=0]
