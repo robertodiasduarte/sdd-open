@@ -18,6 +18,8 @@ Rodada 3 do código: 2 graves do revisor. O R1 repete o da rodada 1, e o desempa
 também. Os 2 achados novos do auditor não procedem.
 revisor2: dispensado rodada=3 — sem superfície de risco
 Limite de 3 rodadas (D4): Roberto escolheu "mais 1 rodada" em 2026-12-31, sem grave em aberto e com a correção do R2 por reler.
+Rodada 4 do código (a extra, sobre a versão final, já com o conserto da saída no Windows): nenhum grave; 1 médio, anotado para a s4.
+revisor2: dispensado rodada=4 — sem superfície de risco
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
@@ -36,4 +38,5 @@ Limite de 3 rodadas (D4): Roberto escolheu "mais 1 rodada" em 2026-12-31, sem gr
 | R3 | LOW | APLICADA | rodada=3 | prova que não é um objeto reprova com o id; teste: test_s3_at002_prova_que_nao_e_um_objeto, vermelho antes | nao | EXTERNAL_REVIEW_20261230-200214 | — |
 | N1 | MED | REBATIDA_EVIDENCIA | rodada=3 | a resposta gravada traz todos os vereditos lidos, também o NOVO; `veredito()` só não o conta na nota | nao | EXTERNAL_REVIEW_20261230-200214 | — |
 | N2 | HIGH | REBATIDA_EVIDENCIA | rodada=3 | `numeros` sai de `registro["modelos"]`, e não das respostas: o modelo de hoje sem resposta aparece com 0 e vira "faltam N chamadas" | nao | EXTERNAL_REVIEW_20261230-200214 | — |
+| R1 | MED | REBATIDA_ESCOPO | rodada=4 | a observação é certa: `"teste": 123` numa prova editada à mão encerra `casos` com erro interno, sem o id. Nenhum modelo é chamado e nenhum dos 60 achados tem isso; o conserto fica anotado para a s4, para não mudar o código depois da revisão final | nao | EXTERNAL_REVIEW_20261231-085459 | — |
 concluída: rodada=D3 design_sha256=d25f3fc57dab6605b3d5ca412def2b7e443dde07f80117b8e84047a801e6b876 EXTERNAL_REVIEW_20261230-185115
