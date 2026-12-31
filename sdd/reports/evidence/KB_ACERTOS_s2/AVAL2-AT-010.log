@@ -1,0 +1,27 @@
+$ validate_kb.py <base> sdd/kb/_index.yaml [--strict], o de hoje contra o da v2.78.0
+sdd/kb/irpf-legislacao/  igual exit 0 avisos-cpf=0
+sdd/kb/irpf-legislacao/ --strict igual exit 2 avisos-cpf=0
+sdd/kb/nbc-agronegocio/  igual exit 0 avisos-cpf=0
+sdd/kb/nbc-agronegocio/ --strict igual exit 2 avisos-cpf=0
+sdd/kb/nbc-ativos/  igual exit 0 avisos-cpf=0
+sdd/kb/nbc-ativos/ --strict igual exit 2 avisos-cpf=0
+sdd/kb/nbc-demonstracoes-contabeis/  igual exit 0 avisos-cpf=0
+sdd/kb/nbc-demonstracoes-contabeis/ --strict igual exit 2 avisos-cpf=0
+sdd/kb/nbc-entidades-sem-fins-lucrativos/  igual exit 0 avisos-cpf=0
+sdd/kb/nbc-entidades-sem-fins-lucrativos/ --strict igual exit 2 avisos-cpf=0
+sdd/kb/nbc-grupos-e-investimentos/  igual exit 0 avisos-cpf=0
+sdd/kb/nbc-grupos-e-investimentos/ --strict igual exit 2 avisos-cpf=0
+sdd/kb/nbc-instrumentos-financeiros/  igual exit 0 avisos-cpf=0
+sdd/kb/nbc-instrumentos-financeiros/ --strict igual exit 2 avisos-cpf=0
+sdd/kb/nbc-pequenas-e-micro/  igual exit 0 avisos-cpf=0
+sdd/kb/nbc-pequenas-e-micro/ --strict igual exit 2 avisos-cpf=0
+sdd/kb/nbc-quadro-geral/  igual exit 0 avisos-cpf=0
+sdd/kb/nbc-quadro-geral/ --strict igual exit 2 avisos-cpf=0
+sdd/kb/nbc-receitas-e-passivos/  igual exit 0 avisos-cpf=0
+sdd/kb/nbc-receitas-e-passivos/ --strict igual exit 2 avisos-cpf=0
+sdd/kb/rtc-documentos-fiscais/  igual exit 0 avisos-cpf=0
+sdd/kb/rtc-documentos-fiscais/ --strict igual exit 2 avisos-cpf=0
+sdd/kb/rtc-legislacao/  igual exit 0 avisos-cpf=0
+sdd/kb/rtc-legislacao/ --strict igual exit 2 avisos-cpf=0
+$ git diff --name-only $(git merge-base HEAD origin/main) -- sdd/kb scripts/motor_revisao.py scripts/starter sdd/precos
+scripts/starter/raiz/tests/test_sdd_kb_normativo.py

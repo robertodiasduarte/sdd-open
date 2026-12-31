@@ -54,8 +54,8 @@
   "chave": "",
   "n": 0
  },
- "motivo": "",
- "detalhe": "",
+ "motivo": "bloqueio-humano",
+ "detalhe": "o avaliador reprovou nos 2 ciclos permitidos; falta a decisão sobre o limite do aviso de CPF",
  "parada_gate": "",
  "avisou_paradas": false
 }
