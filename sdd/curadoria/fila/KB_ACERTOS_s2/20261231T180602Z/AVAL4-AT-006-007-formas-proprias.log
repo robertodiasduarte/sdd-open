@@ -1,0 +1,137 @@
+$ PROJ=<projeto> /usr/bin/python3 -B <tmp>/minhas.py   # formas do avaliador
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | Contribuinte: <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | - <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | **<cpf>**
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | `<cpf>`
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | "<cpf>"
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | C.P.F. <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | CPF/MF nº <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | inscrito no CPF/MF sob o nº <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | CPF: <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | CPF=<cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | CPF\n<cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | | CPF | <cpf> |
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | | Autor | <cpf> |
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | ## <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | Acórdão nº 1 de Fulano. CPF <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | processo CPF <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | processo nº 1 — João, <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | João (SC) <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | Itajaí/SC - <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | Corumbá-MS <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | Naviraí, MS <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | RG <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | Recurso provido. João Silva <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | juntou nos autos. <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | CPF nº<nbsp><cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | João nº <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | Fulano, no. <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | CPF núm. <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | CPF nros. <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | processo nº <cpf2>, de João Silva, <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | processos nºs <cpf2>. João <cpf>
+ok      AT-006 avisa | esperado 1 observado 1 rc 0 | Autor no processo nº <cpf2>: CPF <cpf>
+ok      AT-006 avisa | esperado 2 observado 2 rc 0 | João <cpf> e Maria <cpf2>
+ok      AT-006 avisa | esperado 2 observado 2 rc 0 | CPF <cpf>, CPF <cpf2>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <num>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <num>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | CPF <num>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <num>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <num>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <num>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <num>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <num>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <num>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <num>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <num>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <num>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <num>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | 9<cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <cpf>9
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | 000<cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <cpf>000
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <processo CNJ>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <cpf>/2024-11
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <cpf>-1
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | 2024.<cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | AC<cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <cpf>X
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | https://a.b.gov.br/<cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | <https://a.gov.br/x/<cpf>>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | [x](https://a.gov.br/?q=1&id=<cpf>#t)
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | www.stj.jus.br/<cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | **Processo nº** <cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | processo nº: <cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | PROCESSO Nº <cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | processo nº<nbsp><cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | processo nº `<cpf>`
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | - Processo nº <cpf>\n- Processo nº <cpf2>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | Processo nº <cpf>, REsp <cpf2>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | processo\nnº <cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | processo núm. <cpf>, <cpf2>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | Acórdãos nºs <cpf> e <cpf2>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | MS núm. <cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | SC nros. <cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | REsp Nºs <cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | processos n.ºs <cpf>, <cpf2> e <cpf>
+ok      AT-007 cala | esperado 0 observado 0 rc 0 | AREsp nos. <cpf> e <cpf2>
+
+# campos da ficha
+ok      ato: Coisa <cpf> | esperado 0 observado 0 rc 0
+ok      superada_por: TRF <cpf> | esperado 0 observado 0 rc 0
+ok      base_do_vinculo: art. 1º, <cpf> | esperado 0 observado 0 rc 0
+ok      ato: CPF <cpf> | esperado 1 observado 1 rc 0
+ok      superada_por: João, CPF nº <cpf> | esperado 1 observado 1 rc 0
+ok      base_do_vinculo: CPF: <cpf> | esperado 1 observado 1 rc 0
+ok      orgao: Fulano <cpf> | esperado 1 observado 1 rc 0
+ok      classificada_por: Fulana <cpf> | esperado 1 observado 1 rc 0
+
+# quebra de linha do Windows (CRLF)
+ok      esperado 1 observado 1 rc 0 | Parte: <cpf>.
+ok      esperado 0 observado 0 rc 0 | processo nº <cpf>
+ok      esperado 1 observado 1 rc 0 | processo\n\n<cpf>
+ok      esperado 0 observado 0 rc 0 | processo núm. <cpf>
+
+# a única diferença na saída é a linha do aviso
+() rc 0 0 | linhas a mais: ['WARN: fontes/fichas/ATO-FICTICIO-2026.md: 1 number(s) of 11 digits in the record may be a CPF without dots — if so, remove it before the commit; if it is the number of a case, write `processo nº` before it'] | a menos: []
+('--strict',) rc 0 0 | linhas a mais: ['WARN: fontes/fichas/ATO-FICTICIO-2026.md: 1 number(s) of 11 digits in the record may be a CPF without dots — if so, remove it before the commit; if it is the number of a case, write `processo nº` before it'] | a menos: []
+
+# fora da lista de formas testadas: limite declarado, só relato
+processo | ideal 0 observado 1 rc 0 | processos <cpf>; <cpf2>
+processo | ideal 0 observado 1 rc 0 | ação rescisória <cpf>
+processo | ideal 0 observado 0 rc 0 | ação rescisória nº <cpf>
+processo | ideal 0 observado 1 rc 0 | processo nº <cpf> (relator Fulano), <cpf2>
+processo | ideal 0 observado 0 rc 0 | Processo — <cpf>
+processo | ideal 0 observado 0 rc 0 | processo tombado sob nº <cpf>
+processo | ideal 0 observado 0 rc 0 | proc. nº <cpf>
+processo | ideal 0 observado 1 rc 0 | procs. <cpf>
+processo | ideal 0 observado 0 rc 0 | Proc.: <cpf>
+processo | ideal 0 observado 0 rc 0 | ED no REsp <cpf>
+processo | ideal 0 observado 1 rc 0 | ROT <cpf>
+processo | ideal 0 observado 1 rc 0 | AIRR nº <cpf>
+processo | ideal 0 observado 1 rc 0 | processo número único <cpf>
+processo | ideal 0 observado 0 rc 0 | processo # <cpf>
+processo | ideal 0 observado 0 rc 0 | processo nº. <cpf>
+processo | ideal 0 observado 1 rc 0 | processo nºs. <cpf>
+processo | ideal 0 observado 1 rc 0 | processo numero <cpf>
+processo | ideal 0 observado 1 rc 0 | processo numeros <cpf>
+processo | ideal 0 observado 0 rc 0 | processo n <cpf>
+processo | ideal 0 observado 1 rc 0 | processo Nºˢ <cpf>
+processo | ideal 0 observado 1 rc 0 | acórdão nº <cpf>
+processo | ideal 0 observado 1 rc 0 | acórdão <cpf>
+pessoa | ideal 1 observado 0 rc 0 | recurso do contribuinte nº <cpf>
+pessoa | ideal 1 observado 0 rc 0 | processo da parte autora nº <cpf>, <cpf2>
+pessoa | ideal 1 observado 1 rc 0 | processo do contribuinte João Silva, nº <cpf>
+pessoa | ideal 1 observado 0 rc 0 | processo de João nº <cpf>
+pessoa | ideal 1 observado 0 rc 0 | CPF do autor do processo <cpf>
+pessoa | ideal 1 observado 0 rc 0 | processo <cpf>, João
+pessoa | ideal 1 observado 1 rc 0 | No processo, disse que no. <cpf>
+pessoa | ideal 1 observado 1 rc 0 | O acórdão disse não. Os nos. <cpf>
+pessoa | ideal 1 observado 1 rc 0 | decisão do órgão federal, <cpf>
+
+# outra mensagem do validador, não o aviso, com o número num campo de lista fechada
+rc 2 número aparece na saída: True | no aviso: False
+FAIL: fontes/fichas/ATO-FICTICIO-2026.md: vincula '<cpf>' — use one of administracao, julgadores, partes
+
+# 3000 CPFs sorteados, função direta: pessoa avisa, processo cala, verificador trocado cala
+erros 0

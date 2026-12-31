@@ -1,0 +1,39 @@
+$ python3 -B <tmp>/sonda_cpf.py <projeto>/.agents/skills/sdd-kb <tmp>/sc
+ok    limpa                                         strict=False exit=0 aviso=False esperado=False numero_na_saida=False
+ok    limpa                                         strict=True  exit=0 aviso=False esperado=False numero_na_saida=False
+ok    CPF no fim da frase                           strict=False exit=0 aviso=True  esperado=True  numero_na_saida=False
+ok    CPF no fim da frase                           strict=True  exit=0 aviso=True  esperado=True  numero_na_saida=False
+ok    com rótulo CPF:                               strict=False exit=0 aviso=True  esperado=True  numero_na_saida=False
+ok    com rótulo CPF:                               strict=True  exit=0 aviso=True  esperado=True  numero_na_saida=False
+ok    célula de tabela                              strict=False exit=0 aviso=True  esperado=True  numero_na_saida=False
+ok    célula de tabela                              strict=True  exit=0 aviso=True  esperado=True  numero_na_saida=False
+ok    processo e CPF rotulado                       strict=False exit=0 aviso=True  esperado=True  numero_na_saida=False
+ok    processo e CPF rotulado                       strict=True  exit=0 aviso=True  esperado=True  numero_na_saida=False
+ok    nome antes do número                          strict=False exit=0 aviso=True  esperado=True  numero_na_saida=False
+ok    nome antes do número                          strict=True  exit=0 aviso=True  esperado=True  numero_na_saida=False
+ok    processo nº                                   strict=False exit=0 aviso=False esperado=False numero_na_saida=False
+ok    processo nº                                   strict=True  exit=0 aviso=False esperado=False numero_na_saida=False
+ok    acórdão                                       strict=False exit=0 aviso=False esperado=False numero_na_saida=False
+ok    acórdão                                       strict=True  exit=0 aviso=False esperado=False numero_na_saida=False
+ok    REsp                                          strict=False exit=0 aviso=False esperado=False numero_na_saida=False
+ok    REsp                                          strict=True  exit=0 aviso=False esperado=False numero_na_saida=False
+ok    verificador inválido                          strict=False exit=0 aviso=False esperado=False numero_na_saida=False
+ok    verificador inválido                          strict=True  exit=0 aviso=False esperado=False numero_na_saida=False
+ok    todos iguais                                  strict=False exit=0 aviso=False esperado=False numero_na_saida=False
+ok    todos iguais                                  strict=True  exit=0 aviso=False esperado=False numero_na_saida=False
+ok    dentro de número maior                        strict=False exit=0 aviso=False esperado=False numero_na_saida=False
+ok    dentro de número maior                        strict=True  exit=0 aviso=False esperado=False numero_na_saida=False
+ok    dentro de número maior (depois)               strict=False exit=0 aviso=False esperado=False numero_na_saida=False
+ok    dentro de número maior (depois)               strict=True  exit=0 aviso=False esperado=False numero_na_saida=False
+ok    endereço                                      strict=False exit=0 aviso=False esperado=False numero_na_saida=False
+ok    endereço                                      strict=True  exit=0 aviso=False esperado=False numero_na_saida=False
+ok    CPF depois de 'processo' (limite declarado)   strict=False exit=0 aviso=False esperado=False numero_na_saida=False
+ok    CPF depois de 'processo' (limite declarado)   strict=True  exit=0 aviso=False esperado=False numero_na_saida=False
+ok    dois CPFs                                     strict=False exit=0 aviso=True  esperado=True  numero_na_saida=False
+ok    dois CPFs                                     strict=True  exit=0 aviso=True  esperado=True  numero_na_saida=False
+ok    campo ato 0 False
+ok    CPF com pontuação reprova 2
+ok    CNPJ com pontuação reprova 2
+linha do aviso: ['WARN: fontes/fichas/ATO-FICTICIO-2026.md: 1 number(s) of 11 digits in the record may be a CPF without dots — if so, remove it before the commit; if it is the number of a case, write `processo nº` before it']
+falhas: 0
+exit 0

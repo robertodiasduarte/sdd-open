@@ -9,38 +9,41 @@
 | **Feature** | KB_ACERTOS |
 | **Código** | F107 |
 | **Objetivo** | os acertos pequenos que sobraram da F93 chegarem ao aluno: bases NBC mais exatas para 2027, a skill `sdd-kb` sem os pontos que confundem e o Starter com as versões novas |
-| **Status** | 🚢 s1 (as bases NBC) publicada na v2.77.1 em 2026-12-30. Faltam a s2, os acertos da `sdd-kb`, e a s3, o Starter e a tabela de preços |
-| **Última sessão** | 2026-12-30 |
+| **Status** | 🚢 s1 (as bases NBC) publicada na v2.77.1 em 2026-12-30 e s2 (os acertos da `sdd-kb`) publicada na v2.79.0 em 2026-12-31. Falta a s3, o Starter e a tabela de preços |
+| **Última sessão** | 2026-12-31 |
 | **Branch / pasta** | `kb-acertos` · worktree `sdd-open-f107-kb-acertos` |
-| **Artefatos** | `sdd/features/DEFINE_KB_ACERTOS_s1.md` · `sdd/features/DESIGN_KB_ACERTOS_s1.md` · `sdd/reports/BUILD_REPORT_KB_ACERTOS_s1.md` · `sdd/anexos/F107/s1-prototipo.patch` · `tests/test_f107_bases_s1.py` · `sdd/reports/evidence/KB_ACERTOS_s1/` · `sdd/reports/CUSTO_KB_ACERTOS_s1.md` |
-| **Verify Gate** | s1 verde em 2026-12-30 (`sdd/reports/evidence/KB_ACERTOS_s1/GATE.log`) |
+| **Artefatos** | por fatia: `sdd/features/DEFINE_KB_ACERTOS_s<n>.md` · `sdd/features/DESIGN_KB_ACERTOS_s<n>.md` · `sdd/reports/BUILD_REPORT_KB_ACERTOS_s<n>.md` · `sdd/reports/evidence/KB_ACERTOS_s<n>/` · `sdd/reports/CUSTO_KB_ACERTOS_s<n>.md`. Da s1: `sdd/anexos/F107/s1-prototipo.patch` · `tests/test_f107_bases_s1.py`. Da s2: `tests/test_f107_kb_s2.py` · `sdd/reports/DRIVE_REPORT_KB_ACERTOS_s2.md` · `sdd/reviews/LEDGER_REVISAO_KB_ACERTOS_s2.md` |
+| **Verify Gate** | s1 verde em 2026-12-30 (`sdd/reports/evidence/KB_ACERTOS_s1/GATE.log`); s2 verde em 2026-12-31, avaliador aprovado no 4º ciclo (`sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-1006.md`) |
 
 ## Publicado
 
 <!-- publicado:inicio (gerado por sdd/bin/ficha-publicado.py a partir de sdd/releases/; não edite à mão) -->
+- 2026-12-31 · s2 · 2.79.0 · parcial · CONCERNS · deploy release automática pelo workflow release.yml (push na main com a tag v2.79.0 no mesmo commit) · trilha completa · 4bcb099e
 - 2026-12-30 · s1 · 2.77.1 · parcial · CONCERNS · deploy release automática pelo workflow release.yml (push na main com a tag v2.77.1 no mesmo commit) · trilha completa · 728e26ba
 <!-- publicado:fim -->
 
 ## Feito
 
+- **s2 (2026-12-31):** o exemplo de NF-e segue a NT 2025.002-RTC; a tabela de quem cada ato obriga cita o artigo da IN RFB 2.058/2021 e do Regimento do CARF, lidos na consulta de normas da Receita Federal; a ficha avisa de CPF sem pontuação, sem reprovar; o teto de 20 páginas e a recusa da oferta de pesquisa têm execução. 24 conversas refeitas com agentes de contexto fresco, todas aprovadas. Antes e depois de cada texto: `.agents/skills/sdd-kb/CHANGELOG.md`, 2.6.0.
 - **Define e Design da s1 (2026-12-29):** 20 itens levados ao Roberto; 18 aceitos, 12 e 17 recusados. O texto inteiro foi ensaiado num anexo.
 - **Build da s1 (2026-12-30):** 13 regras alteradas e 1 nova (383 no total), a Revisão NBC 31 pela fonte do CFC em 6 bases e a `sdd-nbc-review` 1.4.2. A conferência no texto oficial achou 3 divergências, corrigidas por decisão do Roberto; na releitura, 14 de 14 conferem. 11 defeitos plantados, todos acusados.
 
 ## Falta
 
-1. ✨ **s2: acertos da `sdd-kb`.** Começa pelo Define. Conferir: `bash sdd/bin/roadmap.sh fatias F107`.
-2. ✨ **s3: Starter e tabela de preços.** Os modelos claude-opus-5-6 e claude-sonnet-5-6 seguem sem preço; o custo sai `n/d`.
-3. 🐛 `sdd/kb/nbc-receitas-e-passivos/patterns/encerrar-provisoes.md`, passo 3: ainda diz "desconte o longo prazo se for material"; a `TG25-45-VALOR-PRESENTE` já não limita ao longo prazo.
-4. ✨ Ressalvas menores de redação em regras NBC, sem efeito na conclusão: seção própria do BUILD_REPORT da s1 e campo `nota` de `conferencia-14-regras.json`.
-5. ✨ Outras Revisões NBC (12, 13, 19, 22 e 33) seguem no LegisWeb: o endereço equivalente no CFC não abriu em 2026-12-29.
-6. ✨ Título da regra `UB12-10-EXC1` do exemplo: "não exige o grupo IBSCBS" pode ser lido como dispensa de preencher; o texto fala só da rejeição 1115. Esta e as outras notas de quem leu as 24 execuções: `sdd/reports/evidence/KB_ACERTOS_s2/casos/notas-do-avaliador.md`. Mudar texto da skill pede refazer as execuções.
+1. ✨ **s3: Starter e tabela de preços.** Começa pelo Define. Conferir: `bash sdd/bin/roadmap.sh fatias F107`. O sdd-starter v1.6.2, de 2026-12-31, foi gerado da v2.78.2 por outra frente: já traz os revisores novos, mas a `sdd-kb` 2.5.0. A 2.6.0 só chega ao Starter com outra geração, da v2.79.0 ou posterior. Os modelos claude-opus-5-6 e claude-sonnet-5-6 seguem sem preço; o custo sai `n/d`.
+2. 🐛 `sdd/kb/nbc-receitas-e-passivos/patterns/encerrar-provisoes.md`, passo 3: ainda diz "desconte o longo prazo se for material"; a `TG25-45-VALOR-PRESENTE` já não limita ao longo prazo.
+3. ✨ Ressalvas menores de redação em regras NBC, sem efeito na conclusão: seção própria do BUILD_REPORT da s1 e campo `nota` de `conferencia-14-regras.json`.
+4. ✨ Outras Revisões NBC (12, 13, 19, 22 e 33) seguem no LegisWeb: o endereço equivalente no CFC não abriu em 2026-12-29.
+5. ✨ Título da regra `UB12-10-EXC1` do exemplo: "não exige o grupo IBSCBS" pode ser lido como dispensa de preencher; o texto fala só da rejeição 1115. Esta e as outras notas de quem leu as 24 execuções: `sdd/reports/evidence/KB_ACERTOS_s2/casos/notas-do-avaliador.md`. Mudar texto da skill pede refazer as execuções.
+6. ✨ Aviso de CPF: formas de escrever processo que ainda geram aviso ("processo numero" sem acento, "nºs.", "ROT", "AIRR", acento em caractere separado) e CPF que pode passar calado na oração de um processo. Lista completa: observações O1 e O2 de `sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-1006.md`. Limite aceito pelo Roberto em 2026-12-31.
+7. ✨ A mensagem que recusa um valor errado no campo `vincula` repete o valor digitado; já era assim antes da s2.
 
-Curadoria: na fila (`sdd/curadoria/fila/KB_ACERTOS_s1/`).
+Curadoria: na fila (`sdd/curadoria/fila/KB_ACERTOS_s1/` e `sdd/curadoria/fila/KB_ACERTOS_s2/`).
 
 ## Definition of Done
 
 - [x] s1: bases NBC, com as 14 regras conferidas no texto oficial
-- [ ] s2: acertos da `sdd-kb`
+- [x] s2: acertos da `sdd-kb`, com o exemplo e a tabela de atos conferidos na fonte oficial
 - [ ] s3: Starter e tabela de preços
 
 ## ⛔ Landmines desta feature
@@ -49,6 +52,7 @@ Curadoria: na fila (`sdd/curadoria/fila/KB_ACERTOS_s1/`).
 - Uma regra não leva link para outra: o aluno decide item por item, e o link quebra a base de quem trouxe só uma. Cite pelo código.
 - O `sabotagem.sh` não alcança `sdd/kb/`, que fica fora do pacote: sabote num clone.
 - Mudar o texto de uma das 14 regras sem entrada nova no `log.md` reprova `tests/test_f107_bases_s1.py` até ela ser relida contra a norma.
+- Mudar qualquer texto da `sdd-kb` reprova os dois `conferir.py` (`KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/` e `KB_ACERTOS_s2/casos/`) até as 24 execuções serem refeitas. Feche todos os textos antes.
 - O Roberto é o curador, não o contador: as bases ficam `PENDENTE DE REVISÃO` de propósito.
 
 ## Casos e testes em aberto
@@ -62,12 +66,16 @@ Curadoria: na fila (`sdd/curadoria/fila/KB_ACERTOS_s1/`).
 - 2026-12-29 — Revisões NBC e RTC do Define dispensadas pelo Roberto.
 - 2026-12-30 — Três regras corrigidas depois da conferência; revisão externa dispensada e v2.77.1 autorizada (decisões do Roberto).
 - 2026-12-30 — Release v2.77.1 no ar às 17h26; o teste do Mac foi o último a terminar (medições na F56 e na F105).
+- 2026-12-31 — Aviso de CPF: Roberto autorizou o 3º e o 4º ciclos do avaliador, a 4ª e a 5ª leituras externas e aceitou o limite da lista de nomes.
+- 2026-12-31 — O envio esperou o conserto de um teste de Windows que reprovava a main, feito por outra frente (v2.78.2).
+- 2026-12-31 — Release v2.79.0 no ar às 15h05.
 
 ## Prompt de retomada
 
 ```text
 Frente F107 do SDD Open: acertos das bases NBC, da sdd-kb e do Starter. Responda em português, em linguagem simples.
-A s1 (bases NBC) saiu na v2.77.1. Conduza a s2, os acertos da sdd-kb, até o Define pronto; não construa nem publique sem o OK do Roberto.
+A s1 (bases NBC) saiu na v2.77.1 e a s2 (sdd-kb) na v2.79.0. Conduza a s3, o Starter e a tabela de preços, até o Define pronto; não construa nem publique sem o OK do Roberto.
 Leia antes: bash sdd/bin/roadmap.sh ficha F107, bash sdd/bin/roadmap.sh fatias F107 e sdd/handoffs/HANDOFF_KB_ACERTOS.md (Falta e Landmines).
-Cuidado: mudar texto da sdd-kb pede refazer as execuções de sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/.
+Confira a última Release do sdd-starter e de qual versão do SDD Open ela saiu: em 2026-12-31 era a v1.6.2, da v2.78.2, ainda com a sdd-kb 2.5.0.
+Cuidado: o preço dos modelos se copia da página oficial, nunca de memória; e mudar texto da sdd-kb pede refazer 24 execuções.
 ```
