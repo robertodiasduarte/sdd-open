@@ -26,7 +26,7 @@
 ## Falta
 
 1. ✅ **Auditor trocado em 2026-12-31, com o OK do Roberto:** `qwen/qwen3.7-plus` (55 de 60) no lugar do `deepseek/deepseek-v4-flash` (41 de 60, com 7 achados verdadeiros derrubados). Vale no `git config` do computador dele, não no pacote. Desfazer: `git config --local sdd.auditor openrouter:deepseek/deepseek-v4-flash`.
-2. ✨ **s4, a skill com conversa guiada**, que grava a escolha só com o OK da pessoa.
+2. ✨ **s4, a skill com conversa guiada**, que grava a escolha só com o OK da pessoa. Vem depois da F108 (decisão do Roberto em 2026-12-31).
 3. 🐛 **Na s4, avisar quando o modelo por trás de um nome genérico muda.** O nome `claude` segue o modelo padrão da máquina: na `desempate1`, 7 respostas foram de um modelo e 53 de outro, sem aviso. O desempate da revisão em uso tem o mesmo problema: o modelo dele não está fixo.
 4. 🐛 **Na s4, prova editada à mão com valor de outro tipo** (`"teste": 123`) encerra `casos` com erro interno, sem o id (achado R1 da rodada 4 da s3).
 5. ✨ **Frente própria:** exigir um revisor aprovado em mudança de risco (decisão do Roberto no Brainstorm). Ainda não está na fila.
@@ -50,7 +50,7 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_EVAL_REVIEW/`, `SDD_EVAL_REVIEW_s2/`
 
 ## Veredito
 
-CONCERNS. **s3:** o auditor de hoje reprovou, e a regra recomenda o qwen3.7-plus; no desempate, o claude-opus-5-5 acertou 59 de 60, sem diferença comprovada para o qwen (57); os dois leitores acertaram 60 de 60. Os textos dessa prova foram escritos por um modelo da família claude, a mesma do desempate e dos leitores. **s2:** a recomendação é o gpt-6.1-sol (20 de 30 defeitos), o modelo que o codex já usa. A vantagem vem dos casos reais, achados na época por codex e claude; nos plantados os três modelos ficam perto. A diferença para o deepseek-v4.1-flash não é comprovada. Nos dois Designs, a última versão foi lida junto com o código, sem revisão só dela, por decisão do Roberto. A revisão final do código da s2, pelo codex, não teve achado grave que proceda.
+CONCERNS. **s3:** o auditor daquela data (deepseek-v4-flash) reprovou, e a regra recomendou o qwen3.7-plus, já configurado no computador do Roberto; no desempate, o claude-opus-5-5 acertou 59 de 60, sem diferença comprovada para o qwen (57); os dois leitores acertaram 60 de 60. Os textos dessa prova foram escritos por um modelo da família claude, a mesma do desempate e dos leitores. **s2:** a recomendação é o gpt-6.1-sol (20 de 30 defeitos), o modelo que o codex já usa. A vantagem vem dos casos reais, achados na época por codex e claude; nos plantados os três modelos ficam perto. A diferença para o deepseek-v4.1-flash não é comprovada. Nos dois Designs, a última versão foi lida junto com o código, sem revisão só dela, por decisão do Roberto. A revisão final do código da s2, pelo codex, não teve achado grave que proceda.
 
 ## ⛔ Landmines desta feature
 
@@ -100,7 +100,7 @@ Setup:
 3. python3 -B scripts/prova_revisor.py casos --provar (40 casos, 60 achados e 60 pares têm de passar)
 
 Tarefas:
-1. Perguntar ao Roberto sobre a troca do auditor (item 1 de Falta); com o OK, usar a sdd-configurar-revisores.
+1. Conferir se a F108 (revisores econômicos) já foi publicada: o Roberto decidiu, em 2026-12-31, fazê-la antes da s4, e ela mexe na sdd-configurar-revisores. Leia a ficha dela antes de desenhar.
 2. /sdd-define da s4: a skill com conversa guiada, com os itens 3 e 4 de Falta.
 
 Não faça: trocar revisor configurado, gastar, push ou Release sem o OK do Roberto; pedir a ele que julgue achado de código; pôr gabarito no pedido ao modelo; usar material de projeto privado.
