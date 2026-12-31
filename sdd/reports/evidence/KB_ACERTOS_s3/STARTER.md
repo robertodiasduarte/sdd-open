@@ -8,7 +8,7 @@ O pacote inicial foi gerado com a `sdd-kb` 2.6.0 e está num commit local. **Ain
 | Tag de origem | `sdd-open` v2.79.0, commit `4bcb099e`, a versão mais recente publicada na hora da geração |
 | Ponto de partida | `sdd-starter` v1.6.2, commit `410a690`, igual à main dele |
 | Onde está | clone em `$HOME/rdd-worktrees/sdd-starter-f107`, branch `f107-s3` |
-| Commit local | `972cab5` (25ª geração), sem edição à mão |
+| Commit local | `7ab714b` (25ª geração), sem edição à mão; o conteúdo é o do `972cab5`, refeito só para trocar o e-mail do autor pelo noreply do GitHub |
 | Comando | `python3 scripts/gerar-starter.py --tag v2.79.0 <clone>` → `RESULTADO: GERADO`, 23 skills |
 
 ## O que mudou contra a v1.6.2
