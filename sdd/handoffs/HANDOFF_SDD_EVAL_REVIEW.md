@@ -90,7 +90,7 @@ CONCERNS. **s3:** o auditor de hoje reprovou, e a regra recomenda o qwen3.7-plus
 ```text
 Retomar a feature SDD_EVAL_REVIEW (F106, a medida dos modelos que fazem a revisão externa) no SDD Open. Responda em português.
 
-Contexto: a s1, a s2 e a s3 estão na main. O scripts/prova_revisor.py mede o revisor (40 casos), o auditor e o desempate (60 achados) e o leitor da folha (60 pares). Falta a s4, a skill com conversa guiada. Está em aberto a decisão do Roberto sobre trocar o auditor pelo qwen/qwen3.7-plus.
+Contexto: a s1, a s2 e a s3 estão na main. O scripts/prova_revisor.py mede o revisor (40 casos), o auditor e o desempate (60 achados) e o leitor da folha (60 pares). Falta a s4, a skill com conversa guiada. O auditor do Roberto já é o qwen/qwen3.7-plus desde 2026-12-31.
 Pasta: a worktree sdd-open-f106-sdd-eval-review · branch sdd-eval-review. Abra a sessão dentro dela.
 Leia primeiro: sdd/handoffs/HANDOFF_SDD_EVAL_REVIEW.md, sdd/features/BRAINSTORM_SDD_EVAL_REVIEW.md, sdd/reports/BUILD_REPORT_SDD_EVAL_REVIEW_s3.md, os PLACAR-*.md de sdd/reports/evidence/ e sdd/evals/SDD_EVAL_REVIEW/README.md.
 
