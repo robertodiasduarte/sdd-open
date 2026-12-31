@@ -49,3 +49,11 @@ Rodada 4, uma a mais que o limite de 3, autorizada por Roberto Dias Duarte em 20
 | R1 | MED | APLICADA | rodada=4 | teste: `test_a2_endereco_sem_https` · endereço sem `https:` também cala o aviso | nao | EXTERNAL_REVIEW_20261231-084538 | — |
 
 revisor2: dispensado rodada=4 — sem superfície de risco
+
+Rodada 5, autorizada por Roberto Dias Duarte em 2026-12-31: a primeira sobre o diff inteiro da frente (22 arquivos), com o código final já junto com a main. O revisor não achou nada. O auditor abriu 1 achado, marcado como grave, e a execução mostra que ele não procede: a proteção existe desde antes desta fatia e não aparece no diff porque a fatia não mexeu nela.
+
+| achado | sev | veredito | rodada | evidência | dano | revisão | classe |
+|---|---|---|---|---|---|---|---|
+| N1 | HIGH | REBATIDA_EVIDENCIA | rodada=5 | `.agents/skills/sdd-kb/scripts/validate_kb.py:455` · teste: `test_pending_inside_fenced_block_is_not_pending` · o `--strict` já ignora a frase em bloco de código e entre crases, e a recusa no texto corrido (`sdd/reports/evidence/KB_ACERTOS_s2/REVISAO-5-N1.log`) | nao | EXTERNAL_REVIEW_20261231-100836 | — |
+
+revisor2: dispensado rodada=5 — sem superfície de risco

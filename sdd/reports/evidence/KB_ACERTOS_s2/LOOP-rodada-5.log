@@ -1,0 +1,10 @@
+$ sdd-fluxo.sh loop --review sdd/reports/reviews/EXTERNAL_REVIEW_20261231-100836 --ledger sdd/reviews/LEDGER_REVISAO_KB_ACERTOS_s2.md --rodada 5 --teto 5
+ESTADO: PRONTO
+rodada: 5 de 5
+graves_abertos: 0
+aplicadas: 0
+rebatidas: 1
+motivo: grave(s) rebatido(s) no ledger: N1
+RESULTADO: PRONTO
+→ siga para o avaliador ou para a release.
+[exit=0]
