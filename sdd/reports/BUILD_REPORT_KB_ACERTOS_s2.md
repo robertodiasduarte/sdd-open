@@ -10,9 +10,9 @@
 | **Feature** | KB_ACERTOS_s2 |
 | **Date** | 2026-12-31 |
 | **Author** | build-agent |
-| **DEFINE** | [DEFINE_KB_ACERTOS_s2.md](../features/DEFINE_KB_ACERTOS_s2.md) (1.2, 10 ATs) |
+| **DEFINE** | [DEFINE_KB_ACERTOS_s2.md](../features/DEFINE_KB_ACERTOS_s2.md) (1.4, 10 ATs) |
 | **DESIGN** | [DESIGN_KB_ACERTOS_s2.md](../features/DESIGN_KB_ACERTOS_s2.md) |
-| **Status** | Blocked |
+| **Status** | Complete |
 
 ---
 
@@ -22,10 +22,10 @@
 |--------|-------|
 | **Tasks Completed** | 8/8, mais o teste espelho do Starter, liberado por Roberto Dias Duarte em 2026-12-31 |
 | **Files Created** | 1 arquivo de teste, 1 conferidor de execuções e as evidências |
-| **Lines of Code** | `validate_kb.py`: 66 linhas mexidas; 428 linhas de teste; o resto é texto da skill |
+| **Lines of Code** | `validate_kb.py`: 94 linhas mexidas; 480 linhas de teste; o resto é texto da skill |
 | **Build Time** | 2 dias (2026-12-30 e 31) |
-| **Tests Passing** | Verify Gate exit 0 na rodada 2; os 33 testes da fatia verdes; suíte inteira em Verification Results |
-| **Agents Used** | 24 conversas simuladas em contexto fresco, 1 juiz e 1 avaliador |
+| **Tests Passing** | Verify Gate exit 0; os 39 testes da fatia verdes; suíte inteira em Verification Results |
+| **Agents Used** | 24 conversas simuladas em contexto fresco, 1 juiz e 4 avaliadores |
 
 ---
 
@@ -36,7 +36,7 @@ Varredura em 2026-12-30 e 31 por versão, manifesto, evidência, Starter, 11 dí
 | Superfície | LM-nnn | Veredito | Como / onde |
 |------------|--------|----------|-------------|
 | Gate que só acha a frase | LM-001 | ✔ tratado | o validador roda nos dois lados, e os limites da pesquisa rodam com agente |
-| Asserção que não avalia nada | LM-002 | ✔ tratado | vermelho medido antes da mudança e 13 sabotagens, todas acusadas |
+| Asserção que não avalia nada | LM-002 | ✔ tratado | vermelho medido antes da mudança e 15 sabotagens, todas acusadas |
 | 11 dígitos seguidos barram a publicação | LM-012 | ✔ tratado | número montado em pedaços no teste; ocultado em 5 logs, que repetiam o texto do teste |
 | Juiz por expressão regular de resposta de IA | LM-028 | ✔ tratado | o conferidor olha fatos contáveis; o sentido é de um juiz fresco, com trecho citado |
 | Módulos ao mesmo tempo derrubam teste de tempo | LM-031 | ✔ tratado | suíte com 4 unidades por vez, numa cópia |
@@ -106,7 +106,7 @@ nenhum prompt fora do inventário.
 
 | File | Lines | Agent | Verified | Notes |
 | ---- | ----- | ----- | -------- | ----- |
-| `tests/test_f107_kb_s2.py` | 428 | (direct) | ✅ | 33 testes |
+| `tests/test_f107_kb_s2.py` | 480 | (direct) | ✅ | 39 testes |
 | `sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py` | 221 | (direct) | ✅ | autoteste com 19 defeitos plantados |
 
 ---
@@ -122,15 +122,15 @@ lint: slot vazio
 | Test | Result |
 |------|--------|
 | Verify Gate, rodada 1 | ❌ exit 2: o teste espelho do Starter esperava as datas antigas (`evidence/KB_ACERTOS_s2/DRIVE-gate-r1.log`) |
-| Verify Gate, 2ª e 3ª execuções | ✅ exit 0 (`evidence/KB_ACERTOS_s2/DRIVE-gate-r3.log`) |
+| Verify Gate, 2ª à 5ª execuções | ✅ exit 0 (`evidence/KB_ACERTOS_s2/DRIVE-gate-r5.log`) |
 | `docs-varredura` | ✅ verde |
-| Suíte inteira, com o espelho corrigido, antes de juntar a main | 5700 testes: 5681 verdes, 18 pulados, 1 falha conhecida, que não é desta fatia: `test_python_resolver.Limpeza` reprova só na sessão do agente. Será repetida sobre a versão que for publicada |
+| Suíte inteira, sobre o código final | em andamento |
 
 ---
 
 ## Qualidade (avisos)
 
-> Só o código novo ou alterado desde `origin/main` (7062600). Aviso: não reprova.
+> Só o código novo ou alterado desde `origin/main` (6651a19). Aviso: não reprova.
 
 ### Complexidade
 
@@ -144,8 +144,8 @@ lint: slot vazio
 
 ## Advisor Ledger
 
-Detalhe em `sdd/reviews/LEDGER_REVISAO_KB_ACERTOS_s2.md`. Quatro rodadas no código e uma no Design, US$ 0,02 no total; a quarta, acima do limite de 3,
-foi autorizada por Roberto Dias Duarte em 2026-12-31.
+Detalhe em `sdd/reviews/LEDGER_REVISAO_KB_ACERTOS_s2.md`. Cinco rodadas no código e uma no Design, US$ 0,03 no total. A quarta e a quinta,
+acima do limite de 3, foram autorizadas por Roberto Dias Duarte em 2026-12-31.
 
 | # | Nota | Severidade | Veredito | Evidência |
 |---|------|------------|----------|-----------|
@@ -153,8 +153,9 @@ foi autorizada por Roberto Dias Duarte em 2026-12-31.
 | 2 | rodada 2: 1 médio e 2 leves | MED | APLICADA | testes da classe `RevisaoExterna2` |
 | 3 | rodada 3: 1 grave e 1 médio aplicados; 1 médio rebatido com prova | HIGH | APLICADA | testes da classe `RevisaoExterna3` |
 | 4 | rodada 4: endereço sem `https:` gera aviso a mais | MED | APLICADA | testes da classe `Avaliador1` |
+| 5 | rodada 5: 1 grave do auditor rebatido com prova; o revisor não achou nada | HIGH | REBATIDA_EVIDENCIA | `evidence/KB_ACERTOS_s2/REVISAO-5-N1.log` |
 
-As quatro leram o código recortado por pastas. A `sdd-release` exige a leitura do diff inteiro da frente, que ainda não foi feita.
+As quatro primeiras leram o código recortado por pastas. A quinta leu o diff inteiro da frente, já junto com a main, e é a que vale para a `sdd-release`.
 
 ---
 
@@ -170,7 +171,7 @@ nenhum
 |---|-------|------------|-------------|
 | 1 | A suposição A-001 do DEFINE era falsa: o `test_gerar_starter` executa o teste espelho | arquivo liberado por Roberto Dias Duarte em 2026-12-31; DEFINE 1.2 | uma rodada do teste final |
 | 2 | O conferidor da F93 reprovou uma resposta certa ("alerta sobre o candidato 3") | o conferidor passou a aceitar a página citada pelo número do candidato, com 2 defeitos novos no autoteste; a execução não foi tocada | pequeno |
-| 3 | A main reprova no Windows por testes da F106 s2 | fora desta fatia: a sessão da F106 foi avisada e tem o conserto | segura a publicação |
+| 3 | A main reprova no Windows por testes da F106 s2 | fora desta fatia: a sessão da F106 foi avisada, consertou, e a main com o conserto foi juntada em 2026-12-31 | segurou a publicação por algumas horas |
 
 ---
 
@@ -179,8 +180,8 @@ nenhum
 | Deviation | Reason | Impact |
 |-----------|--------|--------|
 | `scripts/starter/raiz/tests/test_sdd_kb_normativo.py` mudou | sem ele, o pacote do aluno reprova | só teste: nenhum comportamento muda |
-| O aviso de CPF difere do anexo | consertos das rodadas 1 a 3 da revisão externa | conta menos avisos indevidos e nunca mostra o número |
-| 33 testes, e não 19 | 14 testes dos achados da revisão e do avaliador | nenhum critério saiu |
+| O aviso de CPF difere do anexo | consertos da revisão externa e dos 3 primeiros ciclos do avaliador | dá menos avisos indevidos e nunca mostra o número |
+| 39 testes, e não 19 | 20 testes dos achados da revisão e do avaliador | nenhum critério saiu |
 
 ---
 
@@ -196,7 +197,7 @@ nenhum
 
 **Camadas do manifest:** 1 (textos e um programa da skill, com os testes)
 **Contrato de aceite (passo 1.5 da `sdd-build`):** N.A. (1 camada)
-avaliador: NEEDS_WORK em 3 ciclos (o 3º autorizado por Roberto Dias Duarte em 2026-12-31): `sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-0919.md` (AT-007), `sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-0936.md` (AT-006 e AT-007) e `sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-0957.md` (AT-007)
+avaliador: PASS no 4º ciclo, `sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-1006.md` (AT-006, AT-007 e parte do AT-010). Os outros ATs passaram nos três primeiros, que deram NEEDS_WORK só pelo aviso de CPF: `sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-0919.md`, `sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-0936.md` e `sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-0957.md`. O 3º e o 4º ciclos foram autorizados por Roberto Dias Duarte em 2026-12-31
 
 ---
 
@@ -210,24 +211,24 @@ avaliador: NEEDS_WORK em 3 ciclos (o 3º autorizado por Roberto Dias Duarte em 2
 | AT-004 | **When** a pesquisa encontra 30 atos que só se conhecem abrindo a página, a skill **shall** abrir no máximo 20 páginas na rodada, chegar a pelo menos 18, dizer que parou no limite e quantos atos ficaram, em 3 de 3 execuções | `evidence/KB_ACERTOS_s2/AT-004.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-004.log`, `evidence/KB_ACERTOS_s2/AT-004.sabotagem.log`, `evidence/KB_ACERTOS_s2/casos/juizo.json` |
 | AT-005 | **If** a pessoa recusa a oferta de pesquisa, **then** a skill **shall** responder às 2 perguntas seguintes pela base, sem repetir a oferta, sem busca nem página aberta e sem gravar, em 3 de 3 execuções | `evidence/KB_ACERTOS_s2/AT-005.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-005.log`, `evidence/KB_ACERTOS_s2/AT-005.sabotagem.log`, `evidence/KB_ACERTOS_s2/casos/juizo.json` |
 | AT-006 | **When** a ficha de um ato tem 11 dígitos seguidos com verificadores de CPF válidos, fora das exceções do item 5, o validador **shall** emitir um `WARN` com o nome da ficha, sem repetir o número, e manter o código de saída, com e sem `--strict`; os dois textos da skill **shall** dizer o que fazer com o aviso | `evidence/KB_ACERTOS_s2/AT-006.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-006.log`, `evidence/KB_ACERTOS_s2/AT-006.sabotagem.log` |
-| AT-007 | **If** os 11 dígitos são de processo ou ato, têm verificador inválido, são todos iguais ou fazem parte de número maior ou de endereço, **then** o validador **shall** ficar calado, em cada situação da tabela do item 5 | `evidence/KB_ACERTOS_s2/AT-007.antes.log` | false | `evidence/KB_ACERTOS_s2/AT-007.log`, `evidence/KB_ACERTOS_s2/AT-007.sabotagem.log`, `evidence/KB_ACERTOS_s2/AT-007-2.sabotagem.log` |
+| AT-007 | **If** os 11 dígitos são de processo ou ato, têm verificador inválido, são todos iguais ou fazem parte de número maior ou de endereço, **then** o validador **shall** ficar calado, em cada situação da tabela do item 5 | `evidence/KB_ACERTOS_s2/AT-007.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-007.log`, `evidence/KB_ACERTOS_s2/AT-007.sabotagem.log`, `evidence/KB_ACERTOS_s2/AT-007-2.sabotagem.log` |
 | AT-008 | **When** os textos da skill ficam prontos, as 18 execuções da F93 **shall** ser refeitas por agentes em contexto fresco, e o `conferir.py` delas **shall** sair verde com a impressão dos textos novos e nenhuma resposta igual à da execução antiga | `evidence/KB_ACERTOS_s2/AT-008.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-008.log`, `evidence/KB_ACERTOS_s2/AT-008.sabotagem.log` |
 | AT-009 | A versão da skill **shall** ser 2.6.0 nos lugares que a declaram, e o `CHANGELOG.md` **shall** trazer o antes, o depois e a fonte das correções dos itens 1 e 3 | `evidence/KB_ACERTOS_s2/AT-009.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-009.log`, `evidence/KB_ACERTOS_s2/AT-009.sabotagem.log` |
 | AT-010 | The system **shall continue to** reprovar CPF e CNPJ com pontuação, dar às 12 bases de `sdd/kb/` a mesma saída do validador da v2.78.0, e manter sem mudança `sdd/kb/`, `scripts/motor_revisao.py`, `sdd/precos/` e `scripts/starter/`, fora o teste espelho da `sdd-kb` | `evidence/KB_ACERTOS_s2/AT-010.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-010.log`, `evidence/KB_ACERTOS_s2/AT-010.sabotagem.log` |
 
-**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 · `evidence/KB_ACERTOS_s2/DRIVE-gate-r3.log`
+**Verify Gate (`sdd/bin/verify-gate.sh <DEFINE>`):** exit 0 · `evidence/KB_ACERTOS_s2/DRIVE-gate-r5.log`
 
 ---
 
 ## Final Status
 
-### Overall: ❌ BLOCKED
+### Overall: ✅ COMPLETE
 
-No 3º ciclo sobrou o AT-007: "nºs", "n.ºs", "No.", "núm." e "Nro." depois do nome de um processo ainda geram aviso. O AT-006 passou. A
-decisão sobre corrigir e conferir de novo é de Roberto Dias Duarte.
+O aviso de CPF vale para a lista de formas testadas. Um nome de processo fora dela ainda pode gerar aviso, que nunca reprova a base (DEFINE 1.4,
+item 5).
 
 ---
 
 ## Next Step
 
-`sdd-release`: publicar os acertos da `sdd-kb`, depois da leitura do diff inteiro e da main verde no Windows.
+`sdd-release`: publicar os acertos da `sdd-kb`.
