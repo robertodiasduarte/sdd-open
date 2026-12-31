@@ -37,6 +37,14 @@
    "exit": 0,
    "log": "sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r3.log",
    "impressao": "104a406aa1e833a95fb4f992e6f4a7f599593624bdd5ff367fe6c017a476ba9c"
+  },
+  {
+   "n": 4,
+   "rodada": 2,
+   "commit": "63cc0ad915bfde6855b0ebcc1c02d744b3103ab8",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r4.log",
+   "impressao": "104a406aa1e833a95fb4f992e6f4a7f599593624bdd5ff367fe6c017a476ba9c"
   }
  ],
  "trocas_gate": [
@@ -51,8 +59,8 @@
  ],
  "recibos": [],
  "repeticao": {
-  "chave": "AVALIAR_E_RELATAR||1f91b63781cfb460896682bfd878025cc10b8c3a|3bd10276126272fb9399cec858f4b261bb1df42e7fb49f5c2225398dacc67391",
-  "n": 1
+  "chave": "",
+  "n": 0
  },
  "motivo": "",
  "detalhe": "",

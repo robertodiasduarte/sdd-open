@@ -1,9 +1,9 @@
-$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at006_
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at006 -k Avaliador2
 # números fictícios de 11 dígitos ou mais ocultados neste log, para a varredura de CPF do repositório público
-# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if not cpf_valido(m.group(1)) or (» → «if True or (» (clone de HEAD 10d75158)
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if not cpf_valido(m.group(1)) or (» → «if True or (» (clone de HEAD 63cc0ad9)
 # sem a sabotagem: exit 0
 # o Design cita a linha antes da revisão do código; a troca é a mesma: pular todo número
-EFFFFFFFFFFFFFFF.
+EFFFFFFFFFFFFFFF..FFFFFFFFFFFFFFFFF..
 ======================================================================
 ERROR: test_f107s2_at006_avisa_sem_reprovar (test_f107_kb_s2.Acertos.test_f107s2_at006_avisa_sem_reprovar)
 ----------------------------------------------------------------------
@@ -149,8 +149,161 @@ Traceback (most recent call last):
     ~~~~~~~~~~~~~^^^^^^^^^^^^
 AssertionError: 'number(s) of 11 digits in the record may be a CPF without dots' not found in 'WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nFAIL: fontes/fichas/CPF-[número fictício oculto].md: CPF-[número fictício oculto] is not in fontes/CATALOGO.md as solucao-de-consulta, decisao-judicial, decisao-administrativa — the file name is the catalog id\nFAIL: fontes/CATALOGO.md: ATO-FICTICIO-2026: decisao-judicial without fontes/fichas/ATO-FICTICIO-2026.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)\nWARN: log.md: last revisar/lint (or first entry) on 2026-09-27, 95 days ago (limit 90) — offer the Revisar mode (references/manutencao.md)\n'
 
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [João, de Florianópolis/SC,]
 ----------------------------------------------------------------------
-Ran 4 tests in 0.292s
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
 
-FAILED (failures=15, errors=1)
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [Fulana, Campo Grande/MS,]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [João (Joinville, SC)]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [Contribuinte domiciliado em SC:]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [Advogado OAB/SC,]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [residente em Dourados - MS,]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [João, Joinville SC]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [domiciliado em MS]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [João, Joinville, SC]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [João de SC,]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [Maria, Campo Grande/MS]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [João, Joinville/SC, inscrito sob o nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [Endereço: Joinville – SC.]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [residente no MS]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [morador do MS]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [UF: SC]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a1_sigla_de_estado_nao_cala_o_cpf (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_estado_nao_cala_o_cpf) [OAB/SC nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 435, in test_a1_sigla_de_estado_nao_cala_o_cpf
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.575s
+
+FAILED (failures=32, errors=1)
 exit 1

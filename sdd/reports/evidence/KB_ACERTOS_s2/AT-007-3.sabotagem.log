@@ -1,5 +1,5 @@
-$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at007_ -k Avaliador1
-# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «(na_frase and marca)» → «False» (clone de HEAD 10d75158)
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at007 -k Avaliador1
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «(na_frase and marca)» → «False» (clone de HEAD 63cc0ad9)
 # sem a sabotagem: exit 0
 ..FFFFFFF...
 ======================================================================
@@ -66,7 +66,7 @@ Traceback (most recent call last):
 AssertionError: 1 != 0
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.918s
+Ran 6 tests in 0.698s
 
 FAILED (failures=7)
 exit 1

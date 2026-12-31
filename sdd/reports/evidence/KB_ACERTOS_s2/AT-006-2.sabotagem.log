@@ -1,0 +1,91 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at006 -k Avaliador2
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «ESTADO = frozenset(("sc", "ms"))» → «ESTADO = frozenset()» (clone de HEAD 63cc0ad9)
+# sem a sabotagem: exit 0
+# o Design cita a linha antes da revisão do código; a troca é a mesma: pular todo número
+....FFFFFFFFF...
+======================================================================
+FAIL: test_a1_sigla_de_ato_continua_calando (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_ato_continua_calando) [MS nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 441, in test_a1_sigla_de_ato_continua_calando
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_sigla_de_ato_continua_calando (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_ato_continua_calando) [MS]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 441, in test_a1_sigla_de_ato_continua_calando
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_sigla_de_ato_continua_calando (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_ato_continua_calando) [AgInt no MS]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 441, in test_a1_sigla_de_ato_continua_calando
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_sigla_de_ato_continua_calando (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_ato_continua_calando) [- MS nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 441, in test_a1_sigla_de_ato_continua_calando
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_sigla_de_ato_continua_calando (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_ato_continua_calando) [SC Cosit nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 441, in test_a1_sigla_de_ato_continua_calando
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_sigla_de_ato_continua_calando (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_ato_continua_calando) [SC nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 441, in test_a1_sigla_de_ato_continua_calando
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_sigla_de_ato_continua_calando (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_ato_continua_calando) [| SC |]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 441, in test_a1_sigla_de_ato_continua_calando
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_sigla_de_ato_continua_calando (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_ato_continua_calando) [Ver MS n.]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 441, in test_a1_sigla_de_ato_continua_calando
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_sigla_de_ato_continua_calando (test_f107_kb_s2.Avaliador2.test_a1_sigla_de_ato_continua_calando) [Recurso. MS]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 441, in test_a1_sigla_de_ato_continua_calando
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.583s
+
+FAILED (failures=9)
+exit 1

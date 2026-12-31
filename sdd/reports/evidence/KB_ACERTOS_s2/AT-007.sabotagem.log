@@ -1,6 +1,6 @@
-$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at007_ -k Avaliador1
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at007 -k Avaliador1
 # números fictícios de 11 dígitos ou mais ocultados neste log, para a varredura de CPF do repositório público
-# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if p in NOME_DE_ATO:» → «if False:» (clone de HEAD 10d75158)
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «elif p in NOME_DE_ATO or (» → «elif False or (» (clone de HEAD 63cc0ad9)
 # sem a sabotagem: exit 0
 FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...
 ======================================================================
@@ -325,7 +325,7 @@ Traceback (most recent call last):
 AssertionError: 1 != 0
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.868s
+Ran 6 tests in 0.805s
 
 FAILED (failures=34)
 exit 1
