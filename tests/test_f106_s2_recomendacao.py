@@ -302,6 +302,16 @@ class Fluxo(s1.Base):
         self.assertIn("Este placar não escolhe modelo", out)
         self.assertNotIn("Recomendação", out)
 
+    def test_s2_at003_saida_em_utf8_num_sistema_cp1252(self):
+        """O Windows abre o cano em cp1252, que não tem a seta: importado por outro programa, o placar quebrava."""
+        self.assertEqual(self.dois()[0], 0)
+        self.le()
+        self.env["PYTHONIOENCODING"] = "cp1252"
+        rc, out = self.completo("placar", "--id", "m")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("a diferença pode ser sorte", out)
+        self.assertIn("→ o placar está em", out)
+
     def test_s2_at006_assinatura_pela_linha_de_comando(self):
         """Os dois por assinatura: nenhum pago para recomendar, e o custo nunca sai como US$ 0."""
         reg = self.tmp / "registry.tsv"
