@@ -77,7 +77,7 @@ class NormativeKB(unittest.TestCase):
     def test_example_passes_with_pending_warning(self):
         rc, out = self.run_validator()
         self.assertEqual(rc, 0, out)
-        self.assertIn("normativo: 3 rule(s), 5 source(s), 1 table(s), 1 case(s)", out)
+        self.assertIn("normativo: 3 rule(s), 6 source(s), 1 table(s), 1 case(s)", out)
         self.assertIn("WARN: index.md: PENDENTE", out)
 
     def test_optional_dirs_absent_still_passes(self):
@@ -100,7 +100,7 @@ class NormativeKB(unittest.TestCase):
 
     # AT-002 mutations a..i -------------------------------------------------
     def test_mut_a_rule_without_vigencia_de(self):
-        self.edit("rules/UB12-10-CRT3.md", "  de: 2026-08-03\n", "")
+        self.edit("rules/UB12-10-CRT3.md", "  de: 2026-07-01\n", "")
         self.assert_fails(r"UB12-10-CRT3\.md: vigencia\.de missing")
 
     def test_mut_a_rule_with_ate_before_de(self):
@@ -108,7 +108,7 @@ class NormativeKB(unittest.TestCase):
         self.assert_fails(r"vigencia\.ate '2026-01-01' is not a date on/after")
 
     def test_mut_a_rule_with_impossible_date(self):
-        self.edit("rules/UB12-10-CRT3.md", "  de: 2026-08-03", "  de: 2026-13-01")
+        self.edit("rules/UB12-10-CRT3.md", "  de: 2026-07-01", "  de: 2026-13-01")
         self.assert_fails(r"UB12-10-CRT3\.md: vigencia\.de missing or not AAAA-MM-DD")
 
     def test_mut_b_source_not_catalogued(self):
@@ -193,7 +193,7 @@ class NormativeKB(unittest.TestCase):
         self.assertRegex(out, reason)
 
     def test_mut_a_vigencia_scalar_with_case(self):
-        self.edit("rules/UB12-10-CRT3.md", "vigencia:\n  de: 2026-08-03\n  ate: null\n", "vigencia: 2026-08-03\n")
+        self.edit("rules/UB12-10-CRT3.md", "vigencia:\n  de: 2026-07-01\n  ate: null\n", "vigencia: 2026-07-01\n")
         self.assert_fails_cleanly(r"UB12-10-CRT3\.md: vigencia must be a block")
 
     def test_mut_b_fonte_id_list(self):
@@ -252,8 +252,8 @@ class NormativeKB(unittest.TestCase):
         self.assert_fails(r"tabelas/2026-01-01/aliquotas-referencia\.json: overlaps tabelas/2026-06-01")
 
     def test_mut_f_case_outside_rule_vigencia(self):
-        self.edit("casos/ub12-crt3-2026-09.json", '"data_fato": "2026-09-15"', '"data_fato": "2026-07-15"')
-        self.assert_fails(r"data_fato 2026-07-15 is outside the vigência of UB12-10-CRT3")
+        self.edit("casos/ub12-crt3-2026-09.json", '"data_fato": "2026-09-15"', '"data_fato": "2026-06-15"')
+        self.assert_fails(r"data_fato 2026-06-15 is outside the vigência of UB12-10-CRT3")
 
     def test_mut_f_case_with_unknown_rule(self):
         self.edit("casos/ub12-crt3-2026-09.json", '"regra": "UB12-10-CRT3"', '"regra": "UB99"')
@@ -511,16 +511,16 @@ class RuleMapVigencia(unittest.TestCase):
     def test_at001_sem_ate_diz_sem_termo_final_em_todo_status(self):
         self.edit("rules/UB12-10-EXC1.md", "status: premissa", "status: nao-confirmado")
         texto = self.rule_map()
-        self.assertIn("| UB12-10-CRT3 | 2026-08-03 → sem termo final |", self.linha(texto, "UB12-10-CRT3"))  # confirmado
-        self.assertIn("| UB12-10-EXC1 | 2026-08-03 → sem termo final |", self.linha(texto, "UB12-10-EXC1"))  # nao-confirmado
+        self.assertIn("| UB12-10-CRT3 | 2026-07-01 → sem termo final |", self.linha(texto, "UB12-10-CRT3"))  # confirmado
+        self.assertIn("| UB12-10-EXC1 | 2026-07-01 → sem termo final |", self.linha(texto, "UB12-10-EXC1"))  # nao-confirmado
         self.assertNotIn("em vigor", texto)
         self.edit("rules/UB12-10-EXC1.md", "status: nao-confirmado", "status: premissa")
         texto = self.rule_map()
-        self.assertIn("| UB12-10-EXC1 | 2026-08-03 → sem termo final |", self.linha(texto, "UB12-10-EXC1"))  # premissa
+        self.assertIn("| UB12-10-EXC1 | 2026-07-01 → sem termo final |", self.linha(texto, "UB12-10-EXC1"))  # premissa
         self.assertNotIn("em vigor", texto)
 
     def test_at002_inicio_no_futuro_e_mapa_sem_relogio(self):
-        self.edit("rules/UB12-10-EXC1.md", "  de: 2026-08-03", "  de: 2033-01-01")
+        self.edit("rules/UB12-10-EXC1.md", "  de: 2026-07-01", "  de: 2033-01-01")
         hoje = self.rule_map(dict(os.environ, SDD_KB_HOJE="2026-12-19"))
         depois = self.rule_map(dict(os.environ, SDD_KB_HOJE="2034-01-01"))
         self.assertEqual(hoje, depois)
@@ -549,10 +549,10 @@ class RuleMapVigencia(unittest.TestCase):
         self.assert_fails(r"RULE_MAP\.md: missing or differs from rules/ — run `python3 [^`]*kb_normativo\.py rule-map <domain>`")
 
     def test_at006_caso_fora_da_vigencia_sem_ate(self):
-        self.edit("casos/ub12-crt3-2026-09.json", '"data_fato": "2026-09-15"', '"data_fato": "2026-07-15"')
+        self.edit("casos/ub12-crt3-2026-09.json", '"data_fato": "2026-09-15"', '"data_fato": "2026-06-15"')
         rc, out = self.run_validator()
         self.assertEqual(rc, 2, out)
-        self.assertIn("is outside the vigência of UB12-10-CRT3 (2026-08-03 → sem termo final)", out)
+        self.assertIn("is outside the vigência of UB12-10-CRT3 (2026-07-01 → sem termo final)", out)
         self.assertNotIn("em vigor", out)
 
     def test_at007_exemplo_regerado_e_skill_sem_em_vigor(self):
@@ -998,7 +998,7 @@ class AtosInterpretativos(unittest.TestCase):
         "situacao provisoria without reconferir_em", "situacao superada without superada_em",
         "write the text or remove the line", "regras_afetadas must be a list of rule ids",
         "vinculada_a is only for a solucao-de-consulta", "use the catalog id of the Cosit ruling",
-        "keep the record, not the full text", "CPF or CNPJ in the record", "not UTF-8", "cannot be read",
+        "keep the record, not the full text", "CPF or CNPJ in the record", "may be a CPF without dots", "not UTF-8", "cannot be read",
         "mark it premissa",
         "close it with vigencia.ate", "whose conflito_com does not cite", "which only repeats",
         "apoio must be a list of source ids", "catalog the source first", "apoio repeats fonte.id",
@@ -1031,7 +1031,7 @@ class AtosInterpretativos(unittest.TestCase):
         for linha in ("| `vincula: administracao` e `situacao: vigente` | `confirmado` |",
                       "| `vincula: julgadores` ou `partes` | `premissa` |",
                       "| `situacao: recorrivel` ou `provisoria` | `premissa` |", "| `situacao: superada` | só regra encerrada",
-                      "| `orientacao-oficial` | `premissa` |", "Texto não relido na fonte oficial em 2026-12-27"):
+                      "| `orientacao-oficial` | `premissa` |", "Redação vigente lida em 2026-12-30"):
             self.assertIn(linha, teto)
         skill = ler("SKILL.md")
         self.assertIn("| `FICHA_TEMPLATE.md` | `fontes/fichas/*.md`", skill)

@@ -55,7 +55,7 @@ pontuação passa calado na ficha, e o teto de páginas e a recusa da pesquisa n
 - [ ] 4 linhas da tabela de atos com artigo e endereço oficial lidos em 2026-12-30; 0 notas "não relido"
 - [ ] 24 de 24 execuções aprovadas (18 refeitas e 6 novas) e os dois conferidores com autoteste verde
 - [ ] 12 bases de `sdd/kb/` com a mesma saída do validador da v2.78.0: 0 avisos novos
-- [ ] 0 mudanças em `sdd/kb/`, `scripts/motor_revisao.py`, `scripts/starter/` e `sdd/precos/`
+- [ ] 0 mudanças em `sdd/kb/`, `scripts/motor_revisao.py`, `sdd/precos/` e `scripts/starter/`, fora o teste espelho da `sdd-kb`
 
 ---
 
@@ -155,7 +155,7 @@ O aviso nunca repete o número. Dois textos da skill acompanham:
 | AT-007 | Unwanted | **If** os 11 dígitos são de processo ou ato, têm verificador inválido, são todos iguais ou fazem parte de número maior ou de endereço, **then** o validador **shall** ficar calado, em cada situação da tabela do item 5 | test |
 | AT-008 | Event-driven | **When** os textos da skill ficam prontos, as 18 execuções da F93 **shall** ser refeitas por agentes em contexto fresco, e o `conferir.py` delas **shall** sair verde com a impressão dos textos novos e nenhuma resposta igual à da execução antiga | test |
 | AT-009 | Ubiquitous | A versão da skill **shall** ser 2.6.0 nos lugares que a declaram, e o `CHANGELOG.md` **shall** trazer o antes, o depois e a fonte das correções dos itens 1 e 3 | test |
-| AT-010 | Non-regression | The system **shall continue to** reprovar CPF e CNPJ com pontuação, dar às 12 bases de `sdd/kb/` a mesma saída do validador da v2.78.0, e manter sem mudança `sdd/kb/`, `scripts/motor_revisao.py`, `scripts/starter/` e `sdd/precos/` | test |
+| AT-010 | Non-regression | The system **shall continue to** reprovar CPF e CNPJ com pontuação, dar às 12 bases de `sdd/kb/` a mesma saída do validador da v2.78.0, e manter sem mudança `sdd/kb/`, `scripts/motor_revisao.py`, `sdd/precos/` e `scripts/starter/`, fora o teste espelho da `sdd-kb` | test |
 
 **While / Where:** N.A. — nenhum estado contínuo nem opção liga ou desliga estas mudanças.
 
@@ -170,8 +170,8 @@ O aviso nunca repete o número. Dois textos da skill acompanham:
 - [x] (1-escopo) E se o Regimento do CARF não abrir em site oficial? → ficaria de fora; abriu, então entra; item 3
 - [x] (1-escopo) A data de produção da `UB12-10-CRT3` também está errada no exemplo: corrige? → sim, pela decisão "se a fonte
   oficial mostrar que um texto da skill está errado, corrija e registre"; item 1
-- [x] (7-restrições) O teste espelho em `scripts/starter/raiz/tests/` cita a data antiga do exemplo. Muda aqui? → não: o Starter é
-  a s3, e nenhum teste deste repositório executa o espelho; a anotação vai para o handoff
+- [x] (7-restrições) O teste espelho em `scripts/starter/raiz/tests/` cita a data antiga do exemplo. Muda aqui? → sim, só esse
+  arquivo (Roberto Dias Duarte, 2026-12-31). A resposta anterior era não, porque nenhum teste o executaria; o `test_gerar_starter` executa
 - [x] (6-edge cases) CPF escrito logo depois da palavra "processo" → fica calado: a decisão pôs o número de processo acima; o limite
   é declarado no texto da skill
 
@@ -204,7 +204,7 @@ os dois textos da skill que o aviso de CPF afeta e a orientação de tirar o nú
 ```yaml
 verify_gate:
   kind: test
-  cmd: "for n in 001 002 003 004 005 006 007 008 009 010; do grep -qE 'def test_f107s2_at'$n'_' tests/test_f107_kb_s2.py || { echo sem teste: AT-$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py scripts/starter sdd/precos && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py --autoteste && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py --autoteste && for b in sdd/kb/*/; do python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b || exit 1; done && bash .agents/skills/sdd-kb/scripts/gate.sh && echo test_f107_kb_s2 test_sdd_kb_normativo test_sdd_kb_pesquisar test_sdd_kb test_f32_kb_wiki test_kb_dominios test_gerar_starter | xargs -n 1 -P 3 sh -c 'python3 -B -m unittest discover -s tests -p $0.py' && python3 scripts/check-versions.py --base v2.78.0"
+  cmd: "for n in 001 002 003 004 005 006 007 008 009 010; do grep -qE 'def test_f107s2_at'$n'_' tests/test_f107_kb_s2.py || { echo sem teste: AT-$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py scripts/starter sdd/precos ':(exclude)scripts/starter/raiz/tests/test_sdd_kb_normativo.py' && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py --autoteste && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py --autoteste && for b in sdd/kb/*/; do python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b || exit 1; done && bash .agents/skills/sdd-kb/scripts/gate.sh && echo test_f107_kb_s2 test_sdd_kb_normativo test_sdd_kb_pesquisar test_sdd_kb test_f32_kb_wiki test_kb_dominios test_gerar_starter | xargs -n 1 -P 3 sh -c 'python3 -B -m unittest discover -s tests -p $0.py' && python3 scripts/check-versions.py --base v2.78.0"
   pass_when: "exit 0"
   threshold: "—"
   manual_fallback: "—"
@@ -225,7 +225,7 @@ publicação.
 ## Out of Scope
 
 - bases de `sdd/kb/`, `scripts/motor_revisao.py`, `sdd-starter` e tabela de preços
-- o teste espelho em `scripts/starter/raiz/tests/test_sdd_kb_normativo.py`, que ainda cita a data antiga do exemplo: s3
+- o resto de `scripts/starter/`: do Starter, só muda o teste espelho `scripts/starter/raiz/tests/test_sdd_kb_normativo.py`, com as mesmas 14 linhas do teste principal
 - mudar a busca do `--strict` por "pendente de revisão": só o texto avisa
 - reconhecer nome de parte, ou CPF fora das fichas de atos
 - as outras linhas da tabela de atos (Constituição e Lei 10.522/2002), que não foram relidas
@@ -269,7 +269,7 @@ publicação.
 
 | ID | Assumption | If Wrong, Impact | Validated? |
 |----|------------|------------------|------------|
-| A-001 | nenhum teste deste repositório executa o espelho de `scripts/starter/raiz/tests/` | a correção da data exigiria mexer no Starter | [ ] (Build) suíte inteira |
+| A-001 | nenhum teste deste repositório executa o espelho de `scripts/starter/raiz/tests/` | a correção da data exigiria mexer no Starter | [x] falsa: o `test_gerar_starter` executa o espelho no pacote do aluno; o arquivo entrou na fatia com o OK de Roberto Dias Duarte (2026-12-31) |
 | A-002 | nenhuma ficha das bases publicadas tem 11 dígitos que disparem o aviso novo | a saída do validador mudaria nas bases | [ ] (Build) AT-010 |
 | A-003 | um agente em contexto fresco abre as páginas uma a uma, como numa pesquisa real | o caso do teto não chegaria ao limite | [ ] (Build) uma execução de ensaio antes das 3 |
 
@@ -300,6 +300,7 @@ None - ready for Design.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-30 | define-agent | Initial version (fatia s2 da F107), com as decisões de Roberto Dias Duarte |
 | 1.1 | 2026-12-30 | define-agent | Revisão RTC: 1 aplicados · 0 recusados · 0 adiados (`sdd/reviews/RTC_REVIEW_KB_ACERTOS_s2.md`, data-base 2026-12-19); muda o AT-001 e o item 1 |
+| 1.2 | 2026-12-31 | define-agent | A-001 era falsa: o teste espelho do Starter entra na fatia, com o OK de Roberto Dias Duarte; mudam o AT-010, o Verify Gate (exceção de um arquivo) e o fora de escopo |
 
 ---
 
