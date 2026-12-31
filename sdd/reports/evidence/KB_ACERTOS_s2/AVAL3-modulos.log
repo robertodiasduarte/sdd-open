@@ -1,0 +1,8 @@
+$ echo <7 módulos do Verify Gate> | xargs -n 1 -P 3 sh -c "python3 -B -m unittest discover -v -s tests -p $0.py"
+test_f107_kb_s2: Ran 37 tests in 4.587s OK rc=0
+test_f32_kb_wiki: Ran 63 tests in 4.008s OK rc=0
+test_gerar_starter: Ran 34 tests in 333.499s OK rc=0
+test_kb_dominios: Ran 22 tests in 0.916s OK rc=0
+test_sdd_kb: Ran 21 tests in 34.501s OK rc=0
+test_sdd_kb_normativo: Ran 112 tests in 20.212s OK rc=0
+test_sdd_kb_pesquisar: Ran 18 tests in 0.831s OK rc=0

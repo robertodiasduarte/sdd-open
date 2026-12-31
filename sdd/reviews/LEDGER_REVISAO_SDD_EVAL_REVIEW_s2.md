@@ -22,6 +22,7 @@ revisor2: dispensado rodada=5 — sem superfície de risco
 revisor2: dispensado rodada=D1 — sem superfície de risco
 revisor2: dispensado rodada=D2 — sem superfície de risco
 revisor2: dispensado rodada=D3 — sem superfície de risco
+escapou: commit=dfa57ece142a64fe804dbfec54b065f012221fe8 · teste: test_s2_at003_saida_em_utf8_num_sistema_cp1252 · dano=publicação — nos testes do Windows da main, depois da publicação da s2
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|

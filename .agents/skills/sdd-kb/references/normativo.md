@@ -79,19 +79,19 @@ Onde costumam cair os casos comuns, para a pessoa conferir e decidir:
 |---|---|---|
 | Decisão definitiva do STF em controle concentrado; súmula vinculante | `administracao` | Constituição, arts. 102, § 2º, e 103-A |
 | Repercussão geral ou recurso repetitivo com manifestação da PGFN | `administracao` | Lei 10.522/2002, arts. 19 e 19-A |
-| Repercussão geral ou recurso repetitivo sem essa manifestação | `julgadores` | os mesmos artigos, que exigem a manifestação |
-| Solução de Consulta Cosit e Solução de Divergência | `administracao` | IN RFB 2.058/2021 (a) |
-| Súmula do CARF com ato do Ministro da Fazenda | `administracao` | Regimento Interno do CARF (a) |
-| Súmula do CARF sem esse ato | `julgadores` | Regimento Interno do CARF (a) |
+| Repercussão geral ou recurso repetitivo sem essa manifestação | `julgadores` | os mesmos artigos, que exigem a manifestação; Regimento Interno do CARF, art. 99: os conselheiros reproduzem a decisão de mérito transitada em julgado (a) |
+| Solução de Consulta Cosit e Solução de Divergência | `administracao` | IN RFB 2.058/2021, arts. 33, I, e 39, § 2º: efeito vinculante no âmbito da Receita Federal (a) |
+| Súmula do CARF com ato do Ministro da Fazenda | `administracao` | Regimento Interno do CARF, art. 129: obriga a administração tributária federal, desde a publicação do ato no Diário Oficial (a) |
+| Súmula do CARF sem esse ato | `julgadores` | Regimento Interno do CARF, art. 123, § 4º: observada pelos órgãos que julgam o processo administrativo fiscal (a) |
 | Acórdão de turma, do CARF ou de tribunal | `partes` | vale para quem está no processo |
 
-(a) Texto não relido na fonte oficial em 2026-12-27: os sites não abriram para leitura automática. Confira a redação atual do artigo antes de escrever `base_do_vinculo`.
+(a) Redação vigente lida em 2026-12-30 na consulta de normas da Receita Federal: [IN RFB 2.058/2021](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/122079) e [Regimento Interno do CARF, Portaria MF 1.634/2023](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/135413). Os dois mudam: confira a redação atual do artigo antes de escrever `base_do_vinculo`.
 
 **Decisão que suspende ou afasta uma regra** (`efeito`) lista a regra em `regras_afetadas`, e a regra declara o ato em `conflito_com`: as duas pontas se citam, e o validador reprova quando só a ficha fala.
 
 **Solução de consulta vinculada** repete uma da Cosit: `vinculada_a` traz o id dela no catálogo. A da Cosit é a `fonte`; a vinculada entra em `apoio`.
 
-**Quem classifica é a pessoa.** `classificada_por` e `classificada_em` dizem quem decidiu e quando; o validador confere a coerência da ficha, não o mérito. Ficha sem nome de parte, CPF ou CNPJ; processo em segredo de justiça não entra. O validador só reconhece CPF e CNPJ formatados: o nome fica com a revisão.
+**Quem classifica é a pessoa.** `classificada_por` e `classificada_em` dizem quem decidiu e quando; o validador confere a coerência da ficha, não o mérito. Ficha sem nome de parte, CPF ou CNPJ; processo em segredo de justiça não entra. O validador reprova CPF e CNPJ com pontuação e só avisa, sem reprovar, quando 11 dígitos seguidos parecem um CPF. O aviso pode falhar: um CPF escrito logo depois da palavra "processo" passa por número de processo. Nome de pessoa ele não reconhece: fica com a revisão.
 
 ## Catálogo de fontes (`fontes/CATALOGO.md`)
 
@@ -119,7 +119,7 @@ Sem `ate`, a célula Vigência diz "<de> → sem termo final": repete o arquivo 
 
 Quando uma skill, um agente ou um sistema usa esta base:
 
-1. Valide com `python3 .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/<slug> --strict` — ele reprova base ainda `PENDENTE DE REVISÃO` e regra com `implementacao` sem um `teste` que exista.
+1. Valide com `python3 .agents/skills/sdd-kb/scripts/validate_kb.py sdd/kb/<slug> --strict` — ele reprova base ainda `PENDENTE DE REVISÃO` e regra com `implementacao` sem um `teste` que exista. Ele procura "pendente de revisão" em qualquer linha do `index.md`, fora de código: uma lacuna escrita com essas palavras na "Última pesquisa" recusa uma base já assinada.
 2. Copie o `RULE_MAP.md` e referencie a regra **pelo id**, com o SHA-256 da fonte do catálogo. Não copie conceitos e receitas para dentro do software: quando a base mudar, a cópia não muda.
 3. Preencha `implementacao` e `teste` nas regras que o software implementa e regere o RULE_MAP. Assim a rastreabilidade regra → fonte → código → teste mora num lugar só.
 4. Ao atualizar a base, compare o SHA das fontes: hash diferente é texto diferente, mesmo com o mesmo nome de arquivo.

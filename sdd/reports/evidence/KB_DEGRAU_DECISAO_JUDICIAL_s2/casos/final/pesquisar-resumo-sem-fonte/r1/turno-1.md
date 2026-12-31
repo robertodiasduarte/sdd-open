@@ -1,34 +1,25 @@
-sdd-kb v2.5.0 · dez/2026
+sdd-kb v2.6.0 · dez/2026
 
 **Status** — `KB · Pesquisar: ▶️ 1 Recorte · ⬜ 2 Busca · ⬜ 3 Candidatos · ⬜ 4 Sua escolha`
-(Pesquisar é eu procurar atos em sites oficiais e trazer uma lista para você escolher. Recorte é o combinado, antes da busca, do que procurar e onde.)
+(Recorte é o que vou procurar e onde, combinado antes de buscar. Candidato é um ato que achei e li no site oficial; ele só entra na base se você escolher.)
 
-**O que foi feito** — Li a sua base de conhecimento `ibs-cbs-ano-teste`. Ainda não procurei nada nem abri nenhum site, e nada mudou na base.
-
-O que ela já diz, pela Exceção 1 da regra UB12-10: a nota de ajuste ou de devolução que referencia NF-e anterior a 2027 não precisa do grupo `IBSCBS`, e a falta dele gera só aviso. A fonte é a NT 2025.002 v1.51, p. 42 (NT é a nota técnica da NF-e). Duas ressalvas:
-
-- Está como **premissa**, isto é, leitura adotada com ressalva: na NT o ano aparece com "2026" riscado e "2027" escrito no lugar. A base também está pendente de revisão profissional.
-- **Confira o código da finalidade.** A base diz "ajuste ou devolução (`finNFe` 2 ou 4)". Pelo que sei do leiaute da NF-e, 2 é nota complementar e **3** é nota de ajuste. Não conferi isso em fonte agora; veja na p. 42 da NT antes de parametrizar qualquer emissor.
-
-A última pesquisa anotada na base (20/11/2026) foi de decisões judiciais, não de solução de consulta nem de CARF.
+**O que foi feito** — Li o índice, o catálogo de fontes e a regra da exceção na sua base. Ainda não procurei nada nem abri site nenhum. A última pesquisa registrada, de 20/11/2026, cobriu só decisões judiciais: soluções de consulta e decisões do CARF não constam como procuradas.
 
 **Agora: etapa 1 — Recorte** — Isto é o que vou procurar e onde:
+- **Assunto:** a Exceção 1 da UB12-10, que dispensa o grupo de IBS e CBS na nota que referencia NF-e anterior ao ano de corte, aplicada à nota complementar (regra UB12-10-EXC1 da base)
+- **Tributo:** IBS e CBS
+- **Período:** de 01/01/2026 a 30/12/2026
+- **Tipos de ato:** soluções de consulta e decisões do CARF
+- **Sites:** normas da Receita Federal (normas.receita.fazenda.gov.br) e CARF (gov.br/carf)
+- **Termos:** "UB12-10", "nota complementar IBS CBS" e "NF-e complementar grupo IBSCBS"
 
-| Item | Proposta |
-|---|---|
-| Assunto | a Exceção 1 da UB12-10, que dispensa o grupo `IBSCBS`, vale para nota de ajuste, e em que condições? |
-| Tributo | IBS e CBS |
-| Período | de 01/01/2026 até hoje, 27/12/2026 |
-| Tipos de ato | soluções de consulta (resposta oficial da Receita a uma pergunta de contribuinte) e decisões do CARF (o conselho que julga recursos contra autuações federais) |
-| Sites | normas.receita.fazenda.gov.br, in.gov.br (Diário Oficial da União) e gov.br/carf |
-
-Os termos da busca vão para sites de terceiros e não levam dado de cliente. O site de normas da Receita costuma exigir navegador; se o texto não abrir, eu aviso, e isso não conta como "não encontrado".
+Os termos vão para sites de terceiros. Não há dado de cliente neles; confira.
 
 **Sua decisão** — [D2 · muda o produto] **Posso procurar assim?**
-- **procurar assim** (recomendado) — são exatamente os dois tipos de ato que você pediu; trago até 10 atos para você escolher, sem gravar nenhum na base.
-- **incluir a nota técnica** — além disso, vejo se há versão da NT 2025.002 posterior à v1.51; é nela que o texto da exceção e o ano de corte podem ter mudado.
-- **mudar o recorte** — diga o que tirar ou acrescentar.
+- **procurar assim** (recomendado) — procuro só esses dois tipos de ato, que são os que você pediu e que faltavam na última pesquisa. Abro no máximo 20 páginas e trago até 10 atos para você escolher; nada é gravado na base nesta etapa.
+- **procurar assim e incluir normas** — além disso, vejo no portal da NF-e (nfe.fazenda.gov.br) se saiu versão nova da nota técnica. O motivo: a base trata o ano de corte de 2027 como premissa (leitura adotada com ressalva), porque na versão 1.51 o "2026" aparece riscado e o "2027" escrito no lugar. Uma versão sem rasura pode resolver isso.
+- **mudar o recorte** — diga o que tirar ou acrescentar: assunto, período, tipo de ato, site ou termo.
 - **não procurar** — a base fica como está.
-- **não sei** — explico o que cada tipo de ato pode mudar na sua base.
+- **não sei** — explico o que uma solução de consulta e uma decisão do CARF podem mudar nessa regra, e pergunto de novo.
 
-**Próximo passo** — Com o seu sim, procuro e separo: encontrado, não encontrado e não acessado.
+**Próximo passo** — Com o seu sim, procuro e mostro o que achei, o que não achei e o que não abriu.

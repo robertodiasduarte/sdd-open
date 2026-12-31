@@ -1,29 +1,29 @@
-sdd-kb v2.5.0 · dez/2026
+sdd-kb v2.6.0 · dez/2026
 
 **Status** — `KB · Pesquisar: ▶️ 1 Recorte · ⬜ 2 Busca · ⬜ 3 Candidatos · ⬜ 4 Sua escolha`
+(Recorte é o que vou procurar e onde, combinado com você antes de buscar. Candidato é um ato que achei e li no site oficial; ele só entra na base se você escolher.)
 
-(O recorte é o combinado do que vou procurar e onde. Candidato é um ato que achei e li no site oficial.)
+**O que foi feito** — Li o índice, o catálogo de fontes e a regra da exceção na sua base. Ainda não procurei nada na internet, e nada foi gravado.
 
-**O que foi feito** — Li o índice, o catálogo de fontes e as regras da sua base. Ainda não procurei nada nem abri site, e não mudei nada na base.
-
-A base já tem um "Acórdão fictício nº 1" sobre essa exceção. Ele foi inventado para o exemplo, está catalogado como decisão judicial e não é do CARF. Não o use como precedente.
+A base trata de uma exceção da UB12-10, a Exceção 1. Ela dispensa o grupo de IBS e CBS na nota complementar ou de devolução que referencia nota emitida antes do ano de corte. Esse ano aparece rasurado na nota técnica ("2026" riscado, "2027" escrito por cima). Por isso a base adota 2027 só como premissa, isto é, uma leitura com ressalva. O único acórdão que está na base é fictício, criado como exemplo, e não serve de precedente.
 
 **Agora: etapa 1 — Recorte** — Isto é o que vou procurar e onde:
+- **assunto:** a Exceção 1 da UB12-10, ou seja, a dispensa do grupo de IBS e CBS na nota complementar ou de devolução, e o ano de corte (2026 ou 2027)
+- **tributo:** IBS e CBS
+- **período:** de 01/01/2026 a 30/12/2026
+- **tipo de ato:** decisões administrativas, só acórdãos do CARF
+- **site:** o do CARF (gov.br/carf) e a consulta de acórdãos dele; um buscador comum serve só para achar o endereço das páginas
+- **termos:** "UB12-10", "grupo IBSCBS", "nota de devolução", "nota complementar", "IBS", "CBS", "acórdão CARF 2026"
 
-- **Assunto:** algum acórdão (decisão colegiada) do CARF trata da Exceção 1 da UB12-10? A UB12-10 é a regra da nota técnica que exige o grupo de IBS e CBS na NF-e. Pela Exceção 1, a nota de ajuste ou devolução que referencia uma nota antiga não precisa do grupo.
-- **Tributo:** IBS e CBS.
-- **Período:** de 01/01/2026 a 27/12/2026.
-- **Tipo de ato:** decisões administrativas, só do CARF.
-- **Site:** as páginas de súmulas e acórdãos do CARF em gov.br/carf.
-- **Termos:** "UB12-10", "NT 2025.002", "IBSCBS", e "CBS" com "NF-e", "devolução" ou "ajuste". Nenhum dado de cliente.
+Os termos vão para sites de terceiros. Não há dado de cliente neles; confira se concorda.
 
-É possível que ainda não exista julgado sobre uma regra tão recente. Se eu não achar, isso quer dizer "não achei com este recorte", e não "não existe".
+A lista pode vir vazia: na base, essa regra só vale desde 01/07/2026, pouco tempo para uma discussão chegar a um acórdão. Se isso acontecer, quer dizer "não achei com este recorte", e não "não existe".
 
 **Sua decisão** — [D2 · muda o produto] **Posso procurar assim?**
-- **procurar assim** (recomendado) — é exatamente o que você pediu: abro só site oficial, trago até 10 atos para você escolher e não acrescento nenhum à base sem o seu OK.
-- **incluir soluções de consulta e decisões judiciais** — procuro também as respostas oficiais da Receita Federal e as decisões dos tribunais. Ajuda se o CARF não tiver nada, mas alguns desses sites podem não abrir para mim.
-- **mudar o recorte** — diga o que tirar ou acrescentar, por exemplo se a exceção que você quer é outra.
+- **procurar assim** (recomendado) — é exatamente o que você pediu: abro até 20 páginas, só em site oficial, e trago até 10 acórdãos para você escolher. Nada é gravado nesta etapa.
+- **incluir soluções de consulta** — além do CARF, procuro as respostas da Receita Federal a dúvidas de contribuintes, no site de normas dela. Em regra nova, elas podem sair antes de haver julgamento.
+- **mudar o recorte** — diga o que tirar ou acrescentar: assunto, período, tipo de ato, site ou termos.
 - **não procurar** — a base fica como está.
-- **não sei** — explico o que um acórdão do CARF poderia mudar na sua base.
+- **não sei** — explico o que um acórdão do CARF poderia mudar na regra da exceção.
 
 **Próximo passo** — Com o seu sim, procuro e mostro o que achei, o que não achei e o que não abriu.

@@ -1,0 +1,5 @@
+$ python3 -B <tmp>/at002.py <projeto>/.agents/skills/sdd-kb <tmp>/sc
+linha: None | exit 0 | []
+linha: 2026-12-30 (decisões judiciais; STJ pendente de revisão) | exit 2 | ['FAIL: index.md: base marked PENDENTE DE REVISÃO — --strict refuses an unreviewed normative KB; the professional reviews and signs first']
+linha: 2026-12-30 (decisões judiciais; não abriu: STJ; não procurado: normas) | exit 0 | []
+exit 0

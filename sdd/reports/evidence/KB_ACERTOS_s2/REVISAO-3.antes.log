@@ -1,0 +1,51 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k RevisaoExterna3
+FFFFF.
+======================================================================
+FAIL: test_r1_numero_no_nome_nunca_sai_no_aviso (test_f107_kb_s2.RevisaoExterna3.test_r1_numero_no_nome_nunca_sai_no_aviso) [CPF<cpf>-2026]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_kb_s2.py", line 386, in test_r1_numero_no_nome_nunca_sai_no_aviso
+    self.assertNotIn(V, linhas[0])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: '<cpf>' unexpectedly found in 'WARN: fontes/fichas/CPF<cpf>-2026.md: 1 number(s) of 11 digits in the record may be a CPF without dots — if so, remove it before the commit; if it is the number of a case, write `processo nº` before it'
+
+======================================================================
+FAIL: test_r1_numero_no_nome_nunca_sai_no_aviso (test_f107_kb_s2.RevisaoExterna3.test_r1_numero_no_nome_nunca_sai_no_aviso) [CPF-<cpf>.1]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_kb_s2.py", line 386, in test_r1_numero_no_nome_nunca_sai_no_aviso
+    self.assertNotIn(V, linhas[0])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: '<cpf>' unexpectedly found in 'WARN: fontes/fichas/CPF-<cpf>.1.md: 1 number(s) of 11 digits in the record may be a CPF without dots — if so, remove it before the commit; if it is the number of a case, write `processo nº` before it'
+
+======================================================================
+FAIL: test_r1_numero_no_nome_nunca_sai_no_aviso (test_f107_kb_s2.RevisaoExterna3.test_r1_numero_no_nome_nunca_sai_no_aviso) [X<cpf>Y]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_kb_s2.py", line 386, in test_r1_numero_no_nome_nunca_sai_no_aviso
+    self.assertNotIn(V, linhas[0])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: '<cpf>' unexpectedly found in 'WARN: fontes/fichas/X<cpf>Y.md: 1 number(s) of 11 digits in the record may be a CPF without dots — if so, remove it before the commit; if it is the number of a case, write `processo nº` before it'
+
+======================================================================
+FAIL: test_r1_numero_no_nome_nunca_sai_no_aviso (test_f107_kb_s2.RevisaoExterna3.test_r1_numero_no_nome_nunca_sai_no_aviso) [2026-<cpf>]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_kb_s2.py", line 386, in test_r1_numero_no_nome_nunca_sai_no_aviso
+    self.assertNotIn(V, linhas[0])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: '<cpf>' unexpectedly found in 'WARN: fontes/fichas/2026-<cpf>.md: 1 number(s) of 11 digits in the record may be a CPF without dots — if so, remove it before the commit; if it is the number of a case, write `processo nº` before it'
+
+======================================================================
+FAIL: test_r2_id_igual_ao_numero_nao_esconde_o_cpf (test_f107_kb_s2.RevisaoExterna3.test_r2_id_igual_ao_numero_nao_esconde_o_cpf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f107_kb_s2.py", line 389, in test_r2_id_igual_ao_numero_nao_esconde_o_cpf
+    self.assertEqual(len(self.renomeia(V, f"Parte: CPF {V}.")), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.370s
+
+FAILED (failures=5)

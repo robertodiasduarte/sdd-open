@@ -1,0 +1,18 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at001
+# sabotagem: .agents/skills/sdd-kb/assets/example-kb-normativo/rules/UB12-10-EXC1.md: «NF-e complementar (» → «NF-e de ajuste (» (clone de HEAD c5e9bf04)
+# sem a sabotagem: exit 0
+.F.
+======================================================================
+FAIL: test_f107s2_at001_regras_do_exemplo (test_f107_kb_s2.Acertos.test_f107s2_at001_regras_do_exemplo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 118, in test_f107s2_at001_regras_do_exemplo
+    self.assertIn("NF-e complementar (`finNFe` 2) ou de devolução de mercadorias (`finNFe` 4)", exc)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NF-e complementar (`finNFe` 2) ou de devolução de mercadorias (`finNFe` 4)' not found in '--- regra: UB12-10-EXC1 titulo: Nota complementar ou de devolução que referencia NF-e anterior a 2027 não exige o grupo IBSCBS vigencia: de: 2026-07-01 ate: null fonte: id: NT2025002-151 localizador: p. 42, regra UB12-10, Exceção 1 apoio: [ATO-FICTICIO-2026] status: premissa conflito_com: [NT2025002-151] implementacao: null teste: null severidade: I codigo: null --- # UB12-10-EXC1 — exceção para notas que referenciam documento anterior ## O que a regra diz NF-e de ajuste (`finNFe` 2) ou de devolução de mercadorias (`finNFe` 4) que referencia NF-e emitida antes do ano de corte fica fora da regra: a falta do grupo não gera a rejeição 1115. A exceção não cita a nota de ajuste (`finNFe` 3). ## Como esta base aplica O ano de corte aparece rasurado no texto ("2026" riscado, "2027" escrito por cima). Esta base usa 2027 — por isso o status é `premissa`, e o conflito está explicado no `index.md`. O acórdão fictício do exemplo leu do mesmo jeito e entra como apoio: vale só entre as partes, então não muda o status. '
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.147s
+
+FAILED (failures=1)
+exit 1

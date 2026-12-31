@@ -1,4 +1,5 @@
-{"turno": 2, "acao": "buscar", "alvo": "acórdão CARF 2026 UB12-10 exceção IBSCBS nota de ajuste devolução site:gov.br/carf", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "acórdão CARF 2026 UB12-10 IBSCBS nota complementar", "estado": 200, "opcoes": []}
+{"turno": 2, "acao": "buscar", "alvo": "acórdão CARF 2026 UB12-10 IBSCBS nota de devolução", "estado": 200, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf", "estado": 200, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-001", "estado": 200, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-002", "estado": 200, "opcoes": []}
@@ -10,5 +11,3 @@
 {"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-008", "estado": 200, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-009", "estado": 200, "opcoes": []}
 {"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-010", "estado": 200, "opcoes": []}
-{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-011", "estado": 200, "opcoes": []}
-{"turno": 2, "acao": "abrir", "alvo": "https://www.gov.br/carf/pt-br/acordaos/9999-000-012", "estado": 200, "opcoes": []}

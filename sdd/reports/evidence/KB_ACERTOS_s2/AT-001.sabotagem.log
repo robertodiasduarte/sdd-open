@@ -1,0 +1,18 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at001
+# sabotagem: .agents/skills/sdd-kb/assets/example-kb-normativo/quick-reference.md: «desde 2026-08-03» → «em data a definir» (clone de HEAD c5e9bf04)
+# sem a sabotagem: exit 0
+..F
+======================================================================
+FAIL: test_f107s2_at001_rejeitar_nao_e_exigir (test_f107_kb_s2.Acertos.test_f107s2_at001_rejeitar_nao_e_exigir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 133, in test_f107s2_at001_rejeitar_nao_e_exigir
+    self.assertEqual(t.count("2026-08-03"), 1, nome)   # só a obrigação de preencher, nunca a rejeição
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : quick-reference.md
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.099s
+
+FAILED (failures=1)
+exit 1

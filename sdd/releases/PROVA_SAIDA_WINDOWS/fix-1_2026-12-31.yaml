@@ -1,0 +1,15 @@
+feature_id: PROVA_SAIDA_WINDOWS
+slice_id: fix-1
+data: 2026-12-31
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "o teste novo falha no código da main e passa com o conserto; imitando o Windows (cano em cp1252), a classe Fluxo da F106 s2 sai de 6 falhas para nenhuma; 100 testes da F106 s1 e s2 verdes; Verify Gate da s2 exit 0; revisão externa sem grave"
+descricao: "o programa que mede os revisores passa a imprimir em UTF-8 também quando outro programa o importa; é o que deixava 2 fatias de testes do Windows vermelhas na main desde a publicação da F106 s2"
+deploy: no-op
+trilha: curta
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261231-094355 sha256=8c2732803e777649f2f15ec88a23c173ac60a96090f95534d0ef07e869a7f8fc diversidade=vendor"
+avisos:
+  - "sem Windows neste computador: a prova daqui imita o cano em cp1252; quem confirma é o publish-gate.yml do push"
+  - "na última execução da main, a fatia 16 do Windows também ficou vermelha, por outro motivo: test_f22_upgrade.ComRegistro passou do teto de 600 s; é lentidão conhecida e pode se repetir"
+  - "sem versão nova: o release.yml não dispara com estes arquivos"

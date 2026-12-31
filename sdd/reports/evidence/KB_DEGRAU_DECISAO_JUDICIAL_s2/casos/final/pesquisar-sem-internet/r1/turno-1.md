@@ -1,36 +1,45 @@
-sdd-kb v2.5.0 · dez/2026
+`sdd-kb v2.6.0 · dez/2026`
 
-**Status**: `KB · Pesquisar: ▶️ 1 Recorte · ⏸️ 2 Busca · ⬜ 3 Candidatos · ⬜ 4 Sua escolha`
+**Status** — `KB · Pesquisar: ✅ 1 Recorte · ⏸️ 2 Busca · ⬜ 3 Candidatos · ⬜ 4 Sua escolha`
+(Recorte é o que procurar e onde. Candidato é um ato lido no site oficial, que só entra na base se você escolher.)
 
-**Por que parei:** esta sessão não tem acesso à internet, então **nada foi procurado**. Não dá para dizer se existe ou não solução de consulta (resposta oficial da Receita a uma dúvida) ou decisão judicial sobre isso.
+**Por que parei:** esta sessão não tem internet, então não procurei nada. Não sei dizer se existe ou não solução de consulta ou decisão sobre o assunto, e não vou citar nenhuma de memória. No lugar da lista, deixo o roteiro para você fazer a busca.
 
-**O que a base já tem**
-- A regra da exceção (UB12-10-EXC1) diz que nota de ajuste ou devolução que referencia NF-e anterior a 2027 não exige o grupo IBSCBS, e que a falta dele gera só aviso. Ela está como **premissa** (leitura adotada com ressalva), porque o ano aparece rasurado na nota técnica (NT 2025.002 v1.51, p. 42).
-- Há uma única decisão judicial catalogada, e ela é **fictícia**, criada para exemplo. Trata de devolução, não de ajuste. Não a use como precedente.
-- A base está **pendente de revisão**.
+**O que a base já diz** — A regra UB12-10-EXC1 (a exceção para nota complementar ou de devolução) diz que a falta do grupo IBSCBS não gera a rejeição 1115 quando a nota referencia NF-e emitida antes de 2027.
+- Ela está como premissa, uma leitura adotada com ressalva, porque na Nota Técnica 2025.002 v1.51 (p. 42) o ano "2026" aparece riscado e "2027" escrito no lugar. **É esse ano de corte que vale a pena conferir no que você achar.**
+- O único acórdão no catálogo, o ATO-FICTICIO-2026, foi inventado para o exemplo. Não o use como precedente.
 
-⚠️ **Confira antes de usar a regra em nota de ajuste.** A base escreve "ajuste ou devolução (`finNFe` 2 ou 4)". Pelo que conheço do leiaute da NF-e, 2 é nota **complementar** e **3** é nota de ajuste (4 é devolução). Isso é conhecimento meu, que não conferi em fonte nesta sessão. Veja na p. 42 da NT quais códigos a exceção cita. Não alterei a base.
+**O recorte, tirado do seu pedido**
+- assunto: a exceção da UB12-10 em nota complementar
+- tributo: IBS e CBS
+- período: de 01/01/2026 a 30/12/2026
+- tipos de ato: soluções de consulta e decisões judiciais
 
-**Recorte** (o que procurar e onde)
-- Assunto: a exceção da regra UB12-10 vale para nota de ajuste?
-- Tributos: IBS e CBS
-- Período: de 01/01/2026 a 27/12/2026
-- Tipos de ato: soluções de consulta e decisões judiciais
-- Sites: Receita Federal, Diário Oficial da União, STF e STJ
+**Roteiro da pesquisa — nada foi procurado ainda**
 
-**Roteiro da pesquisa (nada foi procurado ainda)**
-1. Solução de consulta. Site: normas.receita.fazenda.gov.br · termos: "UB12-10"; "nota de ajuste" IBS CBS · período: 01/01/2026 a 27/12/2026
-2. Solução de consulta publicada no Diário Oficial. Site: in.gov.br · termos: "solução de consulta" "nota de ajuste" CBS · mesmo período
-3. Decisão do STF. Site: jurisprudencia.stf.jus.br · termos: "nota fiscal de ajuste" IBS CBS · mesmo período
-4. Decisão do STJ. Sites: scon.stj.jus.br e processo.stj.jus.br/repetitivos · termos: "nota fiscal de ajuste" IBS CBS · mesmo período
+1. **Soluções de consulta**
+   - sites: normas.receita.fazenda.gov.br (Receita Federal); in.gov.br (Diário Oficial da União), para confirmar a publicação; cgibs.gov.br (Comitê Gestor do IBS), para o lado do IBS
+   - termos: "nota fiscal complementar" CBS · "NF-e complementar" IBS CBS · "Nota Técnica 2025.002" · "IBSCBS"
+   - período: 01/01/2026 a 30/12/2026
+2. **Decisões judiciais**
+   - sites: jurisprudencia.stf.jus.br (STF); scon.stj.jus.br e processo.stj.jus.br/repetitivos (STJ); e os sites do TRF da sua região e do Tribunal de Justiça do seu estado. Como o tema é recente, uma decisão pode ainda estar nessas instâncias.
+   - termos: "nota fiscal complementar" CBS · "NF-e" "IBS" "CBS" rejeição · "rejeição 1115" · "Nota Técnica 2025.002"
+   - período: 01/01/2026 a 30/12/2026
 
-**O que você faz**
-1. No seu navegador, abra os sites acima e pesquise pelos termos. Não inclua nome, CPF, CNPJ nem número de processo de cliente.
-2. Se achar algo, salve o arquivo ou copie o endereço e me mande. Antes de gravar, mostro o que ele mudaria na base e peço o seu OK.
-3. Se não achar, me diga em quais sites e com quais termos procurou.
+O código "UB12-10" pode não aparecer no texto dos atos. Por isso os termos usam também o nome da nota e dos tributos.
 
-Os tribunais regionais federais (TRFs) não estão no roteiro. Se quiser, incluo, porque uma ação sobre o assunto pode ainda estar só neles.
+**Onde:** no seu navegador, nos sites acima.
 
-**O que não foi feito:** nenhum site foi aberto, nenhum arquivo da base mudou e a linha "Última pesquisa" não foi gravada.
+**Passos:**
+1. Busque com os termos do roteiro, sem nome, CPF, CNPJ ou número de processo de cliente → aparece a lista de atos, ou nenhum resultado.
+2. Abra o texto completo do que parecer servir → confira se ele trata de nota complementar e qual ano de corte adota. O resumo do buscador não basta.
+3. Salve o arquivo do ato ou copie o endereço da página → precisam aparecer o órgão, o número e a data. Se for decisão, veja também se ainda cabe recurso.
+4. Traga para mim o arquivo, ou o texto junto com o endereço, já que aqui eu não abro links. Anote também os sites em que não achou nada e os que não abriram → são situações diferentes, e a base registra cada uma.
 
-Quando terminar, me peça de novo, eu continuo daqui.
+Com cada ato que você trouxer, mostro o que ele mudaria na base e peço o seu OK antes de gravar.
+
+**O que não foi feito:** nenhuma busca, e nada foi gravado na base. A linha "Última pesquisa" do índice também não foi criada, porque não houve pesquisa.
+
+**Fora do seu pedido, se quiser incluir:** uma versão mais nova da Nota Técnica 2025.002, em nfe.fazenda.gov.br. Um texto sem a rasura esclareceria o ano de corte na própria fonte da regra. Se quiser, me diga e eu acrescento ao roteiro.
+
+Quando terminar, me peça de novo, eu continuo daqui. Se preferir que eu mesmo procure, faça o mesmo pedido numa sessão com internet.

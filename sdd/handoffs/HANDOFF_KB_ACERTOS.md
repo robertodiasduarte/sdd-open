@@ -33,6 +33,7 @@
 3. 🐛 `sdd/kb/nbc-receitas-e-passivos/patterns/encerrar-provisoes.md`, passo 3: ainda diz "desconte o longo prazo se for material"; a `TG25-45-VALOR-PRESENTE` já não limita ao longo prazo.
 4. ✨ Ressalvas menores de redação em regras NBC, sem efeito na conclusão: seção própria do BUILD_REPORT da s1 e campo `nota` de `conferencia-14-regras.json`.
 5. ✨ Outras Revisões NBC (12, 13, 19, 22 e 33) seguem no LegisWeb: o endereço equivalente no CFC não abriu em 2026-12-29.
+6. ✨ Título da regra `UB12-10-EXC1` do exemplo: "não exige o grupo IBSCBS" pode ser lido como dispensa de preencher; o texto fala só da rejeição 1115. Esta e as outras notas de quem leu as 24 execuções: `sdd/reports/evidence/KB_ACERTOS_s2/casos/notas-do-avaliador.md`. Mudar texto da skill pede refazer as execuções.
 
 Curadoria: na fila (`sdd/curadoria/fila/KB_ACERTOS_s1/`).
 

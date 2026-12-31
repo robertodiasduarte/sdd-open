@@ -2,12 +2,14 @@
 
 > Para quem já entende o domínio. Cada linha remete à regra no [RULE_MAP.md](RULE_MAP.md).
 
-## Grupo IBSCBS exigido — por CRT e data de emissão
+## Falta do grupo IBSCBS rejeitada — por CRT, ambiente e data de emissão
 
 | CRT do emitente | Homologação | Produção | Regra |
 |---|---|---|---|
-| 3 (regime normal) | desde 2026-07-01 | desde 2026-08-03 | UB12-10-CRT3 |
-| 1, 2 e 4 (Simples, MEI) | — | a partir de 2027-01-04 | fora deste recorte |
+| 3 (regime normal) | desde 2026-07-01 | sem data (implementação futura) | UB12-10-CRT3 |
+| 1, 2 e 4 (Simples, MEI) | — | sem data (implementação futura) | fora deste recorte |
+
+**Rejeitar não é o mesmo que exigir.** "Sem data" vale só para a rejeição. Preencher o grupo já é obrigatório para o CRT 3 nos fatos geradores desde 2026-08-03, com as exceções do próprio ato ([ATO-CONJ-4-2026](fontes/CATALOGO.md), art. 1º, I e §§). Essa data não vale para o Simples nem para o MEI (art. 1º, § 1º). Nota autorizada sem o grupo não está regular só por ter sido autorizada.
 
 ## Alíquotas de referência — 2026
 

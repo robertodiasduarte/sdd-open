@@ -81,6 +81,8 @@ nada.
 - Tipos cobertos são os procurados de fato. **Lacuna** é cada site de "Não consegui acessar" e cada tipo de ato que ficou
   fora do recorte. Sem nenhuma: "sem lacuna". Os cinco tipos de ato aparecem sempre na linha, cada um como coberto ou como
   lacuna: normas, soluções de consulta, decisões judiciais, decisões administrativas e orientação oficial.
+- **Não escreva "pendente de revisão" nesta linha.** O `validate_kb.py --strict` procura essas palavras no `index.md` inteiro e
+  recusa a base, mesmo assinada. Diga o que faltou: "não abriu: STJ", "não procurado: normas".
 - **O que vem da pesquisa anterior continua na linha, com a data dela.** Lacuna: até uma pesquisa cobri-la ("STJ, sem abrir
   desde 2026-11-20"); senão a segunda rodada apagaria o aviso da primeira. Tipo já coberto e fora do recorte de agora não é
   lacuna: "orientação oficial em 2026-11-20".

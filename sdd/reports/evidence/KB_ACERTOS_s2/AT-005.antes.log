@@ -1,0 +1,22 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at005
+F
+======================================================================
+FAIL: test_f107s2_at005_oferta_recusada (test_f107_kb_s2.Acertos.test_f107s2_at005_oferta_recusada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 207, in test_f107s2_at005_oferta_recusada
+    self.assertIn("RESULTADO: AUTOTESTE VERDE", self.conferidor(PROVA / "casos", "--autoteste"))
+                                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tests/test_f107_kb_s2.py", line 98, in conferidor
+    r = subprocess.run([PYTHON, "-B", str(self.evidencia(pasta / "conferir.py")), *extra], capture_output=True, text=True,
+                                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "tests/test_f107_kb_s2.py", line 94, in evidencia
+    self.assertTrue(caminho.exists(), f"falta {caminho.relative_to(RAIZ).as_posix()}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : falta sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (failures=1)
+[exit=1]

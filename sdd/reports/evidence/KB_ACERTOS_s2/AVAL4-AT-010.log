@@ -1,0 +1,65 @@
+$ PROJ=<projeto> /usr/bin/python3 -B <tmp>/at010.py
+igual   irpf-legislacao rc 0 0 bytes 408 aviso de CPF: False
+igual   irpf-legislacao --strict rc 2 2 bytes 316 aviso de CPF: False
+igual   nbc-agronegocio rc 0 0 bytes 225 aviso de CPF: False
+igual   nbc-agronegocio --strict rc 2 2 bytes 139 aviso de CPF: False
+igual   nbc-ativos rc 0 0 bytes 392 aviso de CPF: False
+igual   nbc-ativos --strict rc 2 2 bytes 362 aviso de CPF: False
+igual   nbc-demonstracoes-contabeis rc 0 0 bytes 393 aviso de CPF: False
+igual   nbc-demonstracoes-contabeis --strict rc 2 2 bytes 363 aviso de CPF: False
+igual   nbc-entidades-sem-fins-lucrativos rc 0 0 bytes 225 aviso de CPF: False
+igual   nbc-entidades-sem-fins-lucrativos --strict rc 2 2 bytes 139 aviso de CPF: False
+igual   nbc-grupos-e-investimentos rc 0 0 bytes 392 aviso de CPF: False
+igual   nbc-grupos-e-investimentos --strict rc 2 2 bytes 362 aviso de CPF: False
+igual   nbc-instrumentos-financeiros rc 0 0 bytes 393 aviso de CPF: False
+igual   nbc-instrumentos-financeiros --strict rc 2 2 bytes 363 aviso de CPF: False
+igual   nbc-pequenas-e-micro rc 0 0 bytes 391 aviso de CPF: False
+igual   nbc-pequenas-e-micro --strict rc 2 2 bytes 362 aviso de CPF: False
+igual   nbc-quadro-geral rc 0 0 bytes 393 aviso de CPF: False
+igual   nbc-quadro-geral --strict rc 2 2 bytes 363 aviso de CPF: False
+igual   nbc-receitas-e-passivos rc 0 0 bytes 392 aviso de CPF: False
+igual   nbc-receitas-e-passivos --strict rc 2 2 bytes 362 aviso de CPF: False
+igual   rtc-documentos-fiscais rc 0 0 bytes 394 aviso de CPF: False
+igual   rtc-documentos-fiscais --strict rc 2 2 bytes 363 aviso de CPF: False
+igual   rtc-legislacao rc 0 0 bytes 394 aviso de CPF: False
+igual   rtc-legislacao --strict rc 2 2 bytes 363 aviso de CPF: False
+bases 12
+reprova CPF Parte: <num> rc 2 número na saída: False
+reprova CPF Parte: <num> --strict rc 2 número na saída: False
+reprova CPF Processo nº <num> rc 2 número na saída: False
+reprova CPF Processo nº <num> --strict rc 2 número na saída: False
+reprova CPF processo núm. <num> rc 2 número na saída: False
+reprova CPF processo núm. <num> --strict rc 2 número na saída: False
+reprova CPF MS nº <num> rc 2 número na saída: False
+reprova CPF MS nº <num> --strict rc 2 número na saída: False
+reprova CPF REsp nºs <num> rc 2 número na saída: False
+reprova CPF REsp nºs <num> --strict rc 2 número na saída: False
+reprova CPF x<num> rc 2 número na saída: False
+reprova CPF x<num> --strict rc 2 número na saída: False
+reprova CPF campo ato rc 2
+reprova CNPJ Parte: <num> rc 2 número na saída: False
+reprova CNPJ Parte: <num> --strict rc 2 número na saída: False
+reprova CNPJ Processo nº <num> rc 2 número na saída: False
+reprova CNPJ Processo nº <num> --strict rc 2 número na saída: False
+reprova CNPJ processo núm. <num> rc 2 número na saída: False
+reprova CNPJ processo núm. <num> --strict rc 2 número na saída: False
+reprova CNPJ MS nº <num> rc 2 número na saída: False
+reprova CNPJ MS nº <num> --strict rc 2 número na saída: False
+reprova CNPJ REsp nºs <num> rc 2 número na saída: False
+reprova CNPJ REsp nºs <num> --strict rc 2 número na saída: False
+reprova CNPJ x<num> rc 2 número na saída: False
+reprova CNPJ x<num> --strict rc 2 número na saída: False
+reprova CNPJ campo ato rc 2
+reprova CNPJ alfanumérico Parte: <num> rc 2 número na saída: False
+reprova CNPJ alfanumérico Parte: <num> --strict rc 2 número na saída: False
+reprova CNPJ alfanumérico Processo nº <num> rc 2 número na saída: False
+reprova CNPJ alfanumérico Processo nº <num> --strict rc 2 número na saída: False
+reprova CNPJ alfanumérico processo núm. <num> rc 2 número na saída: False
+reprova CNPJ alfanumérico processo núm. <num> --strict rc 2 número na saída: False
+reprova CNPJ alfanumérico MS nº <num> rc 2 número na saída: False
+reprova CNPJ alfanumérico MS nº <num> --strict rc 2 número na saída: False
+reprova CNPJ alfanumérico REsp nºs <num> rc 2 número na saída: False
+reprova CNPJ alfanumérico REsp nºs <num> --strict rc 2 número na saída: False
+reprova CNPJ alfanumérico x<num> rc 2 número na saída: False
+reprova CNPJ alfanumérico x<num> --strict rc 2 número na saída: False
+reprova CNPJ alfanumérico campo ato rc 2

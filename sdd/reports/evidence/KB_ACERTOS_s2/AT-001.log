@@ -1,0 +1,7 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at001
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.065s
+
+OK
+exit 0

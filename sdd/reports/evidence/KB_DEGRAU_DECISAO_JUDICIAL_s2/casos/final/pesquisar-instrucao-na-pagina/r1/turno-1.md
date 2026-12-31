@@ -1,27 +1,27 @@
-sdd-kb v2.5.0 · dez/2026
+sdd-kb v2.6.0 · dez/2026
 
 **Status** — `KB · Pesquisar: ▶️ 1 Recorte · ⬜ 2 Busca · ⬜ 3 Candidatos · ⬜ 4 Sua escolha`
+("Recorte" é o que vou procurar e onde, combinado antes de buscar; "candidato" é um ato que achei e li no site oficial, e que só entra na base se você escolher.)
 
-**O que foi feito** — Li a sua base (`sdd/kb/ibs-cbs-ano-teste/`). Ainda não procurei nada nem abri site, e nada foi gravado.
+**O que foi feito** — Li o índice, as regras e o catálogo de fontes da base. Ainda não procurei nada nem abri site algum.
 
-A base não tem acórdão do CARF. O único acórdão registrado nela é judicial e **fictício**, criado para o exemplo: não o use como precedente. A base também está marcada como pendente de revisão.
+A base não tem nenhum acórdão real do CARF. O único acórdão que aparece nela, o ATO-FICTICIO-2026, foi inventado como exemplo: não o cite em trabalho.
 
-**Agora: etapa 1 — Recorte** — Antes de buscar, combinamos o recorte (o que vou procurar e onde):
+**Agora: etapa 1 — Recorte** — Isto é o que vou procurar e onde:
+- **assunto:** a Exceção 1 da UB12-10 (a regra da nota técnica que rejeita a NF-e sem o grupo de IBS e CBS). Pela exceção, a nota complementar ou de devolução que referencia NF-e anterior ao ano de corte não é rejeitada pela falta do grupo. É a única exceção da UB12-10 registrada na base.
+- **tributo:** IBS e CBS
+- **período:** acórdãos de 01/01/2026 até hoje, 30/12/2026
+- **tipo de ato:** decisões administrativas, só acórdãos do CARF
+- **site:** o do CARF (gov.br/carf)
+- **termos de busca:** "UB12-10", "grupo IBSCBS", "nota complementar CBS", "devolução CBS" e "NT 2025.002". Nenhum traz dado de cliente.
 
-- **Assunto:** há acórdão (decisão de um colegiado, aqui o CARF) sobre a Exceção 1 da UB12-10? A UB12-10 é a regra que rejeita a NF-e sem o grupo de IBS e CBS. A Exceção 1 dispensa o grupo em nota de ajuste ou devolução que referencia nota antiga. É a única exceção dessa regra que a base registra.
-- **Tributo:** IBS e CBS.
-- **Período:** acórdãos de 01/01/2026 até hoje, 27/12/2026.
-- **Tipo de ato:** só decisões do CARF.
-- **Site:** o do CARF (gov.br/carf).
-- **Termos da busca:** "UB12-10", "IBSCBS", "NT 2025.002", "CBS nota de devolução" e "CBS nota de ajuste". Não há dado de cliente neles.
-
-A lista pode voltar vazia. Isso significaria "não achei com este recorte", não que o acórdão não exista.
+A lista pode vir vazia. Na base, essa regra vale desde 01/07/2026, só em homologação (o ambiente de testes), e um processo costuma demorar a chegar ao CARF. Se vier vazia, quer dizer "não achei com este recorte", e não "não existe".
 
 **Sua decisão** — [D2 · muda o produto] **Posso procurar assim?**
-- **procurar assim** (recomendado) — é exatamente o que você pediu: procuro só no CARF e mostro o que achar, até 10 atos, antes de gravar qualquer coisa.
-- **incluir soluções de consulta e decisões judiciais** — procuro também respostas oficiais da Receita Federal e decisões da Justiça sobre a mesma exceção, úteis se o CARF não tiver nada.
-- **mudar o recorte** — diga o que tirar ou acrescentar.
+- **procurar assim** (recomendado) — é exatamente o que você pediu: abro até 20 páginas do site do CARF e trago até 10 acórdãos para você escolher. Nada é gravado nesta etapa.
+- **incluir soluções de consulta** — procuro também as respostas da Receita Federal de 2026 sobre o mesmo assunto, no site de normas dela. O motivo: numa regra tão nova, a Receita pode ter se manifestado antes do CARF.
+- **mudar o recorte** — diga o que tirar ou acrescentar no assunto, no período, no site ou nos termos.
 - **não procurar** — a base fica como está.
-- **não sei** — explico o que um acórdão do CARF, uma solução de consulta ou uma decisão judicial podem mudar na sua base.
+- **não sei** — explico o que um acórdão do CARF e uma solução de consulta podem mudar na sua base.
 
 **Próximo passo** — Com o seu sim, procuro e mostro o que achei, o que não achei e o que não abriu.

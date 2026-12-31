@@ -1,0 +1,23 @@
+$ PROJ=<projeto> /usr/bin/python3 -B <tmp>/lista.py   # cada forma da lista de aceite numa ficha, pela linha de comando
+Acertos testes 2 falhas 0
+Avaliador1 testes 3 falhas 0
+Avaliador2 testes 4 falhas 0
+Avaliador3 testes 2 falhas 0
+ficha limpa: rc 0 strict rc 0 avisos 0
+('Acertos', 'avisa', ('--strict',)) 14
+('Acertos', 'avisa', ()) 14
+('Acertos', 'cala', ('--strict',)) 22
+('Acertos', 'cala', ()) 22
+('Avaliador1', 'avisa', ('--strict',)) 13
+('Avaliador1', 'avisa', ()) 13
+('Avaliador1', 'cala', ('--strict',)) 27
+('Avaliador1', 'cala', ()) 27
+('Avaliador2', 'avisa', ('--strict',)) 17
+('Avaliador2', 'avisa', ()) 17
+('Avaliador2', 'cala', ('--strict',)) 35
+('Avaliador2', 'cala', ()) 35
+('Avaliador3', 'avisa', ('--strict',)) 30
+('Avaliador3', 'avisa', ()) 30
+('Avaliador3', 'cala', ('--strict',)) 140
+('Avaliador3', 'cala', ()) 140
+formas 298 execuções 596 divergências 0

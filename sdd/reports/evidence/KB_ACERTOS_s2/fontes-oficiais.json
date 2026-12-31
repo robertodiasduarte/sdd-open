@@ -1,0 +1,98 @@
+{
+ "o_que_e": "textos oficiais lidos para a s2 da F107; sha256_inicio são os 16 primeiros do SHA-256 do arquivo baixado",
+ "fontes": [
+  {
+   "texto": "NT 2025.002-RTC, v1.51",
+   "endereco": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=04BIflQt1aY=",
+   "sha256_inicio": "a4aaaa181522b43c",
+   "trechos": [
+    {
+     "onde": "p. 42, UB12-10, Exceção 1",
+     "trecho": "Não se aplica à NFe de devolução de mercadorias (tag: finNFe = 4) ou NFe complementar (tag: finNFe = 2) que referencia NFe com data de emissão anterior a 2027."
+    },
+    {
+     "onde": "p. 42, UB12-10, Observação 1",
+     "trecho": "implementação em homologação para NFe com data de emissão maior ou igual a 01/07/2026 e emitente com CRT 3=Regime Normal."
+    },
+    {
+     "onde": "p. 42, UB12-10, Observação 2",
+     "trecho": "implementação futura para produção.",
+     "nota": "as observações de produção com 03/08/2026 e 04/01/2027 aparecem riscadas na página"
+    }
+   ],
+   "lida_em": "2026-12-30"
+  },
+  {
+   "texto": "NT 2025.002-RTC, v1.61",
+   "endereco": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=04BIflQt1aY=",
+   "sha256_inicio": "33ad7fa015878a9e",
+   "trechos": [
+    {
+     "onde": "campo B25, finNFe",
+     "trecho": "3=NF-e de ajuste;"
+    },
+    {
+     "onde": "p. 51, UB12-10, Observação 2",
+     "trecho": "implementação futura para produção."
+    }
+   ],
+   "lida_em": "2026-12-30"
+  },
+  {
+   "texto": "Ato Conjunto RFB/CGIBS nº 4/2026",
+   "endereco": "https://www.cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf",
+   "sha256_inicio": "4a76f0afbf306557",
+   "trechos": [
+    {
+     "onde": "art. 1º, I",
+     "trecho": "I - Nota Fiscal Eletrônica - NF-e, modelo 55: 3 de agosto de 2026;"
+    },
+    {
+     "onde": "art. 1º, § 1º",
+     "trecho": "§ 1º Para os contribuintes optantes pelo Simples Nacional, a obrigatoriedade de emissão dos documentos de que tratam os incisos do caput deste artigo iniciar-se-á em 1º de janeiro de 2027."
+    }
+   ],
+   "lida_em": "2026-12-30"
+  },
+  {
+   "texto": "IN RFB 2.058/2021",
+   "endereco": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/122079",
+   "sha256_inicio": "7d6eec03a58900eb",
+   "trechos": [
+    {
+     "onde": "art. 33, I",
+     "trecho": "Art. 33. As soluções de consulta proferidas pela Cosit, a partir da data de sua publicação: I - têm efeito vinculante no âmbito da RFB; e"
+    },
+    {
+     "onde": "art. 39, § 2º",
+     "trecho": "§ 2º A solução de divergência possui efeito vinculante, nos termos do art. 33."
+    }
+   ],
+   "lida_em": "2026-12-30"
+  },
+  {
+   "texto": "Regimento Interno do CARF, Portaria MF 1.634/2023",
+   "endereco": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/135413",
+   "sha256_inicio": "c322b483a56e9698",
+   "trechos": [
+    {
+     "onde": "art. 99",
+     "trecho": "deverão ser reproduzidas pelos conselheiros no julgamento dos recursos no âmbito do CARF."
+    },
+    {
+     "onde": "art. 123, § 4º",
+     "trecho": "§ 4º As Súmula de Jurisprudência do CARF deverão ser observadas nas decisões dos órgãos julgadores referidos nos incisos I e II do caput do art. 25 do Decreto nº 70.235, de 1972."
+    },
+    {
+     "onde": "art. 129",
+     "trecho": "atribuir à súmula do CARF, ou à Resolução do Pleno, efeito vinculante em relação à Administração Tributária Federal."
+    },
+    {
+     "onde": "art. 129, § 2º",
+     "trecho": "dar-se-á a partir da publicação do ato do Ministro de Estado da Fazenda no Diário Oficial da União."
+    }
+   ],
+   "lida_em": "2026-12-30"
+  }
+ ]
+}

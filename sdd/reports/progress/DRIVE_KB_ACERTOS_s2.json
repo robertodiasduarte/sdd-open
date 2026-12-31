@@ -1,0 +1,92 @@
+{
+ "versao": 2,
+ "feature": "KB_ACERTOS_s2",
+ "define": "sdd/features/DEFINE_KB_ACERTOS_s2.md",
+ "gate_sha": "104a406aa1e833a95fb4f992e6f4a7f599593624bdd5ff367fe6c017a476ba9c",
+ "gate_cmd": "for n in 001 002 003 004 005 006 007 008 009 010; do grep -qE 'def test_f107s2_at'$n'_' tests/test_f107_kb_s2.py || { echo sem teste: AT-$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py scripts/starter sdd/precos ':(exclude)scripts/starter/raiz/tests/test_sdd_kb_normativo.py' && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py --autoteste && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py --autoteste && for b in sdd/kb/*/; do python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b || exit 1; done && bash .agents/skills/sdd-kb/scripts/gate.sh && echo test_f107_kb_s2 test_sdd_kb_normativo test_sdd_kb_pesquisar test_sdd_kb test_f32_kb_wiki test_kb_dominios test_gerar_starter | xargs -n 1 -P 3 sh -c 'python3 -B -m unittest discover -s tests -p $0.py' && python3 scripts/check-versions.py --base v2.78.0",
+ "inicio": "9d81fe84d7a48dba4200bdb04724fb5a106c489c",
+ "maximo": 3,
+ "gate_linhas": [
+  "kind:       test",
+  "cmd:        for n in 001 002 003 004 005 006 007 008 009 010; do grep -qE 'def test_f107s2_at'$n'_' tests/test_f107_kb_s2.py || { echo sem teste: AT-$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py scripts/starter sdd/precos ':(exclude)scripts/starter/raiz/tests/test_sdd_kb_normativo.py' && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py --autoteste && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py --autoteste && for b in sdd/kb/*/; do python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b || exit 1; done && bash .agents/skills/sdd-kb/scripts/gate.sh && echo test_f107_kb_s2 test_sdd_kb_normativo test_sdd_kb_pesquisar test_sdd_kb test_f32_kb_wiki test_kb_dominios test_gerar_starter | xargs -n 1 -P 3 sh -c 'python3 -B -m unittest discover -s tests -p $0.py' && python3 scripts/check-versions.py --base v2.78.0",
+  "pass_when:  exit 0",
+  "threshold:  —",
+  "manual_fallback: —"
+ ],
+ "gates": [
+  {
+   "n": 1,
+   "rodada": 1,
+   "commit": "0432d6579438b718be4c47f3c9579cde9a72cddf",
+   "exit": 2,
+   "log": "sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r1.log",
+   "impressao": "c3e93f341795bfc51eb957744fae61e88cee6dd6e2030a1a46a698b1fde0cbd4"
+  },
+  {
+   "n": 2,
+   "rodada": 2,
+   "commit": "4b72e95f316f23ce47f4057a3ed2dfdcef5472e2",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r2.log",
+   "impressao": "104a406aa1e833a95fb4f992e6f4a7f599593624bdd5ff367fe6c017a476ba9c"
+  },
+  {
+   "n": 3,
+   "rodada": 2,
+   "commit": "10d75158407c94fa86beef8c554f90f6b621b73a",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r3.log",
+   "impressao": "104a406aa1e833a95fb4f992e6f4a7f599593624bdd5ff367fe6c017a476ba9c"
+  },
+  {
+   "n": 4,
+   "rodada": 2,
+   "commit": "63cc0ad915bfde6855b0ebcc1c02d744b3103ab8",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r4.log",
+   "impressao": "104a406aa1e833a95fb4f992e6f4a7f599593624bdd5ff367fe6c017a476ba9c"
+  },
+  {
+   "n": 5,
+   "rodada": 2,
+   "commit": "c5e9bf04afa887ce81c89be4a26240b1c863e86a",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r5.log",
+   "impressao": "104a406aa1e833a95fb4f992e6f4a7f599593624bdd5ff367fe6c017a476ba9c"
+  },
+  {
+   "n": 6,
+   "rodada": 2,
+   "commit": "6b2826fc6ab6209c32694790ff5db48d5af97d9d",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r6.log",
+   "impressao": "104a406aa1e833a95fb4f992e6f4a7f599593624bdd5ff367fe6c017a476ba9c"
+  }
+ ],
+ "trocas_gate": [
+  {
+   "de": "for n in 001 002 003 004 005 006 007 008 009 010; do grep -qE 'def test_f107s2_at'$n'_' tests/test_f107_kb_s2.py || { echo sem teste: AT-$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py scripts/starter sdd/precos && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py --autoteste && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py --autoteste && for b in sdd/kb/*/; do python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b || exit 1; done && bash .agents/skills/sdd-kb/scripts/gate.sh && echo test_f107_kb_s2 test_sdd_kb_normativo test_sdd_kb_pesquisar test_sdd_kb test_f32_kb_wiki test_kb_dominios test_gerar_starter | xargs -n 1 -P 3 sh -c 'python3 -B -m unittest discover -s tests -p $0.py' && python3 scripts/check-versions.py --base v2.78.0",
+   "para": "for n in 001 002 003 004 005 006 007 008 009 010; do grep -qE 'def test_f107s2_at'$n'_' tests/test_f107_kb_s2.py || { echo sem teste: AT-$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py scripts/starter sdd/precos ':(exclude)scripts/starter/raiz/tests/test_sdd_kb_normativo.py' && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py --autoteste && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py --autoteste && for b in sdd/kb/*/; do python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b || exit 1; done && bash .agents/skills/sdd-kb/scripts/gate.sh && echo test_f107_kb_s2 test_sdd_kb_normativo test_sdd_kb_pesquisar test_sdd_kb test_f32_kb_wiki test_kb_dominios test_gerar_starter | xargs -n 1 -P 3 sh -c 'python3 -B -m unittest discover -s tests -p $0.py' && python3 scripts/check-versions.py --base v2.78.0",
+   "data": "2026-12-31",
+   "campos": [
+    "cmd:        for n in 001 002 003 004 005 006 007 008 009 010; do grep -qE 'def test_f107s2_at'$n'_' tests/test_f107_kb_s2.py || { echo sem teste: AT-$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py scripts/starter sdd/precos ':(exclude)scripts/starter/raiz/tests/test_sdd_kb_normativo.py' && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py --autoteste && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py --autoteste && for b in sdd/kb/*/; do python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b || exit 1; done && bash .agents/skills/sdd-kb/scripts/gate.sh && echo test_f107_kb_s2 test_sdd_kb_normativo test_sdd_kb_pesquisar test_sdd_kb test_f32_kb_wiki test_kb_dominios test_gerar_starter | xargs -n 1 -P 3 sh -c 'python3 -B -m unittest discover -s tests -p $0.py' && python3 scripts/check-versions.py --base v2.78.0"
+   ]
+  }
+ ],
+ "recibos": [
+  "Revisões NBC e RTC só no que a mudança toca; desfazer: rodar as revisões inteiras",
+  "Revisão externa antes de refazer as 24 execuções, para não refazê-las duas vezes; desfazer: nada a desfazer",
+  "Conferidor da F93 aceita a página citada pelo número do candidato; desfazer: git revert do conferir.py e refazer a execução",
+  "Título da UB12-10-EXC1 mantido com 'não exige'; desfazer: mudar o título e refazer as 24 execuções",
+  "Achado grave da 5ª leitura externa rebatido com execução, sem mudar o código; desfazer: reabrir a linha N1 da rodada 5 no ledger",
+  "Aviso às sessões da F106 e do IRPF sobre o prova_revisor.py, sem mexer no arquivo; desfazer: nada a desfazer"
+ ],
+ "repeticao": {
+  "chave": "",
+  "n": 0
+ },
+ "motivo": "gate-verde",
+ "detalhe": "Rodadas vermelhas: 1 de 3.",
+ "parada_gate": "",
+ "avisou_paradas": false
+}

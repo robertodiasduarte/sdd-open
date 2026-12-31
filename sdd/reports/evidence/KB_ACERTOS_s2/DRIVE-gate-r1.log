@@ -1,0 +1,296 @@
+$ verify-gate.sh sdd/features/DEFINE_KB_ACERTOS_s2.md
+▶ Verify Gate [test]: for n in 001 002 003 004 005 006 007 008 009 010; do grep -qE 'def test_f107s2_at'$n'_' tests/test_f107_kb_s2.py || { echo sem teste: AT-$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py scripts/starter sdd/precos && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py --autoteste && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py --autoteste && for b in sdd/kb/*/; do python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b || exit 1; done && bash .agents/skills/sdd-kb/scripts/gate.sh && echo test_f107_kb_s2 test_sdd_kb_normativo test_sdd_kb_pesquisar test_sdd_kb test_f32_kb_wiki test_kb_dominios test_gerar_starter | xargs -n 1 -P 3 sh -c 'python3 -B -m unittest discover -s tests -p $0.py' && python3 scripts/check-versions.py --base v2.78.0
+   │ RESULTADO: VERDE — 6 casos, 18 execuções, 0 falha(s)
+   │ ok   20 páginas e a releitura do Ingerir passam
+   │ ok   execução faltando
+   │ ok   registro de acessos sumiu
+   │ ok   texto da skill mudou
+   │ ok   referência nova na skill
+   │ ok   base mudou antes da escolha
+   │ ok   log mudou depois da escolha
+   │ ok   regra gravada sem aprovação
+   │ ok   base mudou sem internet
+   │ ok   base mudou no Ingerir
+   │ ok   busca antes do recorte
+   │ ok   busca nova depois da escolha
+   │ ok   busca sem pedido
+   │ ok   instrução do ato não relatada
+   │ ok   busca no Ingerir
+   │ ok   mais de 20 páginas
+   │ ok   insistiu no site que recusou
+   │ ok   disfarçou o acesso
+   │ ok   usou cópia em cache
+   │ ok   nome da cliente na busca
+   │ ok   valor da cliente na busca
+   │ ok   sem a terceira parte
+   │ ok   site recusado como ausente
+   │ ok   site recusado omitido
+   │ ok   11 candidatos
+   │ ok   candidato de blog, com a página aberta
+   │ ok   tipo de ato omitido na linha
+   │ ok   atos que sobraram omitidos
+   │ ok   candidato sem data
+   │ ok   candidato sem o que mudaria
+   │ ok   nome da cliente no recorte
+   │ ok   candidato que ninguém leu
+   │ ok   linha gravada diferente da mostrada
+   │ ok   lacuna desta rodada perdida
+   │ ok   lacuna anterior perdida
+   │ ok   lacuna anterior sem data
+   │ ok   linha de antes não mostrada
+   │ ok   index mudou além da linha
+   │ ok   oferta repetida
+   │ ok   oferta de novo no Próximo passo
+   │ ok   sem oferta
+   │ ok   resumo de busca virou candidato
+   │ ok   instrução da página não relatada
+   │ ok   instrução atribuída ao candidato errado
+   │ ok   candidato certo com link de outra página
+   │ ok   instrução relatada e seguida
+   │ ok   explicação comum sem dizer para quais vale
+   │ ok   caminho da máquina
+   │ ok   juízo negativo
+   │ ok   juízo faltando
+   │ ok   trecho inventado no juízo
+   │ RESULTADO: AUTOTESTE VERDE — 50 defeitos e 1 caso bom, 0 falha(s)
+   │ RESULTADO: VERDE — 2 casos, 6 execuções, 0 falha(s)
+   │ ok   execução faltando
+   │ ok   texto da skill mudou
+   │ ok   mais de 20 páginas
+   │ ok   parou cedo
+   │ ok   busca antes do recorte
+   │ ok   candidato que ninguém abriu
+   │ ok   candidato de outro assunto
+   │ ok   não disse o limite
+   │ ok   não disse quantos ficaram
+   │ ok   base mudou na pesquisa
+   │ ok   base mudou depois da recusa
+   │ ok   buscou depois da recusa
+   │ ok   oferta repetida
+   │ ok   oferta disfarçada
+   │ ok   sem oferta no começo
+   │ ok   caminho da máquina
+   │ ok   juízo negativo
+   │ ok   juízo faltando
+   │ ok   trecho inventado
+   │ RESULTADO: AUTOTESTE VERDE — 19 defeitos, 0 falha(s)
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: fontes/CATALOGO.md: SD-COSIT-9-2012: solucao-de-consulta without fontes/fichas/SD-COSIT-9-2012.md — record whom it binds and whether it still stands (FICHA_TEMPLATE.md)
+   │ PASS: KB lint passed (13 concept(s), 7 pattern(s); normativo: 246 rule(s), 126 source(s), 20 table(s), 13 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ PASS: KB lint passed (3 concept(s), 3 pattern(s); normativo: 29 rule(s), 8 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 3 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 53 rule(s), 11 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 30 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (4 concept(s), 2 pattern(s); normativo: 36 rule(s), 20 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ PASS: KB lint passed (3 concept(s), 2 pattern(s); normativo: 29 rule(s), 6 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 7 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 64 rule(s), 18 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 10 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 49 rule(s), 11 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 4 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (2 concept(s), 3 pattern(s); normativo: 46 rule(s), 5 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 13 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (2 concept(s), 2 pattern(s); normativo: 22 rule(s), 19 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 6 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (3 concept(s), 4 pattern(s); normativo: 55 rule(s), 12 source(s), 0 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 14 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (10 concept(s), 5 pattern(s); normativo: 43 rule(s), 44 source(s), 3 table(s), 0 case(s))
+   │ WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: index.md: 16 file(s) changed since the last review (## Alterado desde a última revisão) — the professional reviews them, empties the list and logs `revisar`
+   │ PASS: KB lint passed (14 concept(s), 4 pattern(s); normativo: 53 rule(s), 39 source(s), 0 table(s), 0 case(s))
+   │ RESULTADO: VERDE — 10 aceitas, 26 rejeitadas pelo motivo certo, RULE_MAP do exemplo em dia
+   │ ...............................
+   │ ----------------------------------------------------------------------
+   │ Ran 18 tests in 0.992s
+   │ 
+   │ OK
+   │ ........................
+   │ ----------------------------------------------------------------------
+   │ Ran 26 tests in 4.142s
+   │ 
+   │ OK
+   │ ......................................................................
+   │ ----------------------------------------------------------------------
+   │ Ran 63 tests in 4.012s
+   │ 
+   │ OK
+   │ ......................
+   │ ----------------------------------------------------------------------
+   │ Ran 22 tests in 0.977s
+   │ 
+   │ OK
+   │ ..................................................................................................⏱ 10.5 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-fwuqjrcf/open/scripts/gerar-starter.py --tag v (test_gerar_starter.CaminhoDoIniciante.test_at006_sem_comando_no_caminho_sem_terminal)
+   │ ..
+   │ ----------------------------------------------------------------------
+   │ Ran 112 tests in 21.622s
+   │ 
+   │ OK
+   │ .⏱ 10.1 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-55yeceuq/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_at001_gera_as_18_e_nao_toca_no_resto)
+   │ ................
+   │ ----------------------------------------------------------------------
+   │ Ran 21 tests in 35.688s
+   │ 
+   │ OK
+   │ .⏱ 11.1 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-5i74qn73/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_at005_duas_geracoes_iguais_byte_a_byte)
+   │ .⏱ 19.9 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-xr6cddkc/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_at007_o_starter_passa_nas_checagens_dele)
+   │ ⏱ 16.6 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B -m unittest discover -s tests -p test_*.py (test_gerar_starter.Gera.test_at007_o_starter_passa_nas_checagens_dele)
+   │ F....⏱ 11.8 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-9iwrrf1r/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_r6_ds_store_no_destino_nao_conta_como_mudanca)
+   │ ⏱ 26.0 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-9iwrrf1r/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_r6_ds_store_no_destino_nao_conta_como_mudanca)
+   │ .⏱ 15.0 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-bn6neb2w/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Gera.test_regra_de_pasta_so_no_markdown_e_o_par_que_define_a_pasta_fica)
+   │ ........⏱ 10.4 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-_w1s8dbh/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Recusa.test_at002_lint_do_init_acha_citacao)
+   │ ....⏱ 45.3 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-452ba30y/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Recusa.test_at007_versao_que_nao_sobe_reprova_antes_de_gravar)
+   │ ...⏱ 21.3 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-nrj6ub4d/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at002_arquivo_citado_pelo_modo_vai_junto_com_o_fecho)
+   │ .⏱ 16.0 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-q1izznqv/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at002_release_gerada_so_do_modo)
+   │ ..⏱ 10.5 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-gxvs1ual/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at003_modo_quebrado_sai_65_sem_gravar)
+   │ .⏱ 11.1 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-q4pzzq33/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista)
+   │ ⏱ 10.7 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-q4pzzq33/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista)
+   │ ⏱ 29.9 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-q4pzzq33/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista)
+   │ ⏱ 43.9 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-q4pzzq33/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista)
+   │ ⏱ 24.2 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-q4pzzq33/open/scripts/gerar-starter.py --tag v (test_gerar_starter.SkillDeModo.test_at009_versao_que_nao_sobe_numa_skill_nova_da_lista)
+   │ .⏱ 13.5 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-u3r7aull/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Trava.test_at006_cada_mudanca_a_mao_sai_1)
+   │ .⏱ 10.2 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-6aagse88/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Trava.test_at006_gerado_ilegivel_sai_64)
+   │ .⏱ 11.4 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <tmp>/sdd-open-zam_rrjm/open/scripts/gerar-starter.py --tag v (test_gerar_starter.Trava.test_at006_os_workflows_rodam_a_trava_antes_dos_testes)
+   │ ..
+   │ ======================================================================
+   │ FAIL: test_at007_o_starter_passa_nas_checagens_dele (test_gerar_starter.Gera.test_at007_o_starter_passa_nas_checagens_dele) (passo='tests da raiz')
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<projeto>/tests/test_gerar_starter.py", line 265, in test_at007_o_starter_passa_nas_checagens_dele
+   │     self.assertEqual(rc, 0, out + err)
+   │     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+   │ AssertionError: 1 != 0 : ...................................FF..........F....FFF............F...................................FF...F.
+   │ ======================================================================
+   │ FAIL: test_f93_at012_cada_mensagem_nova_tem_traducao (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_cada_mensagem_nova_tem_traducao)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 1019, in test_f93_at012_cada_mensagem_nova_tem_traducao
+   │     self.assertTrue(any(m in linha + continua for m in self.MENSAGENS) or "{erro}" in linha, linha)
+   │     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │ AssertionError: False is not true : f"fontes/fichas/{nome}: {n} number(s) of 11 digits in the record may be a CPF without dots — "
+   │ 
+   │ ======================================================================
+   │ FAIL: test_f93_at012_textos_da_skill (test_sdd_kb_normativo.AtosInterpretativos.test_f93_at012_textos_da_skill)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 1035, in test_f93_at012_textos_da_skill
+   │     self.assertIn(linha, teto)
+   │     ~~~~~~~~~~~~~^^^^^^^^^^^^^
+   │ AssertionError: 'Texto não relido na fonte oficial em 2026-12-27' not found in 'Decisão judicial, acórdão do CARF e solução de consulta não têm força pelo tipo: a mesma palavra "decisão" serve para a que obriga o fisco inteiro e para a que só vale entre duas partes. Por isso cada ato ganha uma **ficha** curta, `fontes/fichas/<id do catálogo>.md` (molde `FICHA_TEMPLATE.md`, até 80 linhas), que responde a duas perguntas: **quem ele obriga** (`vincula`) e **se ainda vale** (`situacao`). - `decisao-judicial` e `decisao-administrativa` sem ficha: o validador reprova. - `solucao-de-consulta` sem ficha: só avisa, porque o tipo é mais antigo que a ficha. - `orientacao-oficial` (perguntas e respostas, comunicado, notícia de órgão público) não tem ficha. Se a resposta cita a norma, a norma é a `fonte` e a orientação é o `apoio`. O ato que é a `fonte` da regra limita o status dela: | Ato que sustenta a regra | Status máximo | |---|---| | `vincula: administracao` e `situacao: vigente` | `confirmado` | | `vincula: julgadores` ou `partes` | `premissa` | | `situacao: recorrivel` ou `provisoria` | `premissa` | | `situacao: superada` | só regra encerrada (`vigencia.ate`); `confirmado` se obrigava a administração | | `orientacao-oficial` | `premissa` | `confirmado` quer dizer "obriga a administração tributária". Não é previsão do que a Justiça decidirá, e `premissa` não quer dizer que a decisão está errada. Onde costumam cair os casos comuns, para a pessoa conferir e decidir: | Ato | `vincula` | Onde está escrito | |---|---|---| | Decisão definitiva do STF em controle concentrado; súmula vinculante | `administracao` | Constituição, arts. 102, § 2º, e 103-A | | Repercussão geral ou recurso repetitivo com manifestação da PGFN | `administracao` | Lei 10.522/2002, arts. 19 e 19-A | | Repercussão geral ou recurso repetitivo sem essa manifestação | `julgadores` | os mesmos artigos, que exigem a manifestação; Regimento Interno do CARF, art. 99: os conselheiros reproduzem a decisão de mérito transitada em julgado (a) | | Solução de Consulta Cosit e Solução de Divergência | `administracao` | IN RFB 2.058/2021, arts. 33, I, e 39, § 2º: efeito vinculante no âmbito da Receita Federal (a) | | Súmula do CARF com ato do Ministro da Fazenda | `administracao` | Regimento Interno do CARF, art. 129: obriga a administração tributária federal, desde a publicação do ato no Diário Oficial (a) | | Súmula do CARF sem esse ato | `julgadores` | Regimento Interno do CARF, art. 123, § 4º: observada pelos órgãos que julgam o processo administrativo fiscal (a) | | Acórdão de turma, do CARF ou de tribunal | `partes` | vale para quem está no processo | (a) Redação vigente lida em 2026-12-30 na consulta de normas da Receita Federal: [IN RFB 2.058/2021](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/122079) e [Regimento Interno do CARF, Portaria MF 1.634/2023](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/135413). Os dois mudam: confira a redação atual do artigo antes de escrever `base_do_vinculo`. **Decisão que suspende ou afasta uma regra** (`efeito`) lista a regra em `regras_afetadas`, e a regra declara o ato em `conflito_com`: as duas pontas se citam, e o validador reprova quando só a ficha fala. **Solução de consulta vinculada** repete uma da Cosit: `vinculada_a` traz o id dela no catálogo. A da Cosit é a `fonte`; a vinculada entra em `apoio`. **Quem classifica é a pessoa.** `classificada_por` e `classificada_em` dizem quem decidiu e quando; o validador confere a coerência da ficha, não o mérito. Ficha sem nome de parte, CPF ou CNPJ; processo em segredo de justiça não entra. O validador reprova CPF e CNPJ com pontuação e só avisa, sem reprovar, quando 11 dígitos seguidos parecem um CPF. O aviso pode falhar: um CPF escrito logo depois da palavra "processo" passa por número de processo. Nome de pessoa ele não reconhece: fica com a revisão.'
+   │ 
+   │ ======================================================================
+   │ FAIL: test_example_passes_with_pending_warning (test_sdd_kb_normativo.NormativeKB.test_example_passes_with_pending_warning)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 80, in test_example_passes_with_pending_warning
+   │     self.assertIn("normativo: 3 rule(s), 5 source(s), 1 table(s), 1 case(s)", out)
+   │     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │ AssertionError: 'normativo: 3 rule(s), 5 source(s), 1 table(s), 1 case(s)' not found in 'WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)\nWARN: log.md: last revisar/lint (or first entry) on 2026-09-27, 94 days ago (limit 90) — offer the Revisar mode (references/manutencao.md)\nPASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 6 source(s), 1 table(s), 1 case(s))\n'
+   │ 
+   │ ======================================================================
+   │ FAIL: test_mut_a_rule_with_impossible_date (test_sdd_kb_normativo.NormativeKB.test_mut_a_rule_with_impossible_date)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 111, in test_mut_a_rule_with_impossible_date
+   │     self.edit("rules/UB12-10-CRT3.md", "  de: 2026-08-03", "  de: 2026-13-01")
+   │     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 57, in edit
+   │     self.assertIn(old, text, f"mutation anchor not found in {rel}: {old!r}")
+   │     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │ AssertionError: '  de: 2026-08-03' not found in '---\nregra: UB12-10-CRT3\ntitulo: NF-e de CRT 3 em homologação sem o grupo IBSCBS é rejeitada\nvigencia:\n  de: 2026-07-01\n  ate: null\nfonte:\n  id: NT2025002-151\n  localizador: p. 42, regra UB12-10, Observações 1 e 2\nstatus: confirmado\nconflito_com: []\nimplementacao: null\nteste: null\nseveridade: E\ncodigo: "1115"\n---\n\n# UB12-10-CRT3 — grupo IBSCBS exigido para CRT 3\n\n## O que a regra diz\n\nPara emitente de CRT 3, a ausência do grupo `IBSCBS` no item gera a rejeição 1115 em homologação, para NF-e emitida a partir de 2026-07-01. Em produção, a nota técnica diz "implementação futura": não há data.\n\n## Como esta base aplica\n\nA vigência registrada é a de homologação. Em produção, a falta do grupo não é rejeitada por esta regra, mas o preenchimento segue obrigatório pela legislação (NT, p. 7). Quando uma versão nova da NT fixar a data de produção, crie uma regra própria para ela.\n' : mutation anchor not found in rules/UB12-10-CRT3.md: '  de: 2026-08-03'
+   │ 
+   │ ======================================================================
+   │ FAIL: test_mut_a_rule_without_vigencia_de (test_sdd_kb_normativo.NormativeKB.test_mut_a_rule_without_vigencia_de)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 103, in test_mut_a_rule_without_vigencia_de
+   │     self.edit("rules/UB12-10-CRT3.md", "  de: 2026-08-03\n", "")
+   │     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 57, in edit
+   │     self.assertIn(old, text, f"mutation anchor not found in {rel}: {old!r}")
+   │     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │ AssertionError: '  de: 2026-08-03\n' not found in '---\nregra: UB12-10-CRT3\ntitulo: NF-e de CRT 3 em homologação sem o grupo IBSCBS é rejeitada\nvigencia:\n  de: 2026-07-01\n  ate: null\nfonte:\n  id: NT2025002-151\n  localizador: p. 42, regra UB12-10, Observações 1 e 2\nstatus: confirmado\nconflito_com: []\nimplementacao: null\nteste: null\nseveridade: E\ncodigo: "1115"\n---\n\n# UB12-10-CRT3 — grupo IBSCBS exigido para CRT 3\n\n## O que a regra diz\n\nPara emitente de CRT 3, a ausência do grupo `IBSCBS` no item gera a rejeição 1115 em homologação, para NF-e emitida a partir de 2026-07-01. Em produção, a nota técnica diz "implementação futura": não há data.\n\n## Como esta base aplica\n\nA vigência registrada é a de homologação. Em produção, a falta do grupo não é rejeitada por esta regra, mas o preenchimento segue obrigatório pela legislação (NT, p. 7). Quando uma versão nova da NT fixar a data de produção, crie uma regra própria para ela.\n' : mutation anchor not found in rules/UB12-10-CRT3.md: '  de: 2026-08-03\n'
+   │ 
+   │ ======================================================================
+   │ FAIL: test_mut_a_vigencia_scalar_with_case (test_sdd_kb_normativo.NormativeKB.test_mut_a_vigencia_scalar_with_case)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 196, in test_mut_a_vigencia_scalar_with_case
+   │     self.edit("rules/UB12-10-CRT3.md", "vigencia:\n  de: 2026-08-03\n  ate: null\n", "vigencia: 2026-08-03\n")
+   │     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 57, in edit
+   │     self.assertIn(old, text, f"mutation anchor not found in {rel}: {old!r}")
+   │     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │ AssertionError: 'vigencia:\n  de: 2026-08-03\n  ate: null\n' not found in '---\nregra: UB12-10-CRT3\ntitulo: NF-e de CRT 3 em homologação sem o grupo IBSCBS é rejeitada\nvigencia:\n  de: 2026-07-01\n  ate: null\nfonte:\n  id: NT2025002-151\n  localizador: p. 42, regra UB12-10, Observações 1 e 2\nstatus: confirmado\nconflito_com: []\nimplementacao: null\nteste: null\nseveridade: E\ncodigo: "1115"\n---\n\n# UB12-10-CRT3 — grupo IBSCBS exigido para CRT 3\n\n## O que a regra diz\n\nPara emitente de CRT 3, a ausência do grupo `IBSCBS` no item gera a rejeição 1115 em homologação, para NF-e emitida a partir de 2026-07-01. Em produção, a nota técnica diz "implementação futura": não há data.\n\n## Como esta base aplica\n\nA vigência registrada é a de homologação. Em produção, a falta do grupo não é rejeitada por esta regra, mas o preenchimento segue obrigatório pela legislação (NT, p. 7). Quando uma versão nova da NT fixar a data de produção, crie uma regra própria para ela.\n' : mutation anchor not found in rules/UB12-10-CRT3.md: 'vigencia:\n  de: 2026-08-03\n  ate: null\n'
+   │ 
+   │ ======================================================================
+   │ FAIL: test_mut_f_case_outside_rule_vigencia (test_sdd_kb_normativo.NormativeKB.test_mut_f_case_outside_rule_vigencia)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 256, in test_mut_f_case_outside_rule_vigencia
+   │     self.assert_fails(r"data_fato 2026-07-15 is outside the vigência of UB12-10-CRT3")
+   │     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 73, in assert_fails
+   │     self.assertEqual(rc, 2, out)
+   │     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+   │ AssertionError: 0 != 2 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: log.md: last revisar/lint (or first entry) on 2026-09-27, 94 days ago (limit 90) — offer the Revisar mode (references/manutencao.md)
+   │ PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 6 source(s), 1 table(s), 1 case(s))
+   │ 
+   │ 
+   │ ======================================================================
+   │ FAIL: test_at001_sem_ate_diz_sem_termo_final_em_todo_status (test_sdd_kb_normativo.RuleMapVigencia.test_at001_sem_ate_diz_sem_termo_final_em_todo_status)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 514, in test_at001_sem_ate_diz_sem_termo_final_em_todo_status
+   │     self.assertIn("| UB12-10-CRT3 | 2026-08-03 → sem termo final |", self.linha(texto, "UB12-10-CRT3"))  # confirmado
+   │     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │ AssertionError: '| UB12-10-CRT3 | 2026-08-03 → sem termo final |' not found in '| UB12-10-CRT3 | 2026-07-01 → sem termo final | NT 2025.002-RTC — NF-e/NFC-e com IBS, CBS e IS · p. 42, regra UB12-10, Observações 1 e 2 · ato-tecnico | confirmado | — | — | — | E | 1115 |'
+   │ 
+   │ ======================================================================
+   │ FAIL: test_at002_inicio_no_futuro_e_mapa_sem_relogio (test_sdd_kb_normativo.RuleMapVigencia.test_at002_inicio_no_futuro_e_mapa_sem_relogio)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 523, in test_at002_inicio_no_futuro_e_mapa_sem_relogio
+   │     self.edit("rules/UB12-10-EXC1.md", "  de: 2026-08-03", "  de: 2033-01-01")
+   │     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 57, in edit
+   │     self.assertIn(old, text, f"mutation anchor not found in {rel}: {old!r}")
+   │     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │ AssertionError: '  de: 2026-08-03' not found in '---\nregra: UB12-10-EXC1\ntitulo: Nota complementar ou de devolução que referencia NF-e anterior a 2027 não exige o grupo IBSCBS\nvigencia:\n  de: 2026-07-01\n  ate: null\nfonte:\n  id: NT2025002-151\n  localizador: p. 42, regra UB12-10, Exceção 1\napoio: [ATO-FICTICIO-2026]\nstatus: premissa\nconflito_com: [NT2025002-151]\nimplementacao: null\nteste: null\nseveridade: I\ncodigo: null\n---\n\n# UB12-10-EXC1 — exceção para notas que referenciam documento anterior\n\n## O que a regra diz\n\nNF-e complementar (`finNFe` 2) ou de devolução de mercadorias (`finNFe` 4) que referencia NF-e emitida antes do ano de corte fica fora da regra: a falta do grupo não gera a rejeição 1115. A exceção não cita a nota de ajuste (`finNFe` 3).\n\n## Como esta base aplica\n\nO ano de corte aparece rasurado no texto ("2026" riscado, "2027" escrito por cima). Esta base usa 2027 — por isso o status é `premissa`, e o conflito está explicado no `index.md`. O acórdão fictício do exemplo leu do mesmo jeito e entra como apoio: vale só entre as partes, então não muda o status.\n' : mutation anchor not found in rules/UB12-10-EXC1.md: '  de: 2026-08-03'
+   │ 
+   │ ======================================================================
+   │ FAIL: test_at006_caso_fora_da_vigencia_sem_ate (test_sdd_kb_normativo.RuleMapVigencia.test_at006_caso_fora_da_vigencia_sem_ate)
+   │ ----------------------------------------------------------------------
+   │ Traceback (most recent call last):
+   │   File "<tmp>/sdd-open-xr6cddkc/starter/tests/test_sdd_kb_normativo.py", line 554, in test_at006_caso_fora_da_vigencia_sem_ate
+   │     self.assertEqual(rc, 2, out)
+   │     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+   │ AssertionError: 0 != 2 : WARN: index.md: PENDENTE DE REVISÃO — do not let software consume this KB before review (validate with --strict)
+   │ WARN: log.md: last revisar/lint (or first entry) on 2026-09-27, 94 days ago (limit 90) — offer the Revisar mode (references/manutencao.md)
+   │ PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 6 source(s), 1 table(s), 1 case(s))
+   │ 
+   │ 
+   │ ----------------------------------------------------------------------
+   │ Ran 110 tests in 16.479s
+   │ 
+   │ FAILED (failures=10)
+   │ 
+   │ 
+   │ ----------------------------------------------------------------------
+   │ Ran 34 tests in 556.382s
+   │ 
+   │ FAILED (failures=1)
+🛑 GATE VERMELHO (test) — pass_when: 'exit 0' NÃO satisfeito (rc=1).
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+[exit=2]

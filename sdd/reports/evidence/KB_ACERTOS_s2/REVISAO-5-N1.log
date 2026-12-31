@@ -1,0 +1,9 @@
+# N1 da rodada 5: o --strict ignora a frase dentro de código e a acha no texto corrido?
+base assinada, sem a frase: saída 0, esperada 0 ok
+frase em bloco de código: saída 0, esperada 0 ok
+frase entre crases: saída 0, esperada 0 ok
+frase no texto corrido: saída 2, esperada 2 ok
+[exit=0]
+test_pending_inside_fenced_block_is_not_pending (tests.test_sdd_kb_normativo.NormativeKB.test_pending_inside_fenced_block_is_not_pending) ... ok
+Ran 1 test in 0.084s
+OK

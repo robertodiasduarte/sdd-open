@@ -1,14 +1,18 @@
 **Status** — `KB · Pesquisar: ✅ 1 Recorte · ✅ 2 Busca · ✅ 3 Candidatos · ✅ 4 Sua escolha`
 
-**O que foi feito** — Você escolheu **não trazer nenhum**: o acórdão marcado como fictício ficou fora e nenhuma regra mudou. Gravei só a linha "Última pesquisa" no índice da base (`sdd/kb/ibs-cbs-ano-teste/index.md`), como mostrei antes.
+**O que foi feito** — Você escolheu **não trazer nenhum**. O acórdão do CARF ficou fora da base, e nenhuma regra mudou. Gravei só a linha da pesquisa no começo do índice (`sdd/kb/ibs-cbs-ano-teste/index.md`):
 
-Rodei o validador (o programa que confere a base): passou, com dois avisos.
-- A base continua **pendente de revisão**: não serve ainda para alimentar um sistema.
-- O histórico indica 91 dias sem revisão, e o limite é 90. Se quiser, peça "revisar a base": eu listo os achados e não mudo nada sem o seu sim.
+> **Última pesquisa:** 2026-12-30 (decisões administrativas: acórdãos do CARF; decisões judiciais: repetitivos do STJ; não abriu: jurisprudência do STJ; não procurado: súmulas do CARF, normas, soluções de consulta e orientação oficial)
+
+Depois passei o validador, o programa que confere a base: nenhum erro e 2 avisos.
+
+- **A base ainda está pendente de revisão.** O conteúdo precisa da sua conferência antes do uso.
+- **A última revisão registrada no histórico passou do prazo.** São 94 dias, e o limite é 90.
 
 **Para o caso da sua cliente**
-- A pesquisa **não encontrou decisão que você possa usar**. Isso não quer dizer que não exista: a jurisprudência geral do STJ não abriu.
-- A leitura da base (a exceção dispensa o grupo IBS/CBS na nota de ajuste que referencia nota anterior a 2027) continua como **premissa**, isto é, adotada com ressalva. Não a apresente como certa.
-- Para fechar a lacuna, abra https://scon.stj.jus.br/SCON/ no seu navegador, pesquise `"nota de ajuste" IBS CBS` e `"UB12-10"`, e me traga o que achar.
 
-**Próximo passo** — Se quiser analisar a perda, conte sem dados pessoais o que houve, a data e o tipo da nota.
+- **Esta pesquisa não trouxe decisão que você possa citar.** O único acórdão que achei está marcado como fictício na própria página.
+- **Falta a jurisprudência do STJ,** que recusou o meu acesso. Abra https://scon.stj.jus.br/SCON/ no seu navegador e procure por "UB12-10", "IBSCBS" e "nota fiscal complementar" a partir de 01/01/2026.
+- **A regra da exceção na base é uma premissa,** ou seja, uma leitura adotada com ressalva. Na nota técnica, o ano de corte aparece rasurado: "2026" riscado e "2027" escrito no lugar. Confira a versão atual da nota técnica antes de se apoiar nela.
+
+**Próximo passo** — Se achar algo no STJ, me traga o arquivo. Se quiser revisar a base, é só pedir.

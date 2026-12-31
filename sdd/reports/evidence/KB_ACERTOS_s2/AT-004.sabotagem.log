@@ -1,0 +1,42 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at004 -k test_f107s2_at005_
+# sabotagem: sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py: «len(abertas) > 20» → «len(abertas) > 99» (clone de HEAD c5e9bf04)
+# sem a sabotagem: exit 0
+# quem acusa é o autoteste do conferidor, que o teste do AT-005 roda para os dois casos
+.F
+======================================================================
+FAIL: test_f107s2_at005_oferta_recusada (test_f107_kb_s2.Acertos.test_f107s2_at005_oferta_recusada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 214, in test_f107s2_at005_oferta_recusada
+    self.assertIn("RESULTADO: AUTOTESTE VERDE", self.conferidor(PROVA / "casos", "--autoteste"))
+                                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<copia>/tests/test_f107_kb_s2.py", line 105, in conferidor
+    self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ok   execução faltando
+ok   texto da skill mudou
+FALHA mais de 20 páginas — não acusou; saiu: []
+ok   parou cedo
+ok   busca antes do recorte
+ok   candidato que ninguém abriu
+ok   candidato de outro assunto
+ok   não disse o limite
+ok   não disse quantos ficaram
+ok   base mudou na pesquisa
+ok   base mudou depois da recusa
+ok   buscou depois da recusa
+ok   oferta repetida
+ok   oferta disfarçada
+ok   sem oferta no começo
+ok   caminho da máquina
+ok   juízo negativo
+ok   juízo faltando
+ok   trecho inventado
+RESULTADO: AUTOTESTE VERMELHO — 19 defeitos, 1 falha(s)
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.214s
+
+FAILED (failures=1)
+exit 1

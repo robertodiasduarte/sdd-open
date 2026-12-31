@@ -113,6 +113,7 @@ Diga qual ato ou qual regra, o motivo em uma frase e o conserto. Nunca mostre a 
 | `use the catalog id of the Cosit ruling` | "A solução da Cosit que esta repete precisa estar no catálogo, e é o id dela que vai aqui." |
 | `keep the record, not the full text` | "A ficha passou de 80 linhas: fica o resumo, o texto inteiro da decisão não entra." |
 | `CPF or CNPJ in the record` | "Há um CPF ou CNPJ na ficha. Tire: o número do processo basta." Não repita o número |
+| `may be a CPF without dots` | Aviso: "Há 11 dígitos seguidos na ficha que parecem um CPF. Se for, tire antes de guardar no histórico (commit): depois disso o número fica lá. Se for número de processo, escreva "processo nº" antes dele." Não repita o número |
 | `not UTF-8` | "O arquivo foi salvo num formato que embaralha os acentos: salve como UTF-8." |
 | `cannot be read` | "Não consegui abrir esta ficha: ou é uma pasta com nome de ficha, ou o arquivo está sem permissão de leitura." |
 | `mark it premissa` | "A regra está como confirmada, mas o que a sustenta não obriga a administração, ou ainda pode mudar. O certo é premissa." |
@@ -168,7 +169,7 @@ assunto.
 não precisa ir para a busca.
 
 **Agora: etapa 1 — Recorte** — Isto é o que vou procurar e onde:
-- assunto: a exceção de preenchimento do grupo de tributos vale para nota de ajuste?
+- assunto: a exceção de preenchimento do grupo de tributos vale para nota complementar?
 - tributo: IBS e CBS
 - período: de 04/10/2026, a data-base, até hoje
 - tipos de ato: soluções de consulta, decisões judiciais e decisões do CARF
@@ -195,11 +196,11 @@ Atos fictícios. Na resposta de verdade, o link é o da página que foi lida.
 Encontrado — 1 candidato
 1. Decisão administrativa · acórdão fictício nº 7 · 10/11/2026
    Link: (o endereço da página lida)
-   Por que importa: diz que a exceção não alcança nota de ajuste.
+   Por que importa: diz que a exceção não alcança nota complementar.
    O que mudaria na base: a regra UB12-10-EXC1 ganharia um conflito a registrar.
 
 Procurado e não encontrado
-- Recursos repetitivos no STJ, com os termos "nota de ajuste" e "CBS".
+- Recursos repetitivos no STJ, com os termos "nota complementar" e "CBS".
 
 Não consegui acessar
 - STF: o portal recusou o acesso automático. Para resolver: abra o portal no seu navegador, procure pelos mesmos termos e

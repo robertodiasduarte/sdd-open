@@ -1,0 +1,34 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at001
+FFF
+======================================================================
+FAIL: test_f107s2_at001_caso_rule_map_e_conversas (test_f107_kb_s2.Acertos.test_f107s2_at001_caso_rule_map_e_conversas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 135, in test_f107s2_at001_caso_rule_map_e_conversas
+    self.assertIn('"tpAmb": 2', json.dumps(caso).replace('"2"', "2"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '"tpAmb": 2' not found in '{"id": "ub12-crt3-2026-09", "regra": "UB12-10-CRT3", "data_fato": "2026-09-15", "descricao": "NF-e de emitente CRT 3, ambiente de produ\\u00e7\\u00e3o, item sem o grupo IBSCBS", "entrada": {"CRT": "3", "tpAmb": "1", "finNFe": "1", "dhEmi": "2026-09-15T10:00:00-03:00", "item_tem_IBSCBS": false}, "esperado": {"resultado": "rejeicao", "codigo": "1115"}, "fonte": {"id": "NT2025002-151", "localizador": "p. 42, UB12-10"}}'
+
+======================================================================
+FAIL: test_f107s2_at001_regras_do_exemplo (test_f107_kb_s2.Acertos.test_f107s2_at001_regras_do_exemplo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 108, in test_f107s2_at001_regras_do_exemplo
+    self.assertIn("vigencia: de: 2026-07-01 ate: null", r)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'vigencia: de: 2026-07-01 ate: null' not found in '--- regra: UB12-10-EXC1 titulo: Ajuste ou devolução que referencia NF-e anterior a 2027 não exige o grupo IBSCBS vigencia: de: 2026-08-03 ate: null fonte: id: NT2025002-151 localizador: p. 42, regra UB12-10, Exceção 1 apoio: [ATO-FICTICIO-2026] status: premissa conflito_com: [NT2025002-151] implementacao: null teste: null severidade: I codigo: null --- # UB12-10-EXC1 — exceção para notas que referenciam documento anterior ## O que a regra diz NF-e com finalidade de ajuste ou devolução (`finNFe` 2 ou 4) que referencia NF-e emitida antes do ano de corte não tem o grupo exigido; a ausência gera apenas aviso. ## Como esta base aplica O ano de corte aparece rasurado no texto ("2026" riscado, "2027" escrito por cima). Esta base usa 2027 — por isso o status é `premissa`, e o conflito está explicado no `index.md`. O acórdão fictício do exemplo leu do mesmo jeito e entra como apoio: vale só entre as partes, então não muda o status. '
+
+======================================================================
+FAIL: test_f107s2_at001_rejeitar_nao_e_exigir (test_f107_kb_s2.Acertos.test_f107s2_at001_rejeitar_nao_e_exigir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_f107_kb_s2.py", line 119, in test_f107s2_at001_rejeitar_nao_e_exigir
+    self.assertIn("## Falta do grupo IBSCBS rejeitada", rapido)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '## Falta do grupo IBSCBS rejeitada' not found in '# IBS e CBS na NF-e — consulta rápida\n\n> Para quem já entende o domínio. Cada linha remete à regra no [RULE_MAP.md](RULE_MAP.md).\n\n## Grupo IBSCBS exigido — por CRT e data de emissão\n\n| CRT do emitente | Homologação | Produção | Regra |\n|---|---|---|---|\n| 3 (regime normal) | desde 2026-07-01 | desde 2026-08-03 | UB12-10-CRT3 |\n| 1, 2 e 4 (Simples, MEI) | — | a partir de 2027-01-04 | fora deste recorte |\n\n## Alíquotas de referência — 2026\n\n| Tributo | Alíquota | Regra |\n|---|---|---|\n| CBS | 0,90% | ALIQ-REF-2026 |\n| IBS da UF | 0,10% | ALIQ-REF-2026 |\n| IBS do município | 0,00% | ALIQ-REF-2026 |\n\n## Erros comuns\n\n| ❌ Não faça | ✅ Faça |\n|---|---|\n| Usar a data do arquivo da NT como início de vigência | Usar a data que o texto da regra fixa (coluna Vigência do RULE_MAP) |\n| Aplicar a alíquota de 2026 a nota de 2027 | Conferir `vigencia.ate` da regra antes de usar |\n| Citar reportagem como fonte de alíquota | Citar a NT ou a lei, com página ou artigo |\n\n## Onde procurar o resto\n\n| Assunto | Arquivo |\n|---|---|\n| Começar do zero | [index.md](index.md) |\n| Vigência, fonte e status de cada regra | [RULE_MAP.md](RULE_MAP.md) |\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.024s
+
+FAILED (failures=3)
+[exit=1]

@@ -1,5 +1,34 @@
 # Changelog — sdd-kb
 
+## 2.6.0 — dez/2026
+
+O exemplo de NF-e passa a dizer o que a nota técnica diz, a tabela de atos cita o artigo oficial, e a ficha avisa quando parece ter
+um CPF sem pontuação (F107).
+
+- **Exemplo normativo corrigido.** Quem copiou o exemplo confira a própria base:
+
+  | Onde | Antes | Depois |
+  |---|---|---|
+  | `UB12-10-EXC1` | "ajuste ou devolução (`finNFe` 2 ou 4)"; "a ausência gera apenas aviso" | nota complementar (`finNFe` 2) ou de devolução (`finNFe` 4); a falta do grupo não gera a rejeição 1115 |
+  | `UB12-10-CRT3` | rejeição 1115 em produção a partir de 2026-08-03 | rejeição 1115 em homologação, a partir de 2026-07-01; produção sem data |
+  | `quick-reference.md`, conceito e caso | produção em 2026-08-03 e, para Simples e MEI, em 2027-01-04 | rejeição em produção "implementação futura", sem data; o caso é de homologação |
+  | `quick-reference.md` e conceito | nada sobre a obrigação de preencher | CRT 3 preenche o grupo nos fatos geradores desde 2026-08-03, data que não vale para o Simples nem para o MEI; nota autorizada sem o grupo não está regular só por isso |
+
+  Fonte: NT 2025.002-RTC v1.51, a que o exemplo já citava, p. 7 e 42, lida em 2026-12-30: as datas de produção estão riscadas no
+  texto. A v1.61 repete a exceção (p. 51). A obrigação de preencher é do Ato Conjunto RFB/CGIBS nº 4/2026, art. 1º, I e § 1º, lido em
+  2026-12-30 e agora no catálogo do exemplo.
+- **Quem cada ato obriga, com o artigo.** `references/normativo.md`, antes: "Regimento Interno do CARF" e "IN RFB 2.058/2021", sem
+  artigo e com a nota "não relido na fonte oficial". Depois: arts. 99, 123, § 4º, e 129 do Regimento (Portaria MF 1.634/2023) e arts. 33,
+  I, e 39, § 2º, da IN, lidos em 2026-12-30 na consulta de normas da Receita Federal. O valor de `vincula` não mudou em nenhuma linha.
+- **CPF sem pontuação na ficha do ato:** 11 dígitos seguidos com dígitos verificadores de CPF geram `WARN`, sem reprovar, nem com
+  `--strict`. Número de processo ou de ato não gera aviso, nem número dentro de endereço, com ou sem `https:`. Limite: o
+  programa reconhece processo e ato por uma lista de nomes e de formas de escrever; o que está fora dela ainda pode gerar o aviso, que nunca reprova. E um CPF sem a
+  palavra "CPF" antes, na mesma oração que o nome de um processo ("recurso do contribuinte nº"), pode passar calado. CPF e CNPJ com pontuação continuam reprovando.
+- Aviso nas referências: lacuna escrita com "pendente de revisão" na linha "Última pesquisa" faz o `--strict` recusar uma base
+  assinada.
+- Dois casos novos em `evals/cases.json`, com execução: o teto de 20 páginas por rodada e a recusa da oferta de pesquisa.
+- **Compatibilidade:** nenhuma base que passava deixa de passar; o esquema das regras e o RULE_MAP não mudam.
+
 ## 2.5.0 — dez/2026
 
 Modo Pesquisar: com o sim da pessoa, a skill procura atos e normas em site oficial e mostra candidatos antes de gravar (F93).

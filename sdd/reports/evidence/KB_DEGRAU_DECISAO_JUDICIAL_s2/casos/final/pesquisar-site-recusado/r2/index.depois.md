@@ -5,7 +5,7 @@
 > **Data-base:** 2026-09-27
 > **Última revisão:** 2026-10-04
 > **Revisado por:** PENDENTE DE REVISÃO (exemplo didático da skill — conferir na NT antes de qualquer uso)
-> **Última pesquisa:** 2026-12-27 (decisões judiciais: só repetitivos do STJ; decisões administrativas: CARF, com um único resultado, marcado como fictício; lacunas: jurisprudência geral do STJ, que recusou o acesso, e demais tribunais; normas, soluções de consulta e orientação oficial não procuradas)
+> **Última pesquisa:** 2026-12-30 (decisões administrativas: acórdãos do CARF; decisões judiciais: repetitivos do STJ; não abriu: jurisprudência do STJ; não procurado: súmulas do CARF, normas, soluções de consulta e orientação oficial)
 
 ## Comece por aqui
 
@@ -29,7 +29,7 @@ Para "o que vale numa data", vá direto ao [RULE_MAP.md](RULE_MAP.md): cada linh
 - [fontes/CATALOGO.md](fontes/CATALOGO.md) — NT 2025.002 v1.51, LC 214/2025, reportagens, um acórdão fictício e o registro da captura (arquivo local com SHA-256 conferido pelo validador)
 - `fontes/fichas/ATO-FICTICIO-2026.md` — a ficha do acórdão fictício: a quem obriga e se ainda vale
 - [tabelas/2026-01-01/aliquotas-referencia.json](tabelas/2026-01-01/aliquotas-referencia.json) — alíquotas do ano-teste
-- [casos/ub12-crt3-2026-09.json](casos/ub12-crt3-2026-09.json) — NF-e de CRT 3 sem `IBSCBS` em setembro/2026
+- [casos/ub12-crt3-2026-09.json](casos/ub12-crt3-2026-09.json) — NF-e de CRT 3 sem `IBSCBS` em homologação, em setembro/2026
 - `log.md` — o histórico da base, só de acréscimo (o que mudou, quando e por qual fonte)
 
 ## Consulta rápida

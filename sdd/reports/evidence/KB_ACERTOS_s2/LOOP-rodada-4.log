@@ -1,0 +1,9 @@
+$ sdd-fluxo.sh loop --review sdd/reports/reviews/EXTERNAL_REVIEW_20261231-084538 --ledger sdd/reviews/LEDGER_REVISAO_KB_ACERTOS_s2.md --rodada 4 --teto 4
+ESTADO: PRONTO
+rodada: 4 de 4
+graves_abertos: 0
+aplicadas: 0
+rebatidas: 0
+RESULTADO: PRONTO
+→ siga para o avaliador ou para a release.
+[exit=0]

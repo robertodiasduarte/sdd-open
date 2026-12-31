@@ -1,0 +1,6 @@
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k RevisaoExterna3
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.359s
+
+OK
