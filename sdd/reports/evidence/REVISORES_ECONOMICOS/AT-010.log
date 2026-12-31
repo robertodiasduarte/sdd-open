@@ -1,7 +1,7 @@
 $ python3 -B -m unittest test_f108_revisores_economicos -k test_at010
 ..
 ----------------------------------------------------------------------
-Ran 2 tests in 2.043s
+Ran 2 tests in 1.576s
 
 OK
 [exit=0]

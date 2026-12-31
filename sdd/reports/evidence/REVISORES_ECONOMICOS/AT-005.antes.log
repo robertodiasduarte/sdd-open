@@ -1,10 +1,10 @@
 $ python3 -B -m unittest test_f108_revisores_economicos -k test_at005
-FFFFFF
+FFFFFFFF
 ======================================================================
 FAIL: test_at005_sem_sugestao_o_testar_confere_so_a_chave (test_f108_revisores_economicos.SemSugestao.test_at005_sem_sugestao_o_testar_confere_so_a_chave)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 166, in test_at005_sem_sugestao_o_testar_confere_so_a_chave
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 177, in test_at005_sem_sugestao_o_testar_confere_so_a_chave
     self.assertEstado(out, "R13", rc, 0)
     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
   File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
@@ -16,7 +16,7 @@ AssertionError: 'ESTADO: R13 ' not found in 'ESTADO: R21 MODELO_INEXISTENTE\nalu
 FAIL: test_at005_tabela_ausente_ilegivel_ou_sem_o_papel (test_f108_revisores_economicos.SemSugestao.test_at005_tabela_ausente_ilegivel_ou_sem_o_papel) (caso='apaga')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 156, in test_at005_tabela_ausente_ilegivel_ou_sem_o_papel
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 167, in test_at005_tabela_ausente_ilegivel_ou_sem_o_papel
     self.assertEstado(out, "R04", rc, 10)
     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
   File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
@@ -28,7 +28,7 @@ AssertionError: 'ESTADO: R04 ' not found in '🛑 diagnosticar: uso: --agente cl
 FAIL: test_at005_tabela_ausente_ilegivel_ou_sem_o_papel (test_f108_revisores_economicos.SemSugestao.test_at005_tabela_ausente_ilegivel_ou_sem_o_papel) (caso='binaria')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 156, in test_at005_tabela_ausente_ilegivel_ou_sem_o_papel
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 167, in test_at005_tabela_ausente_ilegivel_ou_sem_o_papel
     self.assertEstado(out, "R04", rc, 10)
     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
   File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
@@ -40,7 +40,7 @@ AssertionError: 'ESTADO: R04 ' not found in '🛑 diagnosticar: uso: --agente cl
 FAIL: test_at005_tabela_ausente_ilegivel_ou_sem_o_papel (test_f108_revisores_economicos.SemSugestao.test_at005_tabela_ausente_ilegivel_ou_sem_o_papel) (caso='sem_auditor')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 156, in test_at005_tabela_ausente_ilegivel_ou_sem_o_papel
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 167, in test_at005_tabela_ausente_ilegivel_ou_sem_o_papel
     self.assertEstado(out, "R04", rc, 10)
     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
   File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
@@ -52,7 +52,31 @@ AssertionError: 'ESTADO: R04 ' not found in '🛑 diagnosticar: uso: --agente cl
 FAIL: test_at005_tabela_ausente_ilegivel_ou_sem_o_papel (test_f108_revisores_economicos.SemSugestao.test_at005_tabela_ausente_ilegivel_ou_sem_o_papel) (caso='colunas_a_menos')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 156, in test_at005_tabela_ausente_ilegivel_ou_sem_o_papel
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 167, in test_at005_tabela_ausente_ilegivel_ou_sem_o_papel
+    self.assertEstado(out, "R04", rc, 10)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
+    self.assertIn("ESTADO: %s " % estado, saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESTADO: R04 ' not found in '🛑 diagnosticar: uso: --agente claude\nRESULTADO: PAROU\n→ rode diagnosticar.sh --help para ver o uso.\n'
+
+======================================================================
+FAIL: test_at005_tabela_ausente_ilegivel_ou_sem_o_papel (test_f108_revisores_economicos.SemSugestao.test_at005_tabela_ausente_ilegivel_ou_sem_o_papel) (caso='sem_a_data')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 167, in test_at005_tabela_ausente_ilegivel_ou_sem_o_papel
+    self.assertEstado(out, "R04", rc, 10)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
+    self.assertIn("ESTADO: %s " % estado, saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESTADO: R04 ' not found in '🛑 diagnosticar: uso: --agente claude\nRESULTADO: PAROU\n→ rode diagnosticar.sh --help para ver o uso.\n'
+
+======================================================================
+FAIL: test_at005_tabela_ausente_ilegivel_ou_sem_o_papel (test_f108_revisores_economicos.SemSugestao.test_at005_tabela_ausente_ilegivel_ou_sem_o_papel) (caso='linha_curta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 167, in test_at005_tabela_ausente_ilegivel_ou_sem_o_papel
     self.assertEstado(out, "R04", rc, 10)
     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
   File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
@@ -64,7 +88,7 @@ AssertionError: 'ESTADO: R04 ' not found in '🛑 diagnosticar: uso: --agente cl
 FAIL: test_at005_tabela_ausente_ilegivel_ou_sem_o_papel (test_f108_revisores_economicos.SemSugestao.test_at005_tabela_ausente_ilegivel_ou_sem_o_papel) (caso='engine_errada')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 156, in test_at005_tabela_ausente_ilegivel_ou_sem_o_papel
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 167, in test_at005_tabela_ausente_ilegivel_ou_sem_o_papel
     self.assertEstado(out, "R04", rc, 10)
     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
   File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
@@ -73,7 +97,7 @@ Traceback (most recent call last):
 AssertionError: 'ESTADO: R04 ' not found in '🛑 diagnosticar: uso: --agente claude\nRESULTADO: PAROU\n→ rode diagnosticar.sh --help para ver o uso.\n'
 
 ----------------------------------------------------------------------
-Ran 2 tests in 3.730s
+Ran 2 tests in 3.050s
 
-FAILED (failures=6)
+FAILED (failures=8)
 [exit=1]

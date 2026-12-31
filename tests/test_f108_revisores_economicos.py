@@ -146,10 +146,20 @@ class SemSugestao(Base):
         def colunas_a_menos(r):
             self.troca(r, SUGESTOES, "auditor\topenrouter\t", "auditor\topenrouter ")
 
+        def sem_a_data(r):
+            texto = f28.ler(r / SUGESTOES)
+            (r / SUGESTOES).write_text(re.sub(r"(?m)^(auditor\t.*)\t[\d-]+$", r"\1", texto), encoding="utf-8")
+            self.assertNotEqual(texto, f28.ler(r / SUGESTOES))
+
+        def linha_curta(r):
+            self.tira_linha(r, SUGESTOES, "auditor\t")
+            with open(r / SUGESTOES, "a", encoding="utf-8") as h:
+                h.write("auditor\topenrouter\n")
+
         def engine_errada(r):
             self.troca(r, SUGESTOES, "auditor\topenrouter\t", "auditor\tcodex\t")
 
-        for estraga in (apaga, binaria, sem_auditor, colunas_a_menos, engine_errada):
+        for estraga in (apaga, binaria, sem_auditor, colunas_a_menos, sem_a_data, linha_curta, engine_errada):
             with self.subTest(caso=estraga.__name__):
                 r = self.projeto()
                 estraga(r)
