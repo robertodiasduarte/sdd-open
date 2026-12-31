@@ -1,0 +1,9 @@
+{"ts":"2026-12-31T22:50:37Z","feature":"REVISORES_ECONOMICOS","src":"fase","evento":"inicio","fase":"brainstorm"}
+{"ts":"2026-12-31T23:05:46Z","feature":"REVISORES_ECONOMICOS","src":"fase","evento":"fim","fase":"brainstorm"}
+{"ts":"2026-12-31T23:06:24Z","feature":"REVISORES_ECONOMICOS","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2026-12-31T23:08:42Z","feature":"REVISORES_ECONOMICOS","src":"fase","evento":"inicio","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-31T23:11:37Z","feature":"REVISORES_ECONOMICOS","src":"fase","evento":"fim","fase":"papel-revisor-governanca"}
+{"ts":"2026-12-31T23:11:37Z","feature":"REVISORES_ECONOMICOS","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2026-12-31T23:11:37Z","feature":"REVISORES_ECONOMICOS","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2026-12-31T23:13:18Z","feature":"REVISORES_ECONOMICOS","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2026-12-31T23:13:18Z","feature":"REVISORES_ECONOMICOS","src":"fase","evento":"inicio","fase":"build"}
