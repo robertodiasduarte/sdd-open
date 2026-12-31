@@ -97,7 +97,7 @@ próprio Starter passaram. Enviado à main do Starter, o workflow dele publica s
 | AT-004 | Non-regression | The system **shall continue to** ter, byte a byte, as 7 linhas de preço que cada tabela já tinha na v2.79.0 | test |
 | AT-005 | Event-driven | **When** os relatórios de custo da s1 e da s2 são refeitos, the system **shall** trazer total nominal sem `n/d` e os mesmos totais de entrada, saída, cache lido e cache criado de antes (na s1, os da v2.79.0; na s2, os do commit `b6de63c9`) | test |
 | AT-006 | Event-driven | **When** o Starter é gerado da v2.79.0, the system **shall** ter a `sdd-kb` 2.6.0, com os arquivos iguais aos de uma segunda geração feita num clone limpo, e as outras 22 skills iguais byte a byte às da v1.6.2 | test |
-| AT-007 | Event-driven | **When** as conferências do próprio Starter rodam sobre o gerado (arquivos gerados, conteúdo proibido, versões contra a v1.6.2, testes, validador da `sdd-kb` e montagem), the system **shall** sair 0 em todas e montar 23 zips | test |
+| AT-007 | Non-regression | The system **shall continue to** sair 0 em todas as conferências do próprio Starter, rodadas sobre o gerado (arquivos gerados, conteúdo proibido, versões contra a v1.6.2, testes, validador da `sdd-kb` e montagem), e montar 23 zips | test |
 | AT-008 | Unwanted | **If** o Starter conferido tem um arquivo editado à mão ou saiu de outra tag, **then** the system **shall** reprovar com saída diferente de 0 e dizer o arquivo ou a tag | test negativo |
 | AT-009 | Non-regression | The system **shall continue to** ter a v2.79.0 como última versão do SDD Open: os arquivos da fatia dão `NAO_PUBLICA` no `push-de-papel.py` | test |
 
@@ -217,6 +217,7 @@ None - ready for Design.
 |---------|------|--------|---------|
 | 1.0 | 2026-12-31 | define-agent | Versão inicial |
 | 1.1 | 2026-12-31 | define-agent | Governança sem lacunas; Roberto Dias Duarte autorizou construir e seguir até o fim |
+| 1.2 | 2026-12-31 | build-agent | AT-007 classificado como não regressão: o Starter v1.6.2 já passava nas mesmas conferências; a exigência não mudou |
 
 ---
 

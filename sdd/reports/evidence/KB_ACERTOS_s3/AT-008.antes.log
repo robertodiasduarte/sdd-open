@@ -1,0 +1,27 @@
+$ python3 -B sdd/reports/evidence/KB_ACERTOS_s3/conferir.py AT008
+(antes: código no commit 4fce9766, sem os preços, e Starter na v1.6.2; medido em 2026-12-31, depois da construção, sobre o commit anterior)
+======================================================================
+FAIL: test_editado_a_mao (__main__.AT008.test_editado_a_mao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<pasta temporária>/antes3/cod/sdd/reports/evidence/KB_ACERTOS_s3/conferir.py", line 209, in test_editado_a_mao
+    self.assertEqual(confere_starter(c, self.tmp), ["skills/sdd-kb/references/pesquisar.md: diferente do gerado"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['GERADO.txt: saiu de outra tag (# GENERATE[1329 chars]ado'] != ['skills/sdd-kb/references/pesquisar.md: di[14 chars]ado']
+
+First differing element 0:
+'GERADO.txt: saiu de outra tag (# GENERATE[47 chars]om )'
+'skills/sdd-kb/references/pesquisar.md: di[13 chars]rado'
+
+First list contains 19 additional elements.
+First extra element 1:
+'GERADO.txt: diferente do gerado'
+
+Diff is 1544 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 2 tests in 21.007s
+
+FAILED (failures=1)
+AT-008 ❌ (PASS 1 · FAIL 1)
+[exit=1]

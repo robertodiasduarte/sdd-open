@@ -1,0 +1,13 @@
+# suíte inteira num clone do commit e6136a5b, 6 partes por vez (2026-12-31)
+test_checar.TestRemoto[1de2]                 FALHOU testes=7    falhas=1   erros=0   pulados=0      48.6s
+    FAIL TestRemoto.test_login_do_editor_esperando
+test_checar.TestRemoto[2de2]                 FALHOU testes=7    falhas=1   erros=0   pulados=0      51.2s
+    FAIL TestRemoto.test_rede_pendurada_inteira_api_e_remoto
+test_python_resolver.Limpeza                 FALHOU testes=1    falhas=1   erros=0   pulados=0       7.7s
+    FAIL Limpeza.test_calco_velho_sai_e_o_novo_fica
+total: 1401 unidade(s), 5795 teste(s): 3 falha(s), 0 erro(s), 18 pulado(s) em 2220.5s
+unidades com problema: test_checar.TestRemoto[1de2] (FALHOU), test_checar.TestRemoto[2de2] (FALHOU), test_python_resolver.Limpeza (FALHOU)
+
+# test_checar.TestRemoto repetido sozinho, mesmo código e mesmo limite de 12 s
+Ran 14 tests in 72.964s
+OK

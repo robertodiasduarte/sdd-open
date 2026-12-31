@@ -1,0 +1,17 @@
+$ bash sdd/bin/verify-gate.sh sdd/features/DEFINE_KB_ACERTOS_s3.md
+▶ Verify Gate [test]: bash sdd/reports/evidence/KB_ACERTOS_s3/gate.sh
+   │ AT-001 ✅ (PASS 1 · FAIL 0)
+   │ AT-002 ✅ (PASS 1 · FAIL 0)
+   │ AT-003 ✅ (PASS 1 · FAIL 0)
+   │ AT-004 ✅ (PASS 1 · FAIL 0)
+   │ AT-005 ✅ (PASS 1 · FAIL 0)
+   │ AT-006 ✅ (PASS 1 · FAIL 0)
+   │ AT-007 ✅ (PASS 1 · FAIL 0)
+   │ AT-008 ✅ (PASS 2 · FAIL 0)
+   │ AT-009 ✅ (PASS 1 · FAIL 0)
+   │ 55 partes, 0 com falha · 200 testes que já existiam
+   │ RESULTADO: VERDE
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]

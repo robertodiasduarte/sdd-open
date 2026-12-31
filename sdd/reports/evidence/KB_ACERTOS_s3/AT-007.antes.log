@@ -1,0 +1,8 @@
+$ python3 -B sdd/reports/evidence/KB_ACERTOS_s3/conferir.py AT007
+(antes: código no commit 4fce9766, sem os preços, e Starter na v1.6.2; medido em 2026-12-31, depois da construção, sobre o commit anterior)
+----------------------------------------------------------------------
+Ran 1 test in 18.541s
+
+OK
+AT-007 ✅ (PASS 1 · FAIL 0)
+[exit=0]

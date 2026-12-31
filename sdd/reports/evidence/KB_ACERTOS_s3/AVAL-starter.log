@@ -1,0 +1,75 @@
+$ bash <pasta temporária>/aval2/starter.sh
+== AT-006: segunda geração, partindo do sdd-starter clonado do GitHub na v1.6.2
+→ no starter: python3 scripts/check-gerado.py, os testes dele e um commit numa branch.
+árvore gerada agora: 705d650df69085013605c05fe4c4cb998370eadc
+árvore do f107-s3 : 705d650df69085013605c05fe4c4cb998370eadc
+status do clone entregue: []
+# GENERATED pelo sdd-open v2.79.0 (commit 4bcb099e4db2) com scripts/gerar-starter.py — não edite aqui.
+8:  version: "2.6.0"
+skills iguais à v1.6.2: 22 · diferentes: sdd-kb
+== AT-007: passos da CI
+-- gerado
+✅ 23 skill(s) gerada(s) e a infra conferidas: tudo igual ao que o sdd-open gerou
+RESULTADO: VERDE
+   rc=0
+-- conteudo
+PASS: publish-check found no forbidden content.
+   rc=0
+-- compila
+   rc=0
+-- shell
+   rc=0
+-- testes-skills
+
+OK
+   rc=0
+-- testes-raiz
+
+OK
+   rc=0
+-- validador
+RESULTADO: VERDE — 10 aceitas, 26 rejeitadas pelo motivo certo, RULE_MAP do exemplo em dia
+   rc=0
+-- versoes
+PASS: check-versions — 23 skills com versão coerente, comparadas a 410a6903593a3ddcfde984eee77df0d01a4d6b8d.
+   rc=0
+-- zips
+PASS: 23 skill zips built in dist/
+      23
+   rc=0
+  version: "2.6.0"
+== AT-008: adulterações, conferidas por conferir.py AT006 com SDD_STARTER_CLONE
+-- controle, sem mudança
+AT-006 ✅ (PASS 1 · FAIL 0)
+   rc=0
+-- arquivo da sdd-kb editado
+AssertionError: Lists differ: ['skills/sdd-kb/references/como-falar.md: diferente do gerado'] != []
+'skills/sdd-kb/references/como-falar.md: diferente do gerado'
+- ['skills/sdd-kb/references/como-falar.md: diferente do gerado']
+AT-006 ❌ (PASS 0 · FAIL 1)
+   rc=1
+-- editado E com a soma do GERADO.txt refeita
+AssertionError: Lists differ: ['skills/sdd-kb/GERADO.txt: diferente do g[65 chars]ado'] != []
+'skills/sdd-kb/GERADO.txt: diferente do gerado'
+- ['skills/sdd-kb/GERADO.txt: diferente do gerado',
+-  'skills/sdd-kb/references/como-falar.md: diferente do gerado']
+AT-006 ❌ (PASS 0 · FAIL 1)
+   rc=1
+-- arquivo a mais
+AssertionError: Lists differ: ['skills/sdd-kb/novo.md: diferente do gerado'] != []
+'skills/sdd-kb/novo.md: diferente do gerado'
+- ['skills/sdd-kb/novo.md: diferente do gerado']
+AT-006 ❌ (PASS 0 · FAIL 1)
+   rc=1
+-- só permissão
+AssertionError: Lists differ: ['README.md: diferente do gerado'] != []
+'README.md: diferente do gerado'
+- ['README.md: diferente do gerado']
+AT-006 ❌ (PASS 0 · FAIL 1)
+   rc=1
+-- gerado da v2.78.2 (v1.6.2)
+AssertionError: Lists differ: ['GERADO.txt: saiu de outra tag (# GENERAT[1330 chars]ado'] != []
+'GERADO.txt: saiu de outra tag (# GENERATED pelo sdd-open v2.78.2 (commit 385184991df8) com )'
+AT-006 ❌ (PASS 0 · FAIL 1)
+   rc=1
+[exit=0]
