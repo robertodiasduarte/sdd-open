@@ -100,7 +100,7 @@ conversa ou na saída de outra ferramenta. Estado sem linha aqui é defeito: um 
 |---|---|---|---|
 | R01 | script | não há a revisão do SDD Open aqui, ou não é um repositório git | dizer que não há o que configurar e onde abrir o agente; parar |
 | R02 | script | configurado e disponível | etapa 5 (Provar) direto, sem perguntas |
-| R03 | script | slots vazios, 2 ou mais agentes de IA instalados | pergunta do caminho com **usar os que você já tem** primeiro (sem custo extra; servem se logados e com cota), depois OpenRouter, uma engine só, **não sei** |
+| R03 | script | slots vazios, 2 ou mais agentes de IA instalados | pergunta do caminho com **usar os que você já tem** primeiro (sem custo extra; servem se logados e com cota), depois só o OpenRouter (se o script o sugerir), uma engine só, **não sei** |
 | R04 | script | slots vazios, 1 ou nenhum agente, sem chave | com 1 agente, a pergunta do exemplo 1 de `references/como-falar.md` (a assinatura revisa, o OpenRouter audita, recomendado) e o aviso de mesmo agente; sem agente, a mesma pergunta sem a 1ª opção (só o OpenRouter, recomendado) |
 | R05 | script | a chave está no perfil, e o agente foi aberto antes dela | `--marcar-reabertura` e a parada do exemplo 2 |
 | R06 | script | já houve a parada de reabrir, e a chave ainda não chegou | a parada de novo, com o passo do script (abrir pelo terminal; no Windows, sair e entrar na conta) |
@@ -135,8 +135,9 @@ dois papéis no OpenRouter (o par sugerido sem agente, e o alternativo nos outro
 
 1. **Escolher** (R03/R04): a pergunta, com a estimativa por revisão que o script mediu. Com o **aviso de mesmo agente**
    na saída, diga os 2 pontos dele e a saída, em até 3 frases, **uma vez só** em toda a configuração: aqui ou, se esta
-   etapa já passou, no OK de gravar. Não ofereça um 2º revisor pago:
-   o pacote ainda não tem esse caminho.
+   etapa já passou, no OK de gravar. Não ofereça um 2º revisor pago: o pacote ainda não tem esse caminho.
+   Se a saída diz que o par alternativo **não é sugerido** (um modelo dele é da mesma empresa de um agente instalado),
+   tire da pergunta a opção "só o OpenRouter": seria pagar pela mesma visão.
 2. **Chave** (etapa 3): os blocos de `references/PASSO_A_PASSO.md`, **um por resposta** (conta e crédito; a chave com
    limite; guardar a chave; reabrir). Os nomes de página vêm de lá, com a fonte e a data; não invente rótulo de botão.
 3. **Parada** (R05): `--marcar-reabertura` e a parada do exemplo 2. Na volta, rode o `diagnosticar.sh` antes de

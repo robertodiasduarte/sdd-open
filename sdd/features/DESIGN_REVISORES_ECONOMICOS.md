@@ -87,7 +87,8 @@ papel, e a saída manda atualizar. Papel repetido: vale a primeira linha.
 - 1 agente: ele revisa, e o auditor é o da tabela.
 - 2 ou mais: revisor = o primeiro da lista que não é o que constrói; auditor = o primeiro dos outros. Nos dois, cobrança `assinatura`
   vem antes de `desconhecida`.
-- Com 1 ou mais agentes, uma segunda linha mostra o par só pelo OpenRouter, com o custo, para quem preferir.
+- Com 1 ou mais agentes, uma segunda linha mostra o par só pelo OpenRouter, com o custo, para quem preferir. Se um modelo dele é da empresa
+  de um agente instalado (o `gpt-6.1-sol` e o codex), a linha diz que não o sugere e por quê: seria pagar pela mesma visão.
 - Nome fora das engines de CLI do registry vale "outro". Sem `--agente`, o aviso de mesmo agente sai condicional ("se for o <agente> que
   constrói").
 - O aviso só sai com os dois slots vazios e exatamente 1 agente.
@@ -324,6 +325,7 @@ Revisão no ledger da revisão (`sdd/reviews/LEDGER_REVISAO_REVISORES_ECONOMICOS
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-31 | design-agent | Initial version |
+| 1.1 | 2026-12-31 | build-agent | revisão do código: o par alternativo também não junta agente e modelo da mesma empresa |
 
 ---
 

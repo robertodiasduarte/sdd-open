@@ -73,7 +73,7 @@ class Par(Base):
 
     def test_at002_com_agente_o_par_do_openrouter_aparece_como_alternativa(self):
         r = self.projeto()
-        for clis in (("claude",), ("claude", "codex")):
+        for clis in (("claude",), ("claude", "gemini")):
             _, out = self.diag(r, clis=clis)
             alt = self.linha(out, "par alternativo, só pelo OpenRouter:")
             self.assertIn("revisor %s · auditor %s" % (SOL, QWEN), alt)
@@ -171,6 +171,12 @@ class SemSugestao(Base):
                 self.assertNotIn("openrouter:", out)
                 self.assertNotIn("estimativa por revisão", out)
 
+    def test_at005_com_um_papel_escolhido_o_testar_para_antes_de_consultar(self):
+        r = self.projeto("  revisor1: claude\n")
+        rc, out = self.diag(r, "--testar", "--agente", "claude", chave=True)
+        self.assertEstado(out, "R10", rc, 10)
+        self.assertEqual(f28.OpenRouterFalso.log, [])
+
     def test_at005_sem_sugestao_o_testar_confere_so_a_chave(self):
         r = self.projeto()
         (r / SUGESTOES).unlink()
@@ -183,6 +189,12 @@ class SemSugestao(Base):
         for clis in (("codex",), ("claude", "codex"), ("codex", "gemini")):
             _, out = self.diag(r, clis=clis)
             self.assertNotIn(SOL, self.linha(out, "par sugerido:"))
+        for clis in (("codex",), ("claude", "codex")):        # nem no alternativo: seria pagar pelo modelo do codex
+            _, out = self.diag(r, clis=clis)
+            self.assertNotIn(SOL, out)
+            self.assertIn("mesma empresa do codex", self.linha(out, "par alternativo, só pelo OpenRouter: não sugerido"))
+        _, out = self.diag(r, clis=("codex",))
+        self.assertNotIn("só o OpenRouter", self.linha(out, "passo:"))
         self.troca(r, SUGESTOES, "auditor\topenrouter\tqwen/qwen3.7-plus", "auditor\topenrouter\topenai/gpt-6.1-sol")
         rc, out = self.diag(r, clis=("codex",))
         self.assertEstado(out, "R04", rc, 10)

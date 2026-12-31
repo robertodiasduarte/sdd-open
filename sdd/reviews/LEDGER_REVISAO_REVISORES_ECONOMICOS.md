@@ -8,5 +8,8 @@ comando: por isso não havia 2º revisor nem desempate disponíveis, e nenhum do
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
 | R1 | MED | APLICADA | rodada=1 | teste: `test_at010_o_par_misto_ja_gravado_continua_com_estimativa`; o par gravado chega inteiro ao `mede_par`, sem trocar a CLI por None | nao | EXTERNAL_REVIEW_20261231-202556 | — |
+| R1 | MED | REBATIDA_EVIDENCIA | rodada=2 | `.agents/skills/sdd-configurar-revisores/scripts/diagnosticar.sh:514`: com um papel só escolhido, o script sai no R10 antes de chegar à consulta; provado em `test_at005_com_um_papel_escolhido_o_testar_para_antes_de_consultar`, que passa no código revisado | nao | EXTERNAL_REVIEW_20261231-202938 | — |
+| N1 | MED | APLICADA | rodada=2 | teste: `test_at006_o_codex_nunca_com_o_modelo_da_mesma_empresa`; com o codex instalado, o par alternativo não é sugerido, e a saída diz por quê | nao | EXTERNAL_REVIEW_20261231-202938 | — |
 
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 14 arquivos (limiar 8))
+revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 14 arquivos (limiar 8))

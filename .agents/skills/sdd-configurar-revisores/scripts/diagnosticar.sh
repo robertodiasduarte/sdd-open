@@ -394,6 +394,15 @@ def par_openrouter():
     return r, a, ""
 
 
+def da_mesma_empresa(agente, id_):
+    return bool(id_) and resolve(id_)["modelo"].startswith(EMPRESA.get(agente, "\0"))
+
+
+def agente_repetido():
+    """O 1º agente instalado da mesma empresa de um modelo do par só do OpenRouter: pagar por ele não traz outra visão."""
+    return next((e for e in clis if any(da_mesma_empresa(e, x) for x in par_openrouter()[:2])), None)
+
+
 def par_sugerido():
     """(revisor, auditor, motivo de faltar o auditor) conforme os agentes instalados e o que constrói (DESIGN, Decision 2)."""
     if not clis:
@@ -401,7 +410,7 @@ def par_sugerido():
     por_cobranca = sorted(clis, key=lambda e: REG[e]["cobranca"] != "assinatura")   # estável: mantém a ordem do registry
     if len(clis) == 1:
         a = SUGESTOES.get("auditor")
-        if a and resolve(a)["modelo"].startswith(EMPRESA.get(clis[0], "\0")):
+        if da_mesma_empresa(clis[0], a):
             return clis[0], None, "o da tabela é da mesma empresa do %s; diga outro modelo" % clis[0]
         return clis[0], a, ""
     revisor = next(a for a in por_cobranca if a != construtor)
@@ -463,7 +472,10 @@ def mede_sugestao():
             medidas.append("não há modelo sugerido para o %s: %s" % (papel, motivo or "a tabela sdd/review/sugestoes.tsv "
                            "falta, está ilegível ou não traz esse papel; atualize o SDD Open (upgrade)"))
     alternativo = par_openrouter()[:2]
-    if clis and all(alternativo):
+    if clis and all(alternativo) and agente_repetido():
+        medidas.append("par alternativo, só pelo OpenRouter: não sugerido, porque um modelo dele é da mesma empresa do %s, "
+                       "que você já tem" % agente_repetido())
+    elif clis and all(alternativo):
         total, sem_preco = custo_comum(alternativo)
         medidas.append("par alternativo, só pelo OpenRouter: revisor %s · auditor %s · %s" % (alternativo + (
             "%s numa mudança comum" % dolar(total) if total is not None else
@@ -519,7 +531,7 @@ else:
 if clis:
     CAMINHO = ("este computador tem um agente de IA para isso (%s): ele revisa, e um modelo do OpenRouter, um serviço pago "
                "por uso, audita." % clis[0])
-    OPCOES = "o %s revisa e o OpenRouter audita, só o OpenRouter" % clis[0]
+    OPCOES = "o %s revisa e o OpenRouter audita%s" % (clis[0], "" if agente_repetido() else ", só o OpenRouter")
 else:
     CAMINHO = ("este computador não tem agente de IA da lista: o caminho é o OpenRouter, um serviço pago por uso que dá "
                "acesso a vários modelos de IA.")
