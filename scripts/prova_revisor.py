@@ -1256,4 +1256,9 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    for _canal in (sys.stdout, sys.stderr):
+        try:
+            _canal.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+        except (AttributeError, ValueError):
+            pass
     main(sys.argv[1:])
