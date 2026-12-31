@@ -9,7 +9,7 @@ A construção parou e precisa de você. Nada foi publicado. Rodadas vermelhas: 
 | Commit inicial | `9d81fe84d7a4` |
 | Teste final | `for n in 001 002 003 004 005 006 007 008 009 010; do grep -qE 'def test_f107s2_at'$n'_' tests/test_f107_kb_s2.py \|\| { echo sem teste: AT-$n; exit 1; }; done && M=$(git merge-base HEAD origin/main) && git diff --quiet $M -- sdd/kb scripts/motor_revisao.py scripts/starter sdd/precos ':(exclude)scripts/starter/raiz/tests/test_sdd_kb_normativo.py' && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_DEGRAU_DECISAO_JUDICIAL_s2/casos/conferir.py --autoteste && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py && python3 -B sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py --autoteste && for b in sdd/kb/*/; do python3 -B .agents/skills/sdd-kb/scripts/validate_kb.py $b \|\| exit 1; done && bash .agents/skills/sdd-kb/scripts/gate.sh && echo test_f107_kb_s2 test_sdd_kb_normativo test_sdd_kb_pesquisar test_sdd_kb test_f32_kb_wiki test_kb_dominios test_gerar_starter \| xargs -n 1 -P 3 sh -c 'python3 -B -m unittest discover -s tests -p $0.py' && python3 scripts/check-versions.py --base v2.78.0` |
 
-o avaliador reprovou nos 2 ciclos permitidos; falta a decisão sobre o limite do aviso de CPF
+o avaliador reprovou também no 3º ciclo, por abreviaturas de número; falta a decisão de corrigir e conferir de novo
 
 ## Testes finais
 
@@ -18,9 +18,13 @@ o avaliador reprovou nos 2 ciclos permitidos; falta a decisão sobre o limite do
 | 1 | 1 | `0432d6579438` | 2 | `sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r1.log` |
 | 2 | 2 | `4b72e95f316f` | 0 | `sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r2.log` |
 | 3 | 2 | `10d75158407c` | 0 | `sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r3.log` |
+| 4 | 2 | `63cc0ad915bf` | 0 | `sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r4.log` |
 
 ## Commits desde o início
 
+- 7455fa89 test(F107 s2): provas, 14 sabotagens e teste final sobre o conserto do ciclo 2
+- 63cc0ad9 fix(sdd-kb): SC e MS como estados não calam o aviso de CPF; mais nomes de processo e limite escrito (F107 s2)
+- 1f91b637 docs(sdd): avaliação do ciclo 2 e construção bloqueada à espera de decisão (F107 s2)
 - 76fa03ab test(F107 s2): provas, 13 sabotagens e teste final sobre o código corrigido
 - 10d75158 docs(sdd): avaliação do ciclo 1 e registros atualizados (F107 s2)
 - 6aaf97f4 fix(sdd-kb): número de processo com qualquer palavra antes do "nº", e endereço sem https:, não geram aviso de CPF (F107 s2)

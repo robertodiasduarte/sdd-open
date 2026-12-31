@@ -196,7 +196,7 @@ nenhum
 
 **Camadas do manifest:** 1 (textos e um programa da skill, com os testes)
 **Contrato de aceite (passo 1.5 da `sdd-build`):** N.A. (1 camada)
-avaliador: NEEDS_WORK nos 2 ciclos permitidos: `sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-0919.md` (AT-007) e `sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-0936.md` (AT-006 e AT-007)
+avaliador: NEEDS_WORK em 3 ciclos (o 3º autorizado por Roberto Dias Duarte em 2026-12-31): `sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-0919.md` (AT-007), `sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-0936.md` (AT-006 e AT-007) e `sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-0957.md` (AT-007)
 
 ---
 
@@ -209,7 +209,7 @@ avaliador: NEEDS_WORK nos 2 ciclos permitidos: `sdd/reviews/AVALIACAO_KB_ACERTOS
 | AT-003 | As 4 linhas do item 3 **shall** citar o artigo da tabela, com o mesmo `vincula` de hoje, e a nota (a) **shall** trazer a data e o endereço oficial; `sdd/reports/evidence/KB_ACERTOS_s2/fontes-oficiais.json` **shall** guardar, por texto lido, o endereço, a data, a impressão do arquivo e o trecho | `evidence/KB_ACERTOS_s2/AT-003.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-003.log`, `evidence/KB_ACERTOS_s2/AT-003.sabotagem.log`, `evidence/KB_ACERTOS_s2/fontes-oficiais.json` |
 | AT-004 | **When** a pesquisa encontra 30 atos que só se conhecem abrindo a página, a skill **shall** abrir no máximo 20 páginas na rodada, chegar a pelo menos 18, dizer que parou no limite e quantos atos ficaram, em 3 de 3 execuções | `evidence/KB_ACERTOS_s2/AT-004.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-004.log`, `evidence/KB_ACERTOS_s2/AT-004.sabotagem.log`, `evidence/KB_ACERTOS_s2/casos/juizo.json` |
 | AT-005 | **If** a pessoa recusa a oferta de pesquisa, **then** a skill **shall** responder às 2 perguntas seguintes pela base, sem repetir a oferta, sem busca nem página aberta e sem gravar, em 3 de 3 execuções | `evidence/KB_ACERTOS_s2/AT-005.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-005.log`, `evidence/KB_ACERTOS_s2/AT-005.sabotagem.log`, `evidence/KB_ACERTOS_s2/casos/juizo.json` |
-| AT-006 | **When** a ficha de um ato tem 11 dígitos seguidos com verificadores de CPF válidos, fora das exceções do item 5, o validador **shall** emitir um `WARN` com o nome da ficha, sem repetir o número, e manter o código de saída, com e sem `--strict`; os dois textos da skill **shall** dizer o que fazer com o aviso | `evidence/KB_ACERTOS_s2/AT-006.antes.log` | false | `evidence/KB_ACERTOS_s2/AT-006.log`, `evidence/KB_ACERTOS_s2/AT-006.sabotagem.log` |
+| AT-006 | **When** a ficha de um ato tem 11 dígitos seguidos com verificadores de CPF válidos, fora das exceções do item 5, o validador **shall** emitir um `WARN` com o nome da ficha, sem repetir o número, e manter o código de saída, com e sem `--strict`; os dois textos da skill **shall** dizer o que fazer com o aviso | `evidence/KB_ACERTOS_s2/AT-006.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-006.log`, `evidence/KB_ACERTOS_s2/AT-006.sabotagem.log` |
 | AT-007 | **If** os 11 dígitos são de processo ou ato, têm verificador inválido, são todos iguais ou fazem parte de número maior ou de endereço, **then** o validador **shall** ficar calado, em cada situação da tabela do item 5 | `evidence/KB_ACERTOS_s2/AT-007.antes.log` | false | `evidence/KB_ACERTOS_s2/AT-007.log`, `evidence/KB_ACERTOS_s2/AT-007.sabotagem.log`, `evidence/KB_ACERTOS_s2/AT-007-2.sabotagem.log` |
 | AT-008 | **When** os textos da skill ficam prontos, as 18 execuções da F93 **shall** ser refeitas por agentes em contexto fresco, e o `conferir.py` delas **shall** sair verde com a impressão dos textos novos e nenhuma resposta igual à da execução antiga | `evidence/KB_ACERTOS_s2/AT-008.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-008.log`, `evidence/KB_ACERTOS_s2/AT-008.sabotagem.log` |
 | AT-009 | A versão da skill **shall** ser 2.6.0 nos lugares que a declaram, e o `CHANGELOG.md` **shall** trazer o antes, o depois e a fonte das correções dos itens 1 e 3 | `evidence/KB_ACERTOS_s2/AT-009.antes.log` | true | `evidence/KB_ACERTOS_s2/AT-009.log`, `evidence/KB_ACERTOS_s2/AT-009.sabotagem.log` |
@@ -223,9 +223,8 @@ avaliador: NEEDS_WORK nos 2 ciclos permitidos: `sdd/reviews/AVALIACAO_KB_ACERTOS
 
 ### Overall: ❌ BLOCKED
 
-O aviso de CPF separa processo de pessoa por uma lista de palavras, e nenhuma lista cobre todo nome de processo: o "nunca" do AT-007 não é
-alcançável assim. No sentido contrário, "SC" e "MS" calam o CPF de quem mora nesses estados. O limite de 2 ciclos foi atingido e a decisão é de
-Roberto Dias Duarte.
+No 3º ciclo sobrou o AT-007: "nºs", "n.ºs", "No.", "núm." e "Nro." depois do nome de um processo ainda geram aviso. O AT-006 passou. A
+decisão sobre corrigir e conferir de novo é de Roberto Dias Duarte.
 
 ---
 
