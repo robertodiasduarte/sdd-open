@@ -1,0 +1,25 @@
+feature_id: KB_ACERTOS
+feature_codigo: F107.1
+slice_id: s3
+data: 2026-12-31
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-009 conferidos por execução; Verify Gate exit 0 na 1ª rodada (55 partes, com 200 testes que já existiam); 9 sabotagens, todas acusadas; avaliador independente PASS no 1º ciclo"
+descricao: "O relatório de custo volta a mostrar valor para o claude-opus-5-6 e o claude-sonnet-5-6, com os preços da página oficial de 2026-12-31. Os relatórios da s1 e da s2 foram refeitos: US$ 18,90 e US$ 88,34 pela tabela, sem ser cobrança. O Starter foi gerado da v2.79.0 com a sdd-kb 2.6.0; as outras 22 skills não mudaram"
+deploy: no-op
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261231-200619 sha256=cfd08d4f2c340b76db84efcb18a74b33b42e1ebd4be5c8dd6214df8ce0253a5f diversidade=vendor"
+revisao_design: "dispensável — 2 arquivo(s) novo(s), sem superfície de segurança no manifest"
+avisos:
+  - "o envio do Starter é outro passo: a geração está num commit local e só vira Release depois do push na main dele"
+  - "sem versão nova do SDD Open: o release.yml não dispara com estes arquivos; os preços entram no pacote na próxima versão"
+  - "o claude-haiku-5-5 segue sem preço, por decisão de Roberto Dias Duarte em 2026-12-04: o preço muda por faixa de tamanho"
+  - "a tabela de preços não guarda desde quando cada preço vale"
+  - "a revisão externa não recebe sdd/reports/: os 2 graves e o médio eram arquivos que existem; quem conferiu o conferidor foi o avaliador independente"
+  - "suíte inteira sobre o código final: 5795 testes, 18 pulados e 3 falhas, nenhuma desta fatia: a test_python_resolver.Limpeza reprova só na sessão do agente; duas de test_checar.TestRemoto passaram do limite de 12 s por até 0,25 s com a máquina carregada, e sozinhas passaram 14 de 14"
+  - "o AT-007 foi reclassificado como não regressão depois da construção, sem mudar a exigência: o Starter v1.6.2 já passava nas mesmas conferências"
+  - "um agente de apoio usou o claude-haiku-5-5, e o custo da s3 sai em parte n/d"
+  - "raio de impacto conferido na própria sessão: nenhum comando, código de saída ou formato mudou; as tabelas só ganham linhas, e quem as lê é o custo-feature.sh e, com a opção --precos, o eval-revisores.sh; os dois passaram nos testes"
+  - "sem Windows neste computador: o publish-gate.yml do push confere"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios"
