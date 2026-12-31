@@ -1,0 +1,24 @@
+feature_id: KB_ACERTOS
+feature_codigo: F107.1
+slice_id: s2
+versao: 2.79.0
+data: 2026-12-31
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-010 com teste (39 em test_f107_kb_s2), cada um com o antes gravado; 15 sabotagens, todas acusadas; 24 execuções com agentes de contexto fresco, 24 aprovadas; Verify Gate exit 0; avaliador independente PASS no 4º ciclo; a saída do validador nas 12 bases de sdd/kb igual à da v2.78.0"
+descricao: "O exemplo de NF-e da sdd-kb passa a dizer o que a nota técnica diz: a exceção vale para nota complementar (finNFe 2) e de devolução (finNFe 4), e a rejeição 1115 em produção não tem data. A tabela que diz quem cada ato obriga cita o artigo da IN RFB 2.058/2021 e do Regimento do CARF, lidos na fonte oficial. O validador avisa, sem reprovar, quando a ficha de um ato parece ter um CPF sem pontuação, e a skill ensina a não escrever 'pendente de revisão' na linha da última pesquisa"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.79.0 no mesmo commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261231-100836 sha256=c6e3d18e1f6c3a0b5b8ffe3299ac58348c0de880a8f90653472a405b2682dc64 diversidade=vendor"
+revisao_design: "concluída rodada=D1 design_sha256=3bd10276126272fb9399cec858f4b261bb1df42e7fb49f5c2225398dacc67391"
+avisos:
+  - "o aviso de CPF reconhece processo e ato por uma lista de nomes e de formas de escrever: o que está fora dela ainda pode gerar aviso, que nunca reprova, e um CPF sem a palavra CPF antes, na mesma oração que um processo, pode passar calado; limite aceito por Roberto Dias Duarte em 2026-12-31"
+  - "o título da regra UB12-10-EXC1 do exemplo ainda diz 'não exige o grupo IBSCBS', que pode ser lido como dispensa de preencher; mudar pede refazer as 24 execuções"
+  - "a mensagem que recusa um valor errado no campo vincula repete o valor digitado; já era assim antes"
+  - "revisão externa em 5 rodadas: as 4 primeiras por pastas, a 5ª sobre o diff inteiro; a 4ª e a 5ª autorizadas por Roberto Dias Duarte em 2026-12-31. O único grave da 5ª foi rebatido com execução"
+  - "modelo sem preço em sdd/precos: claude-opus-5-6; o custo da sessão sai em parte n/d (a tabela de preços é a s3)"
+  - "suíte inteira sobre o código final: 5755 testes, 18 pulados e 1 falha, que não é desta fatia: o test_python_resolver.Limpeza reprova só na sessão do agente"
+  - "sem Windows neste computador: ele roda na CI da tag, antes de a Release sair"
+  - "raio de impacto conferido na própria sessão: nenhum comando, código de saída ou formato mudou; quem chama o validador (as três skills de revisão e os testes) recebe só uma linha de aviso a mais"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios"
