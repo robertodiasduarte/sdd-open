@@ -124,7 +124,7 @@ lint: slot vazio
 | Verify Gate, rodada 1 | ❌ exit 2: o teste espelho do Starter esperava as datas antigas (`evidence/KB_ACERTOS_s2/DRIVE-gate-r1.log`) |
 | Verify Gate, 2ª à 5ª execuções | ✅ exit 0 (`evidence/KB_ACERTOS_s2/DRIVE-gate-r5.log`) |
 | `docs-varredura` | ✅ verde |
-| Suíte inteira, sobre o código final | em andamento |
+| Suíte inteira, sobre o código final junto com a main e com a correção da saída do `prova_revisor.py` (2026-12-31) | 5755 testes: 5736 verdes, 18 pulados, 1 falha conhecida, que não é desta fatia: `test_python_resolver.Limpeza` reprova só na sessão do agente |
 
 ---
 
