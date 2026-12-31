@@ -25,7 +25,7 @@
 
 ## Falta
 
-1. ✨ **Decisão do Roberto: trocar o auditor?** A regra recomenda o `qwen/qwen3.7-plus` (55 de 60) no lugar do `deepseek/deepseek-v4-flash` (41 de 60, com 7 achados verdadeiros derrubados). Na prova, custou cerca de 10 vezes mais: US$ 0,02 por achado, contra US$ 0,002. A troca é pela `sdd-configurar-revisores`.
+1. ✅ **Auditor trocado em 2026-12-31, com o OK do Roberto:** `qwen/qwen3.7-plus` (55 de 60) no lugar do `deepseek/deepseek-v4-flash` (41 de 60, com 7 achados verdadeiros derrubados). Vale no `git config` do computador dele, não no pacote. Desfazer: `git config --local sdd.auditor openrouter:deepseek/deepseek-v4-flash`.
 2. ✨ **s4, a skill com conversa guiada**, que grava a escolha só com o OK da pessoa.
 3. 🐛 **Na s4, avisar quando o modelo por trás de um nome genérico muda.** O nome `claude` segue o modelo padrão da máquina: na `desempate1`, 7 respostas foram de um modelo e 53 de outro, sem aviso. O desempate da revisão em uso tem o mesmo problema: o modelo dele não está fixo.
 4. 🐛 **Na s4, prova editada à mão com valor de outro tipo** (`"teste": 123`) encerra `casos` com erro interno, sem o id (achado R1 da rodada 4 da s3).
