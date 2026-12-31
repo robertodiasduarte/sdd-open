@@ -203,7 +203,7 @@ if args == ["--estados"]:
 construtor = None        # None = não informado; "outro" = um agente que não está na lista de engines
 if "--agente" in args and args[0] in ("--agente", "--testar"):
     i = args.index("--agente")
-    if len(args) < i + 2:
+    if len(args) < i + 2 or args[i + 1].startswith("--"):
         parou("--agente sem o nome", "diga o agente que constrói: --agente claude (ou outro nome).")
     construtor = args[i + 1].strip().lower() or "outro"
     del args[i:i + 2]
@@ -430,9 +430,10 @@ def dolar(total):
     return "≈ US$ " + br(total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 
-def mede_par(par, rotulo):
-    """Preço e estimativa de (revisor, auditor); um papel None ou fora do OpenRouter não entra na conta."""
-    medidas.append("%s: revisor %s · auditor %s" % (rotulo, par[0] or "(sem sugestão)", par[1] or "(sem sugestão)"))
+def mede_par(par, rotulo, falta="(sem sugestão)"):
+    """Preço e estimativa de (revisor, auditor); papel fora do OpenRouter não entra na conta. Par sem um dos papéis
+    (None, escrito como `falta`) não tem estimativa."""
+    medidas.append("%s: revisor %s · auditor %s" % (rotulo, par[0] or falta, par[1] or falta))
     pagos = [d for d in (resolve(x) for x in par if x) if d and d["adapter"] == "openrouter"]
     if not pagos:
         if all(par):
@@ -474,13 +475,8 @@ def mede_sugestao():
                        % ("" if construtor else "se for o %s que constrói, " % clis[0], clis[0]))
 
 
-def do_openrouter(ids):
-    d = resolve(ids[0]) if ids else None
-    return ids[0] if d and d["adapter"] == "openrouter" else None
-
-
 if usa_or:
-    mede_par((do_openrouter(rev), do_openrouter(aud)), "par configurado")
+    mede_par((rev[0] if rev else None, aud[0] if aud else None), "par configurado", "(falta escolher)")
 elif vazios:
     mede_sugestao()
 

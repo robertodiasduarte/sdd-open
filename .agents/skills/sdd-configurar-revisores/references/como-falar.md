@@ -7,8 +7,8 @@ palavras e os exemplos inteiros.
 
 ## Glossário (explique na primeira vez em que o termo aparecer)
 
-- revisão adversarial — "uma outra IA lê o que foi construído e aponta problemas, e uma terceira confere essa
-  leitura";
+- revisão adversarial — "uma IA lê o que foi construído e aponta problemas, e outra, diferente, confere essa leitura; o
+  melhor é que nenhuma das duas seja a que construiu";
 - engine — "o modelo de IA que faz a revisão, com o programa ou o serviço que o roda (claude, codex, gemini, ou um
   modelo do OpenRouter)";
 - revisor — "a engine que lê a mudança e aponta problemas";
@@ -37,15 +37,16 @@ Situação: projeto sem revisores, um agente só, sem chave.
 **Status** — `Revisores: ✅ 1 Conferir · ▶️ 2 Escolher · ⬜ 3 Chave · ⬜ 4 Gravar · ⬜ 5 Provar`
 (no Status: "Conferir" foi a leitura deste computador; "Escolher" é decidir quem revisa.)
 
-**O que foi feito** — Conferi este computador sem mudar nada. A revisão adversarial é uma outra IA lendo o que foi
-construído, e uma terceira conferindo essa leitura; sem ela configurada, a publicação pede para seguir sem revisão.
+**O que foi feito** — Conferi este computador sem mudar nada. A revisão adversarial é uma IA lendo o que foi
+construído, e outra, diferente, conferindo essa leitura; sem ela configurada, a publicação pede para seguir sem revisão.
 Aqui ainda não há revisor nem auditor, e o único agente de IA instalado é o claude. Um aviso: se ele constrói e também
 revisa, a revisão pode repetir os pontos cegos da construção, e mudança de segurança (login, senha) fica sem um 2º
 revisor. A saída é instalar outro agente por assinatura e deixar que ele revise; dá para fazer isso depois.
 
 **Agora: etapa 2 — Escolher** — Leva uns 10 minutos, quase tudo no site do OpenRouter. No caminho recomendado,
 só a auditoria é cobrada por uso, fora da sua assinatura: poucos centavos de dólar numa mudança comum (digo o valor que
-o diagnóstico mediu; uma mudança muito grande custa bem mais).
+o diagnóstico mediu; uma mudança muito grande custa bem mais). Para começar, você compra crédito lá: US$ 5 bastam para
+muitas revisões, mais a taxa da compra.
 
 **Sua decisão** — [D2 · muda o produto] **Como você quer configurar quem revisa e quem audita?**
 - **a sua assinatura revisa, o OpenRouter audita** (recomendado) — é o mais barato com dois modelos diferentes: o claude

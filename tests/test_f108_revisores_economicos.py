@@ -127,9 +127,10 @@ class Aviso(Base):
                 self.assertEqual(self.par(out), ("claude", QWEN))
                 self.assertNotIn(self.AVISO, out)
         self.assertEqual(self.git(r, "status", "--porcelain"), "")        # --agente também só lê
-        rc, out = self.diag(r, "--agente")
-        self.assertEqual(rc, 64, out)
-        self.assertIn("RESULTADO: PAROU", out)
+        for args in (("--agente",), ("--agente", "--testar")):
+            rc, out = self.diag(r, *args)
+            self.assertEqual(rc, 64, out)
+            self.assertIn("RESULTADO: PAROU", out)
 
 
 class SemSugestao(Base):
@@ -266,6 +267,12 @@ class NaoRegressao(Base):
         self.diag(r, "--testar", chave=True)
         self.assertEqual(antes, {p: p.read_bytes() for p in r.rglob("*") if p.is_file()})
         self.assertEqual(sorted(f28.OpenRouterFalso.log), [("GET", "/api/v1/key"), ("GET", "/api/v1/models")])
+
+    def test_at010_o_par_misto_ja_gravado_continua_com_estimativa(self):
+        r = self.projeto("  revisor1: claude\n  auditor: %s\n" % QWEN)
+        _, out = self.diag(r, chave=True)
+        self.assertRegex(self.linha(out, "estimativa por revisão:"), r"≈ US\$ 0,0\d")
+        self.assertNotIn("sem sugestão", out)
 
     def test_at010_revisor_e_auditor_iguais_continuam_recusados(self):
         r = self.projeto()

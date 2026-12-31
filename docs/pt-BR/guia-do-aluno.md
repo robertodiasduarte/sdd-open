@@ -344,7 +344,7 @@ está começando não sabe o nome da skill, sabe em que momento está.
 
 | | |
 |---|---|
-| **Para que serve** | Configura quem faz a **revisão adversarial**: uma outra IA lê o que foi construído e aponta problemas, e uma terceira confere essa leitura. Sem isso, a publicação pede para você seguir sem revisão. |
+| **Para que serve** | Configura quem faz a **revisão adversarial**: uma IA lê o que foi construído e aponta problemas, e outra, diferente, confere essa leitura. Sem isso, a publicação pede para você seguir sem revisão. |
 | **Quando usar** | Quando uma fase (design, build ou publicação) disser que faltam os revisores; quando a `sdd-checar-ambiente` avisar; uma vez por computador. |
 | **Quando não usar** | Num projeto sem o SDD Open instalado (ela avisa e para). |
 | **Como pedir** | *"use a skill sdd-configurar-revisores"*; depois de reabrir o agente, *"continue a configuração dos revisores"* |
@@ -825,7 +825,7 @@ As skills já tratam os casos abaixo. O que você precisa saber é só como reag
 | **push** | Enviar os commits para o GitHub. |
 | **PR** (pull request) | O pedido para integrar uma branch em produção, com revisão e testes automáticos. |
 | **CI** | Os testes automáticos que rodam no GitHub a cada envio. |
-| **revisão adversarial** | Uma outra IA (o **revisor**) lê o que foi construído e aponta problemas; uma terceira (o **auditor**) confere cada problema. |
+| **revisão adversarial** | Uma IA (o **revisor**) lê o que foi construído e aponta problemas; outra, diferente (o **auditor**), confere cada problema. O melhor é que nenhuma das duas seja a que construiu. |
 | **OpenRouter** | Um serviço pago por uso que dá acesso a vários modelos de IA com uma conta só. |
 | **chave de API** | Uma senha comprida que um serviço (como o OpenRouter) cria para um programa usar a sua conta. Nunca vai na conversa nem no projeto. |
 | **perfil do terminal** | O arquivo que o terminal lê toda vez que abre (`~/.zshrc` no Mac, `~/.bashrc` no Linux); é onde a chave fica. |

@@ -49,7 +49,7 @@ Traceback (most recent call last):
 AssertionError: 'ESTADO: R04 ' not found in '🛑 diagnosticar: uso: --agente ../x {n}\nRESULTADO: PAROU\n→ rode diagnosticar.sh --help para ver o uso.\n'
 
 ----------------------------------------------------------------------
-Ran 1 test in 2.012s
+Ran 1 test in 1.008s
 
 FAILED (failures=4)
 [exit=1]
