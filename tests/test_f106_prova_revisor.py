@@ -204,8 +204,9 @@ class Casos(Base):
             self.skipTest("sdd/evals fica fora do pacote")
         casos = [json.loads(x) for x in (EVALS / "cases.jsonl").read_text(encoding="utf-8").splitlines()]
         origens = [c["origem"] for c in casos]
-        self.assertEqual([origens.count(o) for o in ("real", "plantado", "limpo")], [5, 5, 2])
-        self.assertEqual(len({c["id"] for c in casos}), 12)
+        ids = {c["id"] for c in casos}   # o conjunto cresceu na s2 (test_s2_at001); os 12 do piloto continuam nele
+        self.assertLessEqual({"%s-%d" % (o, n) for o, total in (("real", 5), ("plantado", 5), ("limpo", 2)) for n in range(1, total + 1)}, ids)
+        self.assertEqual(set(origens), {"real", "plantado", "limpo"})
         for c in casos:
             self.assertEqual(len(c["esperado"]["defeitos"]), 0 if c["origem"] == "limpo" else 1, c["id"])
             self.assertTrue(c["prova"]["modulo"] and (c["origem"] == "limpo" or c["prova"]["teste"]), c["id"])
@@ -249,7 +250,7 @@ class Casos(Base):
         self.reprova("real-1", "o teste passa com o defeito")
 
     def test_at002_teste_que_nem_carrega(self):
-        self.escreve("tests/test_x.py", "import modulo_que_nao_existe\n")
+        self.escreve("tests/test_x.py", "import modulo_que_nao_existe\n\n\ndef test_negativo():\n    pass\n")
         self.casos[0]["prova"]["sem"] = self.commita()
         self.grava_casos()
         self.reprova("real-1", "nem carrega")

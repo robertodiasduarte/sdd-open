@@ -1,0 +1,65 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at003_
+⏱ 13.7 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <projeto>/scripts/prova_revisor.py rodar --model (test_f106_s2_recomendacao.Fluxo.test_s2_at003_recomenda_o_barato)
+FEEEE
+======================================================================
+ERROR: test_s2_at003_ate_tres_a_menos_o_mais_barato_ganha (test_f106_s2_recomendacao.Regra.test_s2_at003_ate_tres_a_menos_o_mais_barato_ganha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 132, in test_s2_at003_ate_tres_a_menos_o_mais_barato_ganha
+    self.assertEqual(decide(caro, num("barato", 16, 6, "1")), ("modelo", ("barato",), None))   # 25 e 22
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 38, in decide
+    r = p.recomendar(list(numeros), graves)
+        ^^^^^^^^^^^^
+AttributeError: module 'prova_revisor' has no attribute 'recomendar'
+
+======================================================================
+ERROR: test_s2_at003_empate_de_custo (test_f106_s2_recomendacao.Regra.test_s2_at003_empate_de_custo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 150, in test_s2_at003_empate_de_custo
+    self.assertEqual(decide(num("a", 15, 9, "2"), num("b", 15, 10, "2")), ("modelo", ("b",), None))
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 38, in decide
+    r = p.recomendar(list(numeros), graves)
+        ^^^^^^^^^^^^
+AttributeError: module 'prova_revisor' has no attribute 'recomendar'
+
+======================================================================
+ERROR: test_s2_at003_mais_de_cinco_por_cento_de_falhas_elimina (test_f106_s2_recomendacao.Regra.test_s2_at003_mais_de_cinco_por_cento_de_falhas_elimina)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 138, in test_s2_at003_mais_de_cinco_por_cento_de_falhas_elimina
+    self.assertEqual(decide(bom, num("falho", 18, 8, "1", falhas=6))[1], ("falho",))   # 6 de 120 é 5%
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 38, in decide
+    r = p.recomendar(list(numeros), graves)
+        ^^^^^^^^^^^^
+AttributeError: module 'prova_revisor' has no attribute 'recomendar'
+
+======================================================================
+ERROR: test_s2_at003_menos_da_metade_dos_graves_elimina (test_f106_s2_recomendacao.Regra.test_s2_at003_menos_da_metade_dos_graves_elimina)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 145, in test_s2_at003_menos_da_metade_dos_graves_elimina
+    self.assertEqual(decide(bom, num("raso", 10, 10, "1"))[1], ("raso",))   # 10 de 20 é a metade
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 38, in decide
+    r = p.recomendar(list(numeros), graves)
+        ^^^^^^^^^^^^
+AttributeError: module 'prova_revisor' has no attribute 'recomendar'
+
+======================================================================
+FAIL: test_s2_at003_recomenda_o_barato (test_f106_s2_recomendacao.Fluxo.test_s2_at003_recomenda_o_barato)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 250, in test_s2_at003_recomenda_o_barato
+    self.assertIn("**Modelo recomendado: %s.** Achou 2 defeitos e custou US$ 0.0900." % B, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '**Modelo recomendado: openrouter:modelo/b.** Achou 2 defeitos e custou US$ 0.0900.' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.1800 |\n| openrouter:modelo/b | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura: pessoa de teste, sem ver o modelo, a passada nem a origem. Ponto só com `sim` na leitura: o programa não dá ponto sozinho.\n- Dos 12 achados a até 10 linhas do defeito, a leitura confirmou 12.\n- Leitura e programa concordam em 0 de 0 da amostra (achados de outro arquivo, que o programa descarta sozinho).\n\nRESULTADO: PRONTO\n→ o placar está em <temporario>/repo/sdd/evals/F/runs/m/placar.md\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 19.345s
+
+FAILED (failures=1, errors=4)
+[exit=1]

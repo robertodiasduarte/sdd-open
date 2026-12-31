@@ -541,7 +541,7 @@ corte: v2.31.1
 ## F103 Revisor do IRPF no DEFINE (sdd-irpf-review)
 - features: SDD_IRPF
 - branch: kb-irpf
-- proxima: Define da s3: a revisão IRPF automática no fim da sdd-define e a trava antes do Design (sdd/bin/revisoes-define.py só conhece as linhas Revisão NBC e Revisão RTC), na worktree kb-irpf. A s2 saiu na v2.77.0. Reconferir a liminar dos lucros de 2025 até 2027-03-01
+- proxima: s4: a declaração do exercício 2027, na worktree kb-irpf, começando pelo Define. Espera a Receita publicar a instrução normativa e o Perguntas e Respostas de 2027. A s3 saiu na v2.78.0. Reconferir a liminar dos lucros de 2025 até 2027-03-01
 - por que: o aluno contador não tem como conferir o DEFINE contra as regras do IRPF; a sdd-nbc-review e a sdd-rtc-review deixam o imposto de renda da pessoa física de fora
 - esforco: elefante
 - depois de: F93

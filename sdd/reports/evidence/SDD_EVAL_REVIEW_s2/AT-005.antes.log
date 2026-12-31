@@ -1,0 +1,135 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at005_
+⏱ 11.8 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <projeto>/scripts/prova_revisor.py rodar --model (test_f106_s2_recomendacao.Fluxo.test_s2_at005_amostra_que_discorda_nao_recomenda)
+FF⏱ 14.0 s: /opt/homebrew/opt/python@3.15/bin/python3.15 -B <projeto>/scripts/prova_revisor.py rodar --model (test_f106_s2_recomendacao.Fluxo.test_s2_at005_custo_sem_valor_informado_nao_recomenda)
+FFFFFEEEEE
+======================================================================
+ERROR: test_s2_at005_combinacao_mista_de_duvidas (test_f106_s2_recomendacao.Regra.test_s2_at005_combinacao_mista_de_duvidas)
+Todas as dúvidas `não`, ou todas `sim`, dão o barato; só a do caro valendo, dá o caro.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 177, in test_s2_at005_combinacao_mista_de_duvidas
+    self.assertEqual(decide(num("caro", (13, 15), 0, "9"), num("barato", (10, 12), 0, "1"))[2], "leitura")
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 38, in decide
+    r = p.recomendar(list(numeros), graves)
+        ^^^^^^^^^^^^
+AttributeError: module 'prova_revisor' has no attribute 'recomendar'
+
+======================================================================
+ERROR: test_s2_at005_custo_nao_informado_que_muda_a_escolha (test_f106_s2_recomendacao.Regra.test_s2_at005_custo_nao_informado_que_muda_a_escolha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 185, in test_s2_at005_custo_nao_informado_que_muda_a_escolha
+    self.assertEqual(decide(caro, num("b", 15, 5, ("1", "8"))), ("modelo", ("b",), None))
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 38, in decide
+    r = p.recomendar(list(numeros), graves)
+        ^^^^^^^^^^^^
+AttributeError: module 'prova_revisor' has no attribute 'recomendar'
+
+======================================================================
+ERROR: test_s2_at005_duvida_no_minimo_de_graves (test_f106_s2_recomendacao.Regra.test_s2_at005_duvida_no_minimo_de_graves)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 181, in test_s2_at005_duvida_no_minimo_de_graves
+    self.assertEqual(decide(num("a", (9, 10), 8, "1"), num("b", 12, 5, "2"))[2], "leitura")
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 38, in decide
+    r = p.recomendar(list(numeros), graves)
+        ^^^^^^^^^^^^
+AttributeError: module 'prova_revisor' has no attribute 'recomendar'
+
+======================================================================
+ERROR: test_s2_at005_muita_duvida_que_nao_muda_nada (test_f106_s2_recomendacao.Regra.test_s2_at005_muita_duvida_que_nao_muda_nada)
+A dúvida só impede quando muda a escolha: aqui, em toda mistura, só um pode ganhar.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 195, in test_s2_at005_muita_duvida_que_nao_muda_nada
+    self.assertEqual(decide(cheio("a", "1", 7), cheio("b", "1", 7), cheio("c", "9")), ("modelo", ("c",), None))
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 38, in decide
+    r = p.recomendar(list(numeros), graves)
+        ^^^^^^^^^^^^
+AttributeError: module 'prova_revisor' has no attribute 'recomendar'
+
+======================================================================
+ERROR: test_s2_at005_ninguem_passa (test_f106_s2_recomendacao.Regra.test_s2_at005_ninguem_passa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 201, in test_s2_at005_ninguem_passa
+    self.assertEqual(decide(num("a", 9, 9), num("b", 20, 9, falhas=60)), ("nenhum", (), None))
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 38, in decide
+    r = p.recomendar(list(numeros), graves)
+        ^^^^^^^^^^^^
+AttributeError: module 'prova_revisor' has no attribute 'recomendar'
+
+======================================================================
+FAIL: test_s2_at005_amostra_que_discorda_nao_recomenda (test_f106_s2_recomendacao.Fluxo.test_s2_at005_amostra_que_discorda_nao_recomenda)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 283, in test_s2_at005_amostra_que_discorda_nao_recomenda
+    self.assertIn("Motivo: a leitura e o programa concordaram em 0 de 6 da amostra, abaixo de 9 em 10.", self.completo("placar", "--id", "m")[1])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Motivo: a leitura e o programa concordaram em 0 de 6 da amostra, abaixo de 9 em 10.' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 1 | 0 de 1 | 1 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |\n| openrouter:modelo/b | 1 de 1 | 0 de 1 | 1 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura: pessoa de teste, sem ver o modelo, a passada nem a origem. Ponto só com `sim` na leitura: o programa não dá ponto sozinho.\n- Leitura e programa concordam em 0 de 6 da amostra (achados de outro arquivo, que o programa descarta sozinho).\n- ⚠️ A concordância ficou abaixo de 9 em 10: a regra de correção precisa mudar antes de aumentar os casos.\n\nRESULTADO: PRONTO\n→ o placar está em <temporario>/repo/sdd/evals/F/runs/m/placar.md\n'
+
+======================================================================
+FAIL: test_s2_at005_chamada_faltando_nao_recomenda (test_f106_s2_recomendacao.Fluxo.test_s2_at005_chamada_faltando_nao_recomenda)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 271, in test_s2_at005_chamada_faltando_nao_recomenda
+    self.assertEqual(self.dois(None, "--teto", A + "=0.15")[0], 4)   # a reserva de cada chamada é US$ 0,1 e um pouco
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 64 != 4
+
+======================================================================
+FAIL: test_s2_at005_custo_sem_valor_informado_nao_recomenda (test_f106_s2_recomendacao.Fluxo.test_s2_at005_custo_sem_valor_informado_nao_recomenda)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 307, in test_s2_at005_custo_sem_valor_informado_nao_recomenda
+    self.assertIn("Motivo: 1 chamadas foram cobradas sem o valor informado, e esse valor pode mudar a escolha.", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Motivo: 1 chamadas foram cobradas sem o valor informado, e esse valor pode mudar a escolha.' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.1800 |\n| openrouter:modelo/b | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | até US$ 0.2800 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura: pessoa de teste, sem ver o modelo, a passada nem a origem. Ponto só com `sim` na leitura: o programa não dá ponto sozinho.\n- Dos 12 achados a até 10 linhas do defeito, a leitura confirmou 12.\n- Leitura e programa concordam em 0 de 0 da amostra (achados de outro arquivo, que o programa descarta sozinho).\n\nRESULTADO: PRONTO\n→ o placar está em <temporario>/repo/sdd/evals/F/runs/m/placar.md\n'
+
+======================================================================
+FAIL: test_s2_at005_nao_sei_que_decide_nao_recomenda (test_f106_s2_recomendacao.Fluxo.test_s2_at005_nao_sei_que_decide_nao_recomenda)
+Sem as dúvidas, B acha 0 de 2 graves e sai; com elas, acha 2 e é o mais barato.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 290, in test_s2_at005_nao_sei_que_decide_nao_recomenda
+    self.assertIn("**Nenhum modelo recomendado.** Motivo: 6 itens da leitura ficaram em `não sei`, e eles podem mudar a escolha.", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '**Nenhum modelo recomendado.** Motivo: 6 itens da leitura ficaram em `não sei`, e eles podem mudar a escolha.' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.1800 |\n| openrouter:modelo/b | 0 de 1 | 0 de 1 | 0 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura: pessoa de teste, sem ver o modelo, a passada nem a origem. Ponto só com `sim` na leitura: o programa não dá ponto sozinho.\n- Dos 12 achados a até 10 linhas do defeito, a leitura confirmou 6.\n- 6 itens ficaram em `não sei` e contam como não achado. Se valessem como sim, o total de 2 seria: openrouter:modelo/a 2 · openrouter:modelo/b 2.\n- Leitura e programa concordam em 0 de 0 da amostra (achados de outro arquivo, que o programa descarta sozinho).\n\nRESULTADO: PRONTO\n→ o placar está em <temporario>/repo/sdd/evals/F/runs/m/placar.md\n'
+
+======================================================================
+FAIL: test_s2_at005_nao_sei_que_nao_decide (test_f106_s2_recomendacao.Fluxo.test_s2_at005_nao_sei_que_nao_decide)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 295, in test_s2_at005_nao_sei_que_nao_decide
+    self.assertIn("**Modelo recomendado: %s.**" % B, self.completo("placar", "--id", "m")[1])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '**Modelo recomendado: openrouter:modelo/b.**' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.1800 |\n| openrouter:modelo/b | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura: pessoa de teste, sem ver o modelo, a passada nem a origem. Ponto só com `sim` na leitura: o programa não dá ponto sozinho.\n- Dos 12 achados a até 10 linhas do defeito, a leitura confirmou 10.\n- 2 itens ficaram em `não sei` e contam como não achado. Se valessem como sim, o total de 2 seria: openrouter:modelo/a 2 · openrouter:modelo/b 2.\n- Leitura e programa concordam em 0 de 0 da amostra (achados de outro arquivo, que o programa descarta sozinho).\n\nRESULTADO: PRONTO\n→ o placar está em <temporario>/repo/sdd/evals/F/runs/m/placar.md\n'
+
+======================================================================
+FAIL: test_s2_at005_o_que_impede_a_recomendacao (test_f106_s2_recomendacao.Fluxo.test_s2_at005_o_que_impede_a_recomendacao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 262, in test_s2_at005_o_que_impede_a_recomendacao
+    self.assertIn("**Nenhum modelo recomendado.** Motivo: faltam 1 itens da leitura, sem resposta ou sem motivo.", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '**Nenhum modelo recomendado.** Motivo: faltam 1 itens da leitura, sem resposta ou sem motivo.' not found in '# Placar PARCIAL — medida m\n\nFalta: 1 itens da folha sem resposta e 0 chamadas por fazer. Os números abaixo ainda mudam.\n\n⚠️ 1 itens têm resposta e não têm motivo: não valem até o motivo ser escrito.\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.1800 |\n| openrouter:modelo/b | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura: pessoa de teste, sem ver o modelo, a passada nem a origem. Ponto só com `sim` na leitura: o programa não dá ponto sozinho.\n- Dos 11 achados a até 10 linhas do defeito, a leitura confirmou 11.\n- Leitura e programa concordam em 0 de 0 da amostra (achados de outro arquivo, que o programa descarta sozinho).\n\nRESULTADO: PARCIAL\n→ complete a folha ou a medida e rode o placar de novo.\n'
+
+======================================================================
+FAIL: test_s2_at005_um_modelo_so_nao_recomenda (test_f106_s2_recomendacao.Fluxo.test_s2_at005_um_modelo_so_nao_recomenda)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 268, in test_s2_at005_um_modelo_so_nao_recomenda
+    self.assertIn("Motivo: a medida tem menos de 2 modelos.", self.completo("placar", "--id", "m")[1])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Motivo: a medida tem menos de 2 modelos.' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openrouter:modelo/a | 1 de 1 | 1 de 1 | 2 de 2 | 0 | 0 | 0 de 9 | US$ 0.0900 |\n\n- Defeito achado: aparece em 2 das 3 passadas ou mais. Falha: resposta vazia, fora do formato ou além do tempo; conta como passada que não achou.\n- Fora do gabarito: achado em outro arquivo, num caso com defeito. Pode ser verdadeiro; não vale nota nem é alarme falso.\n- Este placar não escolhe modelo: 2 defeitos não separam dois modelos. Diferença pequena aqui pode ser sorte.\n- Leitura: pessoa de teste, sem ver o modelo, a passada nem a origem. Ponto só com `sim` na leitura: o programa não dá ponto sozinho.\n- Dos 6 achados a até 10 linhas do defeito, a leitura confirmou 6.\n- Leitura e programa concordam em 0 de 0 da amostra (achados de outro arquivo, que o programa descarta sozinho).\n\nRESULTADO: PRONTO\n→ o placar está em <temporario>/repo/sdd/evals/F/runs/m/placar.md\n'
+
+----------------------------------------------------------------------
+Ran 12 tests in 81.354s
+
+FAILED (failures=7, errors=5)
+[exit=1]

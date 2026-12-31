@@ -1,0 +1,89 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at002_
+FFFFFF
+======================================================================
+FAIL: test_s2_at002_dois_testes_com_o_mesmo_nome_reprova (test_f106_s2_recomendacao.Conjunto.test_s2_at002_dois_testes_com_o_mesmo_nome_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 100, in test_s2_at002_dois_testes_com_o_mesmo_nome_reprova
+    self.recusa("real-1", "corresponde a 2 testes de test_x", provar=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 80, in recusa
+    self.assertIn(motivo, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'corresponde a 2 testes de test_x' not found in '🛑 real-1: o material mudou: o sha256 é ab2c72d38696… e o gravado é …\n🛑 plantado-1: o material mudou: o sha256 é f26ee5f4f005… e o gravado é …\n🛑 limpo-1: o material mudou: o sha256 é e9322c633600… e o gravado é …\n🛑 prova_revisor: 3 caso(s) reprovado(s)\nRESULTADO: REPROVADO\n→ corrija os casos e rode `casos --provar` de novo; nenhum modelo foi chamado.\n'
+
+======================================================================
+FAIL: test_s2_at002_limpo_com_teste_reprova (test_f106_s2_recomendacao.Conjunto.test_s2_at002_limpo_com_teste_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 118, in test_s2_at002_limpo_com_teste_reprova
+    self.recusa("limpo-1", "o caso limpo não leva o campo teste", provar=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 80, in recusa
+    self.assertIn(motivo, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'o caso limpo não leva o campo teste' not found in '🛑 real-1: o material mudou: o sha256 é ab2c72d38696… e o gravado é …\n🛑 plantado-1: o material mudou: o sha256 é f26ee5f4f005… e o gravado é …\n🛑 limpo-1: o material mudou: o sha256 é e9322c633600… e o gravado é …\n🛑 prova_revisor: 3 caso(s) reprovado(s)\nRESULTADO: REPROVADO\n→ corrija os casos e rode `casos --provar` de novo; nenhum modelo foi chamado.\n'
+
+======================================================================
+FAIL: test_s2_at002_nome_fora_da_forma_reprova (test_f106_s2_recomendacao.Conjunto.test_s2_at002_nome_fora_da_forma_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 126, in test_s2_at002_nome_fora_da_forma_reprova
+    self.assertIn("o nome do teste está fora da forma", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'o nome do teste está fora da forma' not found in '🛑 real-1: o material mudou: o sha256 é ab2c72d38696… e o gravado é …\n🛑 plantado-1: o material mudou: o sha256 é f26ee5f4f005… e o gravado é …\n🛑 limpo-1: o material mudou: o sha256 é e9322c633600… e o gravado é …\n🛑 prova_revisor: 3 caso(s) reprovado(s)\nRESULTADO: REPROVADO\n→ corrija os casos e rode `casos --provar` de novo; nenhum modelo foi chamado.\n'
+
+======================================================================
+FAIL: test_s2_at002_o_vizinho_de_nome_parecido_nao_da_a_prova (test_f106_s2_recomendacao.Conjunto.test_s2_at002_o_vizinho_de_nome_parecido_nao_da_a_prova)
+O teste citado passa com o defeito; quem falha é o vizinho, que só começa igual.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 113, in test_s2_at002_o_vizinho_de_nome_parecido_nao_da_a_prova
+    self.recusa("real-1", "o teste passa com o defeito")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 78, in recusa
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : ✅ real-1: falha com o defeito e passa sem ele
+✅ plantado-1: falha com o defeito e passa sem ele
+✅ limpo-1: limpo, testes passam
+3 casos: 1 reais, 1 plantados, 1 limpos · conjunto a614df1976b2
+RESULTADO: VERDE
+→ rode `rodar --modelo …` para ver a estimativa.
+
+
+======================================================================
+FAIL: test_s2_at002_so_o_comeco_do_nome_reprova (test_f106_s2_recomendacao.Conjunto.test_s2_at002_so_o_comeco_do_nome_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 94, in test_s2_at002_so_o_comeco_do_nome_reprova
+    self.recusa("real-1", "corresponde a 0 testes de test_x", provar=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 80, in recusa
+    self.assertIn(motivo, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 'corresponde a 0 testes de test_x' not found in '🛑 real-1: o material mudou: o sha256 é ab2c72d38696… e o gravado é …\n🛑 plantado-1: o material mudou: o sha256 é f26ee5f4f005… e o gravado é …\n🛑 limpo-1: o material mudou: o sha256 é e9322c633600… e o gravado é …\n🛑 prova_revisor: 3 caso(s) reprovado(s)\nRESULTADO: REPROVADO\n→ corrija os casos e rode `casos --provar` de novo; nenhum modelo foi chamado.\n'
+
+======================================================================
+FAIL: test_s2_at002_teste_herdado_por_duas_classes_reprova (test_f106_s2_recomendacao.Conjunto.test_s2_at002_teste_herdado_por_duas_classes_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 106, in test_s2_at002_teste_herdado_por_duas_classes_reprova
+    self.recusa("real-1", "corresponde a 2 testes na execução")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 78, in recusa
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : ✅ real-1: falha com o defeito e passa sem ele
+✅ plantado-1: falha com o defeito e passa sem ele
+✅ limpo-1: limpo, testes passam
+3 casos: 1 reais, 1 plantados, 1 limpos · conjunto 5b6c057f527b
+RESULTADO: VERDE
+→ rode `rodar --modelo …` para ver a estimativa.
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 34.240s
+
+FAILED (failures=6)
+[exit=1]

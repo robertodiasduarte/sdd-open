@@ -1,0 +1,30 @@
+diff --git a/sdd/bin/slot.sh b/sdd/bin/slot.sh
+index 0aaf6709..062e1b93 100644
+--- a/sdd/bin/slot.sh
++++ b/sdd/bin/slot.sh
+@@ -18,7 +18,7 @@
+ #   SDD_COMMIT    SHA de --commit; padrão HEAD (vazio, com aviso, sem git)
+ #   SDD_ARVORE    --arvore; padrão a raiz do repositório: a pasta com a árvore do SDD_COMMIT, que o comando mede
+ #   SDD_SLOT_DIR  --dir; padrão uma pasta fora do repositório, a mesma em qualquer worktree para a mesma feature
+-#                 (os 3 smokes combinam por ela); no momento before_ok, a pasta padrão é esvaziada antes
++#                 (os 3 smokes combinam por ela); o momento before_ok começa com ela vazia
+ #
+ # Exit: 0 OK · 2 REPROVOU · 3 INCONCLUSIVO (o comando saiu com outro código, morreu por sinal, ou este script foi
+ # interrompido) · 10 NADA A MEDIR · 11 PULADO (slot vazio, ausente ou sem sdd/config.yaml) · 64 ERRO DE USO
+@@ -115,11 +115,11 @@ if [ -z "${DIR}" ]; then
+   NOME="${FEATURE:-_sem-feature}"
+   case "${NOME}" in */*|.|..) uso "--feature não pode ter / nem ser . ou .." ;; esac
+   DIR="${TMPDIR:-/tmp}"; DIR="${DIR%/}/sdd-slot-${HASH}/${NOME}"
+-  # before_ok abre uma release: a pasta padrão é esvaziada mesmo com o slot vazio (o que a release anterior
+-  # da mesma feature deixou não pode servir de "antes" para os outros momentos).
+-  if [ "${MOMENTO}" = "before_ok" ] && [ -d "${DIR}" ]; then
+-    rm -rf "${DIR}" || uso "não consegui esvaziar ${DIR}" "apague a pasta à mão e rode de novo"
+-  fi
++fi
++# before_ok abre uma release: a pasta é esvaziada mesmo com o slot vazio (o que a release anterior
++# da mesma feature deixou não pode servir de "antes" para os outros momentos).
++if [ "${MOMENTO}" = "before_ok" ] && [ -d "${DIR}" ]; then
++  rm -rf "${DIR}" || uso "não consegui esvaziar ${DIR}" "apague a pasta à mão e rode de novo"
+ fi
+ # Lê o valor: 1ª linha da saída = VALOR | AUSENTE | ASPAS <linha> | SOBRA <linha>; o resto é o valor.
+ LIDO="$(python3 -B - "${CHAVE}" "${CONFIG}" <<'PY'

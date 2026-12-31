@@ -1,0 +1,14 @@
+$ python3 -B scripts/testes-por-modulo.py --so test_f106_prova_revisor --paralelo 3
+fatia 1/1: 9 unidade(s), 55 teste(s); teto por unidade 900s; paralelo 3
+test_f106_prova_revisor.Casos[1de2]          OK     testes=7    falhas=0   erros=0   pulados=0      15.7s
+test_f106_prova_revisor.Corrigir             OK     testes=3    falhas=0   erros=0   pulados=0      20.1s
+test_f106_prova_revisor.Casos[2de2]          OK     testes=6    falhas=0   erros=0   pulados=0      21.0s
+test_f106_prova_revisor.Placar[2de2]         OK     testes=5    falhas=0   erros=0   pulados=0      21.5s
+test_f106_prova_revisor.Rodar[1de4]          OK     testes=8    falhas=0   erros=0   pulados=0      22.0s
+test_f106_prova_revisor.Placar[1de2]         OK     testes=5    falhas=0   erros=0   pulados=0      28.3s
+test_f106_prova_revisor.Rodar[4de4]          OK     testes=5    falhas=0   erros=0   pulados=0      14.2s
+test_f106_prova_revisor.Rodar[3de4]          OK     testes=8    falhas=0   erros=0   pulados=0      31.1s
+test_f106_prova_revisor.Rodar[2de4]          OK     testes=8    falhas=0   erros=0   pulados=0      32.8s
+total: 9 unidade(s), 55 teste(s): 0 falha(s), 0 erro(s), 0 pulado(s) em 74.4s
+RESULTADO: VERDE
+[exit=0]

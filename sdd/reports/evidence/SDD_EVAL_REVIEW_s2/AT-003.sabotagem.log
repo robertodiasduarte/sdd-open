@@ -1,0 +1,29 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at003_
+# sabotagem: scripts/prova_revisor.py: «MARGEM = 3» → «MARGEM = 4» (cópia de HEAD d8368596)
+# sem a sabotagem: exit 0
+.F...
+======================================================================
+FAIL: test_s2_at003_ate_tres_a_menos_o_mais_barato_ganha (test_f106_s2_recomendacao.Regra.test_s2_at003_ate_tres_a_menos_o_mais_barato_ganha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<temporario>/copia/tests/test_f106_s2_recomendacao.py", line 133, in test_s2_at003_ate_tres_a_menos_o_mais_barato_ganha
+    self.assertEqual(decide(caro, num("barato", 16, 5, "1")), ("modelo", ("caro",), None))     # 25 e 21
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('modelo', ('barato',), None) != ('modelo', ('caro',), None)
+
+First differing element 1:
+('barato',)
+('caro',)
+
+- ('modelo', ('barato',), None)
+?              ^  --
+
++ ('modelo', ('caro',), None)
+?              ^
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.479s
+
+FAILED (failures=1)
+[exit=1]

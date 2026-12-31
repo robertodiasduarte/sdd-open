@@ -1,0 +1,37 @@
+$ python3 -B -m unittest discover -s tests -p test_f106_s2_recomendacao.py -k test_s2_at001_
+FFE
+======================================================================
+ERROR: test_s2_at001_os_40_casos_do_repositorio (test_f106_s2_recomendacao.Conjunto.test_s2_at001_os_40_casos_do_repositorio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 50, in test_s2_at001_os_40_casos_do_repositorio
+    self.assertEqual({o: origens.count(o) for o in p.ORIGENS}, p.COMPLETO)
+                                                               ^^^^^^^^^^
+AttributeError: module 'prova_revisor' has no attribute 'COMPLETO'
+
+======================================================================
+FAIL: test_s2_at001_arquivo_em_mais_de_tres_casos_reprova (test_f106_s2_recomendacao.Conjunto.test_s2_at001_arquivo_em_mais_de_tres_casos_reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 68, in test_s2_at001_arquivo_em_mais_de_tres_casos_reprova
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : 6 casos: 4 reais, 1 plantados, 1 limpos · conjunto 8f99659d6e81
+RESULTADO: VERDE
+→ rode `casos --provar` para provar cada defeito.
+
+
+======================================================================
+FAIL: test_s2_at001_diz_quantos_sao_graves (test_f106_s2_recomendacao.Conjunto.test_s2_at001_diz_quantos_sao_graves)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>/tests/test_f106_s2_recomendacao.py", line 74, in test_s2_at001_diz_quantos_sao_graves
+    self.assertIn("3 casos: 1 reais, 1 plantados, 1 limpos · 1 defeitos HIGH", self.prova("casos")[1])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '3 casos: 1 reais, 1 plantados, 1 limpos · 1 defeitos HIGH' not found in '3 casos: 1 reais, 1 plantados, 1 limpos · conjunto 6e61529efcc0\nRESULTADO: VERDE\n→ rode `casos --provar` para provar cada defeito.\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 16.968s
+
+FAILED (failures=2, errors=1)
+[exit=1]
