@@ -15,8 +15,9 @@
     "manifest.json"
   ],
   "caminhos_implementados": [
-    "OpenRouter com dois modelos diferentes (par sugerido do registry e do precos.tsv, preço e estimativa com a data)",
-    "CLIs que o aluno já tem, com a opção sem custo extra primeiro quando há 2 ou mais",
+    "A assinatura do aluno revisa e um modelo do OpenRouter audita: o recomendado com um agente só, com o aviso de mesmo agente",
+    "OpenRouter com dois modelos diferentes (par medido por papel no sugestoes.tsv, preço com a data, estimativa de uma mudança comum)",
+    "CLIs que o aluno já tem, com a opção sem custo extra primeiro quando há 2 ou mais, e quem constrói não revisa",
     "Uma engine só (--um-engine em cada fase, nada gravado) e agora não, com a consequência dita",
     "Chave gravada pelo aluno no perfil do terminal sem aparecer (macOS, Linux, WSL) ou na janela de variáveis do Windows",
     "Volta depois da parada de reabrir o agente, pela marca no git config, sem repetir o caminho",

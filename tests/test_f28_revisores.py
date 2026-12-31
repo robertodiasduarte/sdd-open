@@ -74,7 +74,7 @@ def chave_json(limite="5", resta="5", gratis=False):
             '"is_free_tier": %s}}' % (SONDA, limite, resta, "true" if gratis else "false")).encode()
 
 
-MODELOS_OK = json.dumps({"data": [{"id": "qwen/qwen3.7-plus"}, {"id": "deepseek/deepseek-v4-flash"},
+MODELOS_OK = json.dumps({"data": [{"id": "qwen/qwen3.7-plus"}, {"id": "openai/gpt-6.1-sol"},
                                   {"id": "prov/modelo-a"}]}).encode()
 
 
@@ -120,7 +120,7 @@ class Base(Sandbox):
         r = self.repo("repo%d" % self.n_repo)
         if pacote:
             for rel in ("sdd/bin/adversarial-review.sh", "sdd/bin/lib", "sdd/bin/adapters", "sdd/review/registry.tsv",
-                        "sdd/review/precos.tsv"):
+                        "sdd/review/precos.tsv", "sdd/review/sugestoes.tsv"):
                 self.copia(rel, r)
         self.escreve(r, "sdd/config.yaml", "review:\n" + cfg)
         self.commit(r, "base")
@@ -176,9 +176,9 @@ class Estados(Base):
         r = self.projeto()
         rc, out = self.diag(r)
         self.assertEstado(out, "R04", rc, 10)
-        self.assertRegex(out, r"par sugerido: revisor openrouter:\S+ · auditor openrouter:\S+")
+        self.assertRegex(out, r"par sugerido: revisor claude · auditor openrouter:\S+")
         self.assertRegex(out, r"conferido em \d{4}-\d{2}-\d{2}")
-        self.assertRegex(out, r"estimativa por revisão: (até ≈ US\$ \d+,\d{2}|menos de US\$ 0,01)")
+        self.assertRegex(out, r"estimativa por revisão: (≈ US\$ \d+,\d{2}|menos de US\$ 0,01)")
 
     def test_R05_chave_no_perfil_e_R06_depois_da_marca(self):
         r = self.projeto()
@@ -543,11 +543,11 @@ class Textos(unittest.TestCase):
 
     def test_nenhum_nome_de_modelo_nem_preco_por_milhao_na_skill(self):
         modelos = set()
-        for arq in ("sdd/review/precos.tsv", "sdd/review/registry.tsv"):
+        for arq in ("sdd/review/precos.tsv", "sdd/review/registry.tsv", "sdd/review/sugestoes.tsv"):
             for ln in ler(RAIZ / arq).splitlines():
                 c = ln.split("\t")
                 if not ln.startswith("#") and len(c) > 2:
-                    modelos.add(c[1] if arq.endswith("precos.tsv") else c[2])
+                    modelos.add(c[1] if arq.endswith("precos.tsv") else c[2])   # registry e sugestoes: 3ª coluna
         modelos.discard("-")
         for nome, texto in (("SKILL.md", self.skill), ("como-falar", self.falar), ("PASSO_A_PASSO", self.passos)):
             for m in modelos:

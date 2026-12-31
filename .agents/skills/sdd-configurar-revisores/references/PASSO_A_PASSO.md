@@ -8,7 +8,7 @@
 | O quê | Fonte | Conferido em |
 |---|---|---|
 | Página de créditos (`openrouter.ai/settings/credits`), cartão, AliPay ou cripto, taxa de 5,5% (mínimo de US$ 0,80) na compra, crédito sem uso pode expirar depois de 1 ano | https://openrouter.ai/docs/faq | 2026-11-18 |
-| Página de chaves (`openrouter.ai/settings/keys`); a chave ganha um nome e um limite de crédito (ou nenhum), que pode ser diário, semanal ou mensal e muda depois na página da chave; a chave fica fora do código, em variável de ambiente | https://openrouter.ai/docs/api-reference/authentication | 2026-11-18 |
+| Página de chaves (`openrouter.ai/settings/keys`); a chave ganha um nome e um limite de crédito (ou nenhum), que pode ser diário, semanal ou mensal e muda depois na página da chave; a chave fica fora do código, em variável de ambiente | https://openrouter.ai/docs/api-reference/authentication | 2026-12-31 |
 | Consulta de leitura da chave (`GET /api/v1/key`) e o saldo só com chave de gestão (`/api/v1/credits`) | https://openrouter.ai/docs/api-reference/limits · https://openrouter.ai/docs/api-reference/get-credits | 2026-11-18 |
 | VS Code (e editores da mesma família) abre um shell de login interativo ao iniciar para ler o ambiente | https://code.visualstudio.com/docs/configure/command-line | 2026-11-18 |
 | Janela de variáveis de ambiente do Windows ("Editar as variáveis de ambiente para sua conta", "Novo") | tutorial da Alura (não há página oficial da Microsoft com o texto em português) | 2026-11-18 |
@@ -28,12 +28,13 @@ nesta versão (sem um Windows na conferência); o do macOS e do Linux foi testad
 ## Bloco 2 — A chave, com limite de gasto (no navegador)
 
 1. Abra `https://openrouter.ai/settings/keys` → você vê a lista de chaves (vazia na 1ª vez).
-2. Crie uma chave nova. No nome, ponha `sdd-revisao`; no limite de crédito, ponha um valor (US$ 5, por exemplo) →
+2. Crie uma chave nova. No nome, ponha `sdd-revisao`; no limite de crédito, ponha US$ 5 com renovação mensal →
    a página mostra a chave **uma vez só**, começando por `sk-or-`.
 3. Use o botão de copiar da página. **Não cole a chave nesta conversa**: ela iria para o histórico do agente.
    → nada muda na tela; a chave está na sua área de transferência.
 
-O limite é o teto de gasto desta chave: se algo der errado, a revisão para ali, não no seu saldo inteiro.
+O limite é o teto de gasto desta chave: se algo der errado, a revisão para ali, não no seu saldo inteiro. Com a
+renovação mensal, ele volta a US$ 5 todo mês, sem você criar outra chave; o saldo da conta continua sendo o que você pôs.
 
 ## Bloco 3 — Guardar a chave no seu computador
 

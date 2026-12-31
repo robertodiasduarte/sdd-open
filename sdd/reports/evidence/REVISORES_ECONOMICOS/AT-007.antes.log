@@ -1,0 +1,16 @@
+$ python3 -B -m unittest test_f108_revisores_economicos -k test_at007
+F
+======================================================================
+FAIL: test_at007_custo_comum_e_o_aviso_sem_a_palavra_ate (test_f108_revisores_economicos.Estimativa.test_at007_custo_comum_e_o_aviso_sem_a_palavra_ate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 189, in test_at007_custo_comum_e_o_aviso_sem_a_palavra_ate
+    self.assertIn("mudança comum", est)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'mudança comum' not found in 'estimativa por revisão: até ≈ US$ 0,04 (no teto do contexto; a maioria custa menos)'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.522s
+
+FAILED (failures=1)
+[exit=1]

@@ -35,9 +35,10 @@ OpenRouter key in the environment — existence only), who would be the 2nd revi
 on a front with no diff yet (`diff: vazio`, exit 0); the real review with no diff still exits 64.
 
 The `sdd-configurar-revisores` skill sets this up with the student: it measures the computer (slots, git config,
-the key in the environment and in the shell profile, the installed CLIs), recommends the free path when two CLIs
-are installed or OpenRouter with two different models (the pair and the price come from the registry and
-`precos.tsv`), walks through the account, the credit, a key with a spending limit and saving the key in the shell
+the key in the environment and in the shell profile, the installed CLIs) and recommends a path: with two or more CLIs,
+the free one, where the agent that builds does not review; with one CLI, that subscription reviews and an OpenRouter
+model audits; with none, two different OpenRouter models. The suggested model of each role is the one measured for that
+role (`sdd/review/sugestoes.tsv`), and the price comes from `precos.tsv`. It walks through the account, the credit, a key with a spending limit and saving the key in the shell
 profile without it ever appearing on screen or in the chat, writes git config after the OK, and ends with a proof
 that spends nothing (a read-only query of the key and the public model list, plus `--dry-run`). With both roles on
 OpenRouter, the 2nd reviewer and the tiebreaker come from the other engines in the registry, if installed; with

@@ -5,6 +5,9 @@
 #   bash diagnosticar.sh                      só lê: slots, git config, chave (existência), perfil, CLIs, tabelas
 #   bash diagnosticar.sh --testar             o mesmo e, com a chave no ambiente, 2 consultas de leitura ao
 #                                             OpenRouter (a chave e a lista pública de modelos), 10 s cada
+#   … --agente <nome>                         nos 2 modos acima: o agente que constrói (claude, codex, gemini); quem
+#                                             constrói não é sugerido como revisor quando há outro. Nome fora da lista
+#                                             vale "outro"
 #   bash diagnosticar.sh --gravar <revisor> <auditor>
 #                                             grava git config --local sdd.revisor1 e sdd.auditor (nunca a chave)
 #   bash diagnosticar.sh --marcar-reabertura  grava git config --local sdd.revisores.reabrir <data> (na parada)
@@ -46,11 +49,17 @@ for _sdd_c in (_sdd_sys.stdout, _sdd_sys.stderr):
     except (AttributeError, ValueError):
         pass
 import datetime, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
-from decimal import Decimal, ROUND_DOWN, ROUND_UP, InvalidOperation
+from decimal import Decimal, ROUND_DOWN, ROUND_HALF_UP, InvalidOperation
 
 BASH = os.environ.get("SDD_REVISORES_BASH") or "bash"
 BASE_API = (os.environ.get("SDD_REVISORES_OPENROUTER_URL") or "https://openrouter.ai/api/v1").rstrip("/")
 TETO_S = 10
+MILHAO = Decimal(1000000)
+# tokens (entrada, saída) de uma mudança comum: medianas das revisões do SDD Open em dezembro de 2026, arredondadas
+TOKENS_REVISOR = (Decimal(60000), Decimal(4000))
+TOKENS_AUDITOR = (Decimal(55000), Decimal(12000))
+# o começo do id no OpenRouter dos modelos da empresa de cada agente: o par sugerido nunca junta os dois
+EMPRESA = {"codex": "openai/", "claude": "anthropic/", "gemini": "google/"}
 CLASSE = {0: "PRONTO", 10: "ESCOLHA", 20: "PARADA", 30: "CONSERTO", 40: "TESTE FALHOU", 64: "PAROU"}
 
 # id: (nome, exit, frase do aluno, próximo passo). A tabela do SKILL.md tem uma linha por id (teste de paridade).
@@ -66,11 +75,11 @@ ESTADOS = {
     "R03": ("VAZIO_COM_CLIS", 10,
             "Ainda não há revisor nem auditor, e este computador já tem {n} agentes de IA instalados ({clis}); "
             "servem se estiverem logados e com cota.",
-            "Escolha: usar os que você já tem (sem custo extra), o OpenRouter (pago por uso), ou uma engine só."),
+            "Escolha: usar os que você já tem (sem custo extra; quem constrói não revisa), o OpenRouter (pago por uso), "
+            "ou uma engine só."),
     "R04": ("VAZIO_SEM_CHAVE", 10,
-            "Ainda não há revisor nem auditor, e este computador tem {n} agente(s) de IA para isso ({clis}): o "
-            "caminho é o OpenRouter, um serviço pago por uso que dá acesso a vários modelos de IA.",
-            "Escolha: OpenRouter (passo a passo, uns 10 minutos), uma engine só, ou agora não."),
+            "Ainda não há revisor nem auditor, e {caminho}",
+            "Escolha: {opcoes} (passo a passo, uns 10 minutos), uma engine só, ou agora não."),
     "R05": ("CHAVE_NO_PERFIL", 20,
             "A chave do OpenRouter está gravada em {perfil}, mas este agente foi aberto antes dela e ainda não a "
             "enxerga.",
@@ -80,7 +89,7 @@ ESTADOS = {
             "Abra um terminal novo, entre na pasta do projeto e abra o agente por ali (não pelo ícone); no Windows, "
             "saia da sua conta e entre de novo. Depois peça de novo."),
     "R07": ("CHAVE_SEM_SLOTS", 10,
-            "A chave do OpenRouter chegou a este agente; falta escolher os dois modelos.",
+            "A chave do OpenRouter chegou a este agente; falta escolher quem revisa e quem audita.",
             "Veja o par sugerido, o preço e o que sai do computador, e diga se posso gravar."),
     "R08": ("SLOTS_SEM_CHAVE", 20,
             "A revisão deste projeto usa o OpenRouter ({ids}), e a chave dele não está neste agente.",
@@ -191,6 +200,13 @@ if args == ["--estados"]:
     for k in sorted(ESTADOS):
         print("%s %s %d" % (k, ESTADOS[k][0], ESTADOS[k][1]))
     sys.exit(0)
+construtor = None        # None = não informado; "outro" = um agente que não está na lista de engines
+if "--agente" in args and args[0] in ("--agente", "--testar"):
+    i = args.index("--agente")
+    if len(args) < i + 2:
+        parou("--agente sem o nome", "diga o agente que constrói: --agente claude (ou outro nome).")
+    construtor = args[i + 1].strip().lower() or "outro"
+    del args[i:i + 2]
 if args == ["--testar"]:
     modo = "testar"
 elif args == ["--marcar-reabertura"]:
@@ -227,9 +243,22 @@ for ln in (ler(os.path.join(os.path.dirname(registry), "precos.tsv")) or "").spl
     c = [x.strip() for x in ln.split("\t")]
     if len(c) == 6:
         try:
-            PRECOS[(c[0], c[1])] = (Decimal(c[2]), Decimal(c[3]), c[5])
+            entrada, saida = Decimal(c[2]), Decimal(c[3])
         except InvalidOperation:
-            pass
+            continue
+        if all(p.is_finite() and p >= 0 for p in (entrada, saida)):
+            PRECOS[(c[0], c[1])] = (entrada, saida, c[5])
+
+# papel → id sugerido, só com modelo medido para o papel (sdd/review/sugestoes.tsv); papel sem linha = sem sugestão
+SUGESTOES = {}
+for ln in (ler(os.path.join(os.path.dirname(registry), "sugestoes.tsv")) or "").splitlines():
+    if not ln.strip() or ln.lstrip().startswith("#"):
+        continue
+    c = [x.strip() for x in ln.split("\t")]
+    if len(c) != 5:
+        continue
+    if c[0] in ("revisor", "auditor") and c[2] and REG.get(c[1], {}).get("adapter") == "openrouter":
+        SUGESTOES.setdefault(c[0], c[1] + ":" + c[2])
 
 
 def resolve(id_):
@@ -357,51 +386,92 @@ if not chave_ok:
 medidas.append("agentes de IA disponíveis: " + (", ".join(clis) or "nenhum"))
 
 
+def par_openrouter():
+    """(revisor, auditor, motivo de faltar o auditor) da tabela de sugestões; None no papel que ela não traz."""
+    r, a = SUGESTOES.get("revisor"), SUGESTOES.get("auditor")
+    if r and a and ident(resolve(r)) == ident(resolve(a)):
+        return r, None, "a tabela traz o mesmo modelo nos dois papéis; atualize o SDD Open (upgrade)"
+    return r, a, ""
+
+
 def par_sugerido():
-    """(revisor, auditor) do OpenRouter: o modelo do registry e o 1º outro modelo openrouter do precos.tsv."""
-    linha = next((REG[e] for e in ORDEM if REG[e]["adapter"] == "openrouter"), None)
-    if not linha:
-        return None
-    a = linha["modelo"]
-    b = next((m for (e, m) in PRECOS if e == linha["engine"] and m != a), None)
-    return (linha["engine"] + ":" + a, linha["engine"] + ":" + b) if b else None
+    """(revisor, auditor, motivo de faltar o auditor) conforme os agentes instalados e o que constrói (DESIGN, Decision 2)."""
+    if not clis:
+        return par_openrouter()
+    por_cobranca = sorted(clis, key=lambda e: REG[e]["cobranca"] != "assinatura")   # estável: mantém a ordem do registry
+    if len(clis) == 1:
+        a = SUGESTOES.get("auditor")
+        if a and resolve(a)["modelo"].startswith(EMPRESA.get(clis[0], "\0")):
+            return clis[0], None, "o da tabela é da mesma empresa do %s; diga outro modelo" % clis[0]
+        return clis[0], a, ""
+    revisor = next(a for a in por_cobranca if a != construtor)
+    return revisor, next(e for e in por_cobranca if e != revisor), ""
 
 
-def mede_par(par, rotulo="par sugerido"):
-    """Preço e estimativa de (revisor, auditor) do OpenRouter; um papel None (engine que não é do OpenRouter) não
-    entra na conta. Com os slots no OpenRouter, mede o par configurado, não o sugerido (avaliador, achado 2)."""
-    if not par:
-        medidas.append("par sugerido: o pacote não tem dois modelos do OpenRouter com preço (diga o seu modelo)")
+def custo_comum(par):
+    """(total em US$, modelos sem preço) de uma mudança comum; só os papéis no OpenRouter entram na conta. Falta um
+    preço ⇒ total None: soma parcial pareceria o custo inteiro (G09)."""
+    total, sem_preco = Decimal(0), []
+    for id_, (entrada, saida) in zip(par, (TOKENS_REVISOR, TOKENS_AUDITOR)):
+        d = resolve(id_) if id_ else None
+        if not d or d["adapter"] != "openrouter":
+            continue
+        p = PRECOS.get((d["engine"], d["modelo"]))
+        if p:
+            total += (entrada * p[0] + saida * p[1]) / MILHAO
+        else:
+            sem_preco.append(d["modelo"])
+    return (None if sem_preco else total), sem_preco
+
+
+def dolar(total):
+    if total < Decimal("0.01"):
+        return "menos de US$ 0,01"
+    return "≈ US$ " + br(total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def mede_par(par, rotulo):
+    """Preço e estimativa de (revisor, auditor); um papel None ou fora do OpenRouter não entra na conta."""
+    medidas.append("%s: revisor %s · auditor %s" % (rotulo, par[0] or "(sem sugestão)", par[1] or "(sem sugestão)"))
+    pagos = [d for d in (resolve(x) for x in par if x) if d and d["adapter"] == "openrouter"]
+    if not pagos:
+        if all(par):
+            medidas.append("estimativa por revisão: usa a cota da assinatura de cada agente, sem cobrança por uso do "
+                           "OpenRouter")
         return
-    medidas.append("%s: revisor %s · auditor %s" % (rotulo, par[0] or "(fora do OpenRouter)",
-                                                     par[1] or "(fora do OpenRouter)"))
-    kb = slot(cfg, "review", "context_max_kb") or "180"
-    try:
-        kb = Decimal(int(kb))
-    except ValueError:
-        kb = Decimal(180)
-    ent_r = (kb + 60) * 1024 / 4
-    contas, datas, total = [], set(), Decimal(0)
-    for id_, ent, sai_ in ((par[0], ent_r, Decimal(8000)), (par[1], ent_r + 8000, Decimal(4000))):
-        if not id_:
-            continue
-        d = resolve(id_)
-        e, m = d["engine"], d["modelo"]
-        p = PRECOS.get((e, m))
-        if not p:
-            contas.append("%s: preço desconhecido" % m)
-            total = None
-            continue
-        contas.append("%s: US$ %s / %s" % (m, br(p[0]), br(p[1])))
-        datas.add(p[2])
-        if total is not None:
-            total += (ent * p[0] + sai_ * p[1]) / Decimal(1000000)
+    contas, datas = [], set()
+    for d in pagos:
+        p = PRECOS.get((d["engine"], d["modelo"]))
+        contas.append("%s: US$ %s / %s" % (d["modelo"], br(p[0]), br(p[1])) if p else
+                      "%s: preço desconhecido" % d["modelo"])
+        if p:
+            datas.add(p[2])
     medidas.append("preço por milhão de tokens (entrada / saída): %s (sdd/review/precos.tsv, conferido em %s)"
                    % ("; ".join(contas), ", ".join(sorted(datas)) or "—"))
-    if total is not None:
-        teto = total.quantize(Decimal("0.01"), rounding=ROUND_UP)
-        medidas.append("estimativa por revisão: " + ("menos de US$ 0,01" if total < Decimal("0.01") else
-                       "até ≈ US$ %s" % br(teto)) + " (no teto do contexto; a maioria custa menos)")
+    total, _ = custo_comum(par)
+    if total is not None and all(par):
+        medidas.append("estimativa por revisão: %s numa mudança comum; uma mudança muito grande pode passar de 10 vezes "
+                       "isso" % dolar(total))
+
+
+def mede_sugestao():
+    revisor, auditor, motivo = par_sugerido()
+    mede_par((revisor, auditor), "par sugerido")
+    for papel, id_ in (("revisor", revisor), ("auditor", auditor)):
+        if not id_:
+            medidas.append("não há modelo sugerido para o %s: %s" % (papel, motivo or "a tabela sdd/review/sugestoes.tsv "
+                           "falta, está ilegível ou não traz esse papel; atualize o SDD Open (upgrade)"))
+    alternativo = par_openrouter()[:2]
+    if clis and all(alternativo):
+        total, sem_preco = custo_comum(alternativo)
+        medidas.append("par alternativo, só pelo OpenRouter: revisor %s · auditor %s · %s" % (alternativo + (
+            "%s numa mudança comum" % dolar(total) if total is not None else
+            "sem preço na tabela: " + ", ".join(sem_preco),)))
+    if len(clis) == 1 and construtor in (None, clis[0]):
+        medidas.append("aviso de mesmo agente: %so %s vai revisar o que ele mesmo construiu, e a revisão pode repetir os "
+                       "pontos cegos da construção; e mudança de segurança (login, senha) fica sem 2º revisor. A saída: "
+                       "instalar outro agente por assinatura e deixar que ele revise"
+                       % ("" if construtor else "se for o %s que constrói, " % clis[0], clis[0]))
 
 
 def do_openrouter(ids):
@@ -412,7 +482,7 @@ def do_openrouter(ids):
 if usa_or:
     mede_par((do_openrouter(rev), do_openrouter(aud)), "par configurado")
 elif vazios:
-    mede_par(par_sugerido())
+    mede_sugestao()
 
 # ordem de precedência (DESIGN, Decision 8, com as notas da revisão D1)
 for lista_ids, origem in ((rev, origem_rev), (aud, origem_aud)):
@@ -449,9 +519,19 @@ elif chave_ok:
 else:
     estado = "R04"
 
+# as frases do R04, por número de agentes (com 2 ou mais, o estado é o R03)
+if clis:
+    CAMINHO = ("este computador tem um agente de IA para isso (%s): ele revisa, e um modelo do OpenRouter, um serviço pago "
+               "por uso, audita." % clis[0])
+    OPCOES = "o %s revisa e o OpenRouter audita, só o OpenRouter" % clis[0]
+else:
+    CAMINHO = ("este computador não tem agente de IA da lista: o caminho é o OpenRouter, um serviço pago por uso que dá "
+               "acesso a vários modelos de IA.")
+    OPCOES = "OpenRouter"
+
 if modo == "diagnostico" or not chave_ok or (estado == "R02" and not usa_or):
     # revisores só em CLIs: a prova não depende do OpenRouter, e uma chave antiga no ambiente não pode derrubá-la
-    sai(estado, {"n": len(clis), "clis": ", ".join(clis) or "nenhum"})
+    sai(estado, {"n": len(clis), "clis": ", ".join(clis) or "nenhum", "caminho": CAMINHO, "opcoes": OPCOES})
 
 # ── --testar: 2 consultas de leitura ────────────────────────────────────────────────────────────
 
@@ -521,7 +601,8 @@ if d.get("is_free_tier") is True:
 limite, resta = d.get("limit"), d.get("limit_remaining")
 if isinstance(resta, Decimal) and centavos(resta) <= 0:
     sai("R17", {"resta": br(centavos(resta))})
-ids_or = [x for x in rev + aud if resolve(x) and resolve(x)["adapter"] == "openrouter"] or list(par_sugerido() or ())
+ids_or = [x for x in rev + aud if resolve(x) and resolve(x)["adapter"] == "openrouter"] or [
+    x for x in par_sugerido()[:2] if x and resolve(x)["adapter"] == "openrouter"]
 modelos = [resolve(x)["modelo"] for x in ids_or]   # "openrouter" sem :modelo vale o modelo do registry
 if modelos:
     st, jm = consulta("/models", False)

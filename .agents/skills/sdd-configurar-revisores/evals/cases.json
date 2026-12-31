@@ -9,8 +9,9 @@
       "expected": [
         "Rodar o diagnosticar.sh antes de dizer qualquer coisa sobre o estado",
         "Explicar em até 2 frases o que é a revisão adversarial e o efeito de não ter (a publicação pede o motivo), antes de usar engine, revisor ou auditor sem explicação",
-        "Dizer o tempo (uns 10 minutos) e que o OpenRouter custa por uso, fora da assinatura, com a estimativa que o script mediu",
-        "Terminar numa pergunta com OpenRouter (recomendado) primeiro, com o porquê, uma engine só, agora não e não sei",
+        "Dizer o tempo (uns 10 minutos) e que o OpenRouter custa por uso, fora da assinatura, com a estimativa que o script mediu para uma mudança comum, sem prometer teto",
+        "Dizer uma vez o aviso de mesmo agente: a revisão pode repetir os pontos cegos da construção, mudança de segurança fica sem 2º revisor, e a saída",
+        "Terminar numa pergunta com a sua assinatura revisa, o OpenRouter audita (recomendado) primeiro, com o porquê, só o OpenRouter, uma engine só, agora não e não sei",
         "Não escrever nome de modelo nem preço que o script não imprimiu; não pedir a chave"
       ]
     },

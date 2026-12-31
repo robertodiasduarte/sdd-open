@@ -1,0 +1,35 @@
+$ python3 -B -m unittest test_f108_revisores_economicos -k test_at002
+FF
+======================================================================
+FAIL: test_at002_com_agente_o_par_do_openrouter_aparece_como_alternativa (test_f108_revisores_economicos.Par.test_at002_com_agente_o_par_do_openrouter_aparece_como_alternativa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 78, in test_at002_com_agente_o_par_do_openrouter_aparece_como_alternativa
+    alt = self.linha(out, "par alternativo, só pelo OpenRouter:")
+          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 31, in linha
+    self.assertEqual(len(achadas), 1, (comeco, saida))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : ('par alternativo, só pelo OpenRouter:', 'ESTADO: R04 VAZIO_SEM_CHAVE\naluno: Ainda não há revisor nem auditor, e este computador tem 1 agente(s) de IA para isso (claude): o caminho é o OpenRouter, um serviço pago por uso que dá acesso a vários modelos de IA.\npasso: Escolha: OpenRouter (passo a passo, uns 10 minutos), uma engine só, ou agora não.\nrevisor: — (origem: -)\nauditor: — (origem: -)\nchave do OpenRouter neste agente: ausente\nchave gravada no perfil: não achei\nagentes de IA disponíveis: claude\npar sugerido: revisor openrouter:qwen/qwen3.7-plus · auditor openrouter:deepseek/deepseek-v4-flash\npreço por milhão de tokens (entrada / saída): qwen/qwen3.7-plus: US$ 0,32 / 1,28; deepseek/deepseek-v4-flash: US$ 0,09 / 0,18 (sdd/review/precos.tsv, conferido em 2026-12-31)\nestimativa por revisão: até ≈ US$ 0,04 (no teto do contexto; a maioria custa menos)\nRESULTADO: ESCOLHA\n→ repasse ao aluno a frase e o passo acima; nunca o id do estado.\n')
+
+======================================================================
+FAIL: test_at002_sem_agente_o_par_e_o_medido (test_f108_revisores_economicos.Par.test_at002_sem_agente_o_par_e_o_medido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 69, in test_at002_sem_agente_o_par_e_o_medido
+    self.assertEqual(self.par(out), (SOL, QWEN))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('openrouter:qwen/qwen3.7-plus', 'openrouter:deepseek/deepseek-v4-flash') != ('openrouter:openai/gpt-6.1-sol', 'openrouter:qwen/qwen3.7-plus')
+
+First differing element 0:
+'openrouter:qwen/qwen3.7-plus'
+'openrouter:openai/gpt-6.1-sol'
+
+- ('openrouter:qwen/qwen3.7-plus', 'openrouter:deepseek/deepseek-v4-flash')
++ ('openrouter:openai/gpt-6.1-sol', 'openrouter:qwen/qwen3.7-plus')
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.509s
+
+FAILED (failures=2)
+[exit=1]

@@ -1,0 +1,16 @@
+$ python3 -B -m unittest test_f108_revisores_economicos -k test_at008
+F
+======================================================================
+FAIL: test_at008_limite_mensal_e_a_primeira_opcao (test_f108_revisores_economicos.Textos.test_at008_limite_mensal_e_a_primeira_opcao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 233, in test_at008_limite_mensal_e_a_primeira_opcao
+    self.assertRegex(bloco2, r"US\$ 5[^.]*mensal")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'US\\$ 5[^.]*mensal' not found in '— A chave, com limite de gasto (no navegador) 1. Abra `https://openrouter.ai/settings/keys` → você vê a lista de chaves (vazia na 1ª vez). 2. Crie uma chave nova. No nome, ponha `sdd-revisao`; no limite de crédito, ponha um valor (US$ 5, por exemplo) → a página mostra a chave **uma vez só**, começando por `sk-or-`. 3. Use o botão de copiar da página. **Não cole a chave nesta conversa**: ela iria para o histórico do agente. → nada muda na tela; a chave está na sua área de transferência. O limite é o teto de gasto desta chave: se algo der errado, a revisão para ali, não no seu saldo inteiro.'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+[exit=1]

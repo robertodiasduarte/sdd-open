@@ -349,7 +349,7 @@ está começando não sabe o nome da skill, sabe em que momento está.
 | **Quando não usar** | Num projeto sem o SDD Open instalado (ela avisa e para). |
 | **Como pedir** | *"use a skill sdd-configurar-revisores"*; depois de reabrir o agente, *"continue a configuração dos revisores"* |
 | **O que produz** | A escolha gravada nas preferências **deste computador** (`git config`, nunca vai para o GitHub) e a prova de que funciona, sem gastar. A chave do OpenRouter fica no perfil do seu terminal, gravada por você. |
-| **O que vai perguntar** | Primeiro, o caminho: com dois agentes de IA instalados, usar os que você já tem (sem custo extra); com um só, o **OpenRouter** (pago por uso, centavos de dólar por revisão), uma engine só ou agora não. No OpenRouter, ela mostra o site passo a passo (conta, crédito, chave com limite de gasto), para enquanto você grava a chave e reabre o agente, e pede o OK antes de gravar os dois modelos, dizendo o custo e o que sai do computador. **Nunca cole a chave na conversa**: se colar, ela manda apagar aquela chave e criar outra. |
+| **O que vai perguntar** | Primeiro, o caminho: com dois agentes de IA instalados, usar os que você já tem (sem custo extra); com um só, **a sua assinatura revisa e o OpenRouter audita** (só a auditoria é paga por uso: poucos centavos de dólar numa mudança comum), só o OpenRouter, uma engine só ou agora não. No OpenRouter, ela mostra o site passo a passo (conta, crédito, chave com limite de US$ 5 por mês), para enquanto você grava a chave e reabre o agente, e pede o OK antes de gravar quem revisa e quem audita, dizendo o custo e o que sai do computador. **Nunca cole a chave na conversa**: se colar, ela manda apagar aquela chave e criar outra. |
 
 #### sdd-roadmap
 
@@ -697,8 +697,9 @@ pasta**, não na original: abra o agente de novo dentro dela.
 **5b. Configurar os revisores (uma vez por computador).**
 > use a skill sdd-configurar-revisores
 
-Ela olha o que o seu computador tem e recomenda um caminho. Com um agente só, o caminho é o OpenRouter: leva uns 10
-minutos, quase tudo no site, e custa por uso (centavos de dólar por revisão). No meio, ela **para**: você grava a
+Ela olha o que o seu computador tem e recomenda um caminho. Com um agente só, a sua
+assinatura revisa e um modelo do OpenRouter audita: leva uns 10 minutos, quase tudo no site, e só a auditoria custa por
+uso (poucos centavos de dólar numa mudança comum). No meio, ela **para**: você grava a
 chave com um comando no seu terminal (a chave não aparece) e fecha e abre o agente. Volte e peça *"continue a
 configuração dos revisores"*. No fim, ela mostra 3 linhas ✅ (a chave aceita, os revisores gravados, o plano da
 revisão). Se preferir não pagar agora, escolha **agora não**: na publicação, você escreve o motivo.

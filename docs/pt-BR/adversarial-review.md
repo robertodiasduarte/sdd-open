@@ -35,8 +35,10 @@ OpenRouter no ambiente — só a existência), quem faria o 2º revisor e o dese
 diff (`diff: vazio`, exit 0); a revisão real sem diff continua saindo 64.
 
 A skill `sdd-configurar-revisores` configura isso com o aluno: mede o computador (slots, git config, a chave no
-ambiente e no perfil do terminal, as CLIs instaladas), recomenda o caminho sem custo quando há duas CLIs instaladas
-ou o OpenRouter com dois modelos diferentes (o par e o preço vêm do registry e do `precos.tsv`), conduz a conta, o
+ambiente e no perfil do terminal, as CLIs instaladas) e recomenda um caminho: com duas ou mais CLIs, o sem custo, em
+que o agente que constrói não revisa; com uma, essa assinatura revisa e um modelo do OpenRouter audita; sem nenhuma,
+dois modelos diferentes do OpenRouter. O modelo sugerido de cada papel é o medido para aquele papel
+(`sdd/review/sugestoes.tsv`), e o preço vem do `precos.tsv`. Ela conduz a conta, o
 crédito, a chave com limite de gasto e a gravação da chave no perfil do terminal sem que ela apareça na tela ou na
 conversa, grava o git config depois do OK e termina com uma prova que não gasta (uma consulta de leitura da chave e
 da lista pública de modelos, mais o `--dry-run`). Com os dois papéis no OpenRouter, o 2º revisor e o desempate saem

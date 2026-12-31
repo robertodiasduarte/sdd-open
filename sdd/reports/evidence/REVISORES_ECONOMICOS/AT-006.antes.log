@@ -1,0 +1,16 @@
+$ python3 -B -m unittest test_f108_revisores_economicos -k test_at006
+F
+======================================================================
+FAIL: test_at006_o_codex_nunca_com_o_modelo_da_mesma_empresa (test_f108_revisores_economicos.SemSugestao.test_at006_o_codex_nunca_com_o_modelo_da_mesma_empresa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 177, in test_at006_o_codex_nunca_com_o_modelo_da_mesma_empresa
+    self.assertRegex(out, r"não há modelo sugerido para o auditor.*mesma empresa")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'não há modelo sugerido para o auditor.*mesma empresa' not found in 'ESTADO: R04 VAZIO_SEM_CHAVE\naluno: Ainda não há revisor nem auditor, e este computador tem 1 agente(s) de IA para isso (codex): o caminho é o OpenRouter, um serviço pago por uso que dá acesso a vários modelos de IA.\npasso: Escolha: OpenRouter (passo a passo, uns 10 minutos), uma engine só, ou agora não.\nrevisor: — (origem: -)\nauditor: — (origem: -)\nchave do OpenRouter neste agente: ausente\nchave gravada no perfil: não achei\nagentes de IA disponíveis: codex\npar sugerido: revisor openrouter:qwen/qwen3.7-plus · auditor openrouter:deepseek/deepseek-v4-flash\npreço por milhão de tokens (entrada / saída): qwen/qwen3.7-plus: US$ 0,32 / 1,28; deepseek/deepseek-v4-flash: US$ 0,09 / 0,18 (sdd/review/precos.tsv, conferido em 2026-12-31)\nestimativa por revisão: até ≈ US$ 0,04 (no teto do contexto; a maioria custa menos)\nRESULTADO: ESCOLHA\n→ repasse ao aluno a frase e o passo acima; nunca o id do estado.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 2.050s
+
+FAILED (failures=1)
+[exit=1]

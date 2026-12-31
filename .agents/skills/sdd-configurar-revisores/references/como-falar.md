@@ -39,20 +39,28 @@ Situação: projeto sem revisores, um agente só, sem chave.
 
 **O que foi feito** — Conferi este computador sem mudar nada. A revisão adversarial é uma outra IA lendo o que foi
 construído, e uma terceira conferindo essa leitura; sem ela configurada, a publicação pede para seguir sem revisão.
-Aqui ainda não há revisor nem auditor, e o único agente de IA instalado é o claude.
+Aqui ainda não há revisor nem auditor, e o único agente de IA instalado é o claude. Um aviso: se ele constrói e também
+revisa, a revisão pode repetir os pontos cegos da construção, e mudança de segurança (login, senha) fica sem um 2º
+revisor. A saída é instalar outro agente por assinatura e deixar que ele revise; dá para fazer isso depois.
 
-**Agora: etapa 2 — Escolher** — Leva uns 10 minutos, quase tudo no site do OpenRouter. O caminho recomendado custa
-por uso, fora da sua assinatura: centavos de dólar por revisão no teto (digo o valor medido pela tabela do pacote).
+**Agora: etapa 2 — Escolher** — Leva uns 10 minutos, quase tudo no site do OpenRouter. No caminho recomendado,
+só a auditoria é cobrada por uso, fora da sua assinatura: poucos centavos de dólar numa mudança comum (digo o valor que
+o diagnóstico mediu; uma mudança muito grande custa bem mais).
 
 **Sua decisão** — [D2 · muda o produto] **Como você quer configurar quem revisa e quem audita?**
-- **OpenRouter** (recomendado) — dois modelos diferentes pelo mesmo serviço: um revisa, o outro audita. Mostro o
-  passo a passo (conta, crédito, chave com limite) e paro quando for a sua vez no site.
+- **a sua assinatura revisa, o OpenRouter audita** (recomendado) — é o mais barato com dois modelos diferentes: o claude
+  revisa pela assinatura que você já paga, e um modelo do OpenRouter confere. Mostro o passo a passo (conta, crédito,
+  chave com limite) e paro quando for a sua vez no site.
+- **só o OpenRouter** — dois modelos diferentes pelo mesmo serviço: um revisa, o outro audita. Custa mais, porque a
+  revisão também é cobrada, e quem revisa não é quem constrói.
 - **uma engine só** — o claude revisa e audita a própria revisão; não custa nada a mais, e a auditoria tem os mesmos
   pontos cegos da revisão (fica registrado "diversidade: nenhuma").
 - **agora não** — nada é gravado; na publicação, você vai precisar escrever o motivo de seguir sem revisão.
 - **não sei** — explico a diferença entre revisor e auditor com o exemplo de um erro que um só não acharia.
 
-**Próximo passo** — Com o OpenRouter, mostro o 1º bloco: conta e crédito, no navegador.
+**Próximo passo** — Com o OpenRouter na escolha, mostro o 1º bloco: conta e crédito, no navegador.
+
+Sem agente instalado: a mesma pergunta sem a 1ª opção e sem o aviso, com **só o OpenRouter** recomendado.
 
 ## Exemplo 2 — parada para reabrir o agente (etapa 3 — Chave)
 
@@ -71,7 +79,7 @@ por uso, fora da sua assinatura: centavos de dólar por revisão no teto (digo o
 Agente dentro do editor: feche o editor por completo (no Mac, ⌘Q) e abra de novo, em vez dos passos 1 a 3.
 
 **O que já foi feito:** conta e crédito no OpenRouter, a chave criada com limite e gravada no seu perfil do terminal.
-**O que não foi feito:** nada foi gravado no projeto, e nenhum modelo foi escolhido ainda.
+**O que não foi feito:** nada foi gravado no projeto; a sua escolha do caminho eu gravo só depois do seu OK.
 
 Quando terminar, me peça de novo, eu continuo daqui.
 
@@ -83,16 +91,17 @@ Quando terminar, me peça de novo, eu continuo daqui.
 restantes. Nada foi gasto nessa conferência.
 
 **Agora: etapa 4 — Gravar** — O par sugerido e o preço vêm da tabela do pacote (com a data da conferência). Antes do
-seu OK, 4 coisas: cada revisão custa por uso, até a estimativa que mostrei (centavos de dólar no teto); é cobrança do OpenRouter, fora de qualquer
+seu OK, 4 coisas: numa mudança comum, cada revisão custa perto da estimativa que mostrei, e uma mudança muito grande
+pode passar de 10 vezes isso; é cobrança do OpenRouter, fora de qualquer
 assinatura; o que sai do computador é a mudança do código e os documentos desta frente; e só entram provedores que
 não guardam nem treinam com esse conteúdo. Se o projeto tem dado de cliente, a skill `sdd-higiene-dado` impede que
 ele entre nos commits e, com isso, na revisão.
 
-**Sua decisão** — [D1 · não se desfaz] **Posso gravar estes dois modelos como revisor e auditor deste computador?**
+**Sua decisão** — [D1 · não se desfaz] **Posso gravar o claude como revisor e o modelo sugerido do OpenRouter como auditor deste computador?**
 - **sim** (recomendado) — gravo os dois nas preferências deste computador (não vão para o GitHub) e rodo a prova: a
   chave, os valores lidos de volta e o plano da revisão, sem gastar.
-- **trocar os modelos** — você diz os dois modelos (do OpenRouter, diferentes entre si); o preço deles fica desconhecido no
-  relatório.
+- **trocar** — você diz quem revisa e quem audita (diferentes entre si); o preço de um modelo fora da tabela do pacote fica
+  desconhecido no relatório.
 - **não** — nada é gravado; a configuração fica parada aqui, e a chave continua no seu perfil.
 - **não sei** — mostro o que uma revisão faz com o seu código, passo a passo, antes de decidir.
 
@@ -122,8 +131,9 @@ Quando terminar, me peça de novo, eu continuo daqui.
 **O que foi feito** —
 - ✅ chave aceita pelo OpenRouter: limite de US$ 5,00, restam US$ 5,00;
 - ✅ revisor e auditor gravados neste computador e lidos de volta;
-- ✅ plano da revisão: dois modelos diferentes (diversidade de modelo); o 2º revisor, quando a mudança mexer em
-  login ou senha, é o claude; o desempate também.
+- ✅ plano da revisão: o claude revisa e um modelo de outra empresa audita. Com um agente só, não há 2º revisor nem
+  desempate: a publicação pede o motivo quando a mudança mexer em login ou senha, e um achado grave em disputa fica
+  para você decidir.
 
 Pronto: a revisão roda quando a fase pedir, e o custo de cada uma aparece no relatório dela.
 

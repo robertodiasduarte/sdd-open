@@ -1,0 +1,67 @@
+$ python3 -B -m unittest test_f108_revisores_economicos -k test_at003
+FFFFF
+======================================================================
+FAIL: test_at003_com_dois_ou_mais_quem_constroi_nao_revisa (test_f108_revisores_economicos.Par.test_at003_com_dois_ou_mais_quem_constroi_nao_revisa) (clis=('claude', 'codex'), constroi='claude')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 91, in test_at003_com_dois_ou_mais_quem_constroi_nao_revisa
+    self.assertEstado(out, "R03", rc, 10)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
+    self.assertIn("ESTADO: %s " % estado, saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESTADO: R03 ' not found in '🛑 diagnosticar: uso: --agente claude\nRESULTADO: PAROU\n→ rode diagnosticar.sh --help para ver o uso.\n'
+
+======================================================================
+FAIL: test_at003_com_dois_ou_mais_quem_constroi_nao_revisa (test_f108_revisores_economicos.Par.test_at003_com_dois_ou_mais_quem_constroi_nao_revisa) (clis=('claude', 'codex'), constroi='codex')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 91, in test_at003_com_dois_ou_mais_quem_constroi_nao_revisa
+    self.assertEstado(out, "R03", rc, 10)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
+    self.assertIn("ESTADO: %s " % estado, saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESTADO: R03 ' not found in '🛑 diagnosticar: uso: --agente codex\nRESULTADO: PAROU\n→ rode diagnosticar.sh --help para ver o uso.\n'
+
+======================================================================
+FAIL: test_at003_com_dois_ou_mais_quem_constroi_nao_revisa (test_f108_revisores_economicos.Par.test_at003_com_dois_ou_mais_quem_constroi_nao_revisa) (clis=('claude', 'gemini'), constroi='claude')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 91, in test_at003_com_dois_ou_mais_quem_constroi_nao_revisa
+    self.assertEstado(out, "R03", rc, 10)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
+    self.assertIn("ESTADO: %s " % estado, saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESTADO: R03 ' not found in '🛑 diagnosticar: uso: --agente claude\nRESULTADO: PAROU\n→ rode diagnosticar.sh --help para ver o uso.\n'
+
+======================================================================
+FAIL: test_at003_com_dois_ou_mais_quem_constroi_nao_revisa (test_f108_revisores_economicos.Par.test_at003_com_dois_ou_mais_quem_constroi_nao_revisa) (clis=('claude', 'codex', 'gemini'), constroi='claude')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 91, in test_at003_com_dois_ou_mais_quem_constroi_nao_revisa
+    self.assertEstado(out, "R03", rc, 10)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
+    self.assertIn("ESTADO: %s " % estado, saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESTADO: R03 ' not found in '🛑 diagnosticar: uso: --agente claude\nRESULTADO: PAROU\n→ rode diagnosticar.sh --help para ver o uso.\n'
+
+======================================================================
+FAIL: test_at003_com_dois_ou_mais_quem_constroi_nao_revisa (test_f108_revisores_economicos.Par.test_at003_com_dois_ou_mais_quem_constroi_nao_revisa) (clis=('claude', 'codex', 'gemini'), constroi='gemini')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 91, in test_at003_com_dois_ou_mais_quem_constroi_nao_revisa
+    self.assertEstado(out, "R03", rc, 10)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
+    self.assertIn("ESTADO: %s " % estado, saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESTADO: R03 ' not found in '🛑 diagnosticar: uso: --agente gemini\nRESULTADO: PAROU\n→ rode diagnosticar.sh --help para ver o uso.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 2.018s
+
+FAILED (failures=5)
+[exit=1]

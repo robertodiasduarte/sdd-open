@@ -1,0 +1,7 @@
+# sugestoes.tsv — o modelo que a sdd-configurar-revisores sugere para cada papel. 5 colunas separadas por TAB:
+#   papel (revisor | auditor) · engine (do registry.tsv, do OpenRouter) · modelo · evidencia · conferido_em (AAAA-MM-DD)
+# Só entra modelo medido para AQUELE papel: quem acha defeito bem pode auditar mal, e o contrário. A evidência diz o
+# resultado da medição. O preço vem do precos.tsv: modelo novo aqui precisa de uma linha lá.
+# Papel sem linha = sem sugestão (o diagnóstico diz isso e manda atualizar; nunca põe outro modelo no lugar).
+revisor	openrouter	openai/gpt-6.1-sol	achou 20 de 30 defeitos	2026-12-31
+auditor	openrouter	qwen/qwen3.7-plus	acertou 55 de 60 vereditos	2026-12-31

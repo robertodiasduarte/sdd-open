@@ -1,0 +1,55 @@
+$ python3 -B -m unittest test_f108_revisores_economicos -k test_at009
+FFFF
+======================================================================
+FAIL: test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso (test_f108_revisores_economicos.Aviso.test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso) (nome='cursor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 126, in test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso
+    self.assertEstado(out, "R04", rc, 10)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
+    self.assertIn("ESTADO: %s " % estado, saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESTADO: R04 ' not found in '🛑 diagnosticar: uso: --agente cursor\nRESULTADO: PAROU\n→ rode diagnosticar.sh --help para ver o uso.\n'
+
+======================================================================
+FAIL: test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso (test_f108_revisores_economicos.Aviso.test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso) (nome='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 126, in test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso
+    self.assertEstado(out, "R04", rc, 10)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
+    self.assertIn("ESTADO: %s " % estado, saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESTADO: R04 ' not found in '🛑 diagnosticar: uso: --agente \nRESULTADO: PAROU\n→ rode diagnosticar.sh --help para ver o uso.\n'
+
+======================================================================
+FAIL: test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso (test_f108_revisores_economicos.Aviso.test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso) (nome='openrouter')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 126, in test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso
+    self.assertEstado(out, "R04", rc, 10)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
+    self.assertIn("ESTADO: %s " % estado, saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESTADO: R04 ' not found in '🛑 diagnosticar: uso: --agente openrouter\nRESULTADO: PAROU\n→ rode diagnosticar.sh --help para ver o uso.\n'
+
+======================================================================
+FAIL: test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso (test_f108_revisores_economicos.Aviso.test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso) (nome='../x {n}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 126, in test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso
+    self.assertEstado(out, "R04", rc, 10)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
+    self.assertIn("ESTADO: %s " % estado, saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESTADO: R04 ' not found in '🛑 diagnosticar: uso: --agente ../x {n}\nRESULTADO: PAROU\n→ rode diagnosticar.sh --help para ver o uso.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 2.012s
+
+FAILED (failures=4)
+[exit=1]

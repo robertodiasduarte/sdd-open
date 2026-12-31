@@ -1,0 +1,97 @@
+$ python3 -B -m unittest test_f108_revisores_economicos -k test_at011
+FFFFFFFFF
+======================================================================
+FAIL: test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo (test_f108_revisores_economicos.Estimativa.test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo) (entrada='0.32', saida='1.28')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 226, in test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo
+    self.assertIn(esperado, self.linha(out, "estimativa por revisão:"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '≈ US$ 0,03 ' not found in 'estimativa por revisão: até ≈ US$ 0,04 (no teto do contexto; a maioria custa menos)'
+
+======================================================================
+FAIL: test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo (test_f108_revisores_economicos.Estimativa.test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo) (entrada='1', saida='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 226, in test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo
+    self.assertIn(esperado, self.linha(out, "estimativa por revisão:"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '≈ US$ 0,06 ' not found in 'estimativa por revisão: até ≈ US$ 0,07 (no teto do contexto; a maioria custa menos)'
+
+======================================================================
+FAIL: test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo (test_f108_revisores_economicos.Estimativa.test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo) (entrada='0.8', saida='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 226, in test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo
+    self.assertIn(esperado, self.linha(out, "estimativa por revisão:"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '≈ US$ 0,04 ' not found in 'estimativa por revisão: até ≈ US$ 0,06 (no teto do contexto; a maioria custa menos)'
+
+======================================================================
+FAIL: test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo (test_f108_revisores_economicos.Estimativa.test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo) (entrada='0.1', saida='0.1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 226, in test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo
+    self.assertIn(esperado, self.linha(out, "estimativa por revisão:"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'menos de US$ 0,01' not found in 'estimativa por revisão: até ≈ US$ 0,02 (no teto do contexto; a maioria custa menos)'
+
+======================================================================
+FAIL: test_at011_preco_ilegivel_vale_preco_ausente (test_f108_revisores_economicos.Estimativa.test_at011_preco_ilegivel_vale_preco_ausente) (valor='NaN')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 212, in test_at011_preco_ilegivel_vale_preco_ausente
+    self.assertEstado(out, "R04", rc, 10)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
+    self.assertIn("ESTADO: %s " % estado, saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESTADO: R04 ' not found in 'Traceback (most recent call last):\n  File "<stdin>", line 374, in <module>\n  File "<stdin>", line 362, in mede_par\ndecimal.InvalidOperation: [<class \'decimal.InvalidOperation\'>]\n'
+
+======================================================================
+FAIL: test_at011_preco_ilegivel_vale_preco_ausente (test_f108_revisores_economicos.Estimativa.test_at011_preco_ilegivel_vale_preco_ausente) (valor='-1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 214, in test_at011_preco_ilegivel_vale_preco_ausente
+    self.assertIn("qwen/qwen3.7-plus: preço desconhecido", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'qwen/qwen3.7-plus: preço desconhecido' not found in 'ESTADO: R04 VAZIO_SEM_CHAVE\naluno: Ainda não há revisor nem auditor, e este computador tem 1 agente(s) de IA para isso (claude): o caminho é o OpenRouter, um serviço pago por uso que dá acesso a vários modelos de IA.\npasso: Escolha: OpenRouter (passo a passo, uns 10 minutos), uma engine só, ou agora não.\nrevisor: — (origem: -)\nauditor: — (origem: -)\nchave do OpenRouter neste agente: ausente\nchave gravada no perfil: não achei\nagentes de IA disponíveis: claude\npar sugerido: revisor openrouter:qwen/qwen3.7-plus · auditor openrouter:deepseek/deepseek-v4-flash\npreço por milhão de tokens (entrada / saída): qwen/qwen3.7-plus: US$ -1 / 1,28; deepseek/deepseek-v4-flash: US$ 0,09 / 0,18 (sdd/review/precos.tsv, conferido em 2026-12-31)\nestimativa por revisão: menos de US$ 0,01 (no teto do contexto; a maioria custa menos)\nRESULTADO: ESCOLHA\n→ repasse ao aluno a frase e o passo acima; nunca o id do estado.\n'
+
+======================================================================
+FAIL: test_at011_preco_ilegivel_vale_preco_ausente (test_f108_revisores_economicos.Estimativa.test_at011_preco_ilegivel_vale_preco_ausente) (valor='Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 212, in test_at011_preco_ilegivel_vale_preco_ausente
+    self.assertEstado(out, "R04", rc, 10)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f28_revisores.py", line 141, in assertEstado
+    self.assertIn("ESTADO: %s " % estado, saida)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESTADO: R04 ' not found in 'Traceback (most recent call last):\n  File "<stdin>", line 374, in <module>\n  File "<stdin>", line 361, in mede_par\ndecimal.InvalidOperation: [<class \'decimal.InvalidOperation\'>]\n'
+
+======================================================================
+FAIL: test_at011_sem_o_preco_de_um_modelo_nao_ha_estimativa (test_f108_revisores_economicos.Estimativa.test_at011_sem_o_preco_de_um_modelo_nao_ha_estimativa) (modelo='openai/gpt-6.1-sol')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 199, in test_at011_sem_o_preco_de_um_modelo_nao_ha_estimativa
+    self.assertIn("%s: preço desconhecido" % modelo, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'openai/gpt-6.1-sol: preço desconhecido' not found in 'ESTADO: R04 VAZIO_SEM_CHAVE\naluno: Ainda não há revisor nem auditor, e este computador tem 0 agente(s) de IA para isso (nenhum): o caminho é o OpenRouter, um serviço pago por uso que dá acesso a vários modelos de IA.\npasso: Escolha: OpenRouter (passo a passo, uns 10 minutos), uma engine só, ou agora não.\nrevisor: — (origem: -)\nauditor: — (origem: -)\nchave do OpenRouter neste agente: ausente\nchave gravada no perfil: não achei\nagentes de IA disponíveis: nenhum\npar sugerido: revisor openrouter:qwen/qwen3.7-plus · auditor openrouter:deepseek/deepseek-v4-flash\npreço por milhão de tokens (entrada / saída): qwen/qwen3.7-plus: US$ 0,32 / 1,28; deepseek/deepseek-v4-flash: US$ 0,09 / 0,18 (sdd/review/precos.tsv, conferido em 2026-12-31)\nestimativa por revisão: até ≈ US$ 0,04 (no teto do contexto; a maioria custa menos)\nRESULTADO: ESCOLHA\n→ repasse ao aluno a frase e o passo acima; nunca o id do estado.\n'
+
+======================================================================
+FAIL: test_at011_sem_o_preco_de_um_modelo_nao_ha_estimativa (test_f108_revisores_economicos.Estimativa.test_at011_sem_o_preco_de_um_modelo_nao_ha_estimativa) (modelo='qwen/qwen3.7-plus')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 202, in test_at011_sem_o_preco_de_um_modelo_nao_ha_estimativa
+    alt = self.linha(out, "par alternativo, só pelo OpenRouter:")
+          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/rdd-worktrees/sdd-open-f108-revisores-economicos/tests/test_f108_revisores_economicos.py", line 31, in linha
+    self.assertEqual(len(achadas), 1, (comeco, saida))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : ('par alternativo, só pelo OpenRouter:', 'ESTADO: R04 VAZIO_SEM_CHAVE\naluno: Ainda não há revisor nem auditor, e este computador tem 1 agente(s) de IA para isso (claude): o caminho é o OpenRouter, um serviço pago por uso que dá acesso a vários modelos de IA.\npasso: Escolha: OpenRouter (passo a passo, uns 10 minutos), uma engine só, ou agora não.\nrevisor: — (origem: -)\nauditor: — (origem: -)\nchave do OpenRouter neste agente: ausente\nchave gravada no perfil: não achei\nagentes de IA disponíveis: claude\npar sugerido: revisor openrouter:qwen/qwen3.7-plus · auditor openrouter:deepseek/deepseek-v4-flash\npreço por milhão de tokens (entrada / saída): qwen/qwen3.7-plus: preço desconhecido; deepseek/deepseek-v4-flash: US$ 0,09 / 0,18 (sdd/review/precos.tsv, conferido em 2026-12-31)\nRESULTADO: ESCOLHA\n→ repasse ao aluno a frase e o passo acima; nunca o id do estado.\n')
+
+----------------------------------------------------------------------
+Ran 3 tests in 7.020s
+
+FAILED (failures=9)
+[exit=1]
