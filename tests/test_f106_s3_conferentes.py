@@ -535,6 +535,16 @@ class Placar(Base):
             self.assertEqual("Troca recomendada" in out, mid == "troca", out)
         self.assertIn("Não há substituto comprovado nesta medida.", out)
 
+    def test_s3_at010_saida_em_utf8_num_sistema_cp1252(self):
+        """O Windows abre o cano em cp1252, que não tem a seta: chamado por outro programa, o placar quebrava (a main ficou vermelha na s2)."""
+        self.oito()
+        self.medida("auditor", {A: self.responde({}), B: self.responde({})})
+        self.env["PYTHONIOENCODING"] = "cp1252"
+        rc, out = self.menor("placar", "--id", "m", n=2)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("**Sem diferença comprovada.**", out)
+        self.assertIn("→ o placar está em", out)
+
     def test_s3_at008_motivos_de_nao_recomendar(self):
         self.oito()
         falta = dict(self.responde({}), a8=...)

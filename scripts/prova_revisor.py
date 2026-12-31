@@ -1344,6 +1344,11 @@ import prova_conferentes as pc  # noqa: E402  (no fim: ele usa as funções daqu
 
 
 def main(argv):
+    for canal in (sys.stdout, sys.stderr):   # aqui, e não só no `__main__`: no Windows, quem importa o programa também imprime em UTF-8
+        try:
+            canal.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+        except (AttributeError, ValueError):
+            pass
     p = argparse.ArgumentParser(prog="prova_revisor.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.error = lambda motivo: uso(motivo)
     sub = p.add_subparsers(dest="cmd")
@@ -1377,9 +1382,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    for _canal in (sys.stdout, sys.stderr):
-        try:
-            _canal.reconfigure(encoding="utf-8", errors="replace", newline="\n")
-        except (AttributeError, ValueError):
-            pass
     main(sys.argv[1:])
