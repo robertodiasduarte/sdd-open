@@ -424,5 +424,36 @@ class Avaliador1(unittest.TestCase):
         self.assertLess(time.monotonic() - t, 20)
 
 
+class Avaliador2(unittest.TestCase):
+    """Ciclo 2 do avaliador: SC e MS são também estados, e mais nomes de processo e de ato."""
+
+    def test_a1_sigla_de_estado_nao_cala_o_cpf(self):
+        for antes in ("João, de Florianópolis/SC,", "Fulana, Campo Grande/MS,", "João (Joinville, SC)", "Contribuinte domiciliado em SC:",
+                      "Advogado OAB/SC,", "residente em Dourados - MS,", "João, Joinville SC", "domiciliado em MS", "João, Joinville, SC",
+                      "João de SC,", "Maria, Campo Grande/MS", "João, Joinville/SC, inscrito sob o nº", "Endereço: Joinville – SC.", "residente no MS", "morador do MS", "UF: SC", "OAB/SC nº"):
+            with self.subTest(antes):
+                self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+
+    def test_a1_sigla_de_ato_continua_calando(self):
+        for antes in ("MS nº", "MS", "AgInt no MS", "- MS nº", "SC Cosit nº", "SC nº", "| SC |", "RMS", "AgInt no MS nº", "processo do TJ/SC nº",
+                      "acórdão do MS nº", "Ver MS n.", "Recurso. MS"):
+            with self.subTest(antes):
+                self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+
+    def test_a2_mais_nomes_de_processo_e_de_ato(self):
+        for antes in ("Processos apensados:", "processo conexo", "processo relacionado:", "Processo originário:", "Processo paradigma:",
+                      "processo piloto:", "Processo RFB", "Processo (número antigo):", "Ato declaratório interpretativo nº",
+                      "Ato declaratório executivo nº", "ato nº", "Conflito de competência nº", "Remessa necessária nº",
+                      "Reexame necessário nº", "Suspensão de liminar nº", "PUIL nº", "PER/DCOMP nº", "acórdão paradigma", "Acórdão DRJ",
+                      "acórdão da 3ª Turma", "REsp repetitivo", "recurso repetitivo"):
+            with self.subTest(antes):
+                self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+
+    def test_a2_o_limite_esta_escrito(self):
+        secao = junto(ler("CHANGELOG.md").split("## 2.6.0 ", 1)[1].split("\n## ", 1)[0])
+        for trecho in ("lista de nomes", "nome fora dela ainda pode gerar o aviso", "pode passar calado"):
+            self.assertIn(trecho, secao)
+
+
 if __name__ == "__main__":
     unittest.main()

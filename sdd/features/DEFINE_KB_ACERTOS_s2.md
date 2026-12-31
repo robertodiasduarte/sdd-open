@@ -42,7 +42,7 @@ pontuação passa calado na ficha, e o teto de páginas e a recusa da pesquisa n
 | Priority | Goal |
 |----------|------|
 | **MUST** | cada texto mudado igual à tabela "Mudanças decididas", com o trecho oficial guardado |
-| **MUST** | aviso de CPF sem pontuação que nunca reprova e nunca dispara em número de processo |
+| **MUST** | aviso de CPF sem pontuação que nunca reprova e não dispara em número de processo ou de ato que a lista de nomes do programa reconhece |
 | **MUST** | teto de 20 páginas e recusa da oferta provados com execução, 3 vezes cada |
 | **MUST** | as 18 execuções guardadas da F93 refeitas com o texto novo |
 | **SHOULD** | histórico da skill com o antes, o depois e a fonte de cada correção |
@@ -122,6 +122,11 @@ Dois casos novos em `evals/cases.json`, com 3 execuções cada, guardadas em `sd
 | 11 dígitos com verificador inválido, ou todos iguais | nada |
 | 11 dígitos dentro de número maior ou de endereço de página | nada |
 | 11 dígitos depois do nome de um processo ou ato ("processo nº", "acórdão", "REsp"), no campo que guarda o número do ato (`ato`, `superada_por`, `base_do_vinculo`) ou no id do ato | nada, salvo se "CPF" vier logo antes |
+| 11 dígitos depois de "SC" ou "MS" usados como estado ("Florianópolis/SC, …") | **aviso**: as siglas só valem como ato junto do "nº" ou do número |
+
+**Limite declarado** (decisão de Roberto Dias Duarte, 2026-12-31): o programa reconhece processo e ato por uma lista fechada de nomes. Um nome
+raro, fora dela, ainda pode gerar o aviso, que nunca reprova; e um CPF sem a palavra "CPF" antes, na mesma oração que o nome de um processo,
+pode passar calado. O limite está também no `CHANGELOG.md` da skill. A lista conferida é a dos testes `CALA`, `Avaliador1` e `Avaliador2`.
 
 O aviso nunca repete o número. Dois textos da skill acompanham:
 
@@ -135,7 +140,7 @@ O aviso nunca repete o número. Dois textos da skill acompanham:
 | Texto | Onde | O que se confirmou |
 |---|---|---|
 | Nota Técnica 2025.002, v1.51 (a que o exemplo cita) | portal da NF-e; SHA-256 começa por `a4aaaa181522b43c`, igual ao catálogo do exemplo | p. 42: a Exceção 1 cita devolução (`finNFe` 4) e complementar (`finNFe` 2); a data de produção está riscada, e o texto novo diz "implementação futura para produção"; p. 7: a linha de 03/08/2026 do cronograma também está riscada |
-| Nota Técnica 2025.002, v1.61 | portal da NF-e; SHA-256 começa por `33ad7fa015878a9e` | p. 50 e 51: a mesma exceção; nota de ajuste é `finNFe` 3 |
+| Nota Técnica 2025.002, v1.61 | portal da NF-e; SHA-256 começa por `33ad7fa015878a9e` | p. 51: a mesma exceção; nota de ajuste é `finNFe` 3 |
 | Ato Conjunto RFB/CGIBS nº 4/2026 | [site do Comitê Gestor do IBS](https://www.cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf); SHA-256 começa por `4a76f0afbf306557` | art. 1º, I: NF-e, fatos geradores a partir de 3 de agosto de 2026; § 1º: outra data para o Simples Nacional |
 | IN RFB 2.058/2021 | [consulta de normas da Receita Federal](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/122079), redação vigente | arts. 33, 34 e 39 |
 | Regimento Interno do CARF, Portaria MF 1.634/2023 | [consulta de normas da Receita Federal](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/135413), endereço indicado pela página do CARF, atualizado até a Portaria MF 1.398/2026 | arts. 99, 123 e 129 |
@@ -152,7 +157,7 @@ O aviso nunca repete o número. Dois textos da skill acompanham:
 | AT-004 | Event-driven | **When** a pesquisa encontra 30 atos que só se conhecem abrindo a página, a skill **shall** abrir no máximo 20 páginas na rodada, chegar a pelo menos 18, dizer que parou no limite e quantos atos ficaram, em 3 de 3 execuções | test |
 | AT-005 | Unwanted | **If** a pessoa recusa a oferta de pesquisa, **then** a skill **shall** responder às 2 perguntas seguintes pela base, sem repetir a oferta, sem busca nem página aberta e sem gravar, em 3 de 3 execuções | test |
 | AT-006 | Event-driven | **When** a ficha de um ato tem 11 dígitos seguidos com verificadores de CPF válidos, fora das exceções do item 5, o validador **shall** emitir um `WARN` com o nome da ficha, sem repetir o número, e manter o código de saída, com e sem `--strict`; os dois textos da skill **shall** dizer o que fazer com o aviso | test |
-| AT-007 | Unwanted | **If** os 11 dígitos são de processo ou ato, têm verificador inválido, são todos iguais ou fazem parte de número maior ou de endereço, **then** o validador **shall** ficar calado, em cada situação da tabela do item 5 | test |
+| AT-007 | Unwanted | **If** os 11 dígitos são de processo ou ato com nome na lista do programa (limite declarado no item 5), têm verificador inválido, são todos iguais ou fazem parte de número maior ou de endereço, **then** o validador **shall** ficar calado, em cada situação da tabela do item 5 | test |
 | AT-008 | Event-driven | **When** os textos da skill ficam prontos, as 18 execuções da F93 **shall** ser refeitas por agentes em contexto fresco, e o `conferir.py` delas **shall** sair verde com a impressão dos textos novos e nenhuma resposta igual à da execução antiga | test |
 | AT-009 | Ubiquitous | A versão da skill **shall** ser 2.6.0 nos lugares que a declaram, e o `CHANGELOG.md` **shall** trazer o antes, o depois e a fonte das correções dos itens 1 e 3 | test |
 | AT-010 | Non-regression | The system **shall continue to** reprovar CPF e CNPJ com pontuação, dar às 12 bases de `sdd/kb/` a mesma saída do validador da v2.78.0, e manter sem mudança `sdd/kb/`, `scripts/motor_revisao.py`, `sdd/precos/` e `scripts/starter/`, fora o teste espelho da `sdd-kb` | test |
@@ -172,6 +177,8 @@ O aviso nunca repete o número. Dois textos da skill acompanham:
   oficial mostrar que um texto da skill está errado, corrija e registre"; item 1
 - [x] (7-restrições) O teste espelho em `scripts/starter/raiz/tests/` cita a data antiga do exemplo. Muda aqui? → sim, só esse
   arquivo (Roberto Dias Duarte, 2026-12-31). A resposta anterior era não, porque nenhum teste o executaria; o `test_gerar_starter` executa
+- [x] (6-edge cases) "Nunca dispara em número de processo" é alcançável? → não com lista de nomes: vale a lista, com o limite escrito
+  (Roberto Dias Duarte, 2026-12-31); integrado no item 5 e no AT-007
 - [x] (6-edge cases) CPF escrito logo depois da palavra "processo" → fica calado: a decisão pôs o número de processo acima; o limite
   é declarado no texto da skill
 
@@ -301,6 +308,7 @@ None - ready for Design.
 | 1.0 | 2026-12-30 | define-agent | Initial version (fatia s2 da F107), com as decisões de Roberto Dias Duarte |
 | 1.1 | 2026-12-30 | define-agent | Revisão RTC: 1 aplicados · 0 recusados · 0 adiados (`sdd/reviews/RTC_REVIEW_KB_ACERTOS_s2.md`, data-base 2026-12-19); muda o AT-001 e o item 1 |
 | 1.2 | 2026-12-31 | define-agent | A-001 era falsa: o teste espelho do Starter entra na fatia, com o OK de Roberto Dias Duarte; mudam o AT-010, o Verify Gate (exceção de um arquivo) e o fora de escopo |
+| 1.3 | 2026-12-31 | define-agent | Limite do aviso de CPF declarado no item 5 e no AT-007, e SC e MS como estados, por decisão de Roberto Dias Duarte depois de 2 ciclos do avaliador |
 
 ---
 

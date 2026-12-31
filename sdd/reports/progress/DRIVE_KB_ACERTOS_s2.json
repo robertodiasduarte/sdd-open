@@ -51,11 +51,11 @@
  ],
  "recibos": [],
  "repeticao": {
-  "chave": "",
-  "n": 0
+  "chave": "AVALIAR_E_RELATAR||1f91b63781cfb460896682bfd878025cc10b8c3a|3bd10276126272fb9399cec858f4b261bb1df42e7fb49f5c2225398dacc67391",
+  "n": 1
  },
- "motivo": "bloqueio-humano",
- "detalhe": "o avaliador reprovou nos 2 ciclos permitidos; falta a decisão sobre o limite do aviso de CPF",
+ "motivo": "",
+ "detalhe": "",
  "parada_gate": "",
  "avisou_paradas": false
 }

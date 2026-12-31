@@ -211,15 +211,20 @@ PEDACO = re.compile(r"[^\W\d_]+|[0-9](?:[0-9./-]*[0-9])?|\n[ \t]*\n|[^\w\s]")
 NOME_DE_ATO = frozenset("""processo processos proc autos recurso recursos apelação apelações agravo agravos mandado embargos
     acórdão acórdãos súmula súmulas tema temas ação ações reclamação decisão despacho sentença resolução portaria parecer protocolo
     dossiê solução soluções auto lei leis decreto decretos instrução instruções medida emenda inquérito inquéritos notificação
-    notificações execução execuções habeas procedimento procedimentos petição ofício edital nota precatório incidente resp aresp
-    eresp rext re are adi adc ado adpf rcl hc rhc ms rms ai agint agrg edcl sc inq apn irdr iac paf nfld cda ade adn""".split())
+    notificações execução execuções habeas procedimento procedimentos petição ofício edital nota precatório incidente ato atos
+    conflito remessa reexame suspensão resp aresp eresp rext re are adi adc ado adpf rcl hc rhc rms ai agint agrg edcl inq apn irdr
+    iac paf nfld cda ade adn puil per dcomp perdcomp""".split())
 LIGACAO = frozenset("""n nº º no nos na nas em e ou o a os as de do da dos das sob número números nr num administrativo
     administrativa administrativos fiscal fiscais judicial judiciais eletrônico digital especial especiais extraordinário voluntário
     ordinário interno instrumento segurança declaração divergência consulta origem cível direta inconstitucionalidade vinculante
-    cosit disit stf stj carf trf tst cnj sei pje esaj eproc projudi digital físico virtual infração normativa provisória
-    complementar corpus coletivo coletiva""".split())
+    cosit disit stf stj carf trf tst tj trt tre rfb drj srf cnj sei pje esaj eproc projudi físico virtual infração normativa
+    provisória complementar corpus coletivo coletiva apenso apensos apensado apensados originário originários conexo conexos
+    relacionado relacionados paradigma paradigmas piloto antigo novo principal repetitivo repetitivos declaratório interpretativo
+    executivo competência necessária necessário liminar ª turma câmara seção vara região tribunal superior regional
+    federal""".split())
+ESTADO = frozenset(("sc", "ms"))   # "solução de consulta" and "mandado de segurança", but also two states
 MARCA = frozenset("n nº nr num número números".split())
-CADASTRO = frozenset("""cpf rg documento identidade cadastro cadastrada cadastrado identificada identificado inscrição inscrita
+CADASTRO = frozenset("""cpf rg oab crc documento identidade cadastro cadastrada cadastrado identificada identificado inscrição inscrita
     inscrito matrícula portador portadora""".split())
 
 
@@ -233,16 +238,23 @@ def cpf_sem_pontuacao(texto):
     """How many numbers in the record may be a CPF written without dots. The number of a case or of an act never counts,
     nor does one inside a web address. One pass over the text: `de_ato` says whether the last word or mark that decides,
     before the number, names a case or an act. `na_frase` forgives any word but those of CADASTRO, as in "recurso do
-    contribuinte nº", up to the end of the clause, and only counts when "nº" introduces the number."""
+    contribuinte nº", up to the end of the clause, and only counts when "nº" introduces the number. SC and MS name an act
+    only before "nº", or on their own right before the number: "João, Florianópolis/SC, <number>" still warns. The names are
+    a closed list: a rare one may still warn, and that is the declared limit."""
     enderecos, pedacos = [m.span() for m in ENDERECO.finditer(texto)], PEDACO.finditer(texto)
-    pedaco, anterior, de_ato, na_frase, marca = next(pedacos, None), "", False, False, False
+    pedaco, antes, anterior, de_ato, na_frase, marca = next(pedacos, None), "", "", False, False, False
     achados = comeco = visto = e = 0
     for m in ONZE.finditer(texto):
         ini = m.start()
         while pedaco and pedaco.start() < ini:
             p = pedaco.group().lower()
             marca = p in MARCA or (marca and p in (".", "°", "º", "o", ":"))
-            if p in NOME_DE_ATO:
+            if anterior in ESTADO and p not in LIGACAO and p != "|":
+                de_ato = False
+            if p in ESTADO:
+                de_ato = (anterior in ("", ".", ";", "|") or anterior[0] == "\n" or anterior in NOME_DE_ATO
+                          or (na_frase and anterior in ("no", "nos", "do", "dos")))
+            elif p in NOME_DE_ATO or (p in MARCA and anterior in ESTADO and antes != "/"):
                 de_ato = na_frase = True
             elif p == ".":   # "n." and "proc." go on; the end of a sentence does not
                 segue = anterior in ("n", "nr", "num", "proc")
@@ -253,7 +265,7 @@ def cpf_sem_pontuacao(texto):
                 na_frase = False
             elif p[0].isalpha() and p not in LIGACAO:
                 de_ato = False
-            anterior, pedaco = p, next(pedacos, None)
+            antes, anterior, pedaco = anterior, p, next(pedacos, None)
         while e < len(enderecos) and enderecos[e][1] <= ini:
             e += 1
         quebra = texto.rfind("\n", visto, ini)
