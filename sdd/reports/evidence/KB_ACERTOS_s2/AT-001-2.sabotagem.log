@@ -1,5 +1,5 @@
 $ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at001_
-# sabotagem: .agents/skills/sdd-kb/assets/example-kb-normativo/rules/UB12-10-EXC1.md: «NF-e complementar (» → «NF-e de ajuste (» (clone de HEAD 4b72e95f)
+# sabotagem: .agents/skills/sdd-kb/assets/example-kb-normativo/rules/UB12-10-EXC1.md: «NF-e complementar (» → «NF-e de ajuste (» (clone de HEAD 10d75158)
 # sem a sabotagem: exit 0
 .F.
 ======================================================================

@@ -1,5 +1,5 @@
 $ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at003_
-# sabotagem: .agents/skills/sdd-kb/references/normativo.md: «art. 129» → «art. 128» (clone de HEAD 4b72e95f)
+# sabotagem: .agents/skills/sdd-kb/references/normativo.md: «art. 129» → «art. 128» (clone de HEAD 10d75158)
 # sem a sabotagem: exit 0
 F.
 ======================================================================
@@ -12,7 +12,7 @@ Traceback (most recent call last):
 AssertionError: 'art. 129' not found in ' Regimento Interno do CARF, art. 128: obriga a administração tributária federal, desde a publicação do ato no Diário Oficial (a) ' : Súmula do CARF com ato do Ministro da Fazenda
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.019s
+Ran 2 tests in 0.025s
 
 FAILED (failures=1)
 exit 1

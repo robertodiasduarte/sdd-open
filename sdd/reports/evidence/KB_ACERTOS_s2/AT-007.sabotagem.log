@@ -1,8 +1,8 @@
-$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at007_
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at007_ -k Avaliador1
 # números fictícios de 11 dígitos ou mais ocultados neste log, para a varredura de CPF do repositório público
-# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if p in NOME_DE_ATO:» → «if False:» (clone de HEAD 4b72e95f)
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if p in NOME_DE_ATO:» → «if False:» (clone de HEAD 10d75158)
 # sem a sabotagem: exit 0
-FFFFFFFFFFF
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...
 ======================================================================
 FAIL: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='processo <cpf>')
 ----------------------------------------------------------------------
@@ -117,8 +117,215 @@ First differing element 1:
    'PASS: KB lint passed (1 concept(s), 1 pattern(s); normativo: 3 rule(s), 6 '
    'source(s), 1 table(s), 1 case(s))\n')
 
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [Processo SEI nº]
 ----------------------------------------------------------------------
-Ran 2 tests in 0.234s
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
 
-FAILED (failures=11)
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [Processo SEI]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [processo judicial eletrônico (PJe) nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [Processo PJe:]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [processo digital]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [Processo de acompanhamento especial nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [processo da 2ª Turma da DRJ/Curitiba nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [Auto de infração nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [auto de infração e imposição de multa nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [Instrução normativa nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [RHC nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [RHC]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [Lei nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [decreto n.]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [Embargos à execução nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [inquérito policial nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [notificação de lançamento n.º]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [medida provisória nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [habeas corpus número]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [e-Processo nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [Recurso voluntário do contribuinte nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [processo da parte autora nº]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_outras_formas_de_processo_e_de_ato (test_f107_kb_s2.Avaliador1.test_a1_outras_formas_de_processo_e_de_ato) [Mandado de segurança coletivo n°]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 405, in test_a1_outras_formas_de_processo_e_de_ato
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.868s
+
+FAILED (failures=34)
 exit 1

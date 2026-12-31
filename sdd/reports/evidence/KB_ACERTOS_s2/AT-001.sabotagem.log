@@ -1,5 +1,5 @@
 $ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at001_
-# sabotagem: .agents/skills/sdd-kb/assets/example-kb-normativo/quick-reference.md: «desde 2026-08-03» → «em data a definir» (clone de HEAD 4b72e95f)
+# sabotagem: .agents/skills/sdd-kb/assets/example-kb-normativo/quick-reference.md: «desde 2026-08-03» → «em data a definir» (clone de HEAD 10d75158)
 # sem a sabotagem: exit 0
 ..F
 ======================================================================
@@ -12,7 +12,7 @@ Traceback (most recent call last):
 AssertionError: 0 != 1 : quick-reference.md
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.112s
+Ran 3 tests in 0.091s
 
 FAILED (failures=1)
 exit 1

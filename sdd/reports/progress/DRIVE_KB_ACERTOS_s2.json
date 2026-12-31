@@ -29,6 +29,14 @@
    "exit": 0,
    "log": "sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r2.log",
    "impressao": "104a406aa1e833a95fb4f992e6f4a7f599593624bdd5ff367fe6c017a476ba9c"
+  },
+  {
+   "n": 3,
+   "rodada": 2,
+   "commit": "10d75158407c94fa86beef8c554f90f6b621b73a",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_ACERTOS_s2/DRIVE-gate-r3.log",
+   "impressao": "104a406aa1e833a95fb4f992e6f4a7f599593624bdd5ff367fe6c017a476ba9c"
   }
  ],
  "trocas_gate": [
