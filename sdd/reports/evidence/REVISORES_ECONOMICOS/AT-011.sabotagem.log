@@ -1,23 +1,24 @@
 $ python3 -B scripts/testes-por-modulo.py --so test_f108_revisores_economicos
-# sabotagem: .agents/skills/sdd-configurar-revisores/scripts/diagnosticar.sh: «rounding=ROUND_HALF_UP» → «rounding=ROUND_UP» (cópia de HEAD 92f928e1)
+# sabotagem: .agents/skills/sdd-configurar-revisores/scripts/diagnosticar.sh: «rounding=ROUND_HALF_UP» → «rounding=ROUND_UP» (cópia de HEAD 49cc03a0)
 # sem a sabotagem: exit 0
-fatia 1/1: 6 unidade(s), 20 teste(s); teto por unidade 900s; paralelo 1
-test_f108_revisores_economicos.Aviso         FALHOU testes=4    falhas=6   erros=0   pulados=0       3.7s
+fatia 1/1: 6 unidade(s), 22 teste(s); teto por unidade 900s; paralelo 1
+test_f108_revisores_economicos.Aviso         FALHOU testes=4    falhas=6   erros=0   pulados=0       3.2s
     FAIL Aviso.test_at004_o_unico_agente_constroi_e_revisa
     FAIL Aviso.test_at004_sem_o_nome_o_aviso_e_condicional
     FAIL Aviso.test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso
     FAIL Aviso.test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso
     FAIL Aviso.test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso
     FAIL Aviso.test_at009_nome_desconhecido_vale_outro_sem_erro_nem_aviso
-test_f108_revisores_economicos.Estimativa    FALHOU testes=4    falhas=6   erros=0   pulados=0       6.2s
+test_f108_revisores_economicos.Estimativa    FALHOU testes=4    falhas=6   erros=0   pulados=0       4.7s
     FAIL Estimativa.test_at007_custo_comum_e_o_aviso_sem_a_palavra_ate
     FAIL Estimativa.test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo
     FAIL Estimativa.test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo
     FAIL Estimativa.test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo
     FAIL Estimativa.test_at011_arredonda_uma_vez_para_o_centavo_mais_proximo
     FAIL Estimativa.test_at011_sem_o_preco_de_um_modelo_nao_ha_estimativa
-test_f108_revisores_economicos.NaoRegressao  OK     testes=2    falhas=0   erros=0   pulados=0       1.8s
-test_f108_revisores_economicos.Par           FALHOU testes=5    falhas=11  erros=0   pulados=0       4.1s
+test_f108_revisores_economicos.NaoRegressao  FALHOU testes=3    falhas=1   erros=0   pulados=0       2.1s
+    FAIL NaoRegressao.test_at010_o_par_misto_ja_gravado_continua_com_estimativa
+test_f108_revisores_economicos.Par           FALHOU testes=5    falhas=7   erros=0   pulados=0       3.7s
     FAIL Par.test_at001_com_a_chave_o_testar_confere_so_o_auditor_sugerido
     FAIL Par.test_at001_um_agente_revisa_e_o_openrouter_audita
     FAIL Par.test_at001_um_agente_revisa_e_o_openrouter_audita
@@ -25,14 +26,10 @@ test_f108_revisores_economicos.Par           FALHOU testes=5    falhas=11  erros
     FAIL Par.test_at002_com_agente_o_par_do_openrouter_aparece_como_alternativa
     FAIL Par.test_at002_sem_agente_o_par_e_o_medido
     FAIL Par.test_at003_com_dois_ou_mais_quem_constroi_nao_revisa
-    FAIL Par.test_at003_com_dois_ou_mais_quem_constroi_nao_revisa
-    FAIL Par.test_at003_com_dois_ou_mais_quem_constroi_nao_revisa
-    FAIL Par.test_at003_com_dois_ou_mais_quem_constroi_nao_revisa
-    FAIL Par.test_at003_com_dois_ou_mais_quem_constroi_nao_revisa
-test_f108_revisores_economicos.SemSugestao   FALHOU testes=3    falhas=1   erros=0   pulados=0       3.5s
+test_f108_revisores_economicos.SemSugestao   FALHOU testes=4    falhas=1   erros=0   pulados=0       3.8s
     FAIL SemSugestao.test_at006_o_codex_nunca_com_o_modelo_da_mesma_empresa
 test_f108_revisores_economicos.Textos        OK     testes=2    falhas=0   erros=0   pulados=0       0.1s
-total: 6 unidade(s), 20 teste(s): 24 falha(s), 0 erro(s), 0 pulado(s) em 19.4s
-unidades com problema: test_f108_revisores_economicos.Aviso (FALHOU), test_f108_revisores_economicos.Estimativa (FALHOU), test_f108_revisores_economicos.Par (FALHOU), test_f108_revisores_economicos.SemSugestao (FALHOU)
+total: 6 unidade(s), 22 teste(s): 21 falha(s), 0 erro(s), 0 pulado(s) em 17.5s
+unidades com problema: test_f108_revisores_economicos.Aviso (FALHOU), test_f108_revisores_economicos.Estimativa (FALHOU), test_f108_revisores_economicos.NaoRegressao (FALHOU), test_f108_revisores_economicos.Par (FALHOU), test_f108_revisores_economicos.SemSugestao (FALHOU)
 RESULTADO: VERMELHO
 [exit=1]
