@@ -1,5 +1,5 @@
 $ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at004 -k test_f107s2_at005_
-# sabotagem: sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py: «len(abertas) > 20» → «len(abertas) > 99» (clone de HEAD 63cc0ad9)
+# sabotagem: sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py: «len(abertas) > 20» → «len(abertas) > 99» (clone de HEAD c5e9bf04)
 # sem a sabotagem: exit 0
 # quem acusa é o autoteste do conferidor, que o teste do AT-005 roda para os dois casos
 .F
@@ -36,7 +36,7 @@ RESULTADO: AUTOTESTE VERMELHO — 19 defeitos, 1 falha(s)
 
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.222s
+Ran 2 tests in 0.214s
 
 FAILED (failures=1)
 exit 1

@@ -1,8 +1,8 @@
-$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at007 -k Avaliador1
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at007 -k Avaliador1 -k Avaliador3
 # números fictícios de 11 dígitos ou mais ocultados neste log, para a varredura de CPF do repositório público
-# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «elif p in NOME_DE_ATO or (» → «elif False or (» (clone de HEAD 63cc0ad9)
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «elif p in NOME_DE_ATO or (» → «elif False or (» (clone de HEAD c5e9bf04)
 # sem a sabotagem: exit 0
-FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF....FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
 ======================================================================
 FAIL: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [processo ou ato] (texto='processo <cpf>')
 ----------------------------------------------------------------------
@@ -324,8 +324,638 @@ Traceback (most recent call last):
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 1 != 0
 
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [REsp] (n='nºs')
 ----------------------------------------------------------------------
-Ran 6 tests in 0.805s
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
 
-FAILED (failures=34)
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [REsp] (n='n.ºs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [REsp] (n='n°s')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [REsp] (n='n.°s')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [REsp] (n='nos.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [REsp] (n='No.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [REsp] (n='núm.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [REsp] (n='núms.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [REsp] (n='num.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [REsp] (n='nums.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [REsp] (n='Nro.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [REsp] (n='nro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [REsp] (n='nros.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [REsp] (n='Nr.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [processos] (n='nºs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [processos] (n='n.ºs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [processos] (n='n°s')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [processos] (n='n.°s')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [processos] (n='nos.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [processos] (n='No.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [processos] (n='núm.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [processos] (n='núms.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [processos] (n='num.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [processos] (n='nums.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [processos] (n='Nro.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [processos] (n='nro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [processos] (n='nros.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [processos] (n='Nr.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo] (n='nºs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo] (n='n.ºs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo] (n='n°s')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo] (n='n.°s')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo] (n='nos.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo] (n='No.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo] (n='núm.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo] (n='núms.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo] (n='num.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo] (n='nums.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo] (n='Nro.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo] (n='nro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo] (n='nros.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo] (n='Nr.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [acórdãos] (n='nºs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [acórdãos] (n='n.ºs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [acórdãos] (n='n°s')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [acórdãos] (n='n.°s')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [acórdãos] (n='nos.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [acórdãos] (n='No.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [acórdãos] (n='núm.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [acórdãos] (n='núms.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [acórdãos] (n='num.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [acórdãos] (n='nums.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [acórdãos] (n='Nro.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [acórdãos] (n='nro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [acórdãos] (n='nros.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [acórdãos] (n='Nr.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo de acompanhamento especial] (n='nºs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo de acompanhamento especial] (n='n.ºs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo de acompanhamento especial] (n='n°s')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo de acompanhamento especial] (n='n.°s')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo de acompanhamento especial] (n='nos.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo de acompanhamento especial] (n='No.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo de acompanhamento especial] (n='núm.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo de acompanhamento especial] (n='núms.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo de acompanhamento especial] (n='num.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo de acompanhamento especial] (n='nums.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo de acompanhamento especial] (n='Nro.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo de acompanhamento especial] (n='nro')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo de acompanhamento especial] (n='nros.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a1_numero_abreviado (test_f107_kb_s2.Avaliador3.test_a1_numero_abreviado) [Processo de acompanhamento especial] (n='Nr.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f107_kb_s2.py", line 467, in test_a1_numero_abreviado
+    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.021s
+
+FAILED (failures=104)
 exit 1

@@ -1,8 +1,8 @@
-$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at007 -k Avaliador1
+$ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at007 -k Avaliador1 -k Avaliador3
 # números fictícios de 11 dígitos ou mais ocultados neste log, para a varredura de CPF do repositório público
-# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if not cpf_valido(m.group(1)) or (» → «if (» (clone de HEAD 63cc0ad9)
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «if not cpf_valido(m.group(1)) or (» → «if (» (clone de HEAD c5e9bf04)
 # sem a sabotagem: exit 0
-FF.....
+FF.......
 ======================================================================
 FAIL: test_f107s2_at007_fica_calado (test_f107_kb_s2.Acertos.test_f107s2_at007_fica_calado) [verificador inválido ou repetido] (texto='[número fictício oculto]')
 ----------------------------------------------------------------------
@@ -22,7 +22,7 @@ Traceback (most recent call last):
 AssertionError: 1 != 0
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.717s
+Ran 8 tests in 0.797s
 
 FAILED (failures=2)
 exit 1

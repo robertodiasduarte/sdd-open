@@ -1,5 +1,5 @@
 $ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at006 -k Avaliador2
-# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «ESTADO = frozenset(("sc", "ms"))» → «ESTADO = frozenset()» (clone de HEAD 63cc0ad9)
+# sabotagem: .agents/skills/sdd-kb/scripts/validate_kb.py: «ESTADO = frozenset(("sc", "ms"))» → «ESTADO = frozenset()» (clone de HEAD c5e9bf04)
 # sem a sabotagem: exit 0
 # o Design cita a linha antes da revisão do código; a troca é a mesma: pular todo número
 ....FFFFFFFFF...
@@ -85,7 +85,7 @@ Traceback (most recent call last):
 AssertionError: 1 != 0
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.583s
+Ran 8 tests in 0.806s
 
 FAILED (failures=9)
 exit 1

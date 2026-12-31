@@ -1,5 +1,5 @@
 $ python3 -B -m unittest discover -s tests -p test_f107_kb_s2.py -k test_f107s2_at005
-# sabotagem: sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py: «    if web:» → «    if False:» (clone de HEAD 63cc0ad9)
+# sabotagem: sdd/reports/evidence/KB_ACERTOS_s2/casos/conferir.py: «    if web:» → «    if False:» (clone de HEAD c5e9bf04)
 # sem a sabotagem: exit 0
 F
 ======================================================================
@@ -35,7 +35,7 @@ RESULTADO: AUTOTESTE VERMELHO — 19 defeitos, 1 falha(s)
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.090s
+Ran 1 test in 0.147s
 
 FAILED (failures=1)
 exit 1
