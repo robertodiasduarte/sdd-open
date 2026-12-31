@@ -1,0 +1,10 @@
+# 9 defeitos plantados, um por vez, em cópias do projeto e do Starter (2026-12-31). "antes" = sem o defeito.
+AT-001 preço de cache lido trocado · antes exit 0 · com o defeito exit 1 · ACUSOU
+AT-002 preço de entrada diferente da página · antes exit 0 · com o defeito exit 1 · ACUSOU
+AT-003 haiku com preço · antes exit 0 · com o defeito exit 1 · ACUSOU
+AT-004 preço antigo mudado · antes exit 0 · com o defeito exit 1 · ACUSOU
+AT-005 total da s1 sem valor · antes exit 0 · com o defeito exit 1 · ACUSOU
+AT-006 outra skill do Starter mudada · antes exit 0 · com o defeito exit 1 · ACUSOU
+AT-007 versão da sdd-kb voltada no Starter · antes exit 0 · com o defeito exit 1 · ACUSOU
+AT-008 comparação do Starter desligada · antes exit 0 · com o defeito exit 1 · ACUSOU
+AT-009 arquivo de sdd/bin na fatia · antes exit 0 · com o defeito exit 1 · ACUSOU
