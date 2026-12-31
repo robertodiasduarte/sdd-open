@@ -565,7 +565,7 @@ corte: v2.31.1
 
 ## F106 Eval dos revisores externos (sdd-eval-review)
 - features: SDD_EVAL_REVIEW
-- proxima: /sdd-brainstorm: conjunto de casos e prova do papel de revisor; decidir o que compartilhar com a F90
+- proxima: /sdd-define da s4: conversa guiada para medir e escolher os modelos da revisão; só depois da F108
 - por que: trocar o modelo de um revisor hoje depende de teste à mão: em 10 diffs, os modelos baratos quase não reencontraram os defeitos conhecidos, e nada no método mede isso
 - esforco: elefante
 - branch: sdd-eval-review
@@ -583,3 +583,4 @@ corte: v2.31.1
 - proxima: /sdd-brainstorm: caminho do meio, reserva por papel, limite mensal e trava do revisor pago; preços e par sugerido esperam a F106
 - por que: quem tem um agente só não vê o caminho mais barato, e um revisor pago no comando passa por cima da configuração sem avisar
 - esforco: girafa
+- branch: revisores-economicos
