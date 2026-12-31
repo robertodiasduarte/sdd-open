@@ -1,0 +1,27 @@
+feature_id: SDD_EVAL_REVIEW
+feature_codigo: F106.1
+slice_id: s3
+data: 2026-12-31
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-010 com teste e o antes gravado; 14 de 14 sabotagens pegas; Verify Gate da s3 e da s2 exit 0; 60 achados e 60 pares provados por execução; auditor (3 modelos), desempate (2) e leitor da folha (2) medidos por US$ 4,10; revisão externa do código em 5 rodadas, sem grave que proceda na última"
+descricao: "o programa da prova passa a medir quem confere o revisor externo. Auditor: o deepseek-v4-flash, o de hoje, acertou 41 de 60 e derrubou 7 dos 30 achados verdadeiros; a regra recomenda o qwen3.7-plus (55 de 60). Desempate: o claude-opus-5-5, o de hoje, acertou 59 de 60, sem diferença comprovada para o qwen3.7-plus (57). Leitor da folha: claude-opus-5-6 e claude-sonnet-5-6 com 60 de 60. Nenhum modelo configurado muda"
+deploy: no-op
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261231-130633 sha256=140041843f11bf8f950ebd47345e48aefdc2d39b4c4e4c281c71b1295598f439 diversidade=vendor"
+revisao_design: "concluída rodada=D3 design_sha256=d25f3fc57dab6605b3d5ca412def2b7e443dde07f80117b8e84047a801e6b876"
+avisos:
+  - "fatia 3 de 4 da F106: falta a skill com conversa guiada (s4)"
+  - "o auditor de hoje reprovou nos cortes da regra; a troca espera a decisão do mantenedor"
+  - "os textos dos achados e dos pares foram escritos por um modelo da família claude, a mesma do desempate de hoje e dos dois leitores"
+  - "os dois leitores bateram no teto (60 de 60): a prova aprova os dois, mas não separa um do outro"
+  - "o auditor foi medido com um achado por vez; na revisão, costuma julgar cerca de 3 juntos"
+  - "rodada 4 da revisão do código: 1 médio certo, anotado para a s4 (prova editada à mão com valor de outro tipo encerra com erro interno, antes de chamar qualquer modelo)"
+  - "o programa não avisa quando o modelo por trás do nome genérico claude muda no meio da medida; aconteceu no desempate, e a medida foi repetida com o modelo fixo; o aviso fica para a s4"
+  - "o Verify Gate da s2 falhou uma vez, com a máquina muito carregada, e 60 repetições passaram; causa não encontrada"
+  - "gate-baseline inconclusivo: a cópia que ele cria não tem a origin/main"
+  - "sem versão nova: o release.yml não dispara com estes arquivos; o publish-gate.yml roda a suíte no push da main; o programa e os testes entram no pacote na próxima versão"
+  - "sem Windows neste computador: o publish-gate.yml do push confere"
+  - "modelos sem preço em sdd/precos: claude-opus-5-6 e claude-sonnet-5-6; o custo da sessão sai n/d"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios (o sdd/config.yaml desta pasta é local e só liga o encadeamento)"
