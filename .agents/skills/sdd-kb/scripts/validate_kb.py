@@ -203,17 +203,24 @@ CPF_CNPJ = re.compile(r"(?<!\d)(?:\d{3}\.\d{3}\.\d{3}-\d{2}"
 # Eleven digits in a row, on their own: not part of a longer or formatted number, nor of a code such as AC12345.
 ONZE = re.compile(r"(?<![0-9])(?<![0-9][./-])(?:(?<![^\W\d_])|(?<=[Cc][Pp][Ff]))([0-9]{11})(?![0-9]|[./-][0-9]|[^\W\d_])")
 ROTULO_CPF = re.compile(r"cpf[^\w\n]*(?:n[ºo°.]*[^\w\n]*)?\Z", re.I)
-ENDERECO = re.compile(r"(?:https?://|www\.)\S*", re.I)
+ENDERECO = re.compile(r"(?:(?:https?:)?//|www\.|(?<![\w.-])(?:[a-z0-9-]+\.)+[a-z]{2,}(?::[0-9]+)?[/?#])\S*", re.I)
 CAMPO_DO_ATO = re.compile(r"(?:ato|superada_por|base_do_vinculo)[ \t]*:")
 PEDACO = re.compile(r"[^\W\d_]+|[0-9](?:[0-9./-]*[0-9])?|\n[ \t]*\n|[^\w\s]")
-# What a case or an act is called, and the words that may stand between that name and its number.
+# What a case or an act is called, the words that may stand between that name and its number, the marks that introduce a
+# number ("nº"), and the words for a register of people: after one of these, "nº" is the number of a person, not of the case.
 NOME_DE_ATO = frozenset("""processo processos proc autos recurso recursos apelação apelações agravo agravos mandado embargos
     acórdão acórdãos súmula súmulas tema temas ação ações reclamação decisão despacho sentença resolução portaria parecer protocolo
-    dossiê solução soluções resp aresp eresp re are adi adc ado adpf rcl hc ms rms ai agint agrg edcl sc""".split())
+    dossiê solução soluções auto lei leis decreto decretos instrução instruções medida emenda inquérito inquéritos notificação
+    notificações execução execuções habeas procedimento procedimentos petição ofício edital nota precatório incidente resp aresp
+    eresp rext re are adi adc ado adpf rcl hc rhc ms rms ai agint agrg edcl sc inq apn irdr iac paf nfld cda ade adn""".split())
 LIGACAO = frozenset("""n nº º no nos na nas em e ou o a os as de do da dos das sob número números nr num administrativo
     administrativa administrativos fiscal fiscais judicial judiciais eletrônico digital especial especiais extraordinário voluntário
     ordinário interno instrumento segurança declaração divergência consulta origem cível direta inconstitucionalidade vinculante
-    cosit disit stf stj carf trf tst""".split())
+    cosit disit stf stj carf trf tst cnj sei pje esaj eproc projudi digital físico virtual infração normativa provisória
+    complementar corpus coletivo coletiva""".split())
+MARCA = frozenset("n nº nr num número números".split())
+CADASTRO = frozenset("""cpf rg documento identidade cadastro cadastrada cadastrado identificada identificado inscrição inscrita
+    inscrito matrícula portador portadora""".split())
 
 
 def cpf_valido(d):
@@ -225,19 +232,26 @@ def cpf_valido(d):
 def cpf_sem_pontuacao(texto):
     """How many numbers in the record may be a CPF written without dots. The number of a case or of an act never counts,
     nor does one inside a web address. One pass over the text: `de_ato` says whether the last word or mark that decides,
-    before the number, names a case or an act."""
+    before the number, names a case or an act. `na_frase` forgives any word but those of CADASTRO, as in "recurso do
+    contribuinte nº", up to the end of the clause, and only counts when "nº" introduces the number."""
     enderecos, pedacos = [m.span() for m in ENDERECO.finditer(texto)], PEDACO.finditer(texto)
-    pedaco, anterior, de_ato = next(pedacos, None), "", False
+    pedaco, anterior, de_ato, na_frase, marca = next(pedacos, None), "", False, False, False
     achados = comeco = visto = e = 0
     for m in ONZE.finditer(texto):
         ini = m.start()
         while pedaco and pedaco.start() < ini:
             p = pedaco.group().lower()
+            marca = p in MARCA or (marca and p in (".", "°", "º", "o", ":"))
             if p in NOME_DE_ATO:
-                de_ato = True
+                de_ato = na_frase = True
             elif p == ".":   # "n." and "proc." go on; the end of a sentence does not
-                de_ato = de_ato and anterior in ("n", "nr", "num", "proc")
-            elif p in ";!?" or p[0] == "\n" or (p[0].isalpha() and p not in LIGACAO):
+                segue = anterior in ("n", "nr", "num", "proc")
+                de_ato, na_frase = de_ato and segue, na_frase and segue
+            elif p in ";!?" or p[0] == "\n" or p in CADASTRO:
+                de_ato = na_frase = False
+            elif p == ",":
+                na_frase = False
+            elif p[0].isalpha() and p not in LIGACAO:
                 de_ato = False
             anterior, pedaco = p, next(pedacos, None)
         while e < len(enderecos) and enderecos[e][1] <= ini:
@@ -247,7 +261,7 @@ def cpf_sem_pontuacao(texto):
         if not cpf_valido(m.group(1)) or (e < len(enderecos) and enderecos[e][0] < ini):
             continue
         rotulado = ROTULO_CPF.search(texto[max(0, ini - 200):ini])
-        if rotulado or not (de_ato or CAMPO_DO_ATO.match(texto, comeco)):
+        if rotulado or not (de_ato or (na_frase and marca) or CAMPO_DO_ATO.match(texto, comeco)):
             achados += 1
     return achados
 

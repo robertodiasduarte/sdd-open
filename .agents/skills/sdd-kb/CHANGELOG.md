@@ -21,7 +21,8 @@ um CPF sem pontuação (F107).
   artigo e com a nota "não relido na fonte oficial". Depois: arts. 99, 123, § 4º, e 129 do Regimento (Portaria MF 1.634/2023) e arts. 33,
   I, e 39, § 2º, da IN, lidos em 2026-12-30 na consulta de normas da Receita Federal. O valor de `vincula` não mudou em nenhuma linha.
 - **CPF sem pontuação na ficha do ato:** 11 dígitos seguidos com dígitos verificadores de CPF geram `WARN`, sem reprovar, nem com
-  `--strict`. Número de processo ou de ato não gera aviso. CPF e CNPJ com pontuação continuam reprovando.
+  `--strict`. Número de processo ou de ato não gera aviso, nem número dentro de endereço, com ou sem `https:`. Limite: um CPF sem a
+  palavra "CPF" antes, na mesma oração que o nome de um processo ("recurso do contribuinte nº"), pode passar calado. CPF e CNPJ com pontuação continuam reprovando.
 - Aviso nas referências: lacuna escrita com "pendente de revisão" na linha "Última pesquisa" faz o `--strict` recusar uma base
   assinada.
 - Dois casos novos em `evals/cases.json`, com execução: o teto de 20 páginas por rodada e a recusa da oferta de pesquisa.

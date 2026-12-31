@@ -392,5 +392,37 @@ class RevisaoExterna3(ComExemplo):
         self.assertEqual(self.renomeia(V, f"Ver {V}."), [])
 
 
+class Avaliador1(unittest.TestCase):
+    """Ciclo 1 do avaliador (A1 e A2) e R1 da rodada 4 da revisão externa."""
+
+    def test_a1_outras_formas_de_processo_e_de_ato(self):
+        for antes in ("Processo SEI nº", "Processo SEI", "processo judicial eletrônico (PJe) nº", "Processo PJe:", "processo digital",
+                      "Processo de acompanhamento especial nº", "processo da 2ª Turma da DRJ/Curitiba nº", "Auto de infração nº",
+                      "auto de infração e imposição de multa nº", "Instrução normativa nº", "RHC nº", "RHC", "Lei nº",
+                      "decreto n.", "Embargos à execução nº", "inquérito policial nº", "notificação de lançamento n.º",
+                      "medida provisória nº", "habeas corpus número", "e-Processo nº", "Recurso voluntário do contribuinte nº", "processo da parte autora nº", "Mandado de segurança coletivo n°"):
+            with self.subTest(antes):
+                self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 0)
+
+    def test_a1_pessoa_na_mesma_frase_continua_avisando(self):
+        for antes in ("processo do contribuinte inscrito sob o nº", "No processo, João, inscrito sob o nº", "Acórdão. Autor nº",
+                      "processo de JOÃO SILVA", "O processo foi movido por Maria", "Processo encerrado. Inscrição nº",
+                      "Lei aplicada; inscrição nº", "No processo, o contribuinte nº", "recurso do portador do documento nº", "processo SEI do CPF nº"):
+            with self.subTest(antes):
+                self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{antes} {V}"), 1)
+
+    def test_a2_endereco_sem_https(self):
+        for antes in ("scon.stj.jus.br/doc/", "(//tribunal.jus.br/consulta?id=", "carf.fazenda.gov.br:8080/p?n=", "SCON.STJ.JUS.BR/x#"):
+            with self.subTest(antes):
+                self.assertEqual(validate_kb.cpf_sem_pontuacao(antes + V), 0)
+        for texto in (f"ver scon.stj.jus.br/doc e {V}", f"fim da frase.João {V}", f"stj.jus.br {V}"):
+            self.assertEqual(validate_kb.cpf_sem_pontuacao(texto), 1, texto.replace(V, "<cpf>"))
+
+    def test_a2_endereco_continua_linear(self):
+        t = time.monotonic()
+        validate_kb.cpf_sem_pontuacao("a." * 200000 + " " + "a-" * 200000 + " " + "processo x nº " * 50000 + V)
+        self.assertLess(time.monotonic() - t, 20)
+
+
 if __name__ == "__main__":
     unittest.main()
