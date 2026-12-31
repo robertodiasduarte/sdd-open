@@ -42,10 +42,10 @@ Rodada 3, mesmo revisor e auditor, sobre o código com as 24 execuções prontas
 
 revisor2: dispensado rodada=3 — sem superfície de risco
 
-Rodada 4, uma a mais que o limite de 3, autorizada por Roberto Dias Duarte em 2026-12-31 para que os consertos da rodada 3 também fossem lidos. Mesmo revisor e auditor, sobre o código final já junto com a main. 0 graves e 1 médio, em que os dois concordaram. O médio procede e não foi corrigido: mudar o código pediria uma quinta leitura.
+Rodada 4, uma a mais que o limite de 3, autorizada por Roberto Dias Duarte em 2026-12-31 para que os consertos da rodada 3 também fossem lidos. Mesmo revisor e auditor, sobre o código final já junto com a main. 0 graves e 1 médio, em que os dois concordaram. O avaliador achou o mesmo defeito, mais amplo (`sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-0919.md`, A2), e os dois foram corrigidos juntos, com os testes da classe `Avaliador1`.
 
 | achado | sev | veredito | rodada | evidência | dano | revisão | classe |
 |---|---|---|---|---|---|---|---|
-| R1 | MED | REBATIDA_ESCOPO | rodada=4 | procede: endereço escrito sem `https:` (`//tribunal…`) com 11 dígitos de verificador válido gera um aviso a mais, que nunca reprova; registrado para a s3 em `sdd/handoffs/HANDOFF_KB_ACERTOS.md`, seção Falta | nao | EXTERNAL_REVIEW_20261231-084538 | — |
+| R1 | MED | APLICADA | rodada=4 | teste: `test_a2_endereco_sem_https` · endereço sem `https:` também cala o aviso | nao | EXTERNAL_REVIEW_20261231-084538 | — |
 
 revisor2: dispensado rodada=4 — sem superfície de risco

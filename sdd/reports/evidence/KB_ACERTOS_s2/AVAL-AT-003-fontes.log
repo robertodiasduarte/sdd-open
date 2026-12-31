@@ -1,0 +1,52 @@
+$ shasum -a 256 v151.pdf v161.pdf v162.pdf ato4b.pdf | cut -c1-16; pdftotext -f 42 -l 42 -layout v151.pdf - | sed -n '/UB12-10/,/UB13-10/p'; leitura das duas normas no navegador (consulta de normas da Receita Federal)
+a4aaaa181522b43c v151.pdf
+33ad7fa015878a9e v161.pdf
+31e2a73c09055732 v162.pdf
+4a76f0afbf306557 ato4b.pdf
+ UB12-10     55/65 Não informado grupo de imposto IBS e CBS (grupo: det/imposto/IBSCBS)                           Obrig. 1115 Rejeição: Grupo IBSCBS não informado [nItem: 999]
+                   Exceção 1: Não se aplica à NFe de devolução de mercadorias (tag: finNFe = 4) ou NFe
+                       complementar (tag: finNFe = 2) que referencia NFe com data de emissão anterior a
+                       2026 2027.
+                   Exceção 2: Não se aplica caso informado campo cProdANP (id: LA02) e produto está
+                       presente na Tabela de Combustíveis Sujeitos à Tributação Monofásica (coluna
+                       cProdANP).
+                   Observação 1: implementação em homologação para NFe com data de emissão maior
+                       ou igual a 01/07/2026 e emitente com CRT 3=Regime Normal.
+                   Observação 2: implementação em produção para NFe com data de emissão maior ou
+                       igual a 03/08/2026 e emitente com CRT 3=Regime Normal.
+                   Observação 3: implementação em produção para emitente com CRT com 1=Simples
+                       Nacional, 2=Simples Nacional, excesso sublimite de receita bruta ou 4=Simples
+                       Nacional - Microempreendedor Individual – MEI a partir 04/01/2027.
+                   Observação 2: implementação futura para produção.
+                   Observação 3: Tabela de Combustíveis Sujeitos à Tributação Monofásica publicada na
+                       aba “Documentos”, opção “Diversos” do Portal Nacional da Nota Fiscal Eletrônica.
+ UB13-10     55/65 Se informada a tag CST do IBS/CBS (tag: IBSCBS/CST):                                           Obrig. 1020 Rejeição: CST do IBS/CBS informado inexistente
+-- v1.62 (24/12/2026)
+ UB12-10     55/65 Não informado grupo de imposto IBS e CBS (grupo: det/imposto/IBSCBS)                      Obrig. 1115 Rejeição: Grupo IBSCBS não informado [nItem: 999]
+                   Exceção 1: Não se aplica à NFe de devolução de mercadorias (tag: finNFe = 4) ou NFe
+                       complementar (tag: finNFe = 2) que referencia NFe com data de emissão anterior a
+                       2027.
+                       Nota: No caso de NF-e de Devolução de mercadorias (tag: finNFe = 4), a chave de
+                           acesso pode estar referenciada no cabeçalho (grupo: NFref, id: BA01) ou no item
+                           (grupo: DFeReferenciado, id: VC01).
+                   Exceção 2: Não se aplica caso informado campo cProdANP (id: LA02) e produto está
+                       presente na Tabela de Combustíveis Sujeitos à Tributação Monofásica (coluna
+                       cProdANP).
+                   Observação 1: implementação em homologação para NFe com data de emissão maior
+                       ou igual a 01/07/2026 e emitente com CRT 3=Regime Normal.
+                   Observação 2: implementação futura para produção.
+                   Observação 3: Tabela de Combustíveis Sujeitos à Tributação Monofásica publicada na
+                       aba “Documentos”, opção “Diversos” do Portal Nacional da Nota Fiscal Eletrônica.
+ UB13-10     55/65 Se informada a tag CST do IBS/CBS (tag: IBSCBS/CST):                                      Obrig. 1020 Rejeição: CST do IBS/CBS informado inexistente
+              I - Nota Fiscal Eletrônica - NF-e, modelo 55: 3 de agosto de 2026;
+              II - Nota Fiscal de Consumidor Eletrônica - NFC-e, modelo 65: 3 de agosto de 2026;
+              III - Nota Fiscal de Serviços Eletrônica - NFS-e:
+--
+            § 1º Para os contribuintes optantes pelo Simples Nacional, a obrigatoriedade de emissão
+dos documentos de que tratam os incisos do caput deste artigo iniciar-se-á em 1º de janeiro de 2027.
+               § 2º A obrigatoriedade de emissão do documento fiscal de que trata o inciso I do caput
+122079 :: Art. 33. As soluções de consulta proferidas pela Cosit, a partir da data de sua publicação: I - têm efeito vinculante no âmbito da RFB; e II - respaldam o sujeito passivo que as aplicar, ainda que não seja o respectivo consulente, desde que se enquadre na hipótese por elas abrangida, sem prejuízo da verificação de seu efetivo enquadramento pela autoridade fiscal em procedimento de fiscalização. Seção IV Da Solução de Consulta Vinculada Art. 34. Caso exista solução de consulta com o mesmo objeto de consulta formulada, pendente de análise, esta será solucionada por meio de solução de consulta vinculada, proferida p
+122079 :: Art. 39. O recurso especial e a representação de divergência serão decididos pela Cosit por meio de solução de divergência. § 1º Reconhecida a divergência, será editado ato específico, de caráter geral, uniformizando o entendimento, com efeitos a partir da data da ciência ao destinatário da solução reformada. § 2º A solução de divergência possui efeito vinculante, nos termos do art. 33. § 3º Aplica-se à solução de divergência, no que couber, o disposto no art. 30. § 4º Caso exista solução de divergência com o mesmo objeto de consulta formulada, pendente de análise, esta será solucionada por meio de solução de con
+135413 :: Art. 99. As decisões de mérito transitadas em julgado, proferidas pelo Supremo Tribunal Federal, ou pelo Superior Tribunal de Justiça em matéria infraconstitucional, na sistemática da repercussão geral ou dos recursos repetitivos, deverão ser reproduzidas pelos conselheiros no julgamento dos recursos no âmbito do CARF. Parágrafo único. O disposto no caput não se aplica nos casos em que houver recurso extraordinário, com repercussão geral reconhecida, pendente de julgamento pelo Supremo Tribunal Federal, sobre o mesmo tema decidido pelo Superior Tribunal de Justiça, na sistemática dos recursos repetitivos. Art. 10
+135413 :: § 4º As Súmula de Jurisprudência do CARF deverão ser observadas nas decisões dos órgãos julgadores referidos nos incisos I e II do caput do art. 25 do Decreto nº 70.235, de 1972 . Art. 124. Qualquer conselheiro de Turma da Câmara Superior de Recursos Fiscais poderá propor enunciado de súmula, que trate de matéria de competência da respectiva turma, correspondente a tese por ela adotada em três acórdãos concordantes proferidos por unanimidade ou maioria. §1º O Presidente da Turma da Câmara Superior de Recursos Fiscais dará à proposta a seguinte tramitação: I - encaminhará ao Presidente do CARF se a matéria a ser s
+135413 :: Art. 129. O Ministro de Estado da Fazenda poderá, por proposta do Presidente do CARF, do Procurador-Geral da Fazenda Nacional, do Secretário Especial da Receita Federal do Brasil ou de Presidente de Confederação representativa de categoria econômica ou profissional habilitada à indicação de conselheiros, atribuir à súmula do CARF, ou à Resolução do Pleno, efeito vinculante em relação à Administração Tributária Federal. § 1º A proposta de que trata o caput será encaminhada por intermédio do Presidente do CARF. § 2º A vinculação da Administração Tributária Federal na forma prevista no caput dar-se-á a partir da pub
