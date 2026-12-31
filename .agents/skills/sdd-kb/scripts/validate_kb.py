@@ -214,7 +214,9 @@ NOME_DE_ATO = frozenset("""processo processos proc autos recurso recursos apela�
     notificações execução execuções habeas procedimento procedimentos petição ofício edital nota precatório incidente ato atos
     conflito remessa reexame suspensão resp aresp eresp rext re are adi adc ado adpf rcl hc rhc rms ai agint agrg edcl inq apn irdr
     iac paf nfld cda ade adn puil per dcomp perdcomp""".split())
-LIGACAO = frozenset("""n nº º no nos na nas em e ou o a os as de do da dos das sob número números nr num administrativo
+ABREVIADO = frozenset("n nº nr num núm nro nros nums núms no nos".split())   # "n.", "No.", "núm."
+MARCA = frozenset("n nº nºs nr nro nros num nums núm núms número números".split())
+LIGACAO = MARCA | frozenset("""º ºs s no nos na nas em e ou o a os as de do da dos das sob administrativo
     administrativa administrativos fiscal fiscais judicial judiciais eletrônico digital especial especiais extraordinário voluntário
     ordinário interno instrumento segurança declaração divergência consulta origem cível direta inconstitucionalidade vinculante
     cosit disit stf stj carf trf tst tj trt tre rfb drj srf cnj sei pje esaj eproc projudi físico virtual infração normativa
@@ -223,7 +225,6 @@ LIGACAO = frozenset("""n nº º no nos na nas em e ou o a os as de do da dos das
     executivo competência necessária necessário liminar ª turma câmara seção vara região tribunal superior regional
     federal""".split())
 ESTADO = frozenset(("sc", "ms"))   # "solução de consulta" and "mandado de segurança", but also two states
-MARCA = frozenset("n nº nr num número números".split())
 CADASTRO = frozenset("""cpf rg oab crc documento identidade cadastro cadastrada cadastrado identificada identificado inscrição inscrita
     inscrito matrícula portador portadora""".split())
 
@@ -248,7 +249,7 @@ def cpf_sem_pontuacao(texto):
         ini = m.start()
         while pedaco and pedaco.start() < ini:
             p = pedaco.group().lower()
-            marca = p in MARCA or (marca and p in (".", "°", "º", "o", ":"))
+            marca = p in MARCA or (marca and p in (".", "°", "º", "ºs", "o", "s", ":")) or (p == "." and anterior in ("no", "nos"))
             if anterior in ESTADO and p not in LIGACAO and p != "|":
                 de_ato = False
             if p in ESTADO:
@@ -257,7 +258,7 @@ def cpf_sem_pontuacao(texto):
             elif p in NOME_DE_ATO or (p in MARCA and anterior in ESTADO and antes != "/"):
                 de_ato = na_frase = True
             elif p == ".":   # "n." and "proc." go on; the end of a sentence does not
-                segue = anterior in ("n", "nr", "num", "proc")
+                segue = anterior in ABREVIADO or anterior == "proc"
                 de_ato, na_frase = de_ato and segue, na_frase and segue
             elif p in ";!?" or p[0] == "\n" or p in CADASTRO:
                 de_ato = na_frase = False
@@ -268,12 +269,13 @@ def cpf_sem_pontuacao(texto):
             antes, anterior, pedaco = anterior, p, next(pedacos, None)
         while e < len(enderecos) and enderecos[e][1] <= ini:
             e += 1
+        de_ato = de_ato or (na_frase and marca)   # and the next number of the same list goes with it
         quebra = texto.rfind("\n", visto, ini)
         comeco, visto = (quebra + 1 if quebra >= 0 else comeco), ini
         if not cpf_valido(m.group(1)) or (e < len(enderecos) and enderecos[e][0] < ini):
             continue
         rotulado = ROTULO_CPF.search(texto[max(0, ini - 200):ini])
-        if rotulado or not (de_ato or (na_frase and marca) or CAMPO_DO_ATO.match(texto, comeco)):
+        if rotulado or not (de_ato or CAMPO_DO_ATO.match(texto, comeco)):
             achados += 1
     return achados
 

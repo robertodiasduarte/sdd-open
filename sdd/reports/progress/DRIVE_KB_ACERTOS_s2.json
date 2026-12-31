@@ -59,11 +59,11 @@
  ],
  "recibos": [],
  "repeticao": {
-  "chave": "",
-  "n": 0
+  "chave": "AVALIAR_E_RELATAR||78f110f6cddf417c7c494c05328ca6f3b98276f0|3bd10276126272fb9399cec858f4b261bb1df42e7fb49f5c2225398dacc67391",
+  "n": 1
  },
- "motivo": "bloqueio-humano",
- "detalhe": "o avaliador reprovou também no 3º ciclo, por abreviaturas de número; falta a decisão de corrigir e conferir de novo",
+ "motivo": "",
+ "detalhe": "",
  "parada_gate": "",
  "avisou_paradas": false
 }

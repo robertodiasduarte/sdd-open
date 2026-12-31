@@ -451,8 +451,29 @@ class Avaliador2(unittest.TestCase):
 
     def test_a2_o_limite_esta_escrito(self):
         secao = junto(ler("CHANGELOG.md").split("## 2.6.0 ", 1)[1].split("\n## ", 1)[0])
-        for trecho in ("lista de nomes", "nome fora dela ainda pode gerar o aviso", "pode passar calado"):
+        for trecho in ("lista de nomes e de formas de escrever", "o que está fora dela ainda pode gerar o aviso", "pode passar calado"):
             self.assertIn(trecho, secao)
+
+
+class Avaliador3(unittest.TestCase):
+    """Ciclo 3 do avaliador: "número" abreviado de outros jeitos."""
+
+    NUMERO = ("nºs", "n.ºs", "n°s", "n.°s", "nos.", "No.", "núm.", "núms.", "num.", "nums.", "Nro.", "nro", "nros.", "Nr.")
+
+    def test_a1_numero_abreviado(self):
+        for nome in ("REsp", "processos", "Processo", "acórdãos", "Processo de acompanhamento especial"):
+            for n in self.NUMERO:
+                with self.subTest(nome, n=n):
+                    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V}"), 0)
+                    self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{nome} {n} {V} e {W}"), 0)
+
+    def test_a1_abreviatura_nao_esconde_o_cpf(self):
+        for n in self.NUMERO:
+            with self.subTest(n):
+                self.assertEqual(validate_kb.cpf_sem_pontuacao(f"No processo, João, inscrito sob {n} {V}"), 1)
+                self.assertEqual(validate_kb.cpf_sem_pontuacao(f"processo do CPF {n} {V}"), 1)
+        for texto in ("O processo foi extinto. João", "Ele atua no processo. Maria,"):
+            self.assertEqual(validate_kb.cpf_sem_pontuacao(f"{texto} {V}"), 1, texto)
 
 
 if __name__ == "__main__":
