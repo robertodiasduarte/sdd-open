@@ -9,7 +9,7 @@
 | **Feature** | REVISORES_ECONOMICOS |
 | **Código** | F108 |
 | **Objetivo** | quem usa o SDD Open configura os revisores pelo caminho mais econômico para o que já tem, só com modelo aprovado na medição |
-| **Status** | 🚢 s1 (o conserto da sugestão de revisores) publicada na v2.79.1 em 2027-01-01. A trava e a reserva paga ficaram guardadas, com as decisões tomadas; encerrar a frente é decisão do Roberto |
+| **Status** | 🚢 s1 (o conserto da sugestão de revisores) publicada na v2.79.1 em 2027-01-01. A trava e a reserva paga ficaram guardadas, com as decisões tomadas; frente encerrada pelo Roberto em 2027-01-01 |
 | **Última sessão** | 2027-01-01 |
 | **Branch / pasta** | `revisores-economicos` · worktree `sdd-open-f108-revisores-economicos` |
 | **Artefatos** | `sdd/features/BRAINSTORM_REVISORES_ECONOMICOS.md` · `sdd/features/DEFINE_REVISORES_ECONOMICOS.md` · `sdd/features/DESIGN_REVISORES_ECONOMICOS.md` · `sdd/reports/BUILD_REPORT_REVISORES_ECONOMICOS.md` · `sdd/reports/evidence/REVISORES_ECONOMICOS/` · `sdd/reviews/LEDGER_REVISAO_REVISORES_ECONOMICOS.md` · `tests/test_f108_revisores_economicos.py` |
@@ -23,7 +23,7 @@
 
 ## Falta
 
-1. ✨ Decidir se o diagnóstico avisa quem já gravou o `deepseek/deepseek-v4-flash`, eliminado na medição, como auditor. Hoje só as notas da versão dizem como trocar. Pergunta ao Roberto.
+1. ✨ Quem já gravou o `deepseek/deepseek-v4-flash`, eliminado na medição, como auditor: o Roberto avisa a turma por mensagem; o diagnóstico não comenta a escolha. As notas da v2.79.1 no GitHub não dizem como trocar, ao contrário do que o DEFINE previa.
 2. ✨ Trava do modelo pago em todos os papéis e reserva paga com aceite: guardadas. Retomar se houver novo gasto sem aviso, ou se cuidar dos revisores tomar 3 ou mais vezes por mês. Decisões e notas: seção "Features Removed" do BRAINSTORM.
 3. ✨ O programa da revisão ainda aceita o codex e o `openai/gpt-6.1-sol` do OpenRouter como modelos diferentes, para quem escrever essa combinação à mão. A skill não a sugere. Vai junto com a trava.
 4. ✨ A estimativa de custo parte das medianas de um repositório só; rever com registros de outros projetos.
@@ -54,6 +54,7 @@ Curadoria: na fila (`sdd/curadoria/fila/REVISORES_ECONOMICOS/`).
 - 2026-12-31 — Atalho no comando para usar o modelo pago na hora: recusado pelo Roberto, porque um texto de retomada o copiaria.
 - 2027-01-01 — v2.79.1 autorizada pelo Roberto.
 - 2027-01-01 — v2.79.1 no ar, no commit `22d21f7d` (o primeiro envio, `14e44984`, foi barrado). Uma fatia do Windows passou do teto de tempo (`test_f22_upgrade`, lentidão conhecida) e passou na repetição.
+- 2027-01-01 — Auditor eliminado: o Roberto escolheu avisar a turma por mensagem, sem versão nova, e encerrar a frente.
 
 ## Veredito
 
