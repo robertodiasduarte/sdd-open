@@ -40,7 +40,7 @@
 |------------|--------|----------|-------------|
 | modelo do OpenRouter que estoura o tempo é cobrado | LM-010 | ✔ tratado | os 2 modelos sugeridos tiveram menos de 5% de falhas na medição |
 | número com 11 dígitos num arquivo do pacote | LM-012 | ✔ tratado | nenhum nas evidências nem nas tabelas |
-| arquivo novo fora do `MANIFEST.txt` | LM-037 | ✔ tratado | `sdd/review/sugestoes.tsv` declarado |
+| arquivo novo fora do `MANIFEST.txt` | LM-037 | mordeu | a tabela `sdd/review/sugestoes.tsv` foi declarada, mas o teste novo não; o `publish-gate` da CI barrou o 1º envio em 2027-01-01, antes de publicar. Corrigido no `fa0a0e96` |
 | versão da skill fixada em outros arquivos | LM-061 | ✔ tratado | `check-versions.py --base v2.79.0` verde |
 | revisão "sem achados" que é rasa | LM-066 | N.A. | as rodadas 1 e 2 trouxeram achados, conferidos um a um |
 | outra frente publica no meio | LM-081 | ✔ tratado | `origin/main` juntada antes da suíte e da última revisão |
