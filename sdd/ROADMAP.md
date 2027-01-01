@@ -581,7 +581,7 @@ corte: v2.31.1
 
 ## F108 Revisores econômicos: gastar menos sem enfraquecer a revisão
 - features: REVISORES_ECONOMICOS
-- proxima: /sdd-brainstorm: caminho do meio, reserva por papel, limite mensal e trava do revisor pago; preços e par sugerido esperam a F106
+- proxima: o conserto saiu na v2.79.1; a trava do modelo pago e a reserva paga ficaram guardadas: decidir com o Roberto se a frente se encerra
 - por que: quem tem um agente só não vê o caminho mais barato, e um revisor pago no comando passa por cima da configuração sem avisar
 - esforco: girafa
 - branch: revisores-economicos
