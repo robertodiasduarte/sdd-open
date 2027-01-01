@@ -1,0 +1,23 @@
+$ python3 -B sdd/reports/evidence/KB_ACERTOS_s3/conferir.py AT006
+(antes: código no commit 4fce9766, sem os preços, e Starter na v1.6.2; medido em 2026-12-31, depois da construção, sobre o commit anterior)
+======================================================================
+FAIL: test_so_a_sdd_kb_mudou (__main__.AT006.test_so_a_sdd_kb_mudou)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<pasta temporária>/antes3/cod/sdd/reports/evidence/KB_ACERTOS_s3/conferir.py", line 164, in test_so_a_sdd_kb_mudou
+    self.assertEqual(confere_starter(STARTER, self.tmp), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['GERADO.txt: saiu de outra tag (# GENERAT[1330 chars]ado'] != []
+
+First list contains 20 additional elements.
+First extra element 0:
+'GERADO.txt: saiu de outra tag (# GENERATED pelo sdd-open v2.78.2 (commit 385184991df8) com )'
+
+Diff is 1484 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 10.110s
+
+FAILED (failures=1)
+AT-006 ❌ (PASS 0 · FAIL 1)
+[exit=1]

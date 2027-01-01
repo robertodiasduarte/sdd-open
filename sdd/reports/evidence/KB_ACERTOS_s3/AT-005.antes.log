@@ -1,0 +1,17 @@
+$ python3 -B sdd/reports/evidence/KB_ACERTOS_s3/conferir.py AT005
+(antes: código no commit 4fce9766, sem os preços, e Starter na v1.6.2; medido em 2026-12-31, depois da construção, sobre o commit anterior)
+======================================================================
+FAIL: test_relatorios (__main__.AT005.test_relatorios)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<pasta temporária>/antes3/cod/sdd/reports/evidence/KB_ACERTOS_s3/conferir.py", line 158, in test_relatorios
+    self.assertRegex(self.total(agora)[7], r"^≈?\d+\.\d{4}$", nome)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '^≈?\\d+\\.\\d{4}$' not found in 'n/d' : sdd/reports/CUSTO_KB_ACERTOS_s1.md
+
+----------------------------------------------------------------------
+Ran 1 test in 0.021s
+
+FAILED (failures=1)
+AT-005 ❌ (PASS 0 · FAIL 1)
+[exit=1]

@@ -194,8 +194,8 @@ class AT006Precos(Base):
         if not (RAIZ / "sdd/ROADMAP.md").exists():   # no pacote montado, nem a fila nem os preços do projeto vão
             self.assertFalse((RAIZ / "sdd/precos").exists())
             return
-        modelos = {"claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-fable-5-1", "claude-opus-5",
-                   "claude-opus-4-8"}
+        modelos = {"claude-opus-5-6", "claude-sonnet-5-6", "claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2",
+                   "claude-fable-5-1", "claude-opus-5", "claude-opus-4-8"}
         for nome in ("precos.tsv", "precos-cache.tsv"):
             texto = (RAIZ / "sdd/precos" / nome).read_text(encoding="utf-8")
             achados = set()

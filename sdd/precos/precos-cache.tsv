@@ -5,6 +5,8 @@
 # mesmos modelos fora, pelo mesmo motivo (claude-haiku-5-5: preço por faixa de tamanho do prompt).
 # codex · gpt-6.1-sol pelo pior caso (como na precos.tsv): cache lido 0.10 x2 = 0.20; gravação, a mais cara da página
 # (12 h, 5.00) x2 = 10.00.
+claude	claude-opus-5-6	0.20	8	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-31
+claude	claude-sonnet-5-6	0.10	4	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-31
 claude	claude-opus-5-5	0.20	8	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
 claude	claude-sonnet-5-5	0.10	4	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04
 claude	claude-fable-5-2	0.20	16	https://platform.claude.com/docs/en/about-claude/pricing	2026-12-04

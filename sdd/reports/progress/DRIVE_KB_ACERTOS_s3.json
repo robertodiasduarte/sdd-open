@@ -1,0 +1,45 @@
+{
+ "versao": 2,
+ "feature": "KB_ACERTOS_s3",
+ "define": "sdd/features/DEFINE_KB_ACERTOS_s3.md",
+ "gate_sha": "dca3a7d78c62350a74eebd926d282d251df85f8d576f27b2eca320bf28b15684",
+ "gate_cmd": "bash sdd/reports/evidence/KB_ACERTOS_s3/gate.sh",
+ "inicio": "fd6635e0d41a099093f8140d01fb55c71915d47e",
+ "maximo": 3,
+ "gate_linhas": [
+  "kind:       test",
+  "cmd:        bash sdd/reports/evidence/KB_ACERTOS_s3/gate.sh",
+  "pass_when:  exit 0",
+  "threshold:  —",
+  "manual_fallback: —"
+ ],
+ "gates": [
+  {
+   "n": 1,
+   "rodada": 1,
+   "commit": "34f35b758c4bfd2d00e6b6ac471d7b0661cddb41",
+   "exit": 0,
+   "log": "sdd/reports/evidence/KB_ACERTOS_s3/DRIVE-gate-r1.log",
+   "impressao": "dca3a7d78c62350a74eebd926d282d251df85f8d576f27b2eca320bf28b15684"
+  }
+ ],
+ "trocas_gate": [],
+ "recibos": [
+  "O commit do Starter sai com o endereço noreply do GitHub, sem o e-mail pessoal do mantenedor. Desfazer: refazer o autor antes do envio.",
+  "O programa que confere os 9 critérios mora na pasta de evidências, e não em tests/: ele só vale para esta fatia. Desfazer: apagar a pasta de evidências da s3.",
+  "Só os relatórios de custo da s1 e da s2 foram refeitos; os das outras frentes ficam como estão. Desfazer: voltar os dois arquivos ao commit b6de63c9.",
+  "Os 2 achados graves e o médio da revisão externa foram rebatidos: o programa não envia sdd/reports/ e acusou como ausente arquivo que existe. Desfazer: reabrir as linhas no ledger de revisão.",
+  "Os logs do avaliador tiveram o caminho da máquina trocado por <pasta temporária>, só na 1ª linha de quatro deles.",
+  "A suíte inteira roda com 6 partes por vez num clone, para não travar a máquina.",
+  "Os 2 testes de tempo que reprovaram na suíte foram aceitos depois de passarem sozinhos, com o mesmo limite de 12 s: a s3 não mexe nesse código e a máquina estava carregada.",
+  "O AT-007 passou de comportamento novo para não regressão no Define, sem mudar a exigência: o Starter v1.6.2 já passava nas mesmas conferências. Desfazer: voltar a linha do AT-007 à versão 1.1."
+ ],
+ "repeticao": {
+  "chave": "AVALIAR_E_RELATAR||e6136a5b68973a34be65e059204484e70edbc614|0a6caf1f096af59ac21e2f4a6ee0caeda0e3c17392810ee189fd2a5ef148f19a",
+  "n": 1
+ },
+ "motivo": "gate-verde",
+ "detalhe": "Rodadas vermelhas: 0 de 3.",
+ "parada_gate": "",
+ "avisou_paradas": false
+}

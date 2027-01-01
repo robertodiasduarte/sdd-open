@@ -1,0 +1,22 @@
+$ bash <pasta temporária>/aval/rel.sh
+== s1 antes (v2.79.0)
+| **total** | 4 | 280 | 192199 | 22479858 | 1320368 | 0.0000 | n/d | 0h47m49s |
+   agora (arquivo)
+| **total** | 4 | 280 | 192199 | 22479858 | 1320368 | 0.0000 | 18.9040 | 0h47m53s |
+   n/d em células do arquivo: 0
+   refeito agora pelo programa (--saida -)
+| **total** | 4 | 280 | 192199 | 22479858 | 1320368 | 0.0000 | 18.9040 | 0h47m53s |
+Modelos sem preço: nenhum.
+   soma à mão das sub-linhas opus-5-6 por tokens x tarifa
+   18.9040
+== s2 antes (b6de63c9)
+| **total** | 10 | 590801 | 748014 | 107786500 | 6460770 | 0.0325 | ≈1.6667 + n/d | 1h53m49s |
+   agora (arquivo)
+| **total** | 10 | 590801 | 748014 | 107786500 | 6460770 | 0.0325 | ≈88.3397 | 1h54m07s |
+   n/d em células do arquivo: 0
+   refeito agora pelo programa (--saida -)
+| **total** | 10 | 590801 | 748014 | 107786500 | 6460770 | 0.0325 | ≈88.3397 | 1h54m07s |
+Modelos sem preço: nenhum.
+   soma à mão das sub-linhas opus-5-6 por tokens x tarifa
+   86.6731
+[exit=0]

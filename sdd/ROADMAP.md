@@ -572,7 +572,7 @@ corte: v2.31.1
 
 ## F107 Acertos das bases NBC, da sdd-kb e do Starter
 - features: KB_ACERTOS
-- proxima: /sdd-define da s3: Starter e tabela de preços; antes, ler Falta e Landmines em sdd/handoffs/HANDOFF_KB_ACERTOS.md
+- proxima: as três fatias saíram (v2.77.1, v2.79.0 e Starter v1.6.3); decidir com o Roberto se a frente se encerra ou se alguma sobra da ficha vira fatia
 - por que: a F93 deixou acertos pequenos já conferidos; sem uma frente, eles se perdem e o Starter continua com as versões antigas
 - prioridade: baixa
 - esforco: girafa

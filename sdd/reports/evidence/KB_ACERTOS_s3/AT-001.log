@@ -1,0 +1,8 @@
+$ python3 -B sdd/reports/evidence/KB_ACERTOS_s3/conferir.py AT001
+(código da fatia no commit e6136a5b e Starter no commit 7ab714b)
+----------------------------------------------------------------------
+Ran 1 test in 0.255s
+
+OK
+AT-001 ✅ (PASS 1 · FAIL 0)
+[exit=0]
