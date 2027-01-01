@@ -1,8 +1,0 @@
-$ bash .agents/skills/sdd-kb/scripts/gate.sh
-RESULTADO: VERDE — 10 aceitas, 26 rejeitadas pelo motivo certo, RULE_MAP do exemplo em dia
-exit 0
-$ python3 scripts/check-versions.py --base v2.78.0
-PASS: check-versions — 31 skills com versão coerente, comparadas a v2.78.0.
-RESULTADO: VERDE
-→ siga para o próximo passo.
-exit 0

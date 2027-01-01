@@ -1,0 +1,66 @@
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/KB_ACERTOS_s1/20261230T174239Z sdd/playbook.md --inv sdd/invariants.md
+staging: <pasta temporária>/LOTE_KB_ACERTOS_s1_20261230T174239Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/KB_ACERTOS_s2/20261231T180602Z sdd/playbook.md --inv sdd/invariants.md
+staging: <pasta temporária>/LOTE_KB_ACERTOS_s2_20261231T180602Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/KB_ACERTOS_s3/20270101T000214Z sdd/playbook.md --inv sdd/invariants.md
+staging: <pasta temporária>/LOTE_KB_ACERTOS_s3_20270101T000214Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/KB_DEGRAU_DECISAO_JUDICIAL_s3/20261228T214121Z sdd/playbook.md --inv sdd/invariants.md
+staging: <pasta temporária>/LOTE_KB_DEGRAU_DECISAO_JUDICIAL_s3_20261228T214121Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/KB_DEGRAU_DECISAO_JUDICIAL_s4/20261229T140911Z sdd/playbook.md --inv sdd/invariants.md
+staging: <pasta temporária>/LOTE_KB_DEGRAU_DECISAO_JUDICIAL_s4_20261229T140911Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_EVAL_REVIEW/20261230T133755Z sdd/playbook.md --inv sdd/invariants.md
+staging: <pasta temporária>/LOTE_SDD_EVAL_REVIEW_20261230T133755Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_EVAL_REVIEW_s2/20261230T210309Z sdd/playbook.md --inv sdd/invariants.md
+staging: <pasta temporária>/LOTE_SDD_EVAL_REVIEW_s2_20261230T210309Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_EVAL_REVIEW_s3/20261231T182917Z sdd/playbook.md --inv sdd/invariants.md
+staging: <pasta temporária>/LOTE_SDD_EVAL_REVIEW_s3_20261231T182917Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_IRPF/20261229T170329Z sdd/playbook.md --inv sdd/invariants.md
+staging: <pasta temporária>/LOTE_SDD_IRPF_20261229T170329Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_IRPF_s2/20261230T130652Z sdd/playbook.md --inv sdd/invariants.md
+staging: <pasta temporária>/LOTE_SDD_IRPF_s2_20261230T130652Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+
+$ bash sdd/bin/playbook-curator.sh --conferir-entrada sdd/curadoria/fila/SDD_IRPF_s3/20261230T183622Z sdd/playbook.md --inv sdd/invariants.md
+staging: <pasta temporária>/LOTE_SDD_IRPF_s3_20261230T183622Z
+RESULTADO: ENTRADA CONFERIDA
+→ sele o staging e despache o curador com a colheita.txt dele; nada foi aplicado.
+[exit=0]
+

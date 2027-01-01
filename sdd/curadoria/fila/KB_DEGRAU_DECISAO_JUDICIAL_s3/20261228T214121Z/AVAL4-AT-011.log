@@ -1,5 +1,0 @@
-$ RAIZ_PROJ=<copia> python3 -B <tmp>/p/at.py; RAIZ_PROJ=<copia> python3 -B <tmp>/p/ext.py … ext4.py   # linhas do AT-011
-[PASS] AT-011 nbc | sonda: 2 versões da ficha e da linha; gerar 2 vezes | esperado: sha das 2 versões; bytes iguais | observado: (2, 2, True)
-[PASS] AT-011 nbc | sonda: ato sai da base mãe | esperado: histórico fica | observado: (2, 2)
-[PASS] AT-011 rtc | sonda: 2 versões da ficha e da linha; gerar 2 vezes | esperado: sha das 2 versões; bytes iguais | observado: (2, 2, True)
-[PASS] AT-011 rtc | sonda: ato sai da base mãe | esperado: histórico fica | observado: (2, 2)

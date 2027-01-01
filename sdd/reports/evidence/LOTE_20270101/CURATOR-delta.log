@@ -1,0 +1,150 @@
+$ bash sdd/bin/playbook-curator.sh --aplicar lote-delta.txt sdd/playbook.md > novo.md
+RESULTADO: DELTA APLICADO (140 linha(s))
+→ o stdout é o playbook novo: rode o playbook-lint.sh nele antes de copiar por cima.
+[exit=0]
+
+$ cat lote-delta.txt
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-012 ajudou+1
+LM-031 ajudou+1
+LM-037 ajudou+1
+LM-061 ajudou+1
+LM-070 ajudou+1
+LM-009 ajudou+1
+ADD Reviews / harness :: sup: `sabotagem.sh` `export-ignore` `sdd/kb/` `INCONCLUSIVO` `não é um arquivo comum na cópia` :: O `sabotagem.sh` monta a cópia com `git archive`, e o `export-ignore` do `.gitattributes` tira dela `sdd/kb/`: sabotar uma regra de base para com "não é um arquivo comum na cópia", e teste que lê a base falha já sem o defeito e sai INCONCLUSIVO (aconteceu na F103 s1 e s2 e na F107 s1). **Do instead:** no `--cmd`, escolha com `-k` só testes que não leem a base, ou leia o dado da semente da skill; para sabotar a própria base, commite e use um `git clone` descartável por sabotagem, com o teste limpo rodado antes. → ficha: — · promovido_para: —
+ADD Reviews / harness :: sup: `sdd/kb/` `conferência no texto oficial` `conferencia` `regra de base` :: ensaiar regra de base normativa com a conferência no texto oficial simulada prova só que o teste roda, não que a regra está certa: na F107 s1, a conferência real ficou para o Build e achou divergência em 3 de 14 regras já decididas, que voltaram para nova decisão. **Do instead:** assim que o texto da regra estiver escrito, e antes de pedir a decisão sobre ele, rode a conferência de verdade, por agente em contexto fresco contra o texto oficial; no Build, confira de novo só a regra que mudou. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-012 ajudou+1
+LM-026 ajudou+1
+LM-028 ajudou+1
+LM-031 ajudou+1
+LM-037 ajudou+1
+LM-056 ajudou+1
+LM-061 ajudou+1
+LM-070 ajudou+1
+LM-080 ajudou+1
+LM-092 ajudou+1
+ADD Reviews / harness :: sup: `adversarial-review.sh` `--paths` `--conferir` :: Revisão externa do código feita com `--paths` não vale para a release: o `--conferir` só aceita a do diff inteiro. Na F107 s2, 4 rodadas recortadas por pasta gastaram o limite de 3 e uma autorização a mais, e ainda faltou a 5ª, do diff inteiro. **Do instead:** antes da 1ª rodada do código, rode `adversarial-review.sh --dry-run` sem `--paths` (as pastas de documento e evidência de `sdd/` já ficam fora) e recorte só se o diff passar do teto de tamanho; recortou, reserve 1 rodada do limite para o diff inteiro. → ficha: — · promovido_para: —
+ADD Reviews / harness :: sup: `scripts/starter/raiz/tests/` `test_gerar_starter` `test_sdd_kb_normativo` `espelho` :: O starter tem a própria cópia de um teste do pacote (`scripts/starter/raiz/tests/test_sdd_kb_normativo.py`), e o `test_gerar_starter` a executa sobre a skill gerada: mudar exemplo, data ou mensagem da `sdd-kb` só no teste principal derruba o Verify Gate (F107 s2, rodada 1, 10 falhas na cópia). **Do instead:** no Define, procure em `scripts/starter/raiz/tests/` a cópia de cada teste que a frente muda, ponha-a no manifesto com a mesma mudança e rode `python3 -B -m unittest discover -s tests -p 'test_gerar_starter.py'` antes do gate inteiro. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-012 ajudou+1
+LM-031 ajudou+1
+LM-080 ajudou+1
+LM-099 ajudou+1
+ADD Reviews / harness :: sup: `adversarial-review.sh` `sdd/reports/` `diff.patch` :: sem `--paths`, a revisão externa deixa fora do diff as pastas de documentos do SDD (`sdd/reports/` inclusive): um conferidor, teste final ou relatório que mora ali vira achado grave de "arquivo que não existe" (na F107 s3, 2 graves e 1 médio, todos falsos). **Do instead:** quando a entrega inclui arquivo em `sdd/reports/`, confira no `diff.patch` da revisão o que foi enviado antes de julgar o achado; se o arquivo ficou de fora, rebata no ledger com o commit que o criou e o log em que ele rodou, e não trate o conteúdo dele como revisado. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-003 ajudou+1
+LM-011 ajudou+1
+LM-012 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-061 ajudou+1
+ADD Reviews / harness :: sup: `motor_revisao.py` `validate_kb.py` `recusas_novas` :: Item que se decide sozinho na base do aluno (a ficha de um ato) pode deixar reprovada uma regra que ele recusou ou escreveu, e testar só o caminho da regra trazida não vê isso: na F93 s3, trazer só o ato reprovava a base sem aviso. **Do instead:** antes de gravar, confira com o `validate_kb.py` uma cópia da base já com a mudança (no motor, `recusas_novas`) e recuse com 0 arquivos se surgir falha nova; para cada tipo de item que se decide sozinho, tenha um teste com a regra recusada antes e outro com regra só do aluno. → ficha: — · promovido_para: —
+LM-001 ajudou+1
+LM-012 ajudou+1
+LM-037 ajudou+1
+LM-061 ajudou+1
+ADD Reviews / harness :: sup: `sdd/kb/` `conferencia` `rules/` :: Conferir uma regra da base só no que mudou na norma deixa passar condição que faltava desde a origem: na F93 s4, a releitura inteira achou 3 regras já publicadas incompletas, e 1 delas ainda precisou de mais 2 consertos depois (avaliador e revisão externa). **Do instead:** quando a norma ganha texto novo, um agente fresco relê a regra inteira contra cada item citado, com as exceções e as alternativas do item, e cada condição que faltava ganha um teste que procura a frase corrigida. → ficha: — · promovido_para: —
+LM-006 ajudou+1
+LM-010 ajudou+1
+LM-011 ajudou+1
+LM-014 ajudou+1
+LM-029 ajudou+1
+LM-040 ajudou+1
+LM-050 ajudou+1
+LM-054 ajudou+1
+LM-064 ajudou+1
+LM-066 ajudou+1
+LM-012 ajudou+1
+LM-037 ajudou+1
+ADD Reviews / harness :: sup: `jsonl` `append` `livro` `retomada` `fsync` :: Arquivo que só cresce (`.jsonl` em modo append) e cuja leitura ignora a linha cortada por uma queda ainda quebra na volta: o lançamento seguinte gruda no pedaço cortado, some da leitura, e a linha que depende dele dá erro (na F106 s1, `KeyError` no livro de gasto). **Do instead:** antes de acrescentar, leia o último byte do arquivo e, se não for quebra de linha, grave uma; teste a retomada que segue gravando depois da queda, não só a que para na hora. → ficha: — · promovido_para: —
+ADD Reviews / harness :: sup: `folha` `chave.json` `retomada` `leitura humana` :: Folha para alguém responder, gerada de um processo que pode ser retomado, fica velha sem aviso: o que chega depois não está nela, e o resultado sai como completo (na F106 s1, a folha de leitura da prova do revisor). **Do instead:** grave junto da folha a lista do que ela cobre e recuse o resultado quando existir algo fora da lista; teste com uma resposta que chega depois da folha. → ficha: — · promovido_para: —
+LM-006 ajudou+1
+LM-010 ajudou+1
+LM-011 ajudou+1
+LM-014 ajudou+1
+LM-029 ajudou+1
+LM-040 ajudou+1
+LM-050 ajudou+1
+LM-058 ajudou+1
+LM-012 ajudou+1
+LM-009 ajudou+1
+LM-054 ajudou+1
+LM-064 ajudou+1
+LM-066 ajudou+1
+LM-037 ajudou+1
+ADD Reviews / harness :: sup: `folha` `chave.json` `corrigir` `placar` :: Folha de respostas preenchida à parte e conferida só pela numeração dos itens aceita a folha de outra rodada: os números se repetem, e as respostas caem em achados diferentes sem nenhum aviso (F106 s2, pego na revisão externa). **Do instead:** grave em cada folha um código sorteado, guarde o mesmo código na chave e recuse quando os dois não batem; teste com uma folha respondida de uma rodada anterior. → ficha: — · promovido_para: —
+ADD Reviews / harness :: sup: `unittest` `-k` `fnmatch` `Ran 1 test` :: `python3 -m unittest -k nome` roda todo teste que contém o nome: um vizinho de nome parecido pode falhar no lugar do teste citado e passar por prova. **Do instead:** use `-k "*.nome"` (com `*`, o padrão é comparado com o id inteiro do teste) e exija `Ran 1 test` na saída; teste com um vizinho cujo nome começa igual. → ficha: — · promovido_para: —
+LM-009 ajudou+1
+LM-010 ajudou+1
+LM-012 ajudou+1
+LM-014 ajudou+1
+LM-021 ajudou+1
+LM-029 ajudou+1
+LM-040 ajudou+1
+LM-054 ajudou+1
+LM-058 ajudou+1
+LM-064 ajudou+1
+LM-068 ajudou+1
+LM-080 ajudou+1
+LM-089 ajudou+1
+LM-094 ajudou+1
+ADD Reviews / harness :: sup: `git merge` `origin/main` `junção sem conflito` `suíte inteira` :: Juntar a `main` pode apagar linhas sem acusar conflito: se a branch tirou um trecho e a `main` o tem igual ao ponto de partida (mesmo tirado e reposto lá), o git fica com a remoção; na F106 s3 sumiu do `__main__` o ajuste da saída UTF-8, e só a suíte inteira acusou. **Do instead:** depois de juntar a `main`, rode a suíte inteira antes do envio, não só os testes da frente, e confira com `git diff origin/main HEAD -- <arquivo>` cada linha removida nos arquivos que os dois lados mudaram. → ficha: — · promovido_para: —
+ADD Reviews / harness :: sup: `modelo_informado` `prova_revisor` `--modelo` `medida` `modelo padrão` :: Medir pelo nome genérico da engine (`claude`) mede o modelo padrão da máquina, que pode mudar no meio sem aviso: na F106 s3, a 1ª medida do desempate saiu com 7 respostas de um modelo e 53 de outro, e foi repetida. **Do instead:** passe o modelo inteiro (`--modelo claude:claude-opus-5-5`) e, antes de dar a nota, confira que o `modelo_informado` é o mesmo em todas as respostas dele. → ficha: — · promovido_para: —
+LM-058 ajudou+1
+LM-062 ajudou+1
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-003 ajudou+1
+LM-012 ajudou+1
+LM-014 ajudou+1
+LM-017 ajudou+1
+LM-022 ajudou+1
+LM-030 ajudou+1
+LM-037 ajudou+1
+LM-040 ajudou+1
+LM-042 ajudou+1
+LM-048 ajudou+1
+LM-054 ajudou+1
+LM-062 ajudou+1
+LM-100 ajudou+1
+LM-001 ajudou+1
+LM-002 ajudou+1
+LM-003 ajudou+1
+LM-006 ajudou+1
+LM-009 ajudou+1
+LM-014 ajudou+1
+LM-030 ajudou+1
+LM-017 ajudou+1
+LM-022 ajudou+1
+LM-035 ajudou+1
+LM-037 ajudou+1
+LM-038 ajudou+1
+LM-042 ajudou+1
+LM-050 ajudou+1
+LM-053 ajudou+1
+LM-061 ajudou+1
+LM-056 ajudou+1
+LM-058 ajudou+1
+LM-065 ajudou+1
+LM-066 ajudou+1
+LM-068 ajudou+1
+LM-071 ajudou+1
+LM-076 ajudou+1
+LM-077 ajudou+1
+LM-080 ajudou+1
+LM-081 ajudou+1
+LM-082 ajudou+1
+LM-083 ajudou+1
+LM-085 ajudou+1
+LM-088 ajudou+1
+LM-090 ajudou+1
+LM-099 ajudou+1
+ADD Reviews / harness :: sup: `sdd-drive.sh` `confere_vizinhos` `--self-test` :: Script que passa a exigir um arquivo vizinho em `sdd/bin/` quebra o próprio `--self-test` e os testes que montam um projeto copiando só alguns scripts: na F103 s3, o `sdd-drive.sh` passou a exigir o `revisoes-define.py` e reprovaram o autoteste, o `test_drive` e três testes da F88. **Do instead:** ao acrescentar um arquivo à conferência de vizinhos, ponha-o no mesmo commit em toda lista de cópia (`grep -rn 'design-lint.py' sdd/bin/sdd-drive.sh tests/` acha as do drive) e rode `bash sdd/bin/sdd-drive.sh --self-test` e o `test_drive` antes do gate. → ficha: — · promovido_para: —
+[exit=0]
+
+$ cat lote-inv.txt
+[exit=0]

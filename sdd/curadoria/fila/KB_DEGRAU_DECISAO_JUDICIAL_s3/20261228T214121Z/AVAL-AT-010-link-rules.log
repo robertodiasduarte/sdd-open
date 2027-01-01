@@ -1,9 +1,0 @@
-$ python3 -B <tmp>/aval/s6.py
-  [sdd-nbc-review] rules_link: a mesma sonda nos dois motores
-      v2.74.0 rc 0 arquivos mudados fora da base: {'R-1.md'}
-      agora rc 0 arquivos mudados fora da base: {'R-1.md'}
-  [sdd-rtc-review] rules_link: a mesma sonda nos dois motores
-      v2.74.0 rc 0 arquivos mudados fora da base: {'R-1.md'}
-      agora rc 0 arquivos mudados fora da base: {'R-1.md'}
-RESULTADO: 0 conferência(s) com falha
-exit=0
