@@ -1215,6 +1215,7 @@ tests/test_f106_s2_recomendacao.py
 tests/test_f106_s3_conferentes.py
 tests/test_f107_bases_s1.py
 tests/test_f107_kb_s2.py
+tests/test_f108_revisores_economicos.py
 .agents/skills/sdd-compartilhar/SKILL.md
 .agents/skills/sdd-compartilhar/evals/cases.json
 .agents/skills/sdd-compartilhar/manifest.json
