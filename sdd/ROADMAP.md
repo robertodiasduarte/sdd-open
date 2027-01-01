@@ -577,6 +577,7 @@ corte: v2.31.1
 - prioridade: baixa
 - esforco: girafa
 - branch: kb-acertos
+- decisao: encerrada 2027-01-01, s1 a s3 publicadas (v2.77.1, v2.79.0 e Starter v1.6.3): bases NBC ajustadas, sdd-kb 2.6.0, preços do Opus 5.6 e do Sonnet 5.6 na tabela; oito sobras pequenas anotadas em HANDOFF_KB_ACERTOS.md
 
 ## F108 Revisores econômicos: gastar menos sem enfraquecer a revisão
 - features: REVISORES_ECONOMICOS
