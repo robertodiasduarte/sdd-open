@@ -1,0 +1,45 @@
+$ bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_REVISORES_ECONOMICOS.md
+▶ Verify Gate [test]: for n in 01 02 03 04 05 06 07 08 09 10 11; do grep -q 'def test_at0'$n'_' tests/test_f108_revisores_economicos.py || { echo sem teste: AT-0$n; exit 1; }; done && git diff --quiet origin/main -- sdd/bin/adversarial-review.sh sdd/bin/adapters sdd/review/registry.tsv && python3 -B scripts/testes-por-modulo.py --so test_f108_revisores_economicos,test_f28_revisores,test_f28_revisao_slots,test_revisao
+   │ fatia 1/1: 36 unidade(s), 173 teste(s); teto por unidade 900s; paralelo 1
+   │ test_f108_revisores_economicos.Aviso         OK     testes=4    falhas=0   erros=0   pulados=0       2.1s
+   │ test_f108_revisores_economicos.Estimativa    OK     testes=4    falhas=0   erros=0   pulados=0       3.1s
+   │ test_f108_revisores_economicos.NaoRegressao  OK     testes=3    falhas=0   erros=0   pulados=0       1.5s
+   │ test_f108_revisores_economicos.Par           OK     testes=5    falhas=0   erros=0   pulados=0       2.3s
+   │ test_f108_revisores_economicos.SemSugestao   OK     testes=4    falhas=0   erros=0   pulados=0       3.0s
+   │ test_f108_revisores_economicos.Textos        OK     testes=2    falhas=0   erros=0   pulados=0       0.1s
+   │ test_f28_revisao_slots.Coerencia             OK     testes=1    falhas=0   erros=0   pulados=0       1.9s
+   │ test_f28_revisao_slots.DryRun                OK     testes=4    falhas=0   erros=0   pulados=0       1.5s
+   │ test_f28_revisao_slots.Origem                OK     testes=4    falhas=0   erros=0   pulados=0       1.7s
+   │ test_f28_revisores.Estados[1de3]             OK     testes=6    falhas=0   erros=0   pulados=0       2.6s
+   │ test_f28_revisores.Estados[2de3]             OK     testes=6    falhas=0   erros=0   pulados=0       1.6s
+   │ test_f28_revisores.Estados[3de3]             OK     testes=6    falhas=0   erros=0   pulados=0       1.6s
+   │ test_f28_revisores.Gravar                    OK     testes=3    falhas=0   erros=0   pulados=0       1.1s
+   │ test_f28_revisores.GuardarChave              OK     testes=8    falhas=0   erros=0   pulados=0       0.5s
+   │ test_f28_revisores.Paridade                  OK     testes=1    falhas=0   erros=0   pulados=0       0.2s
+   │ test_f28_revisores.Testar[1de2]              OK     testes=8    falhas=0   erros=0   pulados=0      13.4s
+   │ test_f28_revisores.Testar[2de2]              OK     testes=8    falhas=0   erros=0   pulados=0       3.0s
+   │ test_f28_revisores.Textos                    OK     testes=7    falhas=0   erros=0   pulados=0       0.1s
+   │ test_revisao.AvaliadorCiclo1                 OK     testes=7    falhas=0   erros=0   pulados=0       8.5s
+   │ test_revisao.AvaliadorCiclo2                 OK     testes=4    falhas=0   erros=0   pulados=0       1.6s
+   │ test_revisao.Conferir                        OK     testes=5    falhas=0   erros=0   pulados=0       3.6s
+   │ test_revisao.Contexto                        OK     testes=3    falhas=0   erros=0   pulados=0       1.4s
+   │ test_revisao.Custo                           OK     testes=1    falhas=0   erros=0   pulados=0       1.1s
+   │ test_revisao.Desempate                       OK     testes=3    falhas=0   erros=0   pulados=0       1.6s
+   │ test_revisao.Diff                            OK     testes=7    falhas=0   erros=0   pulados=0       3.6s
+   │ test_revisao.Exclusao                        OK     testes=3    falhas=0   erros=0   pulados=0       1.3s
+   │ test_revisao.F11Adiados                      OK     testes=8    falhas=0   erros=0   pulados=0       4.8s
+   │ test_revisao.Falhas                          OK     testes=7    falhas=0   erros=0   pulados=0       3.9s
+   │ test_revisao.Prompts                         OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
+   │ test_revisao.Registry                        OK     testes=6    falhas=0   erros=0   pulados=0       1.0s
+   │ test_revisao.RevisaoFinal[1de2]              OK     testes=5    falhas=0   erros=0   pulados=0       1.8s
+   │ test_revisao.RevisaoFinal[2de2]              OK     testes=4    falhas=0   erros=0   pulados=0       1.8s
+   │ test_revisao.RevisaoReal                     OK     testes=7    falhas=0   erros=0   pulados=0       4.0s
+   │ test_revisao.RevisaoRodada2                  OK     testes=5    falhas=0   erros=0   pulados=0       2.6s
+   │ test_revisao.SegundoRevisor                  OK     testes=7    falhas=0   erros=0   pulados=0       3.7s
+   │ test_revisao.Vereditos                       OK     testes=6    falhas=0   erros=0   pulados=0       2.3s
+   │ total: 36 unidade(s), 173 teste(s): 0 falha(s), 0 erro(s), 0 pulado(s) em 90.0s
+   │ RESULTADO: VERDE
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]

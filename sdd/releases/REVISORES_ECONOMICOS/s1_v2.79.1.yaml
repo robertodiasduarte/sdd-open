@@ -1,0 +1,22 @@
+feature_id: REVISORES_ECONOMICOS
+feature_codigo: F108.1
+slice_id: s1
+versao: 2.79.1
+data: 2026-12-31
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-011 com teste, cada um com o antes gravado; 4 sabotagens, todas acusadas; 2 execuções do cenário de um agente só em contexto novo, 2 aprovadas; Verify Gate exit 0; revisão externa em 3 rodadas, a última sem achados"
+descricao: "A sdd-configurar-revisores sugere só modelo aprovado na medição, para cada papel. Com um agente só, a assinatura revisa e o qwen/qwen3.7-plus audita, por cerca de US$ 0,03 numa mudança comum; sem agente, o openai/gpt-6.1-sol revisa e o qwen audita, por cerca de US$ 0,22; com dois ou mais, quem constrói não revisa. Um aviso diz o que se perde quando o mesmo agente constrói e revisa, a chave ganha limite de US$ 5 por mês, e a estimativa não promete mais teto. Quem já configurou o deepseek/deepseek-v4-flash como auditor continua com ele: para trocar, peça a skill sdd-configurar-revisores de novo"
+deploy: release automática pelo workflow release.yml (push na main)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20261231-203648 sha256=7bda60629601addfac66c897bcbe73dab961a8a841d0d01081db2010e57a7dc1 diversidade=vendor"
+revisao_design: "dispensável — 2 arquivo(s) novo(s), sem superfície de segurança no manifest"
+avisos:
+  - "até a trava existir, um comando ainda pode usar um modelo pago sem tentar a assinatura; a trava e a reserva paga ficaram guardadas no BRAINSTORM, com as decisões do mantenedor"
+  - "o diagnóstico não avisa quem já gravou o auditor eliminado na medição; é pergunta ao mantenedor"
+  - "a estimativa parte das medianas de um repositório só; projeto muito diferente erra a conta, e o texto diz que é estimativa"
+  - "suíte inteira: 5817 testes, 18 pulados e 1 falha, que não é desta fatia: o test_python_resolver.Limpeza reprova só na sessão do agente"
+  - "sem Windows neste computador: ele roda na CI, antes de a Release sair"
+  - "a conta da frente inteira deu não fazer; esta fatia entra como conserto de algo já publicado"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios"

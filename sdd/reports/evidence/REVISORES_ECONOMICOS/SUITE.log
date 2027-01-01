@@ -1,0 +1,8 @@
+$ python3 -B scripts/testes-por-modulo.py --paralelo 4   # commit 901cc2a4
+fatia 1/1: 1407 unidade(s), 5817 teste(s); teto por unidade 900s; paralelo 4
+test_python_resolver.Limpeza                 FALHOU testes=1    falhas=1   erros=0   pulados=0       3.7s
+    FAIL Limpeza.test_calco_velho_sai_e_o_novo_fica
+total: 1407 unidade(s), 5817 teste(s): 1 falha(s), 0 erro(s), 18 pulado(s) em 2113.1s
+unidades com problema: test_python_resolver.Limpeza (FALHOU)
+RESULTADO: VERMELHO
+[exit=1]

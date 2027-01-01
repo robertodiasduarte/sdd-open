@@ -13,3 +13,5 @@ comando: por isso não havia 2º revisor nem desempate disponíveis, e nenhum do
 
 revisor2: dispensado rodada=1 — sem superfície de risco (regra antiga: 14 arquivos (limiar 8))
 revisor2: dispensado rodada=2 — sem superfície de risco (regra antiga: 14 arquivos (limiar 8))
+revisor2: dispensado rodada=3 — sem superfície de risco (regra antiga: 14 arquivos (limiar 8))
+sem achados: rodada=3 EXTERNAL_REVIEW_20261231-203648
