@@ -585,3 +585,4 @@ corte: v2.31.1
 - por que: quem tem um agente só não vê o caminho mais barato, e um revisor pago no comando passa por cima da configuração sem avisar
 - esforco: girafa
 - branch: revisores-economicos
+- decisao: encerrada 2027-01-01, a s1 (o conserto da sugestão de revisores) saiu na v2.79.1; a trava do modelo pago e a reserva paga ficaram guardadas, com as decisões na ficha, porque a conta deu não fazer
