@@ -1,0 +1,15 @@
+DELTA LM-001 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_KB_ACERTOS_s3.md:156 · fp=09692cde50,92895ed92b
+DELTA LM-002 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_KB_ACERTOS_s3.md:157 · fp=0333535ef6,cc6560f4df
+DELTA LM-012 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_KB_ACERTOS_s3.md:158 · fp=169775c740,d551b05961
+DELTA LM-031 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_KB_ACERTOS_s3.md:159 · fp=b43e298ef3,fe8b34de72
+DELTA LM-080 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_KB_ACERTOS_s3.md:161 · fp=43a4d8bf67,e90dfb47e9
+DELTA LM-099 ajudou+1 · conf=2026-12-31 · evidencia=DESIGN_KB_ACERTOS_s3.md:162 · fp=636d5bbf01
+CANDIDATO #1 → LM-101 · secao=Reviews / harness · sup=`adversarial-review.sh` `sdd/reports/` `diff.patch` · evidencia=sdd/reviews/LEDGER_REVISAO_KB_ACERTOS_s3.md · fp=b43d86ca11
+   delta: ADD Reviews / harness :: sup: `adversarial-review.sh` `sdd/reports/` `diff.patch` :: a revisão externa não envia `sdd/reports/`: um conferidor ou relatório que mora ali vira achado grave de "arquivo que não existe". **Do instead:** quando a entrega inclui arquivo em `sdd/reports/`, confira antes em `diff.patch` o que foi enviado, e rebata com o commit que criou o arquivo e o log em que ele rodou. → ficha: — · promovido_para: —
+PROMOVER? LM-005 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=6 (ajudou=6 mordeu=0) candidatos=1 rejeitados=0 promocoes=4 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

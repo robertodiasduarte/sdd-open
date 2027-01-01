@@ -31,7 +31,7 @@ As outras 22 skills estão iguais byte a byte.
 | AT-007 | PASS 1, FAIL 0 | os comandos da CI do Starter saíram 0 e montaram 23 zips |
 | AT-008 | PASS 2, FAIL 0 | arquivo editado à mão e geração de outra tag são recusados |
 
-## O que falta
+## Publicação
 
-Enviar o commit à main do `sdd-starter`, depois do teste final e da revisão. O envio é a publicação: o workflow dele cria a
-v1.6.3 sozinho. Se sair outra versão do SDD Open antes disso, parar e perguntar de qual tag gerar.
+Enviado à main do `sdd-starter` em 2026-12-31, no commit 7ab714b. O workflow dele criou sozinho a v1.6.3, conferida depois de
+baixada: 23 zips, 23 somas corretas, 23 atestados válidos e a `sdd-kb.zip` com a versão 2.6.0.
