@@ -1,0 +1,15 @@
+DELTA LM-010 ajudou+1 · conf=2027-01-01 · evidencia=DESIGN_REVISORES_ECONOMICOS.md:195 · fp=59a0b1131d,ab244ae658
+DELTA LM-038 ajudou+1 · conf=2027-01-01 · evidencia=DESIGN_REVISORES_ECONOMICOS.md:196 · fp=f9e83d2d18
+DELTA LM-061 ajudou+1 · conf=2027-01-01 · evidencia=DESIGN_REVISORES_ECONOMICOS.md:198 · fp=8bf30d058c,71f1b093a0
+DELTA LM-081 ajudou+1 · conf=2027-01-01 · evidencia=DESIGN_REVISORES_ECONOMICOS.md:200 · fp=53893ccd60,2902490ec4
+DELTA LM-012 ajudou+1 · conf=2027-01-01 · evidencia=BUILD_REPORT_REVISORES_ECONOMICOS.md:42 · fp=bae87ef629
+DELTA LM-037 mordeu+1 · conf=2027-01-01 · evidencia=BUILD_REPORT_REVISORES_ECONOMICOS.md:43 · fp=96e986b205
+CANDIDATO #1 → LM-101 · secao=Reviews / harness · sup=`auditor` `AGREE` `achado` `teste antes do conserto` · evidencia=sdd/reviews/LEDGER_REVISAO_REVISORES_ECONOMICOS.md (R1 da rodada 2) · fp=ae223aa374
+   delta: ADD Reviews / harness :: sup: `auditor` `AGREE` `achado` `teste antes do conserto` :: Achado do revisor confirmado pelo auditor ainda pode estar errado: os dois leem só o diff, e o caminho pode terminar antes da linha citada. **Do instead:** escrever o teste do cenário do achado antes do conserto e ler por que ele falha; se o cenário nunca chega à linha, rebater com esse teste → ficha: — · promovido_para: —
+PROMOVER? LM-005 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=6 (ajudou=5 mordeu=1) candidatos=1 rejeitados=0 promocoes=4 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
