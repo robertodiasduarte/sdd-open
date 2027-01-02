@@ -1,0 +1,24 @@
+DELTA LM-001 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_HOTFIX_CPF_MANTIDO.md:239 · fp=d9df769a07,42d0d79267
+DELTA LM-002 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_HOTFIX_CPF_MANTIDO.md:240 · fp=1e8dc9a59a,78cdf07a50
+DELTA LM-006 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_HOTFIX_CPF_MANTIDO.md:241 · fp=6e10be4d10,31974acac0
+DELTA LM-012 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_HOTFIX_CPF_MANTIDO.md:242 · fp=dca0cc7801,50155ce5a2
+DELTA LM-022 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_HOTFIX_CPF_MANTIDO.md:243 · fp=1e2029c65d,55679a1d3b
+DELTA LM-030 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_HOTFIX_CPF_MANTIDO.md:244 · fp=9b1824d1c7
+DELTA LM-042 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_HOTFIX_CPF_MANTIDO.md:245 · fp=1ac4d9aa9d,864049c1fb
+DELTA LM-043 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_HOTFIX_CPF_MANTIDO.md:246 · fp=b51efea217,6e44bae62f
+DELTA LM-058 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_HOTFIX_CPF_MANTIDO.md:247 · fp=b271ecc1a3,75818c1ace
+DELTA LM-061 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_HOTFIX_CPF_MANTIDO.md:248 · fp=2ee9fbef14,9501f8bff8
+DELTA LM-009 ajudou+1 · conf=2027-01-02 · evidencia=BUILD_REPORT_HOTFIX_CPF_MANTIDO.md:39 · fp=c24947609e
+DELTA LM-037 ajudou+1 · conf=2027-01-02 · evidencia=BUILD_REPORT_HOTFIX_CPF_MANTIDO.md:42 · fp=5fb26fb243
+DELTA LM-068 ajudou+1 · conf=2027-01-02 · evidencia=BUILD_REPORT_HOTFIX_CPF_MANTIDO.md:46 · fp=bf96685911
+DELTA LM-082 ajudou+1 · conf=2027-01-02 · evidencia=BUILD_REPORT_HOTFIX_CPF_MANTIDO.md:47 · fp=e2b877ca7b
+DELTA LM-090 ajudou+1 · conf=2027-01-02 · evidencia=BUILD_REPORT_HOTFIX_CPF_MANTIDO.md:47 · fp=7c0ffc9fab
+CANDIDATO #1 → LM-115 · secao=Reviews / harness · sup=`grep -q` `pipefail` `printf` `SIGPIPE` · evidencia=sdd/reports/evidence/HOTFIX_CPF_MANTIDO/AT-009.antes.log · fp=d0800291ab
+   delta: ADD Reviews / harness :: sup: `grep -q` `pipefail` `printf` `SIGPIPE` :: com `pipefail`, `printf "$texto" | grep -q` falha quando o grep acha cedo e o texto passa do tamanho do pipe: a condição sai falsa com a palavra presente, e um vermelho vira verde. **Do instead:** ler o resto depois do grep (função `contem` do `verify-gate.sh`) e testar todo script que procura em saída de comando com 300 KB e o sinal no começo. → ficha: — · promovido_para: —
+PROMOVER? LM-005 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=15 (ajudou=15 mordeu=0) candidatos=1 rejeitados=0 promocoes=4 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.

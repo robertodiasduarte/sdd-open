@@ -9,3 +9,5 @@
 {"ts":"2027-01-02T12:53:57Z","feature":"HOTFIX_CPF_MANTIDO","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_HOTFIX_CPF_MANTIDO.md"}
 {"ts":"2027-01-02T13:42:25Z","feature":"HOTFIX_CPF_MANTIDO","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_HOTFIX_CPF_MANTIDO.md"}
 {"ts":"2027-01-02T13:44:12Z","feature":"HOTFIX_CPF_MANTIDO","src":"fase","evento":"fim","fase":"build"}
+{"ts":"2027-01-02T16:29:17Z","feature":"HOTFIX_CPF_MANTIDO","src":"curator","kind":"colher","exit":0,"deltas":15,"ajudou":15,"mordeu":0,"candidatos":1,"rejeitados":0,"promocoes":4,"sugestoes":0}
+{"ts":"2027-01-02T17:39:03Z","feature":"HOTFIX_CPF_MANTIDO","src":"fase","evento":"fim","fase":"release"}
