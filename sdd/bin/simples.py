@@ -20,7 +20,7 @@ SECAO = "Tarefas em palavras simples"
 COLUNAS = ("#", "O que muda", "Pronto quando")
 ROTULO = re.compile(r"^>\s*\*\*Em palavras simples:\*\*[ \t]*(.*)$")
 VAZIO = re.compile(r"^[\s`*_–—-]*$")
-MOLDE = re.compile(r"^\W*\{[^{}]*\}\W*$")
+MOLDE = re.compile(r"\{[^{}]*\}")   # em qualquer ponto: "Entregar {o que muda}." é molde pela metade
 CERCA = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 
 
@@ -31,7 +31,7 @@ def junta(texto: str) -> str:
 def tem_conteudo(texto: str) -> bool:
     """Há texto de verdade (nem vazio, nem o do molde)? Longo também conta: o cartão o corta."""
     t = junta(texto)
-    return not VAZIO.match(t) and not MOLDE.match(t)
+    return not VAZIO.match(t) and not MOLDE.search(t)
 
 
 def recusa(texto: str) -> str | None:
@@ -39,7 +39,7 @@ def recusa(texto: str) -> str | None:
     t = junta(texto)
     if VAZIO.match(t):
         return "está vazio"
-    if MOLDE.match(t):
+    if MOLDE.search(t):
         return "ainda tem o texto do molde"
     if len(t) > TETO:
         return "tem %d caracteres, acima do teto de %d" % (len(t), TETO)
@@ -158,12 +158,6 @@ def conferir_tarefas(texto: str, numeros: set[int]) -> list[str] | None:
 
 
 def main(argv: list[str]) -> int:
-    for canal in (sys.stdout, sys.stderr):   # LM-015: UTF-8 e "\n" também no Windows
-        try:
-            canal.reconfigure(encoding="utf-8", errors="replace", newline="\n")
-        except (AttributeError, ValueError):
-            pass
-
     def fim(codigo: int, palavra: str, causa: str, seta: str | None = None) -> int:
         sys.stdout.flush()
         canal = sys.stdout if codigo == 0 else sys.stderr
@@ -197,4 +191,10 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    # LM-015: UTF-8 e "\n" também no Windows
+    for _canal in (sys.stdout, sys.stderr):
+        try:
+            _canal.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+        except (AttributeError, ValueError):
+            pass
     sys.exit(main(sys.argv))

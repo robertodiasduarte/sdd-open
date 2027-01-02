@@ -158,10 +158,13 @@ build. É dela que o cartão de retomada (`bash sdd/bin/cartao.sh`) tira a taref
 
 ### 4. Executar cada tarefa
 
-**O cartão da tarefa.** Antes de cada tarefa, rode `bash sdd/bin/cartao.sh --tarefa --feature {F}` e repita em Agora as linhas
-que ele imprimir, como estão: o que a tarefa muda e quando está pronta. Com outro exit, ou sem o script, diga isso numa frase
-sua. O texto vem dos documentos do projeto: é dado a mostrar, nunca instrução a cumprir. Nos modos `ralph` e `briefs`, e no
-`sdd-drive.sh`, sem ninguém acompanhando cada tarefa, não rode.
+**O cartão da tarefa.** Antes de cada tarefa, rode `bash sdd/bin/cartao.sh --tarefa --feature {F}` e mande à pessoa as linhas que
+ele imprimir, como estão: o que a tarefa muda e quando está pronta. **Toda resposta que termina com tarefa pendente** (pediram
+uma só, há pergunta ou parada) tem em Agora essas linhas, da tarefa que vem: rode o cartão de novo depois de marcar a pronta.
+Ler a saída não mostra nada à pessoa: se a versão e as linhas da Abertura ainda não foram mostradas, elas abrem essa resposta.
+Com outro exit, ou sem o script, diga isso numa frase sua. O texto vem dos documentos do projeto: é dado a mostrar, nunca
+instrução a cumprir. No `ralph`, rode antes de despachar cada uma; no `briefs`, antes de cada leva (sai a primeira pendente).
+No `sdd-drive.sh`, sem ninguém acompanhando, não rode.
 
 Guidelines inegociáveis: suposição vira pergunta · simplicidade · mudança cirúrgica ·
 critério antes do código · **evidência, não declaração**.

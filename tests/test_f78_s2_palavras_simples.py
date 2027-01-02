@@ -267,15 +267,17 @@ class AT005_DocumentoAntigo(Base):
                 vistos += 1
                 self.assertEqual([e for e in lint.lint(corpo, str(p)) if "palavras simples" in e], [], p)
         self.assertGreater(vistos, 0)
-        fat = modulo("fatias")
-        for p in sorted(RAIZ.glob("sdd/fatias/*.md")):
-            self.assertEqual(fat.ler(p.read_text(encoding="utf-8"))[1], [], p)
-        for p in sorted(RAIZ.glob("sdd/frentes/*.md"))[:3]:
-            rc, out, err = self.roda([BASH, str(BIN / "roadmap.sh"), "ficha", "--checar", str(p)], self.a)
-            self.assertEqual(rc, 0, out + err)
+
+    def test_f78s2_at005_ficha_e_fatias_antigas(self):
+        # texto fixo: teste não lê sdd/frentes/ nem sdd/fatias/ (F104); as do repositório foram medidas no build
+        self.assertEqual(modulo("fatias").ler(s1.FATIAS)[1], [])
+        self.escreve(self.a, "antiga.md", f38.ficha(objetivo="Um objetivo técnico e comprido. " * 12))
+        rc, out, err = self.roda([BASH, str(BIN / "roadmap.sh"), "ficha", "--checar", "antiga.md"], self.a)
+        self.assertEqual(rc, 0, out + err)
 
 
-RUINS = (("", "vazi"), ("—", "vazi"), ("{o que muda para a pessoa}", "molde"), ("a" * 161, "161"))
+RUINS = (("", "vazi"), ("—", "vazi"), ("{o que muda para a pessoa}", "molde"),
+         ("Entregar {o que muda para a pessoa}.", "molde"), ("a" * 161, "161"))
 
 
 class AT006_Reprova(Base):
@@ -447,7 +449,8 @@ class AT009_Textos(unittest.TestCase):
     def test_f78s2_at009_skills(self):
         self.tem(texto(".agents/skills/sdd-define/SKILL.md"), "Em palavras simples", "simples.py define", "160")
         self.tem(texto(".agents/skills/sdd-design/SKILL.md"), "## Tarefas em palavras simples", "Pronto quando", "160")
-        self.tem(texto(".agents/skills/sdd-build/SKILL.md"), "cartao.sh --tarefa --feature", "nunca instrução")
+        self.tem(texto(".agents/skills/sdd-build/SKILL.md"), "cartao.sh --tarefa --feature", "nunca instrução",
+                 "Toda resposta que termina com tarefa pendente", "No `ralph`, rode antes de despachar cada uma")
         self.tem(texto(".agents/skills/sdd-build/references/como-falar.md"), "Tarefa 2 de 5:", "Pronto quando:")
         self.tem(texto(".agents/skills/sdd-roadmap/SKILL.md"), "--simples", "160", "em palavras simples")
 

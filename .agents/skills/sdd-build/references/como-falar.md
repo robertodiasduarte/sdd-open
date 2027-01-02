@@ -32,7 +32,17 @@ dos tipos", "uma versão salva".
 
 ## Exemplo 1 — resposta completa, com decisão (etapa 2 — Modo)
 
-Situação: os três documentos foram lidos, o plano tem 5 tarefas e o aluno precisa escolher o modo.
+Situação: é a primeira resposta da skill; os três documentos foram lidos, o plano tem 5 tarefas e o aluno
+precisa escolher o modo.
+
+sdd-build vX.Y.Z · mmm/aaaa
+- Frente: Conferência de notas (F3)
+- Para quê: Saber em minutos quais notas do mês ainda não foram pagas.
+- Fatia: s1: A planilha mostra sozinha as notas que já chegaram.
+- Fase: Build em andamento
+- Agora: construir, uma tarefa por vez
+
+(a versão é a desta skill; as linhas seguintes vêm do `bash sdd/bin/abertura.sh`, como estão)
 
 **Status** — `Build: ✅ 1 Plano · ▶️ 2 Modo · ⬜ 3 Tarefas 0/5 · ⬜ 4 Verify Gate · ⬜ 5 Relatório`
 (no Status: "Tarefas 0/5" é o contador das tarefas feitas; "Verify Gate" é a conferência final combinada
@@ -72,5 +82,7 @@ Leva uns minutos: escrevo o arquivo e rodo a conferência dele. Você não preci
 agora; eu volto com o resultado. Só os arquivos previstos na lista do design são alterados.
 
 **Próximo passo** — Tarefa 2 conferida ⇒ tarefa 3 (marcar notas repetidas).
+
+Parando aqui, com tarefa pendente, a resposta leva as mesmas 2 linhas em Agora, já da tarefa que vem.
 
 Formato completo de pergunta e de parada: `sdd/templates/fragments/PERGUNTA_DECISAO.md`.
