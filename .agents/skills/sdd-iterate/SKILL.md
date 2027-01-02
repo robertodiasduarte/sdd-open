@@ -5,8 +5,8 @@ compatibility: Requer bash >= 3.2 e git >= 2.20.
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.2.4"
-  updated: "2026-12"
+  version: "2.2.5"
+  updated: "2027-01"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "cross"
 ---
@@ -14,9 +14,9 @@ metadata:
 # sdd-iterate — mudança de rumo entre fases
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-iterate v2.2.4 · dez/2026`
+`sdd-iterate v2.2.5 · jan/2027`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-iterate --versao 2.2.4` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-iterate --versao 2.2.5` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 ## Como falar com o aluno
 
@@ -82,7 +82,9 @@ Toda resposta, nesta ordem (pule a parte sem conteúdo):
 2. **Classificar a mudança:** aditiva (baixo impacto) · modificadora (médio) · remoção
    (médio) · arquitetural (alto — pode exigir DESIGN novo em vez de patch).
 3. **Aplicar no doc alvo** — in-place, **nunca** criar `_v2`. Registrar em `## Revision History`
-   (versão · data · "iterate" · o que mudou e por quê, 1 linha).
+   (versão · data · "iterate" · o que mudou e por quê, 1 linha). No DESIGN com a seção `## Tarefas em palavras simples`,
+   linha nova, tirada ou mudada no File Manifest muda também a linha do mesmo `#` nela; depois,
+   `python3 sdd/bin/design-lint.py <DESIGN>` sai 0.
 4. **Verify Gate (só DEFINE):** se a mudança toca critério de aceite, atualizar o bloco
    `## Verify Gate` no mesmo passe e rodar as duas chamadas, nesta ordem:
    - `sdd/bin/verify-gate.sh --print <DEFINE>` — mostra o bloco que o gate leu (exit 0) ou acusa

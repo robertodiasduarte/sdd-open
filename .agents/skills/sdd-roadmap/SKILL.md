@@ -280,7 +280,7 @@ fica, com a data e o motivo, e nunca se apaga (a publicada não se descarta). O 
 publicada) não se escreve: `roadmap.sh fatias <ID>` o deriva, o `estado` o mostra na linha `fatias:` e o Prompt de
 início da ficha termina com a lista. Antes do `--push`, mostre a linha (o ensaio sem `--push` a imprime) e peça o OK.
 Frente com as fatias escritas em texto na ficha ou no `proxima:`: passe-as à mão, uma por chamada, com o OK da pessoa
-em cada uma; o texto antigo fica onde está. Sem **dado pessoal** de terceiros no nome, no que entrega e no motivo: a
+em cada uma; o texto antigo fica onde está. Sem **dado pessoal** de terceiros no nome, no que entrega, no texto simples e no motivo: a
 varredura recusa CPF, e-mail e segredo, sem a dispensa `docs-varredura:`. Se o gravador recusar por **versão antiga**
 (o `roadmap-gravar.sh` ou um vizinho desta pasta é igual a uma versão que a branch padrão já trocou), não contorne:
 atualize a pasta (`git pull` na branch padrão; numa frente, `git merge origin/<padrão>`) e rode de novo; o aviso de

@@ -18,7 +18,10 @@ import sys
 TETO = 160   # caracteres de cada texto do projeto no cartão: cabe na tela
 SECAO = "Tarefas em palavras simples"
 COLUNAS = ("#", "O que muda", "Pronto quando")
-ROTULO = re.compile(r"^>\s*\*\*Em palavras simples:\*\*[ \t]*(.*)$")
+# As formas do rótulo na citação do topo (INV-005). Lidas: "> **Em palavras simples:** x", "> **Em palavras simples**: x",
+# com espaço antes dos dois-pontos, sem espaço depois do ">", com até 3 espaços antes dele e em qualquer caixa. Não são o
+# campo: sem negrito, fora da citação, sem dois-pontos ou com outras palavras no rótulo.
+ROTULO = re.compile(r"^ {0,3}>\s*\*\*Em palavras simples(?:\s*:\s*\*\*|\s*\*\*\s*:)[ \t]*(.*)$", re.I)
 VAZIO = re.compile(r"^[\s`*_–—-]*$")
 MOLDE = re.compile(r"\{[^{}]*\}")   # em qualquer ponto: "Entregar {o que muda}." é molde pela metade
 CERCA = re.compile(r"^ {0,3}(`{3,}|~{3,})")

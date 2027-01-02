@@ -64,7 +64,7 @@ class IterateVeClarificacaoAberta(Sandbox):
         return rc, out + err
 
     def test_versao(self):
-        self.assertEqual(versao(ITERATE), "2.2.4")
+        self.assertEqual(versao(ITERATE), "2.2.5")
 
     def test_passo_4_tem_as_duas_chamadas(self):
         chamadas = chamadas_do_gate()

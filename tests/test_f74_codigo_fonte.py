@@ -55,6 +55,9 @@ class _Fonte(_Base):
             self.skipTest(motivo)
         self.fonte = self.tmp / "fonte"
         self.git(self.tmp, "clone", "-q", "--no-tags", "--no-checkout", HISTORICO, str(self.fonte))
+        # fora de branch: a desta pasta pode ser a de uma frente da fila, e a abertura mostraria o cartão dela (F78 s2)
+        sha = self.roda(["git", "-C", str(self.fonte), "rev-parse", "HEAD"], self.tmp)[1].strip()
+        self.git(self.fonte, "update-ref", "--no-deref", "HEAD", sha)
         # só as pastas que os scripts leem: a árvore inteira (documentos das frentes) custaria segundos por teste
         self.git(self.fonte, "checkout", "-q", "HEAD", "--", "VERSION", "MANIFEST.txt", ".gitattributes", "bin",
                  "scripts", "sdd/bin", ".agents/skills/sdd-define")

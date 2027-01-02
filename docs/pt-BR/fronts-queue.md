@@ -208,10 +208,10 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
   é o OK da pessoa na linha inteira); e um clone desatualizado, com o `roadmap.sh` antigo, mostra o Prompt de início
   sem as decisões. Pede o pacote `v2.56.0` ou mais novo.
 - **Fatias planejadas.** `sdd/fatias/<ID>.md`: uma linha por fatia, na ordem planejada, gravada só pelo verbo `fatia` —
-  `- s<m> · <nome> · <o que entrega>[ · depois de s<j>][ · descartada AAAA-MM-DD: <motivo>]`. O gravador dá o código
+  `- s<m> · <nome> · <o que entrega>[ · em palavras simples: <texto>][ · depois de s<j>][ · descartada AAAA-MM-DD: <motivo>]`. O gravador dá o código
   (1 + o maior do arquivo, dos ledgers e dos documentos de fase de todas as features da frente). Editar muda só a linha
   `s<m>` (e a posição, com `--antes-de` ou `--fim`); descartar deixa a linha, com a data e o motivo, e a publicada não se
-  descarta. Nome até 80 caracteres, sem `·`; o que entrega até 300; motivo até 200; os três passam pelo
+  descarta. Nome até 80 caracteres, sem `·`; o que entrega até 300; o texto simples até 160, sem `·`; motivo até 200; os quatro passam pelo
   `docs-varredura`, sem a dispensa `docs-varredura: aceito`. O estado não se escreve: `roadmap.sh fatias <ID>` o deriva
   (`publicada <rótulo>` pelo ledger, `em construção` quando há documento de fase da fatia na padrão ou na branch aberta
   da frente, `planejada`, ou o `descartada` escrito) e marca com ⚠️ a dependência que não existe; o `estado` acrescenta

@@ -1386,7 +1386,7 @@ if CMD == "fatias":
         print("a frente %s não tem fatias (nem ledger de fatia, nem sdd/fatias/%s.md em %s)." % (FICHA_ID, FICHA_ID,
                                                                                                REF_NOME))
         fim(10, "NADA A FAZER", "para planejar uma: bash sdd/bin/roadmap-gravar.sh fatia %s --nome \"…\" --entrega "
-            "\"…\" (a skill sdd-roadmap conduz)." % FICHA_ID)
+            "\"…\" --simples \"…\" (a skill sdd-roadmap conduz)." % FICHA_ID)
     for l in so_ledger:
         print(l)
     est = estado_das_fatias(f, lidas)

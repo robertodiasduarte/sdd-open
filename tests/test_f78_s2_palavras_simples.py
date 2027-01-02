@@ -293,6 +293,19 @@ class AT006_Reprova(Base):
         for args in ((), ("define",), ("define", "nao-ha.md"), ("outro", "x")):
             self.assertEqual(self.py("simples.py", *args)[0], 64)
 
+    def test_f78s2_at006_formas_do_rotulo(self):
+        """INV-005: as formas do rótulo do DEFINE (lista em simples.py). As lidas reprovam vazias; as outras não são o campo."""
+        m = modulo("simples")
+        for l in ("> **Em palavras simples:** x", "> **Em palavras simples**: x", "> **em palavras simples:** x",
+                  ">**Em palavras simples:** x", " > **Em palavras simples :** x", "> **Em palavras simples** : x"):
+            with self.subTest(l):
+                self.assertEqual(m.frase_do_define("# D\n\n" + l + "\n"), (3, "x"))
+                self.assertEqual(m.frase_do_define("# D\n\n" + l[:-2] + "\n"), (3, ""))
+        for l in ("Em palavras simples: x", "> Em palavras simples: x", "**Em palavras simples:** x",
+                  "> **Em palavras simples e curtas:** x", "> **Em palavras simples** x"):
+            with self.subTest(l):
+                self.assertIsNone(m.frase_do_define("# D\n\n" + l + "\n"))
+
     def test_f78s2_at006_design(self):
         casos = [({**TEXTOS, 2: (r, "ok")}, m) for r, m in RUINS] + [({**TEXTOS, 2: ("ok", r)}, m) for r, m in RUINS]
         casos += [({k: v for k, v in TEXTOS.items() if k != 4}, "4"), ({**TEXTOS, 9: ("x", "y")}, "9"),
@@ -339,6 +352,12 @@ class AT006_Reprova(Base):
         self.assertEqual(rc, 0, out)
         self.assertIn("- s3 · Fotos · a galeria · em palavras simples: Pôr fotos no texto. · depois de s2\n",
                       self.no_bare("sdd/fatias/F2.md"))
+
+    def test_f78s2_at006_a_dica_da_fila_traz_o_texto_simples(self):
+        self.prepara(fila=s1.FILA, fatias=None)
+        rc, out, err = self.roda([BASH, str(BIN / "roadmap.sh"), "fatias", "F1"], self.a)
+        self.assertEqual(rc, 10, out + err)
+        self.assertIn("--simples", out + err)
 
     def test_f78s2_at006_o_que_ja_existe_so_avisa(self):
         arq = self.tmp / "ficha.md"
@@ -453,7 +472,9 @@ class AT009_Textos(unittest.TestCase):
                  "Toda resposta que termina com tarefa pendente", "No `ralph`, rode antes de despachar cada uma",
                  "as das outras tarefas da leva saem da seção Tarefas em palavras simples do DESIGN")
         self.tem(texto(".agents/skills/sdd-build/references/como-falar.md"), "Tarefa 2 de 5:", "Pronto quando:")
-        self.tem(texto(".agents/skills/sdd-roadmap/SKILL.md"), "--simples", "160", "em palavras simples")
+        self.tem(texto(".agents/skills/sdd-roadmap/SKILL.md"), "--simples", "160", "em palavras simples",
+                 "no que entrega, no texto simples e no motivo")
+        self.tem(texto(".agents/skills/sdd-iterate/SKILL.md"), "Tarefas em palavras simples", "design-lint.py")
 
     def test_f78s2_at009_moldes(self):
         for p in ("sdd/templates/DEFINE_TEMPLATE.md", ".agents/skills/sdd-define/web/assets/DEFINE_TEMPLATE.md"):
@@ -465,8 +486,9 @@ class AT009_Textos(unittest.TestCase):
     def test_f78s2_at009_guias_e_contrato(self):
         for p in ("docs/pt-BR/fronts-queue.md", "docs/fronts-queue.md", "sdd/WORKFLOW_CONTRACTS.yaml"):
             self.tem(texto(p), "--abrindo", "--tarefa", "160")
-        for p in ("docs/pt-BR/fronts-queue.md", "docs/fronts-queue.md"):
-            self.tem(texto(p), "--simples")
+        for p, campo in (("docs/pt-BR/fronts-queue.md", "[ · em palavras simples: <texto>]"),
+                         ("docs/fronts-queue.md", "[ · em palavras simples: <text>]")):
+            self.tem(texto(p), "--simples", campo)
         self.tem(texto("docs/cli-conventions.md"), "`simples.py`")
         self.tem(texto("docs/pt-BR/guia-do-aluno.md"), "aparece sozinho", "antes de cada tarefa")
         for rel in ("sdd/bin/simples.py", "tests/test_f78_s2_palavras_simples.py"):
@@ -487,6 +509,18 @@ class AT010_NadaQuebra(Base):
         self.assertEqual((f.entrega, f.simples, f.depende, f.descarte),
                          ("e", "Texto simples.", 1, ("2026-12-01", "caro")))
         self.assertIsNotNone(fat.recusa_entrega("x · em palavras simples: y"))
+
+    def test_f78s2_at010_formas_do_campo_da_fatia(self):
+        """INV-005: as formas do campo na linha da fatia (lista em fatias.py); só arquivo editado à mão foge da 1ª."""
+        fat = modulo("fatias")
+        for campo in ("em palavras simples: T.", "Em palavras simples: T.", "em palavras simples:  T."):
+            with self.subTest(campo):
+                f = fat.ler("- s1 · A · e · %s · depois de s2\n" % campo)[0][0]
+                self.assertEqual((f.entrega, f.simples, f.depende), ("e", "T.", 2))
+        for campo in ("em palavras simples:", "em palavras simples: a · b", "em palavras simples T."):
+            with self.subTest(campo):
+                f = fat.ler("- s1 · A · e · %s\n" % campo)[0][0]
+                self.assertEqual((f.entrega, f.simples), ("e · " + campo, None))
 
     def test_f78s2_at010_cartao_a_pedido_ate_oito(self):
         self.poe(define=DEFINE, design=design(), progress=lista(2))

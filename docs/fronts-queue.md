@@ -221,11 +221,11 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   person's OK on the full line); and an outdated clone, with an old `roadmap.sh`, shows the start prompt without the
   decisions. Needs package `v2.56.0` or newer.
 - **Planned slices.** `sdd/fatias/<ID>.md`: one line per slice, in the planned order, written only by the `fatia` verb —
-  `- s<m> · <name> · <what it delivers>[ · depois de s<j>][ · descartada YYYY-MM-DD: <reason>]`. The writer gives the
+  `- s<m> · <name> · <what it delivers>[ · em palavras simples: <text>][ · depois de s<j>][ · descartada YYYY-MM-DD: <reason>]`. The writer gives the
   code (1 + the highest in the file, in the ledgers and in the phase documents of every feature of the front). Editing
   changes only line `s<m>` (and its position, with `--antes-de` or `--fim`); dropping keeps the line, with the date and
   the reason, and a published slice is never dropped. Name up to 80 characters, without `·`; what it delivers up to
-  300; reason up to 200; the three go through `docs-varredura`, without the `docs-varredura: aceito` waiver. The state
+  300; the plain-words text up to 160, without `·`; reason up to 200; the four go through `docs-varredura`, without the `docs-varredura: aceito` waiver. The state
   is not written: `roadmap.sh fatias <ID>` derives it (`publicada <label>` from the ledger, `em construção` when a
   phase document of the slice exists in the default branch or in the front's open branch, `planejada`, or the written
   `descartada`) and marks with ⚠️ a dependency that does not exist; `estado` adds the unpublished ones to the

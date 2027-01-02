@@ -9,3 +9,4 @@
 {"ts":"2027-01-02T14:58:20Z","feature":"CARTAO_RETOMADA_s2","src":"fase","evento":"inicio","fase":"design"}
 {"ts":"2027-01-02T15:04:11Z","feature":"CARTAO_RETOMADA_s2","src":"fase","evento":"fim","fase":"design"}
 {"ts":"2027-01-02T15:04:11Z","feature":"CARTAO_RETOMADA_s2","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2027-01-02T15:59:44Z","feature":"CARTAO_RETOMADA_s2","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_CARTAO_RETOMADA_s2.md"}

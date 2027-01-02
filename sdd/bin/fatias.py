@@ -20,7 +20,9 @@ COMENTARIO = "<!-- Gravado só pelo gravador (roadmap-gravar.sh fatia); a ordem 
 LINHA = re.compile(r"^- s([1-9][0-9]*) · ([^·\n]*[^·\s]) · (\S.*)$")
 DESCARTE = re.compile(r"^(.*?\S) · descartada ([0-9]{4}-[0-9]{2}-[0-9]{2}): (\S.*)$")
 DEPENDE = re.compile(r"^(.*\S) · depois de s([1-9][0-9]*)$")
-SIMPLES = re.compile(r"^(.*?\S) · em palavras simples: (\S[^·]*)$")
+# As formas do campo (INV-005): o gravador escreve " · em palavras simples: <texto>"; à mão, valem também outra caixa e
+# mais espaços depois dos dois-pontos. Vazio, com "·" no texto ou sem os dois-pontos não é o campo: fica no que entrega.
+SIMPLES = re.compile(r"^(.*?\S) · em palavras simples:\s*([^·\s][^·]*)$", re.I)
 FIM_PROIBIDO = re.compile(r"·\s*(depois\s+de\s+s[0-9]+\s*$|descartada\b|em\s+palavras\s+simples\s*:)", re.I)
 CODIGO = re.compile(r"^s([1-9][0-9]*)$")
 TETO_NOME = 80
