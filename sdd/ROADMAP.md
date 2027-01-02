@@ -595,3 +595,4 @@ corte: v2.31.1
 - por que: a decisão de manter um CPF na sdd-irpf-review vale para outro CPF de mesmo final, e o novo segue para a IA sem decisão; junto, o printf com grep -q do verify-gate.sh, que falha com texto grande
 - prioridade: alta
 - esforco: formiga
+- decisao: encerrada 2027-01-02, publicada na v2.79.3; as duas pendências estão na ficha HANDOFF_HOTFIX_CPF_MANTIDO
