@@ -1,0 +1,126 @@
+$ cd tests && python3 -B -m unittest -k test_s4_at001_ test_f106_s4_roteiro
+# sabotagem: scripts/prova_revisor.py: «if quem and self.quem and quem != self.quem and not self.misturou:» → «if False:» (cópia de HEAD e56391a0)
+# sem a sabotagem: exit 0
+FFFF
+======================================================================
+FAIL: test_s4_at001_em_paralelo_guarda_o_que_ja_estava_no_ar (test_f106_s4_roteiro.Mistura.test_s4_at001_em_paralelo_guarda_o_que_ja_estava_no_ar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tGvYQ2/copia/tests/test_f106_s4_roteiro.py", line 84, in test_s4_at001_em_paralelo_guarda_o_que_ja_estava_no_ar
+    self.assertEqual(rc, 4, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 4 : Medida m · 3 casos × 3 passadas · conjunto 9d4271a806bf
+- openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 10.0000
+✅ real-1: falha com o defeito e passa sem ele
+✅ plantado-1: falha com o defeito e passa sem ele
+✅ limpo-1: limpo, testes passam
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+- openrouter:modelo/a: 9 de 9 respostas · custo: US$ 0.0900
+RESULTADO: PRONTO
+→ rode `python3 scripts/prova_revisor.py corrigir --id m`
+
+
+======================================================================
+FAIL: test_s4_at001_na_ultima_chamada_e_na_retomada (test_f106_s4_roteiro.Mistura.test_s4_at001_na_ultima_chamada_e_na_retomada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tGvYQ2/copia/tests/test_f106_s4_roteiro.py", line 67, in test_s4_at001_na_ultima_chamada_e_na_retomada
+    self.assertEqual(rc, 4, out)   # não falta chamada, e mesmo assim a medida não vale
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 4 : Medida m · 3 casos × 3 passadas · conjunto 67588b758f46
+- openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 10.0000
+✅ real-1: falha com o defeito e passa sem ele
+✅ plantado-1: falha com o defeito e passa sem ele
+✅ limpo-1: limpo, testes passam
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+- openrouter:modelo/a: 9 de 9 respostas · custo: US$ 0.0900
+RESULTADO: PRONTO
+→ rode `python3 scripts/prova_revisor.py corrigir --id m`
+
+
+======================================================================
+FAIL: test_s4_at001_para_o_nome_que_mudou_e_o_outro_segue (test_f106_s4_roteiro.Mistura.test_s4_at001_para_o_nome_que_mudou_e_o_outro_segue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tGvYQ2/copia/tests/test_f106_s4_roteiro.py", line 55, in test_s4_at001_para_o_nome_que_mudou_e_o_outro_segue
+    self.assertEqual(rc, 4, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 4 : Medida m · 3 casos × 3 passadas · conjunto 1de2d1dd65f4
+- openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 10.0000
+- openrouter:modelo/b: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 10.0000
+✅ real-1: falha com o defeito e passa sem ele
+✅ plantado-1: falha com o defeito e passa sem ele
+✅ limpo-1: limpo, testes passam
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 3 · respondeu · 0 s · US$ 0.0100
+- openrouter:modelo/a: 9 de 9 respostas · custo: US$ 0.0900
+- openrouter:modelo/b: 9 de 9 respostas · custo: US$ 0.0900
+RESULTADO: PRONTO
+→ rode `python3 scripts/prova_revisor.py corrigir --id m`
+
+
+======================================================================
+FAIL: test_s4_at001_retomada_com_outro_modelo (test_f106_s4_roteiro.Mistura.test_s4_at001_retomada_com_outro_modelo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tGvYQ2/copia/tests/test_f106_s4_roteiro.py", line 78, in test_s4_at001_retomada_com_outro_modelo
+    self.assertEqual((rc, len(self.srv.pedidos)), (4, 1), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 7) != (4, 1)
+
+First differing element 0:
+0
+4
+
+- (0, 7)
++ (4, 1) : Medida m · 3 casos × 3 passadas · conjunto 2b520cf60a8f
+- openrouter:modelo/a: 7 chamadas a fazer · estimativa: US$ 0.0133 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0200 · teto: US$ 10.0000
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+- openrouter:modelo/a: 9 de 9 respostas · custo: US$ 0.0900
+RESULTADO: PRONTO
+→ rode `python3 scripts/prova_revisor.py corrigir --id m`
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 9.856s
+
+FAILED (failures=4)
+[exit=1]

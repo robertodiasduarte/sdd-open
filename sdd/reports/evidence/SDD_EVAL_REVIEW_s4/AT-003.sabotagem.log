@@ -1,0 +1,35 @@
+$ cd tests && python3 -B -m unittest -k test_s4_at003_ test_f106_s4_roteiro
+# sabotagem: scripts/prova_revisor.py: «dito.split(" via ", 1)[0]» → «dito.split(" via ", 0)[0]» (cópia de HEAD e56391a0)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_s4_at003_provedor_ou_nome_ausente_nao_e_troca (test_f106_s4_roteiro.Mistura.test_s4_at003_provedor_ou_nome_ausente_nao_e_troca)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.BhRFmT/copia/tests/test_f106_s4_roteiro.py", line 91, in test_s4_at003_provedor_ou_nome_ausente_nao_e_troca
+    self.assertEqual((rc, len(self.srv.pedidos)), (0, 9), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (4, 2) != (0, 9)
+
+First differing element 0:
+4
+0
+
+- (4, 2)
++ (0, 9) : Medida m · 3 casos × 3 passadas · conjunto 3299ccd4966a
+- openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 10.0000
+✅ real-1: falha com o defeito e passa sem ele
+✅ plantado-1: falha com o defeito e passa sem ele
+✅ limpo-1: limpo, testes passam
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+- openrouter:modelo/a: 2 de 9 respostas · custo: US$ 0.0200 · parou: respondeu x/y via Dois, e antes respondia x/y via Um · faltam 7
+RESULTADO: O MODELO MUDOU NO MEIO
+→ as respostas ficaram guardadas, mas não valem nota; comece uma medida nova, com outro --id e o nome inteiro do modelo.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.669s
+
+FAILED (failures=1)
+[exit=1]

@@ -1,0 +1,56 @@
+$ cd tests && python3 -B -m unittest -k test_s4_at006_ test_f106_s4_roteiro
+# sabotagem: --ok-gasto no 1º comando do passo 3 do ROTEIRO.md, em clone descartável
+# sem a sabotagem: exit 0 (AT-006.log)
+..FF
+======================================================================
+FAIL: test_s4_at006_os_passos_e_os_tres_oks (test_f106_s4_roteiro.Roteiro.test_s4_at006_os_passos_e_os_tres_oks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/clone-rot/tests/test_f106_s4_roteiro.py", line 233, in test_s4_at006_os_passos_e_os_tres_oks
+    self.assertEqual(com_gasto, {4})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+3
+
+======================================================================
+FAIL: test_s4_at006_revisor_com_a_leitura (test_f106_s4_roteiro.Roteiro.test_s4_at006_revisor_com_a_leitura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/clone-rot/tests/test_f106_s4_roteiro.py", line 264, in test_s4_at006_revisor_com_a_leitura
+    self.assertEqual(rc, rc_esperado, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 3 : Medida m · 3 casos × 3 passadas · conjunto bad86ca45ce2
+- openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 1.0000
+- openrouter:modelo/b: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 1.0000
+✅ real-1: falha com o defeito e passa sem ele
+✅ plantado-1: falha com o defeito e passa sem ele
+✅ limpo-1: limpo, testes passam
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 1 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 2 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/a · passada 3 · respondeu · 0 s · US$ 0.0100
+✅ openrouter:modelo/b · passada 3 · respondeu · 0 s · US$ 0.0100
+- openrouter:modelo/a: 9 de 9 respostas · custo: US$ 0.0900
+- openrouter:modelo/b: 9 de 9 respostas · custo: US$ 0.0900
+RESULTADO: PRONTO
+→ rode `python3 scripts/prova_revisor.py corrigir --id m`
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 10.014s
+
+FAILED (failures=2)
+[exit=1]

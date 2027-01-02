@@ -1,0 +1,198 @@
+$ cd tests && python3 -B -m unittest -k test_s4_at005_ test_f106_s4_roteiro
+# sabotagem: scripts/prova_conferentes.py: «if isinstance(t, str)   #» → «if t   #» (cópia de HEAD e56391a0)
+# sem a sabotagem: exit 0
+FEEEEFFFF
+======================================================================
+ERROR: test_s4_at005_todo_campo_e_todo_tipo (test_f106_s4_roteiro.Tipos.test_s4_at005_todo_campo_e_todo_tipo) (arquivo='achados', campo='teste', valor=123)
+No mesmo processo, para caber em segundos; a linha de comando está no teste seguinte.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/tests/test_f106_s4_roteiro.py", line 173, in test_s4_at005_todo_campo_e_todo_tipo
+    p.main(["casos", "--pasta", str(self.pasta)])
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_revisor.py", line 1440, in main
+    {"casos": cmd_casos, "rodar": cmd_rodar, "corrigir": cmd_corrigir, "placar": cmd_placar, "leitor": pc.leitor}[op.cmd](op, Conjunto(op.pasta))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_revisor.py", line 493, in cmd_casos
+    conferentes.conferir_achados(material, op.gravar_sha)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_conferentes.py", line 172, in conferir_achados
+    segredos = [s for c in self.conj.casos for s in base.segredos(c)] + self.nomes(self.achados) + [
+                                                                        ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_conferentes.py", line 114, in nomes
+    for n in [t.rpartition(".")[2]] if n]
+              ^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'rpartition'
+
+======================================================================
+ERROR: test_s4_at005_todo_campo_e_todo_tipo (test_f106_s4_roteiro.Tipos.test_s4_at005_todo_campo_e_todo_tipo) (arquivo='achados', campo='teste', valor=['x'])
+No mesmo processo, para caber em segundos; a linha de comando está no teste seguinte.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/tests/test_f106_s4_roteiro.py", line 173, in test_s4_at005_todo_campo_e_todo_tipo
+    p.main(["casos", "--pasta", str(self.pasta)])
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_revisor.py", line 1440, in main
+    {"casos": cmd_casos, "rodar": cmd_rodar, "corrigir": cmd_corrigir, "placar": cmd_placar, "leitor": pc.leitor}[op.cmd](op, Conjunto(op.pasta))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_revisor.py", line 493, in cmd_casos
+    conferentes.conferir_achados(material, op.gravar_sha)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_conferentes.py", line 172, in conferir_achados
+    segredos = [s for c in self.conj.casos for s in base.segredos(c)] + self.nomes(self.achados) + [
+                                                                        ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_conferentes.py", line 114, in nomes
+    for n in [t.rpartition(".")[2]] if n]
+              ^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'rpartition'
+
+======================================================================
+ERROR: test_s4_at005_todo_campo_e_todo_tipo (test_f106_s4_roteiro.Tipos.test_s4_at005_todo_campo_e_todo_tipo) (arquivo='achados', campo='teste', valor={'a': 1})
+No mesmo processo, para caber em segundos; a linha de comando está no teste seguinte.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/tests/test_f106_s4_roteiro.py", line 173, in test_s4_at005_todo_campo_e_todo_tipo
+    p.main(["casos", "--pasta", str(self.pasta)])
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_revisor.py", line 1440, in main
+    {"casos": cmd_casos, "rodar": cmd_rodar, "corrigir": cmd_corrigir, "placar": cmd_placar, "leitor": pc.leitor}[op.cmd](op, Conjunto(op.pasta))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_revisor.py", line 493, in cmd_casos
+    conferentes.conferir_achados(material, op.gravar_sha)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_conferentes.py", line 172, in conferir_achados
+    segredos = [s for c in self.conj.casos for s in base.segredos(c)] + self.nomes(self.achados) + [
+                                                                        ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_conferentes.py", line 114, in nomes
+    for n in [t.rpartition(".")[2]] if n]
+              ^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'rpartition'
+
+======================================================================
+ERROR: test_s4_at005_todo_campo_e_todo_tipo (test_f106_s4_roteiro.Tipos.test_s4_at005_todo_campo_e_todo_tipo) (arquivo='achados', campo='teste', valor=True)
+No mesmo processo, para caber em segundos; a linha de comando está no teste seguinte.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/tests/test_f106_s4_roteiro.py", line 173, in test_s4_at005_todo_campo_e_todo_tipo
+    p.main(["casos", "--pasta", str(self.pasta)])
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_revisor.py", line 1440, in main
+    {"casos": cmd_casos, "rodar": cmd_rodar, "corrigir": cmd_corrigir, "placar": cmd_placar, "leitor": pc.leitor}[op.cmd](op, Conjunto(op.pasta))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_revisor.py", line 493, in cmd_casos
+    conferentes.conferir_achados(material, op.gravar_sha)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_conferentes.py", line 172, in conferir_achados
+    segredos = [s for c in self.conj.casos for s in base.segredos(c)] + self.nomes(self.achados) + [
+                                                                        ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_conferentes.py", line 114, in nomes
+    for n in [t.rpartition(".")[2]] if n]
+              ^^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'rpartition'
+
+======================================================================
+FAIL: test_s4_at005_pela_linha_de_comando_sem_chamar_modelo (test_f106_s4_roteiro.Tipos.test_s4_at005_pela_linha_de_comando_sem_chamar_modelo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/tests/test_f106_s4_roteiro.py", line 187, in test_s4_at005_pela_linha_de_comando_sem_chamar_modelo
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 2 : Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_revisor.py", line 1449, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_revisor.py", line 1440, in main
+    {"casos": cmd_casos, "rodar": cmd_rodar, "corrigir": cmd_corrigir, "placar": cmd_placar, "leitor": pc.leitor}[op.cmd](op, Conjunto(op.pasta))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_revisor.py", line 493, in cmd_casos
+    conferentes.conferir_achados(material, op.gravar_sha)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_conferentes.py", line 172, in conferir_achados
+    segredos = [s for c in self.conj.casos for s in base.segredos(c)] + self.nomes(self.achados) + [
+                                                                        ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/scripts/prova_conferentes.py", line 114, in nomes
+    for n in [t.rpartition(".")[2]] if n]
+              ^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'rpartition'
+
+
+======================================================================
+FAIL: test_s4_at005_todo_campo_e_todo_tipo (test_f106_s4_roteiro.Tipos.test_s4_at005_todo_campo_e_todo_tipo) (arquivo='pares', campo='teste', valor=123)
+No mesmo processo, para caber em segundos; a linha de comando está no teste seguinte.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/tests/test_f106_s4_roteiro.py", line 175, in test_s4_at005_todo_campo_e_todo_tipo
+    self.assertEqual(re.findall(r"(?m)^🛑 (\S+): (.*)$", err.getvalue())[:1], [(xid, "o campo %s da prova tem de ser texto" % campo)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('a1', "campo ausente ou fora da forma: 'in[37 chars]n'")] != [('p3', 'o campo teste da prova tem de ser texto')]
+
+First differing element 0:
+('a1', "campo ausente ou fora da forma: 'in[36 chars]on'")
+('p3', 'o campo teste da prova tem de ser texto')
+
++ [('p3', 'o campo teste da prova tem de ser texto')]
+- [('a1',
+-   "campo ausente ou fora da forma: 'int' object has no attribute 'rpartition'")]
+
+======================================================================
+FAIL: test_s4_at005_todo_campo_e_todo_tipo (test_f106_s4_roteiro.Tipos.test_s4_at005_todo_campo_e_todo_tipo) (arquivo='pares', campo='teste', valor=['x'])
+No mesmo processo, para caber em segundos; a linha de comando está no teste seguinte.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/tests/test_f106_s4_roteiro.py", line 175, in test_s4_at005_todo_campo_e_todo_tipo
+    self.assertEqual(re.findall(r"(?m)^🛑 (\S+): (.*)$", err.getvalue())[:1], [(xid, "o campo %s da prova tem de ser texto" % campo)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('a1', "campo ausente ou fora da forma: 'li[38 chars]n'")] != [('p3', 'o campo teste da prova tem de ser texto')]
+
+First differing element 0:
+('a1', "campo ausente ou fora da forma: 'li[37 chars]on'")
+('p3', 'o campo teste da prova tem de ser texto')
+
++ [('p3', 'o campo teste da prova tem de ser texto')]
+- [('a1',
+-   "campo ausente ou fora da forma: 'list' object has no attribute "
+-   "'rpartition'")]
+
+======================================================================
+FAIL: test_s4_at005_todo_campo_e_todo_tipo (test_f106_s4_roteiro.Tipos.test_s4_at005_todo_campo_e_todo_tipo) (arquivo='pares', campo='teste', valor={'a': 1})
+No mesmo processo, para caber em segundos; a linha de comando está no teste seguinte.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/tests/test_f106_s4_roteiro.py", line 175, in test_s4_at005_todo_campo_e_todo_tipo
+    self.assertEqual(re.findall(r"(?m)^🛑 (\S+): (.*)$", err.getvalue())[:1], [(xid, "o campo %s da prova tem de ser texto" % campo)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('a1', "campo ausente ou fora da forma: 'di[38 chars]n'")] != [('p3', 'o campo teste da prova tem de ser texto')]
+
+First differing element 0:
+('a1', "campo ausente ou fora da forma: 'di[37 chars]on'")
+('p3', 'o campo teste da prova tem de ser texto')
+
++ [('p3', 'o campo teste da prova tem de ser texto')]
+- [('a1',
+-   "campo ausente ou fora da forma: 'dict' object has no attribute "
+-   "'rpartition'")]
+
+======================================================================
+FAIL: test_s4_at005_todo_campo_e_todo_tipo (test_f106_s4_roteiro.Tipos.test_s4_at005_todo_campo_e_todo_tipo) (arquivo='pares', campo='teste', valor=True)
+No mesmo processo, para caber em segundos; a linha de comando está no teste seguinte.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.s0o3LE/copia/tests/test_f106_s4_roteiro.py", line 175, in test_s4_at005_todo_campo_e_todo_tipo
+    self.assertEqual(re.findall(r"(?m)^🛑 (\S+): (.*)$", err.getvalue())[:1], [(xid, "o campo %s da prova tem de ser texto" % campo)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('a1', "campo ausente ou fora da forma: 'bo[38 chars]n'")] != [('p3', 'o campo teste da prova tem de ser texto')]
+
+First differing element 0:
+('a1', "campo ausente ou fora da forma: 'bo[37 chars]on'")
+('p3', 'o campo teste da prova tem de ser texto')
+
++ [('p3', 'o campo teste da prova tem de ser texto')]
+- [('a1',
+-   "campo ausente ou fora da forma: 'bool' object has no attribute "
+-   "'rpartition'")]
+
+----------------------------------------------------------------------
+Ran 2 tests in 13.486s
+
+FAILED (failures=5, errors=4)
+[exit=1]
