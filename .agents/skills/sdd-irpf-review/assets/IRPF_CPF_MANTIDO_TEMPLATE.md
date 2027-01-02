@@ -6,7 +6,9 @@
 > revisão seja descartada ou refeita.
 >
 > O CPF inteiro nunca é escrito aqui: só os 2 dígitos finais. A linha vale enquanto o DEFINE tiver só os números que
-> ela lista; um CPF novo pede uma decisão nova.
+> ela autorizou; um CPF novo, mesmo com o mesmo final, pede uma decisão nova. O que reconhece o número autorizado fica
+> num arquivo fora do projeto, no computador de quem decidiu, sem o número inteiro. Por isso a pergunta volta em outro
+> computador, se aquele arquivo for apagado ou se a linha for editada.
 
 | Quando (UTC) | DEFINE | Números | Quem | Motivo |
 |---|---|---|---|---|

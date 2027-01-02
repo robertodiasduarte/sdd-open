@@ -1,0 +1,22 @@
+feature_id: HOTFIX_CPF_MANTIDO
+feature_codigo: F109.1
+slice_id: fix-1
+versao: 2.79.3
+data: 2027-01-02
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-012 com teste, cada um com o antes gravado; 9 sabotagens em 8 critérios, todas acusadas; Verify Gate exit 0 no código novo e vermelho no antigo; revisão externa em 6 rodadas, a última aprovada pelo revisor e sem grave aberto"
+descricao: "A autorização para manter um CPF no DEFINE passa a valer só para o número autorizado: trocado por outro com os mesmos 2 dígitos finais, a sdd-irpf-review pergunta de novo antes de mandar o texto para a IA. Para isso ela guarda, fora do projeto, na pasta pessoal, um arquivo que reconhece o número sem trazê-lo. A pergunta volta uma vez em outro computador, com registro de versão anterior ou com o arquivo apagado, e o relatório pronto passa a citar a decisão nova, sem revisão nova. O verify-gate.sh e o gate-baseline.sh dão o mesmo resultado com saída pequena e grande: um vermelho declarado no começo de uma saída de 300 KB deixa de virar verde"
+deploy: release automática pelo workflow release.yml (push na main)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20270102-100521 sha256=8e3ba6fa6fa3705fd04fa85ebc933cd4747b778e0bb097a4662b7f04f573fb69 diversidade=vendor"
+revisao_design: "dispensável — 1 arquivo(s) novo(s), sem superfície de segurança no manifest"
+avisos:
+  - "quem já manteve um CPF responde à pergunta mais uma vez, quando a revisão daquele DEFINE rodar de novo"
+  - "um comando que declara VERMELHO e termina com código 127 passa de inconclusivo para vermelho no verify-gate.sh"
+  - "suíte inteira: 5848 testes, 18 pulados e 1 falha, que não é desta frente: o test_python_resolver.Limpeza reprova só na sessão do agente"
+  - "sem Windows nem Linux neste computador: eles rodam na CI, antes de a Release sair"
+  - "a mesma construção de busca continua em outros 10 scripts de sdd/bin, por decisão do mantenedor; fica para outra frente"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios"
+  - "a revisão do código passou do teto de 3 rodadas: a conferência da release achou uma quebra, e o conserto mudou o código"

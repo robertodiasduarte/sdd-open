@@ -1,0 +1,172 @@
+$ python3 -B -m unittest discover -s tests -p test_f109_hotfix_cpf_mantido.py -k test_at011
+FFFFFFFFFFFFFF
+======================================================================
+FAIL: test_at011_decisao_nova_nao_mexe_nas_anteriores (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_decisao_nova_nao_mexe_nas_anteriores)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 355, in test_at011_decisao_nova_nao_mexe_nas_anteriores
+    self.assertIn(QUANDO, self.aceita(d))   # a decisão antiga continua valendo para o número dela
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-12-29T14:05Z' not found in '  → linha 3: ***.***.***-25\n  → já mantido por Contadora Exemplo em 2026-12-30T09:00Z: segundo motivo\nRESULTADO: CPF DECIDIDO — 1\n'
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='exigir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → linha 3: ***.***.***-25
+  → já mantido por Outra Pessoa em 2026-12-29T14:05Z: massa de teste fictícia
+RESULTADO: CPF DECIDIDO — 1
+
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='foto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → 461 arquivo(s) no estado
+  → pastas de skill vigiadas fora do projeto: /private/tmp/claude-501/s/751689933338/scratchpad/antes/.agents/skills/sdd-irpf-review, /private/tmp/claude-501/s/751689933338/scratchpad/antes/.agents/skills/sdd-kb
+  → selo: 17c178fc7ee26a0b0c9c175e86b86c308f4266528ca606fba369f0026e021851
+  → skill: 35fffc4121b86ab44a0e05f111eb8f0f8dd85629c6fadf450a7019e441e5b1ff
+  → confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar
+  → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor
+RESULTADO: SNAPSHOT GRAVADO
+
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='conferir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 81, in recusa_nos_tres
+    self.assertIn("sem registro de quem o manteve" if nome == "conferir" else "CPF SEM DECISÃO", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sem registro de quem o manteve' not found in "  → linha CPF mantido: esperado, uma vez só, '**CPF mantido:** 1 · Outra Pessoa · 2026-12-29T14:05Z · massa de teste fictícia' (quem a escreve é o `fronteira --comparar`)\nRESULTADO: REPROVADO — 1 problema(s) (fase revisor)\n"
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) [quem]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 340, in test_at011_linha_apagada_ou_trocada_pede_a_decisao
+    self.recusa_nos_tres(d, *(() if nome == "apagada" else ("neste computador",)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 87, in recusa_nos_tres
+    self.assertFalse((self.tmp / "estado.json").exists(), "a foto recusada gravou o estado")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : a foto recusada gravou o estado
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='exigir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → linha 3: ***.***.***-25
+  → já mantido por Contadora Exemplo em 2026-12-30T09:00Z: massa de teste fictícia
+RESULTADO: CPF DECIDIDO — 1
+
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='foto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → 461 arquivo(s) no estado
+  → pastas de skill vigiadas fora do projeto: /private/tmp/claude-501/s/751689933338/scratchpad/antes/.agents/skills/sdd-irpf-review, /private/tmp/claude-501/s/751689933338/scratchpad/antes/.agents/skills/sdd-kb
+  → selo: e10ad6ff735d666f46b3d9a70691c00f0f5cebff938550aa1bf877486a5847fb
+  → skill: 35fffc4121b86ab44a0e05f111eb8f0f8dd85629c6fadf450a7019e441e5b1ff
+  → confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar
+  → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor
+RESULTADO: SNAPSHOT GRAVADO
+
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='conferir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 81, in recusa_nos_tres
+    self.assertIn("sem registro de quem o manteve" if nome == "conferir" else "CPF SEM DECISÃO", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sem registro de quem o manteve' not found in "  → linha CPF mantido: esperado, uma vez só, '**CPF mantido:** 1 · Contadora Exemplo · 2026-12-30T09:00Z · massa de teste fictícia' (quem a escreve é o `fronteira --comparar`)\nRESULTADO: REPROVADO — 1 problema(s) (fase revisor)\n"
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) [quando]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 340, in test_at011_linha_apagada_ou_trocada_pede_a_decisao
+    self.recusa_nos_tres(d, *(() if nome == "apagada" else ("neste computador",)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 87, in recusa_nos_tres
+    self.assertFalse((self.tmp / "estado.json").exists(), "a foto recusada gravou o estado")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : a foto recusada gravou o estado
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='exigir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → linha 3: ***.***.***-25
+  → já mantido por Contadora Exemplo em 2026-12-29T14:05Z: cliente de teste fictícia
+RESULTADO: CPF DECIDIDO — 1
+
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='foto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → 461 arquivo(s) no estado
+  → pastas de skill vigiadas fora do projeto: /private/tmp/claude-501/s/751689933338/scratchpad/antes/.agents/skills/sdd-irpf-review, /private/tmp/claude-501/s/751689933338/scratchpad/antes/.agents/skills/sdd-kb
+  → selo: 3d9680465cdc1e64b92b572c820289355a1b585a0db2d6a0a3e70ce3495a7c61
+  → skill: 35fffc4121b86ab44a0e05f111eb8f0f8dd85629c6fadf450a7019e441e5b1ff
+  → confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar
+  → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor
+RESULTADO: SNAPSHOT GRAVADO
+
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='conferir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 81, in recusa_nos_tres
+    self.assertIn("sem registro de quem o manteve" if nome == "conferir" else "CPF SEM DECISÃO", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sem registro de quem o manteve' not found in "  → linha CPF mantido: esperado, uma vez só, '**CPF mantido:** 1 · Contadora Exemplo · 2026-12-29T14:05Z · cliente de teste fictícia' (quem a escreve é o `fronteira --comparar`)\nRESULTADO: REPROVADO — 1 problema(s) (fase revisor)\n"
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) [motivo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 340, in test_at011_linha_apagada_ou_trocada_pede_a_decisao
+    self.recusa_nos_tres(d, *(() if nome == "apagada" else ("neste computador",)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 87, in recusa_nos_tres
+    self.assertFalse((self.tmp / "estado.json").exists(), "a foto recusada gravou o estado")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : a foto recusada gravou o estado
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 341, in test_at011_linha_apagada_ou_trocada_pede_a_decisao
+    self.assertEqual(len(self.entradas()), 1)   # a impressão digital continuava no computador
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.458s
+
+FAILED (failures=14)
+[exit=1]

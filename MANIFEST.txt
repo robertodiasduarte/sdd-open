@@ -1217,6 +1217,7 @@ tests/test_f106_s4_roteiro.py
 tests/test_f107_bases_s1.py
 tests/test_f107_kb_s2.py
 tests/test_f108_revisores_economicos.py
+tests/test_f109_hotfix_cpf_mantido.py
 .agents/skills/sdd-compartilhar/SKILL.md
 .agents/skills/sdd-compartilhar/evals/cases.json
 .agents/skills/sdd-compartilhar/manifest.json

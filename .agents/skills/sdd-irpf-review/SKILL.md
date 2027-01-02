@@ -5,8 +5,8 @@ compatibility: "Requer Python 3.9 ou mais novo (só a biblioteca padrão, sem re
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "1.1.0"
-  updated: "2026-12"
+  version: "1.2.0"
+  updated: "2027-01"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "IRPF"
 ---
@@ -14,9 +14,9 @@ metadata:
 # sdd-irpf-review — revisão do imposto de renda da pessoa física no DEFINE
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-irpf-review v1.1.0 · dez/2026`
+`sdd-irpf-review v1.2.0 · jan/2027`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-irpf-review --versao 1.1.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-irpf-review --versao 1.2.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 Um DEFINE de folha, de aluguel, de pagamento a sócio ou de investimento traz regras (tabela, dedução, alíquota, limite,
 data) que podem divergir da lei do imposto de renda, valer para outro ano, ou depender de um ponto em que as fontes

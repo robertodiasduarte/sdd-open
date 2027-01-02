@@ -1,0 +1,41 @@
+$ python3 -B -m unittest discover -s tests -p test_f109_hotfix_cpf_mantido.py -k test_at008
+FF
+======================================================================
+FAIL: test_at008_marcador_de_revisao_com_texto_grande_mostra_a_orientacao (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at008_marcador_de_revisao_com_texto_grande_mostra_a_orientacao) (marcador='revisão', tamanho='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 396, in test_at008_marcador_de_revisao_com_texto_grande_mostra_a_orientacao
+    self.assertTrue(orientacao in out, f"sem {orientacao!r}: …{out[-600:]}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : sem 'rode só o passo 14 do sdd-define sobre': …4995 sobre um ponto do texto do documento?]
+   │ 9997: [NEEDS CLARIFICATION: dúvida 4996 sobre um ponto do texto do documento?]
+   │ 9999: [NEEDS CLARIFICATION: dúvida 4997 sobre um ponto do texto do documento?]
+   │ 10001: [NEEDS CLARIFICATION: dúvida 4998 sobre um ponto do texto do documento?]
+   │ 10003: [NEEDS CLARIFICATION: dúvida 4999 sobre um ponto do texto do documento?]
+sdd/bin/verify-gate.sh: line 219: printf: write error: Broken pipe
+   Resolva pelo protocolo (sdd/templates/fragments/CLARIFY.md): ≤5 perguntas,
+   resposta integrada NO CORPO da spec, registro em '## Clarifications'.
+
+
+======================================================================
+FAIL: test_at008_marcador_de_revisao_com_texto_grande_mostra_a_orientacao (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at008_marcador_de_revisao_com_texto_grande_mostra_a_orientacao) (marcador='governança', tamanho='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 396, in test_at008_marcador_de_revisao_com_texto_grande_mostra_a_orientacao
+    self.assertTrue(orientacao in out, f"sem {orientacao!r}: …{out[-600:]}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : sem 'o marcador "governança não rodou" na linha': …to do texto do documento?]
+   │ 9995: [NEEDS CLARIFICATION: dúvida 4995 sobre um ponto do texto do documento?]
+   │ 9997: [NEEDS CLARIFICATION: dúvida 4996 sobre um ponto do texto do documento?]
+   │ 9999: [NEEDS CLARIFICATION: dúvida 4997 sobre um ponto do texto do documento?]
+   │ 10001: [NEEDS CLARIFICATION: dúvida 4998 sobre um ponto do texto do documento?]
+   │ 10003: [NEEDS CLARIFICATION: dúvida 4999 sobre um ponto do texto do documento?]
+   Resolva pelo protocolo (sdd/templates/fragments/CLARIFY.md): ≤5 perguntas,
+   resposta integrada NO CORPO da spec, registro em '## Clarifications'.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.326s
+
+FAILED (failures=2)
+[exit=1]

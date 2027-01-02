@@ -1,0 +1,11 @@
+{"ts":"2027-01-02T11:05:34Z","feature":"HOTFIX_CPF_MANTIDO","src":"fase","evento":"inicio","fase":"define"}
+{"ts":"2027-01-02T11:18:03Z","feature":"HOTFIX_CPF_MANTIDO","src":"fase","evento":"inicio","fase":"papel-revisor-governanca"}
+{"ts":"2027-01-02T11:19:47Z","feature":"HOTFIX_CPF_MANTIDO","src":"fase","evento":"fim","fase":"papel-revisor-governanca"}
+{"ts":"2027-01-02T11:25:09Z","feature":"HOTFIX_CPF_MANTIDO","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2027-01-02T11:27:24Z","feature":"HOTFIX_CPF_MANTIDO","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2027-01-02T11:30:24Z","feature":"HOTFIX_CPF_MANTIDO","src":"fase","evento":"fim","fase":"design"}
+{"ts":"2027-01-02T11:44:51Z","feature":"HOTFIX_CPF_MANTIDO","src":"fase","evento":"inicio","fase":"build"}
+{"ts":"2027-01-02T11:55:49Z","feature":"HOTFIX_CPF_MANTIDO","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_HOTFIX_CPF_MANTIDO.md"}
+{"ts":"2027-01-02T12:53:57Z","feature":"HOTFIX_CPF_MANTIDO","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_HOTFIX_CPF_MANTIDO.md"}
+{"ts":"2027-01-02T13:42:25Z","feature":"HOTFIX_CPF_MANTIDO","src":"verify-gate","kind":"test","exit":0,"define":"sdd/features/DEFINE_HOTFIX_CPF_MANTIDO.md"}
+{"ts":"2027-01-02T13:44:12Z","feature":"HOTFIX_CPF_MANTIDO","src":"fase","evento":"fim","fase":"build"}

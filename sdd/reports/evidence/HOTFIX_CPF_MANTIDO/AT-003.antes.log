@@ -1,0 +1,163 @@
+$ python3 -B -m unittest discover -s tests -p test_f109_hotfix_cpf_mantido.py -k test_at003
+FFFFFFFFFFFF
+======================================================================
+FAIL: test_at003_dois_cpfs_de_mesmo_final (test_f109_hotfix_cpf_mantido.OutroNumero.test_at003_dois_cpfs_de_mesmo_final) (ponto='exigir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → linha 3: ***.***.***-25
+  → linha 3: ***.***.***-25
+  → já mantido por Contadora Exemplo em 2026-12-29T14:05Z: massa de teste fictícia
+RESULTADO: CPF DECIDIDO — 2
+
+
+======================================================================
+FAIL: test_at003_dois_cpfs_de_mesmo_final (test_f109_hotfix_cpf_mantido.OutroNumero.test_at003_dois_cpfs_de_mesmo_final) (ponto='foto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → 461 arquivo(s) no estado
+  → pastas de skill vigiadas fora do projeto: /private/tmp/claude-501/s/751689933338/scratchpad/antes/.agents/skills/sdd-irpf-review, /private/tmp/claude-501/s/751689933338/scratchpad/antes/.agents/skills/sdd-kb
+  → selo: 4485bc70d7397c233ca7ed9e580c3eabd912cb20ca765bfaa82a74838e2fea30
+  → skill: 35fffc4121b86ab44a0e05f111eb8f0f8dd85629c6fadf450a7019e441e5b1ff
+  → confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar
+  → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor
+RESULTADO: SNAPSHOT GRAVADO
+
+
+======================================================================
+FAIL: test_at003_dois_cpfs_de_mesmo_final (test_f109_hotfix_cpf_mantido.OutroNumero.test_at003_dois_cpfs_de_mesmo_final) (ponto='conferir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado REVISADO · 1 achado(s) · 1 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at003_dois_cpfs_de_mesmo_final (test_f109_hotfix_cpf_mantido.OutroNumero.test_at003_dois_cpfs_de_mesmo_final) [o 1º trocado]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 133, in test_at003_dois_cpfs_de_mesmo_final
+    self.recusa_nos_tres(d, "outro número")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 87, in recusa_nos_tres
+    self.assertFalse((self.tmp / "estado.json").exists(), "a foto recusada gravou o estado")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : a foto recusada gravou o estado
+
+======================================================================
+FAIL: test_at003_dois_cpfs_de_mesmo_final (test_f109_hotfix_cpf_mantido.OutroNumero.test_at003_dois_cpfs_de_mesmo_final) (ponto='exigir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → linha 3: ***.***.***-25
+  → linha 3: ***.***.***-25
+  → já mantido por Contadora Exemplo em 2026-12-29T14:05Z: massa de teste fictícia
+RESULTADO: CPF DECIDIDO — 2
+
+
+======================================================================
+FAIL: test_at003_dois_cpfs_de_mesmo_final (test_f109_hotfix_cpf_mantido.OutroNumero.test_at003_dois_cpfs_de_mesmo_final) (ponto='foto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → 461 arquivo(s) no estado
+  → pastas de skill vigiadas fora do projeto: /private/tmp/claude-501/s/751689933338/scratchpad/antes/.agents/skills/sdd-irpf-review, /private/tmp/claude-501/s/751689933338/scratchpad/antes/.agents/skills/sdd-kb
+  → selo: 09352c3288d39e7d8fcef22bff295eb00586dd624b35a0b53c4de57bf5a2127a
+  → skill: 35fffc4121b86ab44a0e05f111eb8f0f8dd85629c6fadf450a7019e441e5b1ff
+  → confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar
+  → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor
+RESULTADO: SNAPSHOT GRAVADO
+
+
+======================================================================
+FAIL: test_at003_dois_cpfs_de_mesmo_final (test_f109_hotfix_cpf_mantido.OutroNumero.test_at003_dois_cpfs_de_mesmo_final) (ponto='conferir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado REVISADO · 1 achado(s) · 1 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at003_dois_cpfs_de_mesmo_final (test_f109_hotfix_cpf_mantido.OutroNumero.test_at003_dois_cpfs_de_mesmo_final) [o 2º trocado]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 133, in test_at003_dois_cpfs_de_mesmo_final
+    self.recusa_nos_tres(d, "outro número")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 87, in recusa_nos_tres
+    self.assertFalse((self.tmp / "estado.json").exists(), "a foto recusada gravou o estado")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : a foto recusada gravou o estado
+
+======================================================================
+FAIL: test_at003_dois_cpfs_de_mesmo_final (test_f109_hotfix_cpf_mantido.OutroNumero.test_at003_dois_cpfs_de_mesmo_final) (ponto='exigir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → linha 3: ***.***.***-25
+  → linha 3: ***.***.***-25
+  → já mantido por Contadora Exemplo em 2026-12-29T14:05Z: massa de teste fictícia
+RESULTADO: CPF DECIDIDO — 2
+
+
+======================================================================
+FAIL: test_at003_dois_cpfs_de_mesmo_final (test_f109_hotfix_cpf_mantido.OutroNumero.test_at003_dois_cpfs_de_mesmo_final) (ponto='foto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → 461 arquivo(s) no estado
+  → pastas de skill vigiadas fora do projeto: /private/tmp/claude-501/s/751689933338/scratchpad/antes/.agents/skills/sdd-irpf-review, /private/tmp/claude-501/s/751689933338/scratchpad/antes/.agents/skills/sdd-kb
+  → selo: ccdd01e0a585e948b4a6db1e4f290b7cc7fcc71334046ab79d3a208561e56b45
+  → skill: 35fffc4121b86ab44a0e05f111eb8f0f8dd85629c6fadf450a7019e441e5b1ff
+  → confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar
+  → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor
+RESULTADO: SNAPSHOT GRAVADO
+
+
+======================================================================
+FAIL: test_at003_dois_cpfs_de_mesmo_final (test_f109_hotfix_cpf_mantido.OutroNumero.test_at003_dois_cpfs_de_mesmo_final) (ponto='conferir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → Resultado REVISADO · 1 achado(s) · 1 AT(s) com veredito
+RESULTADO: APROVADO — fase revisor
+
+
+======================================================================
+FAIL: test_at003_dois_cpfs_de_mesmo_final (test_f109_hotfix_cpf_mantido.OutroNumero.test_at003_dois_cpfs_de_mesmo_final) [um no lugar do outro]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 133, in test_at003_dois_cpfs_de_mesmo_final
+    self.recusa_nos_tres(d, "outro número")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 87, in recusa_nos_tres
+    self.assertFalse((self.tmp / "estado.json").exists(), "a foto recusada gravou o estado")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : a foto recusada gravou o estado
+
+----------------------------------------------------------------------
+Ran 1 test in 1.882s
+
+FAILED (failures=12)
+[exit=1]

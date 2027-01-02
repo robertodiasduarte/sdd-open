@@ -70,8 +70,11 @@ python3 <pasta da sdd-irpf-review>/scripts/irpf_review.py cpf sdd/features/DEFIN
     repita **só** a pergunta que faltou.
   - Parar ⇒ a linha e o marcador ficam, e o `verify-gate.sh` sai 5 até a decisão.
   - Não sei ⇒ explique o que a IA vai ler e onde o registro fica, e repita a pergunta; enquanto isso, vale o de Parar.
-- A resposta vale para as revisões seguintes. Um CPF novo no DEFINE pede decisão nova. O registro guarda só os 2 dígitos
-  finais: se alguém trocar o CPF por outro de mesmo final, a decisão antiga ainda vale para ele.
+- A resposta vale para as revisões seguintes, só para os números autorizados. A pergunta volta com um CPF novo, mesmo
+  de mesmo final, em outro computador, com registro de versão anterior da skill, ou se a linha do registro ou o arquivo
+  local da decisão mudou. O programa diz o motivo: repita-o em 1 frase antes de perguntar.
+- `DECISÃO NÃO GRAVADA` com `não consegui guardar, fora do projeto` ⇒ o agente não pode gravar na pasta pessoal: peça a
+  permissão e rode de novo, ou ofereça a troca por `[CPF]`. Não grave a linha à mão.
 - Qualquer outra saída (a `sdd-irpf-review` não está instalada ou é anterior à 1.1.0) ⇒ não despache: linha
   `falhou — a conferência de CPF não respondeu`, marcador, e as saídas de "A falha". Diga para atualizar as skills.
 
@@ -162,7 +165,8 @@ A mensagem: `🛑 revisão NBC não rodou — <motivo em palavras>. Efeito: o De
 
 1. Leia as três linhas. A que tem valor final (`N.A. — …`, `<TEMA>_REVIEW_… · …` ou `dispensada — …`) não roda de novo.
 2. `pendente — CPF sem decisão` ⇒ rode a conferência do CPF de novo, a partir dela; nenhuma tentativa foi gasta.
-3. `pendente — tentativa 1 de 2` ou marcador com ela: a sessão parou no meio.
+3. `pendente — tentativa 1 de 2` ou marcador com ela: a sessão parou no meio. Com relatório gravado, rode antes a
+   conferência do CPF: sem decisão neste computador, pergunte primeiro. Isso não gasta tentativa.
    - Relatório gravado e aprovado no `conferir --fase revisor` ⇒ pergunte só os achados pendentes.
    - Senão, essa tentativa conta: a próxima é a `tentativa 2 de 2`.
 4. `pendente — tentativa 2 de 2` sem relatório aprovado ⇒ é a 2ª falha: grave `falhou — <motivo>` e ofereça as 2 saídas.

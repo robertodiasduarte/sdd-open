@@ -32,6 +32,14 @@ uso() {
   printf 'RESULTADO: ERRO DE USO\n→ corrija a chamada e rode de novo.\n' >&2
   exit 64
 }
+# contem <texto> <opções do grep…>: procura em texto de qualquer tamanho. O `grep -q` sai no 1º achado e, com pipefail, o
+# printf que ainda escrevia derrubava a condição: um VERMELHO declarado virava verde com 300 KB (F109). O cat lê o resto, e o
+# código devolvido é o do grep. Here-string não serve: no bash 3.2 ele depende de arquivo temporário.
+contem() {
+  local texto="${1}"; shift
+  printf '%s' "${texto}" | { grep -q "$@"; local rc=$?; cat >/dev/null; exit "${rc}"; }
+}
+
 inconclusivo() {
   echo "⚠️  ${1}"
   printf 'RESULTADO: INCONCLUSIVO\n→ %s\n' "${2:-faça o gate rodar no estado anterior e repita; isto não prova dentes.}"
@@ -128,7 +136,7 @@ case "${RC}" in
     printf 'RESULTADO: VERMELHO\n→ ancore a asserção no que a feature muda (o comportamento novo) e rode de novo.\n'
     exit 2 ;;
   2)
-    if printf '%s\n' "${OUT}" | grep -qE "${MARCADORES}"; then
+    if contem "${OUT}" -E "${MARCADORES}"; then
       echo "✅ a base reprovou AVALIANDO: a asserção tem dentes."
       printf 'RESULTADO: VERDE\n→ siga; a prova está em %s/BASELINE-gate.log.\n' "${EVID}"
       exit 0

@@ -1,0 +1,27 @@
+$ python3 -B -m unittest discover -s tests -p test_f109_hotfix_cpf_mantido.py -k test_at010
+# sabotagem: sdd/bin/gate-baseline.sh: «cat >/dev/null; exit "${rc}"» → «exit "${rc}"» (cópia de HEAD 5ea1ab42)
+# sem a sabotagem: exit 0
+F
+======================================================================
+FAIL: test_at010_falha_no_comeco_de_saida_grande_prova_dentes (test_f109_hotfix_cpf_mantido.BaselineTextoGrande.test_at010_falha_no_comeco_de_saida_grande_prova_dentes) (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.fCWh4U/copia/tests/test_f109_hotfix_cpf_mantido.py", line 562, in test_at010_falha_no_comeco_de_saida_grande_prova_dentes
+    self.assertEqual(rc, esperado, out[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0 : xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   │    │ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   │ 🛑 GATE VERMELHO (test) — pass_when: 'exit 0' NÃO satisfeito (rc=1).
+   │ RESULTADO: VERMELHO
+   │ → corrija o que o comando acima apontou e rode de novo.
+⚠️  a base ficou vermelha sem sinal de asserção (rc do comando=1): crash, arquivo ausente ou sintaxe não provam dentes
+RESULTADO: INCONCLUSIVO
+→ faça o gate rodar no estado anterior e repita; isto não prova dentes.
+sdd/bin/gate-baseline.sh: line 40: printf: write error: Broken pipe
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.718s
+
+FAILED (failures=1)
+[exit=1]

@@ -1,0 +1,7 @@
+$ python3 -B -m unittest discover -s tests -p test_f109_hotfix_cpf_mantido.py -k test_at005
+........
+----------------------------------------------------------------------
+Ran 8 tests in 9.549s
+
+OK
+[exit=0]

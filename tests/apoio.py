@@ -296,8 +296,9 @@ class Sandbox(unittest.TestCase):
         # de trace cairiam sem o código ter mudado (🐛 da F12). Quem precisa de um dos dois passa no próprio teste.
         # F16: SDD_PYTHON_RESOLVIDO e PYTHONIOENCODING também não: rodando debaixo de um script do pacote (test-baseline,
         # verify-gate), o teste herdaria o Python resolvido pelo pai e o "sem python3" deixaria de valer.
+        # F109: XDG_CONFIG_HOME apontaria a pasta pessoal de quem roda, por cima do HOME do teste.
         base = {k: v for k, v in os.environ.items()
-                if k not in ("SDD_TRACE", "SDD_TRACE_DIR", "SDD_PYTHON_RESOLVIDO", "PYTHONIOENCODING")}
+                if k not in ("SDD_TRACE", "SDD_TRACE_DIR", "SDD_PYTHON_RESOLVIDO", "PYTHONIOENCODING", "XDG_CONFIG_HOME")}
         self.env = dict(
             base,
             HOME=str(self.home),
