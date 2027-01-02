@@ -1,0 +1,33 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f109_hotfix_cpf_mantido.py -k test_at012
+# sabotagem: scripts/motor_revisao.py: «CPF_ITERACOES <= dado["iteracoes"] <= CPF_ITERACOES_TETO» → «0 < dado["iteracoes"] <= CPF_ITERACOES_TETO» (cópia de HEAD 5ea1ab42)
+# sem a sabotagem: exit 0
+FF
+======================================================================
+FAIL: test_at012_pbkdf2_com_as_repeticoes_gravadas_e_aviso_na_tela (test_f109_hotfix_cpf_mantido.ContaLenta.test_at012_pbkdf2_com_as_repeticoes_gravadas_e_aviso_na_tela) (repeticoes=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.pEcRQd/copia/tests/test_f109_hotfix_cpf_mantido.py", line 503, in test_at012_pbkdf2_com_as_repeticoes_gravadas_e_aviso_na_tela
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → linha 3: ***.***.***-25
+  → já mantido por Contadora Exemplo em 2026-12-29T14:05Z: massa de teste fictícia
+RESULTADO: CPF DECIDIDO — 1
+
+
+======================================================================
+FAIL: test_at012_pbkdf2_com_as_repeticoes_gravadas_e_aviso_na_tela (test_f109_hotfix_cpf_mantido.ContaLenta.test_at012_pbkdf2_com_as_repeticoes_gravadas_e_aviso_na_tela) (repeticoes=599999)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.pEcRQd/copia/tests/test_f109_hotfix_cpf_mantido.py", line 503, in test_at012_pbkdf2_com_as_repeticoes_gravadas_e_aviso_na_tela
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → linha 3: ***.***.***-25
+  → já mantido por Contadora Exemplo em 2026-12-29T14:05Z: massa de teste fictícia
+RESULTADO: CPF DECIDIDO — 1
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.713s
+
+FAILED (failures=2)
+[exit=1]

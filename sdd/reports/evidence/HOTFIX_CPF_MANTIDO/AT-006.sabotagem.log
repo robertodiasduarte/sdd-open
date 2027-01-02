@@ -1,0 +1,25 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f109_hotfix_cpf_mantido.py -k test_at006
+# sabotagem: scripts/motor_revisao.py: «os.O_EXCL, 0o600)» → «os.O_EXCL, 0o644)» (cópia de HEAD 5ea1ab42)
+# sem a sabotagem: exit 0
+.F
+======================================================================
+FAIL: test_at006_so_o_dono_le_o_arquivo_local (test_f109_hotfix_cpf_mantido.NadaNoProjeto.test_at006_so_o_dono_le_o_arquivo_local)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.l3aPMN/copia/tests/test_f109_hotfix_cpf_mantido.py", line 413, in test_at006_so_o_dono_le_o_arquivo_local
+    self.assertEqual([modo(f) for f in self.entradas()], [0o600])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [420] != [384]
+
+First differing element 0:
+420
+384
+
+- [420]
++ [384]
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.903s
+
+FAILED (failures=1)
+[exit=1]

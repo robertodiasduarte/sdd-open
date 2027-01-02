@@ -1,0 +1,169 @@
+$ python3 -B -m unittest discover -s tests -p test_f109_hotfix_cpf_mantido.py -k test_at009
+# sabotagem: sdd/bin/verify-gate.sh: «cat >/dev/null; exit "${rc}"» → «exit "${rc}"» (cópia de HEAD 5ea1ab42)
+# sem a sabotagem: exit 0
+.FFFFFFFF
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [vermelho declarado com código 0] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mgJc9B/copia/tests/test_f109_hotfix_cpf_mantido.py", line 542, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertEqual(rc, esperado, out[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : aida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+sdd/bin/verify-gate.sh: line 88: printf: write error: Broken pipe
+
+
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [contains satisfeito] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mgJc9B/copia/tests/test_f109_hotfix_cpf_mantido.py", line 542, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertEqual(rc, esperado, out[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : aida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+sdd/bin/verify-gate.sh: line 88: printf: write error: Broken pipe
+🛑 GATE VERMELHO (test) — pass_when: 'contains: tudo certo aqui' NÃO satisfeito (rc=0).
+
+
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [inconclusivo declarado] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mgJc9B/copia/tests/test_f109_hotfix_cpf_mantido.py", line 542, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertEqual(rc, esperado, out[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 3 :  │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+sdd/bin/verify-gate.sh: line 88: printf: write error: Broken pipe
+🛑 GATE VERMELHO (test) — pass_when: 'exit 0' NÃO satisfeito (rc=3).
+
+
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [403 em smoke] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mgJc9B/copia/tests/test_f109_hotfix_cpf_mantido.py", line 542, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertEqual(rc, esperado, out[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 3 : │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+sdd/bin/verify-gate.sh: line 88: printf: write error: Broken pipe
+🛑 GATE VERMELHO (smoke) — pass_when: 'exit 0' NÃO satisfeito (rc=1).
+
+
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [403 esperado] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mgJc9B/copia/tests/test_f109_hotfix_cpf_mantido.py", line 542, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertEqual(rc, esperado, out[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+sdd/bin/verify-gate.sh: line 88: printf: write error: Broken pipe
+sdd/bin/verify-gate.sh: line 88: printf: write error: Broken pipe
+🛑 GATE VERMELHO (smoke) — pass_when: 'contains: 403' NÃO satisfeito (rc=0).
+
+
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [ferramenta ausente] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mgJc9B/copia/tests/test_f109_hotfix_cpf_mantido.py", line 542, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertEqual(rc, esperado, out[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 3 :  │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+sdd/bin/verify-gate.sh: line 88: printf: write error: Broken pipe
+🛑 GATE VERMELHO (test) — pass_when: 'exit 0' NÃO satisfeito (rc=1).
+
+
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [ruído e vermelho] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mgJc9B/copia/tests/test_f109_hotfix_cpf_mantido.py", line 543, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertTrue(frase in out, f"sem {frase!r}: …{out[-600:]}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : sem 'declarou VERMELHO': …omum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+sdd/bin/verify-gate.sh: line 88: printf: write error: Broken pipe
+sdd/bin/verify-gate.sh: line 88: printf: write error: Broken pipe
+🛑 GATE VERMELHO (test) — pass_when: 'exit 0' NÃO satisfeito (rc=1).
+
+
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [vermelho e código 127] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.mgJc9B/copia/tests/test_f109_hotfix_cpf_mantido.py", line 542, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertEqual(rc, esperado, out[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 2 : comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+⚠️  ferramenta ausente ao rodar o gate (rc=127) — INCONCLUSIVO, não trava por falta de tool.
+RESULTADO: INCONCLUSIVO
+→ instale a ferramenta ausente ou rode onde ela exista; com --strict isto conta como falha.
+sdd/bin/verify-gate.sh: line 88: printf: write error: Broken pipe
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.817s
+
+FAILED (failures=8)
+[exit=1]

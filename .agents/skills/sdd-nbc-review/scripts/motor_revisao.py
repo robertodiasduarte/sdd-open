@@ -11,6 +11,7 @@ Exit: 0 ok · 1 reprovado · 3 escopo ausente · 64 uso.
 """
 import base64
 import contextlib
+import functools
 import hashlib
 import io
 import json
@@ -18,6 +19,7 @@ import os
 import re
 import secrets
 import shutil
+import stat
 import sys
 import tempfile
 import types
@@ -210,6 +212,13 @@ def mascara_do_cpf(m):
 def cpfs(texto):
     """[(linha, máscara)] de cada CPF com dígito verificador certo; o número inteiro não sai daqui."""
     return [(n, mascara_do_cpf(m)) for n, linha in enumerate(texto.splitlines(), 1) for m in RE_CPF.finditer(linha)
+            if mascara_do_cpf(m) != m.group()]
+
+
+def numeros_dos_cpfs(texto):
+    """Os 11 dígitos de cada CPF que `cpfs` acha, com repetição. Só para calcular o código do número: o que sai daqui não vai
+    para tela nem para arquivo."""
+    return ["".join(str(int(d)) for d in re.sub(r"\D", "", m.group())) for linha in texto.splitlines() for m in RE_CPF.finditer(linha)
             if mascara_do_cpf(m) != m.group()]
 
 
@@ -1710,8 +1719,110 @@ def caminho_cpf_mantido(raiz):
     return os.path.join(raiz, *T.registro_cpf.split("/"))
 
 
+# A impressão digital do número (F109): o registro do projeto só tem os 2 dígitos finais, e cerca de 10 milhões de CPFs
+# dividem cada final. O que distingue dois números fica fora do projeto, no computador de quem decidiu: um arquivo por
+# decisão, com os códigos dos CPFs (conta lenta, com um valor sorteado por decisão) e nunca o número.
+CPF_ITERACOES, CPF_ITERACOES_TETO = 600_000, 10_000_000
+FORMATO_IMPRESSAO = 1
+
+
+def pasta_das_impressoes(raiz):
+    """`$XDG_CONFIG_HOME` ou `~/.config`, mais sdd/cpf-mantido. OSError se o lugar não serve: dentro do projeto, ou atalho."""
+    casa = next((c for c in (os.environ.get("HOME") or "", os.path.expanduser("~")) if os.path.isabs(c)), None)
+    xdg = os.environ.get("XDG_CONFIG_HOME") or ""
+    if not os.path.isabs(xdg) and casa is None:
+        raise OSError("não achei a pasta pessoal, onde fica sdd/cpf-mantido")
+    do_pacote = os.path.join(os.path.abspath(xdg if os.path.isabs(xdg) else os.path.join(casa, ".config")), "sdd")
+    pasta = os.path.join(do_pacote, "cpf-mantido")
+    atalho = next((c for c in (do_pacote, pasta) if os.path.islink(c)), None)
+    if atalho:
+        raise OSError(f"{pasta}: {atalho} é um atalho (link)")
+    if dentro(pasta, raiz):
+        raise OSError(f"{pasta} fica dentro do projeto")
+    return pasta
+
+
+def arquivo_da_impressao(raiz, r):
+    """O nome sai das 5 células da linha: a linha editada à mão procura outro arquivo, que não existe."""
+    linha = json.dumps([r[c] for c in ("quando", "define", "numeros", "quem", "motivo")], ensure_ascii=False)
+    return os.path.join(pasta_das_impressoes(raiz), hashlib.sha256(linha.encode("utf-8")).hexdigest()[:32] + ".json")
+
+
+@functools.lru_cache(maxsize=None)
+def codigo_do_cpf(numero, sal, iteracoes):
+    return hashlib.pbkdf2_hmac("sha256", numero.encode("ascii"), bytes.fromhex(sal), iteracoes).hex()
+
+
+def ler_impressao(caminho):
+    """O conteúdo do arquivo local; None se ele não existe. OSError ou ValueError se é atalho, não se lê ou está fora da
+    forma (repetições de menos ou de mais, inclusive)."""
+    if not os.path.lexists(caminho):
+        return None
+    if os.path.islink(caminho) or not os.path.isfile(caminho):
+        raise OSError(f"{caminho} não é um arquivo comum")
+    with open(caminho, "rb") as f:
+        dado = json.loads(f.read().decode("utf-8"))
+    hexa = lambda v, n: isinstance(v, str) and re.fullmatch(rf"[0-9a-f]{{{n}}}", v)
+    if not (isinstance(dado, dict) and dado.get("formato") == FORMATO_IMPRESSAO and type(dado.get("iteracoes")) is int
+            and CPF_ITERACOES <= dado["iteracoes"] <= CPF_ITERACOES_TETO and hexa(dado.get("sal"), 32)
+            and isinstance(dado.get("codigos"), list) and all(hexa(c, 64) for c in dado["codigos"])):
+        raise ValueError(f"{caminho} fora da forma")
+    return dado
+
+
+def guardar_impressao(raiz, r, numeros):
+    """Grava os códigos dos números da decisão `r` e devolve o caminho e o que havia nele (None se não existia), para
+    `devolver_impressao`. OSError se não grava, ou se no lugar já há um atalho ou um arquivo estragado: nada passa por cima
+    dele."""
+    caminho = arquivo_da_impressao(raiz, r)
+    try:
+        havia = ler_impressao(caminho)
+    except (OSError, ValueError, RecursionError) as e:
+        raise OSError(f"{caminho} já existe e é um atalho, não se lê ou foi alterado; apague-o e rode de novo") from e
+    sal = secrets.token_hex(16)
+    dado = {"formato": FORMATO_IMPRESSAO, "iteracoes": CPF_ITERACOES, "sal": sal,
+            "codigos": sorted(codigo_do_cpf(n, sal, CPF_ITERACOES) for n in numeros)}
+    gravar_impressao(caminho, dado)
+    return caminho, havia
+
+
+def devolver_impressao(caminho, havia):
+    """Desfaz `guardar_impressao`: a linha não entrou no registro, e o arquivo de uma decisão anterior volta como estava."""
+    with contextlib.suppress(OSError):
+        if havia is None:
+            os.remove(caminho)
+        else:
+            gravar_impressao(caminho, havia)
+
+
+def gravar_impressao(caminho, dado):
+    """Troca o arquivo local de uma vez, com leitura só para o dono do computador."""
+    pasta = os.path.dirname(caminho)
+    os.makedirs(pasta, mode=0o700, exist_ok=True)
+    if stat.S_IMODE(os.stat(pasta).st_mode) & 0o077:
+        os.chmod(pasta, 0o700)
+    tmp = f"{caminho}.{secrets.token_hex(4)}.tmp"
+    try:
+        with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as f:
+            json.dump(dado, f)
+        os.replace(tmp, caminho)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.remove(tmp)
+        raise
+
+
+def registro_da_linha(celulas):
+    """{quando, define, numeros, quem, motivo, mascaras, faltam, completo} de uma linha da tabela do registro."""
+    r = dict(zip(("quando", "define", "numeros", "quem", "motivo"), celulas + [""] * 5))
+    r["mascaras"] = re.findall(r"\*{3}\.\*{3}\.\*{3}-\d{2}", r["numeros"])
+    r["faltam"] = [x for x in ("quem", "motivo") if r[x] in VAZIO] + ([] if quando_valido(r["quando"]) else ["quando"])
+    r["completo"] = not r["faltam"]
+    return r
+
+
 def ler_cpf_mantido(raiz):
-    """[{quando, define, mascaras, quem, motivo, faltam, completo}] do registro, na ordem do arquivo."""
+    """As linhas do registro (`registro_da_linha`), na ordem do arquivo."""
     cam = caminho_cpf_mantido(raiz)
     if not os.path.isfile(cam):
         return []
@@ -1721,24 +1832,39 @@ def ler_cpf_mantido(raiz):
     for _, c in linhas_tabela(fora_das_cercas(texto)):
         if c[0] == "Quando (UTC)" or re.fullmatch(r":?-+:?", c[0]):
             continue
-        r = dict(zip(("quando", "define", "numeros", "quem", "motivo"), c + [""] * 5))
-        r["mascaras"] = re.findall(r"\*{3}\.\*{3}\.\*{3}-\d{2}", r["numeros"])
-        r["faltam"] = [x for x in ("quem", "motivo") if r[x] in VAZIO] + ([] if quando_valido(r["quando"]) else ["quando"])
-        r["completo"] = not r["faltam"]
-        out.append(r)
+        out.append(registro_da_linha(c))
     return out
 
 
-def registros_que_cobrem(raiz, define_rel, mascaras):
-    """As linhas do DEFINE cujas máscaras contêm todas as de agora, com repetição, da mais nova à mais antiga."""
-    agora = Counter(mascaras)
+def falta_da_linha(raiz, r, define_txt):
+    """None se a decisão da linha vale para todos os CPFs do texto, com repetição; senão, o motivo em 1 frase."""
+    if r["faltam"]:
+        return f"uma linha deste DEFINE não vale: falta {', '.join(r['faltam'])}"
+    decisao = f"a decisão de {r['quando']}"
+    if Counter(m for _, m in cpfs(define_txt)) - Counter(r["mascaras"]):
+        return f"{decisao} não cobre todos os números de agora"
+    try:
+        dado = ler_impressao(arquivo_da_impressao(raiz, r))
+        if dado is None:
+            return (f"{decisao} não vale neste computador: foi tomada em outro, ou numa versão anterior da skill, ou o arquivo "
+                    "local dela foi apagado, ou a linha foi editada depois")
+        codigos = [codigo_do_cpf(n, dado["sal"], dado["iteracoes"]) for n in numeros_dos_cpfs(define_txt)]
+    except (OSError, ValueError, RecursionError):
+        return f"{decisao} não vale: o arquivo local dela não se lê ou foi alterado"
+    if Counter(codigos) - Counter(dado["codigos"]):
+        return f"{decisao} é de outro número, com os mesmos 2 dígitos finais"
+    return None
+
+
+def registros_que_cobrem(raiz, define_rel, define_txt):
+    """As linhas do DEFINE cuja decisão vale para os CPFs do texto, da mais nova à mais antiga."""
     for r in reversed(ler_cpf_mantido(raiz)):
-        if r["define"] == define_rel and r["completo"] and not agora - Counter(r["mascaras"]):
+        if r["define"] == define_rel and falta_da_linha(raiz, r, define_txt) is None:
             yield r
 
 
-def registro_que_cobre(raiz, define_rel, achados):
-    return next(registros_que_cobrem(raiz, define_rel, [m for _, m in achados]), None)
+def registro_que_cobre(raiz, define_rel, define_txt):
+    return next(registros_que_cobrem(raiz, define_rel, define_txt), None)
 
 
 def valor_cpf_mantido(r):
@@ -1768,11 +1894,11 @@ def conferir_cpf(relatorio_txt, define_txt, contexto):
     if not achados:
         return prob
     raiz, define_rel = contexto.get("raiz_kb"), contexto.get("define")
-    aceitas = [valor_cpf_mantido(r) for r in registros_que_cobrem(raiz, define_rel, [m for _, m in achados])] if raiz else []
+    aceitas = [valor_cpf_mantido(r) for r in registros_que_cobrem(raiz, define_rel, define_txt)] if raiz else []
     if not aceitas:
         prob.append(f"o DEFINE traz CPF sem registro de quem o manteve ({', '.join(linhas_dos_cpfs(achados))}) "
                     + como_manter())
-        return prob + (faltas_do_registro(raiz, define_rel, achados) if raiz else [])
+        return prob + (faltas_do_registro(raiz, define_rel, define_txt) if raiz else [])
     citadas = RE_CPF_MANTIDO.findall(relatorio_txt)
     if len(citadas) != 1 or citadas[0] not in aceitas:
         prob.append(f"linha CPF mantido: esperado, uma vez só, '**CPF mantido:** {aceitas[0]}' (quem a escreve é o "
@@ -1780,32 +1906,45 @@ def conferir_cpf(relatorio_txt, define_txt, contexto):
     return prob
 
 
-def faltas_do_registro(raiz, define_rel, achados):
+def citar_no_relatorio(raiz, define_rel, define_txt, r):
+    """O relatório pronto que cita uma decisão que não vale mais aqui (tomada em outro computador, por exemplo) passa a citar
+    `r`, a que vale: sem isso ele só voltaria a passar com um revisor novo. Devolve a frase da tela, ou None."""
+    nome = re.fullmatch(r"DEFINE_(.+)\.md", define_rel.split("/")[-1])
+    relatorio = f"sdd/reviews/{T.relatorio}_{nome.group(1) if nome else ''}.md"
+    cam = os.path.join(raiz, *relatorio.split("/"))
+    if not os.path.isfile(cam) or not dentro(cam, raiz):
+        return None
+    try:
+        texto = ler(cam)
+        citadas = RE_CPF_MANTIDO.findall(texto)
+        validas = [valor_cpf_mantido(x) for x in registros_que_cobrem(raiz, define_rel, define_txt)]
+        if len(citadas) != 1 or citadas[0] in validas:
+            return None
+        gravar(cam, linha_no_cabecalho(texto, "CPF mantido", valor_cpf_mantido(r)))
+    except (OSError, UnicodeDecodeError) as e:
+        return f"{relatorio} ainda cita a decisão anterior, e não consegui trocar a linha: {e}. Resolva e rode de novo"
+    return f"{relatorio} citava uma decisão que não vale mais aqui: agora cita esta. Os achados não mudaram"
+
+
+def faltas_do_registro(raiz, define_rel, define_txt):
     """Por que cada linha do registro que fala deste DEFINE não vale para os números de agora."""
-    out = []
-    for r in ler_cpf_mantido(raiz):
-        if r["define"] != define_rel:
-            continue
-        if r["faltam"]:
-            out.append(f"{T.registro_cpf}: uma linha deste DEFINE não vale: falta {', '.join(r['faltam'])}")
-        elif Counter(m for _, m in achados) - Counter(r["mascaras"]):
-            out.append(f"{T.registro_cpf}: a decisão de {r['quando']} não cobre todos os números de agora")
-    return out
+    faltas = (falta_da_linha(raiz, r, define_txt) for r in ler_cpf_mantido(raiz) if r["define"] == define_rel)
+    return [f"{T.registro_cpf}: {x}" for x in faltas if x]
 
 
-def exigir_registro_do_cpf(raiz, define_rel, achados):
+def exigir_registro_do_cpf(raiz, define_rel, define_txt):
     """Sai 1 se algum CPF do DEFINE não tem registro completo que o cubra, dizendo o que falta; senão, devolve o registro
     (None quando não há CPF)."""
-    no_registro = cpfs_do_arquivo(caminho_cpf_mantido(raiz))
+    no_registro, achados = cpfs_do_arquivo(caminho_cpf_mantido(raiz)), cpfs(define_txt)
     if no_registro:
         sair(EXIT_REPROVADO, "CPF NO REGISTRO", [f"{T.registro_cpf} traz um CPF inteiro, escrito à mão"]
              + linhas_dos_cpfs(no_registro) + ["→ apague o número desse arquivo e rode de novo; não despache o revisor"])
     if not achados:
         return None
-    r = registro_que_cobre(raiz, define_rel, achados)
+    r = registro_que_cobre(raiz, define_rel, define_txt)
     if r is None:
         sair(EXIT_REPROVADO, f"CPF SEM DECISÃO — {len(achados)}", linhas_dos_cpfs(achados)
-             + faltas_do_registro(raiz, define_rel, achados) + [como_manter(), "não despache o revisor"])
+             + faltas_do_registro(raiz, define_rel, define_txt) + [como_manter(), "não despache o revisor"])
     return r
 
 
@@ -1817,23 +1956,27 @@ def cmd_cpf(args):
     if len(args) != 1:
         uso(f"{T.script} cpf <define> [--exigir] [--raiz <raiz>]")
     define = args[0]
-    achados = cpfs(ler_define(define))
+    define_txt = ler_define(define)
+    achados = cpfs(define_txt)
     if exigir:
         raiz = raiz or achar_raiz(define)
-        r = exigir_registro_do_cpf(raiz, caminho_no_projeto(define, raiz), achados)
+        r = exigir_registro_do_cpf(raiz, caminho_no_projeto(define, raiz), define_txt)
         if r:
             sair(EXIT_OK, f"CPF DECIDIDO — {len(achados)}", linhas_dos_cpfs(achados) + [
                 f"já mantido por {r['quem']} em {r['quando']}: {r['motivo']}"])
     if not achados:
         sair(EXIT_OK, "SEM CPF", ["nenhum CPF válido no DEFINE"])
     raiz = raiz or achar_raiz(define)
-    r = registro_que_cobre(raiz, caminho_no_projeto(define, raiz), achados)
-    sair(EXIT_OK, f"CPF NO DEFINE — {len(achados)}", linhas_dos_cpfs(achados) + [
-        f"já mantido por {r['quem']} em {r['quando']}: {r['motivo']}" if r else como_manter()])
+    define_rel = caminho_no_projeto(define, raiz)
+    r = registro_que_cobre(raiz, define_rel, define_txt)
+    sair(EXIT_OK, f"CPF NO DEFINE — {len(achados)}", linhas_dos_cpfs(achados) + (
+        [f"já mantido por {r['quem']} em {r['quando']}: {r['motivo']}"] if r
+        else faltas_do_registro(raiz, define_rel, define_txt) + [como_manter()]))
 
 
 def cmd_manter_cpf(args):
-    """Registra quem decidiu manter o CPF no DEFINE, quando e por quê: uma linha a mais, com os números mascarados."""
+    """Registra quem decidiu manter o CPF no DEFINE, quando e por quê: uma linha a mais, com os números mascarados. Antes
+    dela, guarda no computador, fora do projeto, o código que reconhece os números; sem ele, a linha não entra."""
     args = list(args)
     quem, quando = tirar_opcao(args, "--quem"), tirar_opcao(args, "--quando")
     motivo, raiz = tirar_opcao(args, "--motivo"), tirar_opcao(args, "--raiz")
@@ -1846,7 +1989,8 @@ def cmd_manter_cpf(args):
         erros.append("manter o CPF pede --motivo <texto>")
     if erros:
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", erros + ["→ corrija e rode de novo; nada foi gravado"])
-    achados = cpfs(ler_define(define))
+    define_txt = ler_define(define)
+    achados = cpfs(define_txt)
     if not achados:
         sair(EXIT_REPROVADO, "SEM CPF", ["nenhum CPF válido no DEFINE: não há o que manter", "nada foi gravado"])
     raiz = raiz or achar_raiz(define)
@@ -1871,10 +2015,26 @@ def cmd_manter_cpf(args):
         novo = inserir_na_tabela(texto, [linha], "| Quando")
         if novo is None:   # a tabela saiu do arquivo: entra outra no fim, e o que havia fica
             novo = texto.rstrip("\n") + "\n\n" + CAB_CPF_MANTIDO + linha + "\n"
-        gravar(cam, novo)
+        decisao = registro_da_linha(linhas_tabela(linha)[0][1])
+        try:
+            local, havia = guardar_impressao(raiz, decisao, numeros_dos_cpfs(define_txt))
+        except (OSError, UnicodeError) as e:
+            sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [
+                f"não consegui guardar, fora do projeto, o código que reconhece o número: {e}",
+                "→ rode de novo com permissão para gravar na sua pasta pessoal, ou troque o CPF do DEFINE por [CPF]; nada foi "
+                "gravado"])
+        try:
+            gravar(cam, novo)
+        except BaseException:   # sem a linha, o código novo não serve para nada
+            devolver_impressao(local, havia)
+            raise
     except (OSError, UnicodeDecodeError) as e:
         sair(EXIT_REPROVADO, "DECISÃO NÃO GRAVADA", [f"não consegui gravar {T.registro_cpf}: {e}", "nada foi gravado"])
-    sair(EXIT_OK, f"CPF MANTIDO — {len(achados)}", linhas_dos_cpfs(achados) + [f"a decisão ficou em {T.registro_cpf}"])
+    no_relatorio = citar_no_relatorio(raiz, define_rel, define_txt, decisao)
+    sair(EXIT_OK, f"CPF MANTIDO — {len(achados)}", linhas_dos_cpfs(achados) + [
+        f"a decisão ficou em {T.registro_cpf}"] + ([no_relatorio] if no_relatorio else []) + [
+        f"o arquivo que reconhece o número, sem trazê-lo, ficou fora do projeto: {local}",
+        "apagá-lo é seguro: só faz a pergunta voltar"])
 
 
 def exigir_cpf_decidido(raiz, define, alvo):
@@ -1886,14 +2046,15 @@ def exigir_cpf_decidido(raiz, define, alvo):
         uso(f"o DEFINE fica fora da raiz: {define}")
     recusar_cpf_no_comando([raiz, canon(define)] + ([canon(alvo)] if alvo else []) + [p for _, p in pastas_skill(raiz)])
     define_rel = caminho_no_projeto(define, raiz)
-    achados = cpfs(ler_define(define))
+    define_txt = ler_define(define)
+    achados = cpfs(define_txt)
     no_registro = cpfs_do_arquivo(caminho_cpf_mantido(raiz))   # o motivo dele vai para o relatório
     if no_registro:
         sair(EXIT_REPROVADO, "CPF NO REGISTRO", [f"{T.registro_cpf} traz um CPF inteiro, escrito à mão"]
              + linhas_dos_cpfs(no_registro) + ["→ apague o número desse arquivo e rode de novo; a foto não foi tirada: não "
                                                "despache o revisor"])
-    if achados and registro_que_cobre(raiz, define_rel, achados) is None:
-        sair(EXIT_REPROVADO, "CPF SEM DECISÃO", linhas_dos_cpfs(achados) + [
+    if achados and registro_que_cobre(raiz, define_rel, define_txt) is None:
+        sair(EXIT_REPROVADO, "CPF SEM DECISÃO", linhas_dos_cpfs(achados) + faltas_do_registro(raiz, define_rel, define_txt) + [
             como_manter(), "a foto não foi tirada: não despache o revisor"])
     return define_rel
 
@@ -1910,8 +2071,8 @@ def cpfs_do_arquivo(caminho):
 def anotar_cpf_mantido(raiz, define_rel, relatorio):
     """Copia do registro para o relatório quem manteve o CPF. O revisor não escreve esta linha."""
     try:
-        achados = cpfs(ler(os.path.join(raiz, *define_rel.split("/"))))
-        r = registro_que_cobre(raiz, define_rel, achados) if achados else None
+        define_txt = ler(os.path.join(raiz, *define_rel.split("/")))
+        r = registro_que_cobre(raiz, define_rel, define_txt) if cpfs(define_txt) else None
         if r:
             gravar(relatorio, linha_no_cabecalho(ler(relatorio), "CPF mantido", valor_cpf_mantido(r)))
     except (OSError, UnicodeDecodeError) as e:

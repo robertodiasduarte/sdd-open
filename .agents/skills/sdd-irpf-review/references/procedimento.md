@@ -140,9 +140,14 @@ python3 .agents/skills/sdd-irpf-review/scripts/irpf_review.py cpf sdd/features/D
     ```
 
     Ele acrescenta uma linha a `sdd/IRPF_CPF_MANTIDO.md`, que fica no projeto mesmo que a revisão seja refeita. Sem
-    nome, data ou motivo, nada é gravado: repita **só** a pergunta que faltou.
-  - `já mantido por <nome> em <quando>` ⇒ a decisão anterior vale para os mesmos números; não pergunte de novo. CPF
-    novo no DEFINE pede decisão nova.
+    nome, data ou motivo, nada é gravado: repita **só** a pergunta que faltou. Ele guarda também, fora do projeto, o
+    arquivo que reconhece o número, sem trazê-lo, e diz onde ficou: repasse o lugar e que apagá-lo só faz a pergunta voltar.
+  - `DECISÃO NÃO GRAVADA` com `não consegui guardar, fora do projeto` ⇒ o agente não pode gravar na pasta pessoal. Peça
+    a permissão e rode de novo, ou ofereça a troca por `[CPF]`; não grave a linha à mão.
+  - `já mantido por <nome> em <quando>` ⇒ a decisão anterior vale para os mesmos números; não pergunte de novo.
+  - **Quando a pergunta volta:** CPF novo no DEFINE, mesmo com o mesmo final; outro computador; registro gravado por uma
+    versão anterior à 1.2.0; arquivo local apagado ou alterado; linha do registro editada ou apagada. O programa diz o
+    motivo: repita-o em 1 frase antes de perguntar. A linha antiga fica no registro.
 
 Antes da foto, diga também ao aluno, em 1 frase, que o revisor de IA vai ler o DEFINE inteiro: se ele traz outro dado de
 cliente (nome, renda, endereço), o aluno decide se a revisão segue. Grave o brief do revisor (só no degrau de sessão
@@ -353,6 +358,10 @@ python3 .agents/skills/sdd-irpf-review/scripts/irpf_review.py conferir sdd/revie
 A fase `final` repete o passo 7 e exige, em cada achado, decisão aplicar · recusar · adiar, quem, data e hora em UTC
 e, na recusa e no adiamento, o motivo; no conflito aplicado, a leitura escolhida, válida na `interpretacoes.md`; com
 cópia guardada no passo 4, a linha `Revisão anterior`; com CPF no DEFINE, a linha `CPF mantido`; no DEFINE, toda premissa e pendência com o caminho do relatório. Reprovou ⇒ volte ao passo 8 só nos achados listados.
+
+Reprovou com `o DEFINE traz CPF sem registro de quem o manteve` (outro computador, versão anterior da skill, arquivo local
+apagado) ⇒ faça de novo a pergunta do CPF, do passo 4, e repita a conferência. O `manter-cpf` troca a linha `CPF mantido`
+do relatório pronto pela decisão nova: não o edite à mão nem chame outro revisor.
 
 ## Aplicar no DEFINE
 

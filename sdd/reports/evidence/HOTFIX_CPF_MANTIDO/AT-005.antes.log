@@ -1,0 +1,67 @@
+$ python3 -B -m unittest discover -s tests -p test_f109_hotfix_cpf_mantido.py -k test_at005
+EEFEFF
+======================================================================
+ERROR: test_at005_arquivo_corrompido_pede_a_decisao (test_f109_hotfix_cpf_mantido.SemImpressao.test_at005_arquivo_corrompido_pede_a_decisao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 237, in test_at005_arquivo_corrompido_pede_a_decisao
+    arq = self.entradas()[0]
+          ~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_at005_atalho_na_pasta_ou_no_arquivo_nao_vale (test_f109_hotfix_cpf_mantido.SemImpressao.test_at005_atalho_na_pasta_ou_no_arquivo_nao_vale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 204, in test_at005_atalho_na_pasta_ou_no_arquivo_nao_vale
+    arq = self.entradas()[0]
+          ~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_at005_sem_permissao_nao_aceita_nem_quebra (test_f109_hotfix_cpf_mantido.SemImpressao.test_at005_sem_permissao_nao_aceita_nem_quebra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 225, in test_at005_sem_permissao_nao_aceita_nem_quebra
+    arq = self.entradas()[0]
+          ~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_at005_pasta_que_nao_serve_recusa_a_decisao (test_f109_hotfix_cpf_mantido.SemImpressao.test_at005_pasta_que_nao_serve_recusa_a_decisao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 177, in test_at005_pasta_que_nao_serve_recusa_a_decisao
+    self.falha_ao_manter(d)
+    ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 164, in falha_ao_manter
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → linha 3: ***.***.***-25
+  → a decisão ficou em sdd/IRPF_CPF_MANTIDO.md
+RESULTADO: CPF MANTIDO — 1
+
+
+======================================================================
+FAIL: test_at005_xdg_config_home_vale_se_for_caminho_absoluto (test_f109_hotfix_cpf_mantido.SemImpressao.test_at005_xdg_config_home_vale_se_for_caminho_absoluto) [/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-_ft61og6/xdg]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 195, in test_at005_xdg_config_home_vale_se_for_caminho_absoluto
+    self.assertEqual(len(list(pasta.glob("*.json"))), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_at005_xdg_config_home_vale_se_for_caminho_absoluto (test_f109_hotfix_cpf_mantido.SemImpressao.test_at005_xdg_config_home_vale_se_for_caminho_absoluto) [relativa]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 195, in test_at005_xdg_config_home_vale_se_for_caminho_absoluto
+    self.assertEqual(len(list(pasta.glob("*.json"))), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.932s
+
+FAILED (failures=3, errors=3)
+[exit=1]

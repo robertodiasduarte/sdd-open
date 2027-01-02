@@ -33,7 +33,7 @@ na 1ª linha, toda regra traz a data-base, e a responsabilidade é dita sem rode
 - revisor fresco — "um agente de IA que não viu esta conversa e só lê os arquivos; ele grava o relatório e não mexe em
   mais nada";
 - CPF mantido — "o registro de quem decidiu deixar um CPF no DEFINE que a IA vai ler, quando e por quê; fica em
-  `sdd/IRPF_CPF_MANTIDO.md`, só com os 2 dígitos finais";
+  `sdd/IRPF_CPF_MANTIDO.md`, só com os 2 dígitos finais; o que reconhece o número fica só neste computador";
 - veredito — "a conclusão sobre cada teste de aceitação do DEFINE: de acordo, divergente, incompleto ou fora da base";
 - correção — "o DEFINE manda fazer diferente do que a regra manda";
 - aprimoramento — "o DEFINE vai na direção certa, mas falta o que a regra exige, ou falta um requisito inteiro";
@@ -87,7 +87,7 @@ Cada uma em 1 linha, com os números preenchidos. Onde a skill usa cada uma est�
 | Anos sem cobertura | `⚠️ a base cobre por inteiro até <ano>: fora disso, a falta de achado não quer dizer que está certo.` |
 | Base velha (mais de 60 dias) | `⚠️ a base tem <n> dias: pode haver norma nova depois de <DD/MM/AAAA>; confira as regras citadas antes de aceitar.` |
 | CPF achado no DEFINE | `⚠️ o DEFINE traz <n> CPF(s), na(s) linha(s) <…> (final <dd>): a IA de revisão vai ler o texto. Troca ou mantém?` |
-| CPF mantido | `✅ decisão guardada em sdd/IRPF_CPF_MANTIDO.md, com o seu nome, a data e o motivo; o número inteiro não foi gravado lá.` |
+| CPF mantido | `✅ decisão guardada em sdd/IRPF_CPF_MANTIDO.md, com o seu nome, a data e o motivo; o número inteiro não foi gravado lá. O arquivo que o reconhece ficou em <caminho>, fora do projeto; apagá-lo só faz a pergunta voltar.` |
 | CPF num comando | `🛑 o nome, o motivo ou o nome do arquivo traz um CPF. Nada foi gravado: escreva sem ele, ou renomeie o arquivo.` |
 | Antes da foto (o DEFINE vai à IA) | `ℹ️ o revisor de IA vai ler o DEFINE inteiro; se ele traz dado de cliente, diga se a revisão segue.` |
 | Despacho do revisor | `⚖️ revisão IRPF: revisando em contexto fresco (alguns minutos) — não precisa responder.` |

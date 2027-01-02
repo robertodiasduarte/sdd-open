@@ -22,6 +22,8 @@ SKILLS = RAIZ / ".agents" / "skills"
 ABERTURA = RAIZ / "sdd/bin/abertura.sh"
 SCRIPTS = ("abertura.sh", "assinatura-frase.sh", "versao-nova.sh")
 VERSAO_FM = re.compile(r'^  version: "(\d+\.\d+\.\d+)"$', re.M)
+MES_FM = re.compile(r'^  updated: "(20\d\d)-(0[1-9]|1[0-2])"$', re.M)
+MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
 NOME_FM = re.compile(r"^name: \"?([a-z0-9-]+)\"?$", re.M)
 
 # Linha de base do auditor de skills (sdd/bin/seguranca-skill.py) no origin/main 57f54ae, antes da F66:
@@ -128,7 +130,8 @@ class InstrucaoEmTodaSkill(unittest.TestCase):
                 self.assertIn("\n" + linha + "\n\n", s, "nada da instrução antiga logo abaixo")
                 self.assertNotIn("**Assinatura.** ", s, "a instrução da F55 foi trocada pela abertura")
                 if d.name != "sdd-checar-ambiente":   # a dela vai no topo: a versão só sai no fim do relatório
-                    self.assertIn("`%s v%s · dez/2026`\n\n%s\n" % (d.name, v, linha), s)
+                    ano, mes = MES_FM.search(s).groups()   # o mês da tela é o do cabeçalho, seja qual for
+                    self.assertIn("`%s v%s · %s/%s`\n\n%s\n" % (d.name, v, MESES[int(mes) - 1], ano, linha), s)
                 else:   # o contrato da resposta diz onde as linhas entram
                     self.assertIn("as linhas da abertura, quando houver, vêm logo depois dela.", s)
                     self.assertIn("a resposta inteira é **o Status, a linha ✅ e, logo abaixo dela, as linhas da abertura**", s)

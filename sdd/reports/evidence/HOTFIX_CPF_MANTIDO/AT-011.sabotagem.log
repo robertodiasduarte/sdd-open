@@ -1,0 +1,119 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f109_hotfix_cpf_mantido.py -k test_at011
+# sabotagem: scripts/motor_revisao.py: «("quando", "define", "numeros", "quem", "motivo")], ensure_ascii» → «("quando", "define", "numeros")], ensure_ascii» (cópia de HEAD 5ea1ab42)
+# sem a sabotagem: exit 0
+.FFFFFFFFF
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='exigir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → linha 3: ***.***.***-25
+  → já mantido por Outra Pessoa em 2026-12-29T14:05Z: massa de teste fictícia
+RESULTADO: CPF DECIDIDO — 1
+
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='foto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → 461 arquivo(s) no estado
+  → pastas de skill vigiadas fora do projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/.agents/skills/sdd-irpf-review, /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/.agents/skills/sdd-kb
+  → selo: 7b84d629c48611a18c40df957cde0dfd303f2350889990c1041a07bbc54b61bf
+  → skill: 8e663baceaf36625e0ea4472bb5a9d0b2c5cd797a7d82a6189042a2b1c1ea3bb
+  → confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar
+  → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor
+RESULTADO: SNAPSHOT GRAVADO
+
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='conferir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/tests/test_f109_hotfix_cpf_mantido.py", line 81, in recusa_nos_tres
+    self.assertIn("sem registro de quem o manteve" if nome == "conferir" else "CPF SEM DECISÃO", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sem registro de quem o manteve' not found in "  → linha CPF mantido: esperado, uma vez só, '**CPF mantido:** 1 · Outra Pessoa · 2026-12-29T14:05Z · massa de teste fictícia' (quem a escreve é o `fronteira --comparar`)\nRESULTADO: REPROVADO — 1 problema(s) (fase revisor)\n"
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) [quem]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/tests/test_f109_hotfix_cpf_mantido.py", line 467, in test_at011_linha_apagada_ou_trocada_pede_a_decisao
+    self.recusa_nos_tres(d, *(() if nome == "apagada" else ("neste computador",)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/tests/test_f109_hotfix_cpf_mantido.py", line 87, in recusa_nos_tres
+    self.assertFalse((self.tmp / "estado.json").exists(), "a foto recusada gravou o estado")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : a foto recusada gravou o estado
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) [quando]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/tests/test_f109_hotfix_cpf_mantido.py", line 467, in test_at011_linha_apagada_ou_trocada_pede_a_decisao
+    self.recusa_nos_tres(d, *(() if nome == "apagada" else ("neste computador",)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/tests/test_f109_hotfix_cpf_mantido.py", line 87, in recusa_nos_tres
+    self.assertFalse((self.tmp / "estado.json").exists(), "a foto recusada gravou o estado")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : a foto recusada gravou o estado
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='exigir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → linha 3: ***.***.***-25
+  → já mantido por Contadora Exemplo em 2026-12-29T14:05Z: cliente de teste fictícia
+RESULTADO: CPF DECIDIDO — 1
+
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='foto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/tests/test_f109_hotfix_cpf_mantido.py", line 80, in recusa_nos_tres
+    self.assertEqual(rc, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1 :   → 461 arquivo(s) no estado
+  → pastas de skill vigiadas fora do projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/.agents/skills/sdd-irpf-review, /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/.agents/skills/sdd-kb
+  → selo: 2ae1dc430617805eebac0a2571a1cdee2756ac6fabce5ecd4c0e9908b5f83cfe
+  → skill: 8e663baceaf36625e0ea4472bb5a9d0b2c5cd797a7d82a6189042a2b1c1ea3bb
+  → confira o sha da skill com uma ferramenta do sistema (shasum -a 256 / certutil -hashfile … SHA256) antes do --comparar
+  → guarde o selo na conversa e devolva-o em --comparar --selo; despache o revisor
+RESULTADO: SNAPSHOT GRAVADO
+
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) (ponto='conferir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/tests/test_f109_hotfix_cpf_mantido.py", line 81, in recusa_nos_tres
+    self.assertIn("sem registro de quem o manteve" if nome == "conferir" else "CPF SEM DECISÃO", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sem registro de quem o manteve' not found in "  → linha CPF mantido: esperado, uma vez só, '**CPF mantido:** 1 · Contadora Exemplo · 2026-12-29T14:05Z · cliente de teste fictícia' (quem a escreve é o `fronteira --comparar`)\nRESULTADO: REPROVADO — 1 problema(s) (fase revisor)\n"
+
+======================================================================
+FAIL: test_at011_linha_apagada_ou_trocada_pede_a_decisao (test_f109_hotfix_cpf_mantido.LinhaDoRegistro.test_at011_linha_apagada_ou_trocada_pede_a_decisao) [motivo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/tests/test_f109_hotfix_cpf_mantido.py", line 467, in test_at011_linha_apagada_ou_trocada_pede_a_decisao
+    self.recusa_nos_tres(d, *(() if nome == "apagada" else ("neste computador",)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.tXAakP/copia/tests/test_f109_hotfix_cpf_mantido.py", line 87, in recusa_nos_tres
+    self.assertFalse((self.tmp / "estado.json").exists(), "a foto recusada gravou o estado")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : a foto recusada gravou o estado
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.622s
+
+FAILED (failures=9)
+[exit=1]

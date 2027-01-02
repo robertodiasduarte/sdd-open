@@ -1,0 +1,69 @@
+$ python3 scripts/gerar-motor-revisao.py >/dev/null && python3 -B -m unittest discover -s tests -p test_f109_hotfix_cpf_mantido.py -k test_at004
+# sabotagem: scripts/motor_revisao.py: «if len(citadas) != 1 or citadas[0] in validas:» → «if True:» (cópia de HEAD 5ea1ab42)
+# sem a sabotagem: exit 0
+.FF..FFFF
+======================================================================
+FAIL: test_at004_o_relatorio_nunca_cita_a_decisao_de_outro_numero (test_f109_hotfix_cpf_mantido.SemImpressao.test_at004_o_relatorio_nunca_cita_a_decisao_de_outro_numero) [com o arquivo local antigo]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.at025H/copia/tests/test_f109_hotfix_cpf_mantido.py", line 192, in test_at004_o_relatorio_nunca_cita_a_decisao_de_outro_numero
+    self.assertIn(f"**CPF mantido:** 1 · Outra Pessoa · {DEPOIS} ·", self.rel.read_text(encoding="utf-8"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '**CPF mantido:** 1 · Outra Pessoa · 2026-12-30T09:00Z ·' not found in '# IRPF_REVIEW: X\n\n**Resultado:** REVISADO\n**CPF mantido:** 1 · Contadora Exemplo · 2026-12-29T14:05Z · massa de teste fictícia\n**DEFINE:** sdd/features/DEFINE_X.md\n**Data da revisão:** 2026-12-29\n**Data-base:** 2026-12-27 · 2 dias\n**Bases:** A base ainda não foi revisada por você: irpf-legislacao.\n**Anos cobertos:** a base cobre por inteiro até 2026; de 2027 só tem o que já foi publicado, e a declaração do exercício 2027 não está nela.\n**Motivo:** —\n\n## Achados\n\n### A1 · AT-001 · divergente · correção · Confira antes de aceitar — base ainda não revisada por você\n\n- **Regras:** [LUCRO-RETENCAO-2026](../kb/irpf-legislacao/rules/LUCRO-RETENCAO-2026.md) · data-base 2026-12-27\n- **O DEFINE diz:** "trecho fictício"\n- **A regra diz:** o que está na regra.\n- **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** — · **Leitura escolhida:** —\n\n## Vereditos por AT\n\n| AT | Veredito | Regras | Achado |\n|---|---|---|---|\n| AT-001 | divergente | [LUCRO-RETENCAO-2026](../kb/irpf-legislacao/rules/LUCRO-RETENCAO-2026.md) | A1 |\n\n---\n\nA skill recomenda; o contador decide e responde.\n'
+
+======================================================================
+FAIL: test_at004_o_relatorio_nunca_cita_a_decisao_de_outro_numero (test_f109_hotfix_cpf_mantido.SemImpressao.test_at004_o_relatorio_nunca_cita_a_decisao_de_outro_numero) [sem ele]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.at025H/copia/tests/test_f109_hotfix_cpf_mantido.py", line 192, in test_at004_o_relatorio_nunca_cita_a_decisao_de_outro_numero
+    self.assertIn(f"**CPF mantido:** 1 · Outra Pessoa · {DEPOIS} ·", self.rel.read_text(encoding="utf-8"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '**CPF mantido:** 1 · Outra Pessoa · 2026-12-30T09:00Z ·' not found in '# IRPF_REVIEW: X\n\n**Resultado:** REVISADO\n**CPF mantido:** 1 · Contadora Exemplo · 2026-12-29T14:05Z · massa de teste fictícia\n**DEFINE:** sdd/features/DEFINE_X.md\n**Data da revisão:** 2026-12-29\n**Data-base:** 2026-12-27 · 2 dias\n**Bases:** A base ainda não foi revisada por você: irpf-legislacao.\n**Anos cobertos:** a base cobre por inteiro até 2026; de 2027 só tem o que já foi publicado, e a declaração do exercício 2027 não está nela.\n**Motivo:** —\n\n## Achados\n\n### A1 · AT-001 · divergente · correção · Confira antes de aceitar — base ainda não revisada por você\n\n- **Regras:** [LUCRO-RETENCAO-2026](../kb/irpf-legislacao/rules/LUCRO-RETENCAO-2026.md) · data-base 2026-12-27\n- **O DEFINE diz:** "trecho fictício"\n- **A regra diz:** o que está na regra.\n- **Decisão:** pendente · **Quem:** — · **Quando:** — · **Motivo:** — · **Leitura escolhida:** —\n\n## Vereditos por AT\n\n| AT | Veredito | Regras | Achado |\n|---|---|---|---|\n| AT-001 | divergente | [LUCRO-RETENCAO-2026](../kb/irpf-legislacao/rules/LUCRO-RETENCAO-2026.md) | A1 |\n\n---\n\nA skill recomenda; o contador decide e responde.\n'
+
+======================================================================
+FAIL: test_at004_relatorio_ja_revisado_passa_a_citar_a_decisao_nova (test_f109_hotfix_cpf_mantido.SemImpressao.test_at004_relatorio_ja_revisado_passa_a_citar_a_decisao_nova) (fase='revisor')
+O relatório cita a decisão tomada em outro computador: decidir de novo basta, sem revisor novo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.at025H/copia/tests/test_f109_hotfix_cpf_mantido.py", line 172, in test_at004_relatorio_ja_revisado_passa_a_citar_a_decisao_nova
+    self.assertIn("agora cita esta", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'agora cita esta' not found in '  → linha 3: ***.***.***-25\n  → a decisão ficou em sdd/IRPF_CPF_MANTIDO.md\n  → o arquivo que reconhece o número, sem trazê-lo, ficou fora do projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-_1grk8cs/home/.config/sdd/cpf-mantido/a1b49d4b117b0b53162e871216b75954.json\n  → apagá-lo é seguro: só faz a pergunta voltar\nRESULTADO: CPF MANTIDO — 1\n'
+
+======================================================================
+FAIL: test_at004_relatorio_ja_revisado_passa_a_citar_a_decisao_nova (test_f109_hotfix_cpf_mantido.SemImpressao.test_at004_relatorio_ja_revisado_passa_a_citar_a_decisao_nova) (fase='final')
+O relatório cita a decisão tomada em outro computador: decidir de novo basta, sem revisor novo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.at025H/copia/tests/test_f109_hotfix_cpf_mantido.py", line 172, in test_at004_relatorio_ja_revisado_passa_a_citar_a_decisao_nova
+    self.assertIn("agora cita esta", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'agora cita esta' not found in '  → linha 3: ***.***.***-25\n  → a decisão ficou em sdd/IRPF_CPF_MANTIDO.md\n  → o arquivo que reconhece o número, sem trazê-lo, ficou fora do projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-_1grk8cs/home/.config/sdd/cpf-mantido/c241e1d9e9a7513c0c516987e4218bed.json\n  → apagá-lo é seguro: só faz a pergunta voltar\nRESULTADO: CPF MANTIDO — 1\n'
+
+======================================================================
+FAIL: test_at004_relatorio_ja_revisado_passa_a_citar_a_decisao_nova (test_f109_hotfix_cpf_mantido.SemImpressao.test_at004_relatorio_ja_revisado_passa_a_citar_a_decisao_nova)
+O relatório cita a decisão tomada em outro computador: decidir de novo basta, sem revisor novo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.at025H/copia/tests/test_f109_hotfix_cpf_mantido.py", line 179, in test_at004_relatorio_ja_revisado_passa_a_citar_a_decisao_nova
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 1 != 0 :   → o conferir final reprovou o relatório:
+  → linha CPF mantido: esperado, uma vez só, '**CPF mantido:** 1 · Contadora Exemplo · 2026-12-30T10:00Z · massa de teste fictícia' (quem a escreve é o `fronteira --comparar`)
+RESULTADO: DEFINE NÃO ALTERADO
+
+
+======================================================================
+FAIL: test_at004_relatorio_que_nao_grava_e_dito_na_tela (test_f109_hotfix_cpf_mantido.SemImpressao.test_at004_relatorio_que_nao_grava_e_dito_na_tela)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-sabotagem.at025H/copia/tests/test_f109_hotfix_cpf_mantido.py", line 224, in test_at004_relatorio_que_nao_grava_e_dito_na_tela
+    self.assertIn("ainda cita a decisão anterior", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ainda cita a decisão anterior' not found in '  → linha 3: ***.***.***-25\n  → a decisão ficou em sdd/IRPF_CPF_MANTIDO.md\n  → o arquivo que reconhece o número, sem trazê-lo, ficou fora do projeto: /private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-ja6t8w7o/home/.config/sdd/cpf-mantido/a1b49d4b117b0b53162e871216b75954.json\n  → apagá-lo é seguro: só faz a pergunta voltar\nRESULTADO: CPF MANTIDO — 1\n'
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.893s
+
+FAILED (failures=6)
+[exit=1]

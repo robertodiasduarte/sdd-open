@@ -1,0 +1,16 @@
+$ python3 -B -m unittest discover -s tests -p test_f109_hotfix_cpf_mantido.py -k test_at012
+F
+======================================================================
+FAIL: test_at012_pbkdf2_com_as_repeticoes_gravadas_e_aviso_na_tela (test_f109_hotfix_cpf_mantido.ContaLenta.test_at012_pbkdf2_com_as_repeticoes_gravadas_e_aviso_na_tela)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 364, in test_at012_pbkdf2_com_as_repeticoes_gravadas_e_aviso_na_tela
+    self.assertIn(str(self.local), out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/private/var/folders/_s/_r8ph5yx5vgbqp_knw08v1380000gn/T/sdd-open-hysrixdd/home/.config/sdd/cpf-mantido' not found in '  → linha 3: ***.***.***-25\n  → a decisão ficou em sdd/IRPF_CPF_MANTIDO.md\nRESULTADO: CPF MANTIDO — 1\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.354s
+
+FAILED (failures=1)
+[exit=1]

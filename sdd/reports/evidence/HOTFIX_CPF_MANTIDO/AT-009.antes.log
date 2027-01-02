@@ -1,0 +1,157 @@
+$ python3 -B -m unittest discover -s tests -p test_f109_hotfix_cpf_mantido.py -k test_at009
+FFFFFFFF
+======================================================================
+FAIL: test_at009_nenhuma_busca_que_fecha_o_pipe_antes (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_nenhuma_busca_que_fecha_o_pipe_antes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 419, in test_at009_nenhuma_busca_que_fecha_o_pipe_antes
+    self.assertNotRegex(codigo, r"\|\s*grep -[a-zA-Z]*q", s)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex matched: '| grep -q' matches '\\|\\s*grep -[a-zA-Z]*q' in '\nset -uo pipefail\n_sdd_0="${0//\\\\//}"\nif [ "${_sdd_0%/*}" = "${_sdd_0}" ]; then _sdd_bin=.; else _sdd_bin="${_sdd_0%/*}"; fi\nBIN_ABS="$(cd "${_sdd_bin}" 2>/dev/null && pwd)"   # antes do cd para a raiz do repositório\n\nPRINT_ONLY=0\nCHECAR=0\nSTRICT=0\nSEM_DEFINE=0\nwhile [ $# -gt 0 ]; do\n  case "${1}" in\n    --print)  PRINT_ONLY=1; shift ;;\n    --checar) CHECAR=1; shift ;;\n    --strict) STRICT=1; shift ;;\n    --trace)  shift ;;\n    --sem-define) SEM_DEFINE=1; shift ;;\n    *) break ;;\n  esac\ndone\n\nDEFINE="${1:-}"\n\nSDD_TRACE_VAL="${SDD_TRACE:-on}"\nSDD_TRACE_DIR_VAL="${SDD_TRACE_DIR:-sdd/traces}"\nTRACE_RC=""\nTRACE_FEATURE=""\nTRACE_SRC="verify-gate"\nTRACE_KIND=""\nTRACE_DEFINE=""\nTRACE_GRAVOU=0\nCLARIFICAR_MOTIVO=marcador\njson_esc() { printf \'%s\' "${1}" | sed -e \'s/\\\\/\\\\\\\\/g\' -e \'s/"/\\\\"/g\'; }\ntrace_gravar() {\n  rc="$?"\n  [ -n "${TRACE_RC}" ] && rc="${TRACE_RC}"\n  [ "${PRINT_ONLY}" = "1" ] && return 0\n  [ "${CHECAR}" = "1" ] && return 0\n  [ "${SDD_TRACE_VAL}" = "off" ] && return 0\n  [ -n "${TRACE_FEATURE}" ] || return 0\n  mkdir -p "${SDD_TRACE_DIR_VAL}" 2>/dev/null || return 0\n  printf \'{"ts":"%s","feature":"%s","src":"%s","kind":"%s","exit":%s,"define":"%s"}\\n\' \\\n    "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${TRACE_FEATURE}" "${TRACE_SRC}" "$(json_esc "${TRACE_KIND}")" "${rc}" \\\n    "$(json_esc "${TRACE_DEFINE}")" 2>/dev/null >> "${SDD_TRACE_DIR_VAL}/${TRACE_FEATURE}.jsonl" && TRACE_GRAVOU=1\n  return 0\n}\n\nfinalizar() { # $1=exit original\n  TRACE_RC="${1}"\n  case "${1}" in\n    0)  printf \'RESULTADO: VERDE\\n→ siga para o próximo passo.\\n\' ;;\n    2)  printf \'RESULTADO: VERMELHO\\n→ corrija o que o comando acima apontou e rode de novo.\\n\' ;;\n    3)  printf \'RESULTADO: INCONCLUSIVO\\n→ instale a ferramenta ausente ou rode onde ela exista; com --strict isto conta como falha.\\n\' ;;\n    4)  printf \'RESULTADO: ASSINATURA HUMANA\\n→ percorra o checklist do manual_fallback e assine no BUILD_REPORT.\\n\' ;;\n    5)  if [ "${CLARIFICAR_MOTIVO}" = "governanca" ]; then\n          printf \'RESULTADO: CLARIFICAR\\n→ rode a revisão de governança (passo 11 do sdd-define) ou dispense com motivo; o build e a release ficam parados até lá.\\n\'\n        elif [ "${CLARIFICAR_MOTIVO}" = "revisoes" ]; then\n          printf \'RESULTADO: CLARIFICAR\\n→ feche a revisão NBC ou RTC apontada acima (cada achado com a sua decisão) ou dispense com motivo, nome e data.\\n\'\n        else\n          printf \'RESULTADO: CLARIFICAR\\n→ resolva os marcadores de ambiguidade no DEFINE e volte ao Define.\\n\'\n        fi ;;\n    64) printf \'RESULTADO: SPEC INVÁLIDA\\n→ o arquivo não existe, não está num repositório git, ou não tem um bloco Verify Gate válido (ver sdd/templates/fragments/VERIFY_GATE.md).\\n\' ;;\n  esac\n  if [ "${STRICT}" = "1" ]; then\n    case "${1}" in 3|4|5) exit 1 ;; esac\n  fi\n  exit "${1}"\n}\n\nif [ "${SEM_DEFINE}" = "1" ]; then\n  if [ -z "${DEFINE}" ]; then\n    echo "🛑 uso: sdd/bin/verify-gate.sh --sem-define <FEATURE>" >&2\n    finalizar 64\n  fi\n  REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || { echo "🛑 não é um repositório git" >&2; finalizar 64; }\n  cd "${REPO_ROOT}" || finalizar 64\n  TRACE_FEATURE="$(printf \'%s\' "${DEFINE}" | sed -E \'s/[^A-Za-z0-9._-]/_/g\')"\n  TRACE_SRC="release"; TRACE_KIND="no-define"; TRACE_DEFINE=""; TRACE_RC=0\n  trace_gravar  # grava já, para a frase dizer o que de fato aconteceu (sem trap: nada a gravar no EXIT)\n  if [ "${SDD_TRACE_VAL}" = "off" ]; then\n    echo "ℹ️  ${TRACE_FEATURE}: release sem DEFINE — trace NÃO gravado (SDD_TRACE=off)"\n  elif [ "${TRACE_GRAVOU}" = "1" ]; then\n    echo "ℹ️  ${TRACE_FEATURE}: release sem DEFINE — trace no-define gravado (nenhum gate rodou)"\n  else\n    echo "⚠️  ${TRACE_FEATURE}: release sem DEFINE — trace NÃO gravado (sem permissão em ${SDD_TRACE_DIR_VAL})"\n  fi\n  finalizar 0\nfi\n\nif [ -z "${DEFINE}" ] || [ ! -f "${DEFINE}" ]; then\n  echo "🛑 uso: sdd/bin/verify-gate.sh [--print] [--strict] <DEFINE.md> | --sem-define <FEATURE>" >&2\n  echo "   (arquivo não encontrado: \'${DEFINE:-<vazio>}\')" >&2\n  finalizar 64\nfi\n\nREPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || { echo "🛑 não é um repositório git — o gate resolve caminhos a partir da raiz do repo" >&2; finalizar 64; }\nDEFINE_ABS="$(cd "$(dirname "${DEFINE}")" 2>/dev/null && pwd -P)/$(basename "${DEFINE}")"\nRAIZ_ABS="$(cd "${REPO_ROOT}" 2>/dev/null && pwd -P)"\ncase "${DEFINE_ABS}" in\n  "${RAIZ_ABS}"/*) TRACE_DEFINE="${DEFINE_ABS#"${RAIZ_ABS}"/}" ;;\n  *) TRACE_DEFINE="$(basename "${DEFINE}")" ;;\nesac\nTRACE_FEATURE="$(basename "${DEFINE}" .md | sed -E \'s/^DEFINE_//; s/[^A-Za-z0-9._-]/_/g\')"\ncd "${REPO_ROOT}" || finalizar 64\ntrap trace_gravar EXIT\n\nmsg_governanca() { # $1 = o que foi encontrado\n  {\n    echo "🛑 GOVERNANÇA NÃO REVISADA (exit 5) — \'${DEFINE}\' não tem a linha Governança com um valor final"\n    echo "   (encontrado: ${1})."\n    echo "   Desde a v2.4.0, todo DEFINE passa pela revisão de governança antes do build; DEFINEs escritos"\n    echo "   antes disso param aqui uma vez."\n    echo "   1. Numa sessão nova do agente, peça: \\"rode só os passos 11 (Governança) e 12 (Segurança) do sdd-define sobre ${DEFINE}\\"."\n    echo "      Não rode o Define inteiro de novo: ele regravaria a spec."\n    echo "   2. Ou dispense: na tabela do ## Technical Context (sem essa seção, crie-a com o cabeçalho"\n    echo "      | Aspect | Value | Notes |), ponha no lugar da linha Governança"\n    echo "      | **Governança** | dispensada — <motivo> | <seu nome, data> |"\n    echo "      e apague do DEFINE o marcador \\"governança não rodou\\", se houver."\n  } >&2\n}\n\nconfere_revisoes() { # imprime o que achou; 0 fechadas · 5 aberta · 90 sem o script · 91 sem Python\n  [ -f "${BIN_ABS}/revisoes-define.py" ] || return 90\n  if tem_linha_irpf && ! LC_ALL=C grep -q \'IRPF\' "${BIN_ABS}/revisoes-define.py"; then return 92; fi\n  (\n    if [ -f "${BIN_ABS}/lib/python.sh" ]; then . "${BIN_ABS}/lib/python.sh"\n    else sdd_python_pronto() { command -v python3 >/dev/null 2>&1; }; fi\n    sdd_python_pronto || exit 91\n    cd "${BIN_ABS}" || exit 90   # caminho relativo: o Python nativo do Windows não lê /c/…\n    exec python3 -B revisoes-define.py "$(revisoes_caminho "${DEFINE_ABS}")" --raiz "$(revisoes_caminho "${RAIZ_ABS}")"\n  )\n}\nrevisoes_caminho() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "${1}"; else printf \'%s\' "${1}"; fi; }\ntem_linha_de_revisao() { LC_ALL=C grep -Eq \'^[[:space:]]*\\|[[:space:]*]*Revis[^|]*(NBC|RTC|IRPF)\' "${DEFINE_ABS}"; }\ntem_linha_irpf() { LC_ALL=C grep -Eq \'^[[:space:]]*\\|[[:space:]*]*Revis[^|]*IRPF\' "${DEFINE_ABS}"; }\n\nif [ "${PRINT_ONLY}" -eq 0 ]; then\n  PENDENTES="$(awk \'/^[[:space:]]*```/{f=!f;next} !f{print NR": "$0}\' "${DEFINE_ABS}" | grep \'\\[NEEDS CLARIFICATION:\' || true)"\n  if [ -n "${PENDENTES}" ] && printf \'%s\' "${PENDENTES}" | grep -q \'governança não rodou\'; then\n    CLARIFICAR_MOTIVO=governanca\n    msg_governanca "o marcador \\"governança não rodou\\" na linha $(printf \'%s\' "${PENDENTES}" | grep \'governança não rodou\' | head -1 | cut -d: -f1)"\n    OUTROS="$(printf \'%s\\n\' "${PENDENTES}" | grep -o \'\\[NEEDS CLARIFICATION:[^]]*\\]\' | grep -v \'governança não rodou\' || true)"\n    if [ -n "${OUTROS}" ]; then\n      echo "   Antes, responda também as dúvidas abertas (o passo 11 só roda sem elas):" >&2\n      printf \'%s\\n\' "${OUTROS}" | sed \'s/^/   │ /\' >&2\n    fi\n    finalizar 5\n  fi\n  if [ -n "${PENDENTES}" ]; then\n    echo "🛑 CLARIFICAÇÃO PENDENTE (exit 5) — \'${DEFINE}\' tem marcador(es) ativo(s) de ambiguidade:" >&2\n    printf \'%s\\n\' "${PENDENTES}" | sed \'s/^/   │ /\' >&2\n    if printf \'%s\' "${PENDENTES}" | grep -Eq \'revisão (NBC|RTC|IRPF) não rodou\'; then\n      echo "   Revisão NBC, RTC ou IRPF que não rodou: numa sessão nova, peça \\"rode só o passo 14 do sdd-define sobre ${DEFINE}\\";" >&2\n      echo "   ou dispense: na linha dela do ## Technical Context, dispensada — <motivo> | <nome>, <data>, e apague o marcador." >&2\n      CLARIFICAR_MOTIVO=revisoes\n    fi\n    echo "   Resolva pelo protocolo (sdd/templates/fragments/CLARIFY.md): ≤5 perguntas," >&2\n    echo "   resposta integrada NO CORPO da spec, registro em \'## Clarifications\'." >&2\n    finalizar 5\n  fi\n  REV_SAIDA="$(confere_revisoes 2>&1)"; REV_RC=$?\n  if [ "${REV_RC}" = "0" ] || [ "${REV_RC}" = "5" ]; then\n    REV_SAIDA="$(printf \'%s\\n\' "${REV_SAIDA}" | grep -v \'^RESULTADO: \')"\n    if [ "${REV_RC}" = "5" ]; then\n      { echo "🛑 REVISÃO SEM DECISÃO (exit 5) — \'${DEFINE}\':"; printf \'%s\\n\' "${REV_SAIDA}"; } >&2\n      CLARIFICAR_MOTIVO=revisoes\n      finalizar 5\n    fi\n    [ -z "${REV_SAIDA}" ] || printf \'%s\\n\' "${REV_SAIDA}"\n  else\n    case "${REV_RC}" in\n      90) REV_CAUSA="falta sdd/bin/revisoes-define.py: atualize sdd/bin/ (rode o upgrade do pacote; o doctor diz o comando)" ;;\n      91) REV_CAUSA="não achei um Python 3.9 ou mais novo que rode: instale-o e rode de novo" ;;\n      92) REV_CAUSA="sdd/bin/revisoes-define.py é de uma versão anterior e não conhece a revisão IRPF: atualize sdd/bin/ (rode o upgrade do pacote; o doctor diz o comando)" ;;\n      *)  REV_CAUSA="sdd/bin/revisoes-define.py saiu ${REV_RC}: atualize sdd/bin/ (rode o upgrade do pacote)" ;;\n    esac\n    if tem_linha_de_revisao; then\n      echo "🛑 REVISÃO NÃO CONFERIDA (exit 5) — \'${DEFINE}\' tem linha de revisão NBC, RTC ou IRPF, e ${REV_CAUSA}." >&2\n      CLARIFICAR_MOTIVO=revisoes\n      finalizar 5\n    fi\n    echo "⚠️  revisões NBC, RTC e IRPF não conferidas: ${REV_CAUSA}. O DEFINE não tem as linhas; o gate segue."\n  fi\n  GOV="$(awk \'\n    /^[[:space:]]*(```|~~~)/            { f=!f; next }\n    f                                   { next }\n    /^##[[:space:]]+Technical Context/  { sec=1; next }\n    sec && /^##[[:space:]]/             { sec=0 }\n    sec && /^[[:space:]]*\\|[[:space:]]*(\\*\\*)?Governança(\\*\\*)?[[:space:]]*\\|/ {\n      n=split($0, c, "|"); v=c[3]; sub(/^[[:space:]]+/, "", v); sub(/[[:space:]]+$/, "", v)\n      if (v == "") v="(vazio)"; print v; exit }\n  \' "${DEFINE_ABS}")"\n  if ! printf \'%s\' "${GOV}" | grep -qE \'^((N\\.A\\.|dispensada)[[:space:]]+(—|-)[[:space:]]+[^[:space:]<{]|GOVERNANCA_REVIEW_[^[:space:]<{])\'; then\n    CLARIFICAR_MOTIVO=governanca\n    msg_governanca "${GOV:-ausente}"\n    finalizar 5\n  fi\n  INV="$(awk \'\n    /^[[:space:]]*(```|~~~)/            { f=!f; next }\n    f                                   { next }\n    /^##[[:space:]]+Technical Context/  { sec=1; next }\n    sec && /^##[[:space:]]/             { sec=0 }\n    sec && /^[[:space:]]*\\|[[:space:]]*(\\*\\*)?Investigação(\\*\\*)?[[:space:]]*\\|/ {\n      n=split($0, c, "|"); v=c[3]; sub(/^[[:space:]]+/, "", v); sub(/[[:space:]]+$/, "", v)\n      if (v == "") v="(vazio)"; print v; exit }\n  \' "${DEFINE_ABS}")"\n  if ! grep -qE \'^(INVESTIGACAO_[^[:space:]<{]|`?sdd/investigacoes/[A-Za-z0-9_]+(/[a-z0-9-]+)?\\.md`?([[:space:]]|$)|(N\\.A\\.|pulada)[[:space:]]+(—|-)[[:space:]]+[^[:space:]<{])\' <<<"${INV}"; then\n    echo "⚠️  investigação: linha ausente ou sem valor final (encontrado: ${INV:-ausente}); o gate segue."\n    echo "   Cole no ## Technical Context: | **Investigação** | pulada — <motivo> | <data> | (ou rode /sdd-investigar;"\n    echo "   a investigação da frente na fila vale como sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD)."\n  fi\nfi\n\nBLOCK="$(awk \'\n  /^##[[:space:]]+Verify Gate/ { insec=1; next }\n  insec && /^##[[:space:]]/    { insec=0 }\n  insec                        { print }\n\' "${DEFINE_ABS}" | awk \'\n  /^```/ { fence = !fence; if (fence) next; else exit }\n  fence  { print }\n\')"\n\nif [ -z "$(printf \'%s\' "${BLOCK}" | tr -d \'[:space:]\')" ]; then\n  echo "🛑 \'${DEFINE}\' não tem um bloco \'## Verify Gate\' com fence \\`\\`\\`yaml … \\`\\`\\`." >&2\n  finalizar 64\nfi\n\nfield() {\n  printf \'%s\\n\' "${BLOCK}" \\\n    | grep -E "^[[:space:]]*${1}:" \\\n    | head -1 \\\n    | sed -E "s/^[[:space:]]*${1}:[[:space:]]*//; s/^\\"//; s/\\"$//; s/[[:space:]]+$//"\n}\n\nKIND="$(field kind)"\nTRACE_KIND="${KIND}"\nCMD="$(field cmd)"\nPASS_WHEN="$(field pass_when)"\nTHRESHOLD="$(field threshold)"\n\nif [ "${PRINT_ONLY}" -eq 1 ]; then\n  echo "── Verify Gate de ${DEFINE} ──"\n  echo "kind:       ${KIND:-<vazio>}"\n  echo "cmd:        ${CMD:-<vazio>}"\n  echo "pass_when:  ${PASS_WHEN:-<vazio>}"\n  echo "threshold:  ${THRESHOLD:-—}"\n  echo "manual_fallback: $(field manual_fallback)"\n  exit 0\nfi\n\nif [ -z "${KIND}" ]; then\n  echo "🛑 Verify Gate sem \'kind\' em \'${DEFINE}\'." >&2\n  finalizar 64\nfi\n\ncase "${KIND}" in\n  test|smoke|eval|typecheck|manual-ux) ;;\n  *) echo "🛑 kind inválido: \'${KIND}\' (use test|smoke|eval|typecheck|manual-ux)" >&2; finalizar 64 ;;\nesac\n\nif [ "${CHECAR}" = "1" ]; then\n  if [ "${KIND}" != "manual-ux" ] && { [ -z "${CMD}" ] || [ "${CMD#N/A}" != "${CMD}" ]; }; then\n    echo "🛑 kind=${KIND} exige \'cmd\' executável (recebido: \'${CMD:-<vazio>}\')." >&2\n    finalizar 64\n  fi\n  echo "✅ DEFINE em condição de rodar o gate; o comando não foi executado."\n  finalizar 0\nfi\n\nif [ "${KIND}" = "manual-ux" ]; then\n  echo "🧑\u200d🎨 Verify Gate kind=manual-ux — exige ASSINATURA HUMANA (não automatizável)."\n  echo "   Checklist (manual_fallback) deve ser percorrido e assinado no BUILD_REPORT."\n  finalizar 4\nfi\n\nif [ -z "${CMD}" ] || [ "${CMD#N/A}" != "${CMD}" ]; then\n  echo "🛑 kind=${KIND} exige \'cmd\' executável (recebido: \'${CMD:-<vazio>}\')." >&2\n  finalizar 64\nfi\n\necho "▶ Verify Gate [${KIND}]: ${CMD}"\nOUT="$(bash -c "${CMD}" 2>&1)"\nRC=$?\nprintf \'%s\\n\' "${OUT}" | sed \'s/^/   │ /\'\n\nif [ "${KIND}" = "smoke" ] && printf \'%s\' "${OUT}" | grep -qE \'(^|[^0-9])403([^0-9]|$)\'; then\n  if ! printf \'%s\' "${PASS_WHEN}" | grep -qiE \'403\'; then\n    echo "⚠️  smoke recebeu 403 e o esperado NÃO era 403 → provável bloqueio de rede ao runner, não regressão."\n    echo "    Rode o smoke de onde a rota é alcançável."\n    finalizar 3\n  fi\nfi\n\nif [ "${RC}" -eq 127 ] || { printf \'%s\' "${OUT}" | grep -qiE \'command not found|: not found\' \\\n     && ! printf \'%s\' "${OUT}" | grep -qE \'GATE (VERDE|VERMELHO)|RESULTADO: (VERDE|VERMELHO)\'; }; then\n  echo "⚠️  ferramenta ausente ao rodar o gate (rc=${RC}) — INCONCLUSIVO, não trava por falta de tool."\n  finalizar 3\nfi\nif printf \'%s\' "${OUT}" | grep -qE \'GATE VERMELHO|RESULTADO: VERMELHO\'; then\n  echo "🔴 o comando declarou VERMELHO — ruído de ambiente não mascara veredito."\n  finalizar 2\nfi\nif [ "${RC}" -eq 3 ] && printf \'%s\' "${OUT}" | grep -qi \'INCONCLUSIVO\'; then\n  echo "⚠️  o comando declarou INCONCLUSIVO (rc=3) — propagando; rode onde a dependência exista."\n  finalizar 3\nfi\n\nPASS_WHEN="${PASS_WHEN:-exit 0}"\npassou=0\ncase "${PASS_WHEN}" in\n  exit\\ *)\n    want="$(printf \'%s\' "${PASS_WHEN}" | sed -E \'s/^exit[[:space:]]+//\')"\n    [ "${RC}" = "${want}" ] && passou=1 ;;\n  contains:*)\n    needle="$(printf \'%s\' "${PASS_WHEN}" | sed -E \'s/^contains:[[:space:]]*//\')"\n    printf \'%s\' "${OUT}" | grep -qF "${needle}" && passou=1 ;;\n  *)\n    [ "${RC}" -eq 0 ] && passou=1 ;;\nesac\n\nif [ "${passou}" -eq 1 ]; then\n  echo "✅ GATE VERDE (${KIND}) — pass_when: \'${PASS_WHEN}\' satisfeito (rc=${RC})."\n  finalizar 0\nfi\necho "🛑 GATE VERMELHO (${KIND}) — pass_when: \'${PASS_WHEN}\' NÃO satisfeito (rc=${RC})." >&2\nfinalizar 2' : verify-gate.sh
+
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [vermelho declarado com código 0] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 412, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertEqual(rc, esperado, out[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : ida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+sdd/bin/verify-gate.sh: line 378: printf: write error: Broken pipe
+
+
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [contains satisfeito] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 412, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertEqual(rc, esperado, out[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : ida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+sdd/bin/verify-gate.sh: line 398: printf: write error: Broken pipe
+🛑 GATE VERMELHO (test) — pass_when: 'contains: tudo certo aqui' NÃO satisfeito (rc=0).
+
+
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [inconclusivo declarado] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 412, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertEqual(rc, esperado, out[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 3 : │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+sdd/bin/verify-gate.sh: line 384: printf: write error: Broken pipe
+🛑 GATE VERMELHO (test) — pass_when: 'exit 0' NÃO satisfeito (rc=3).
+
+
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [403 em smoke] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 412, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertEqual(rc, esperado, out[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 3 :  linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+sdd/bin/verify-gate.sh: line 362: printf: write error: Broken pipe
+🛑 GATE VERMELHO (smoke) — pass_when: 'exit 0' NÃO satisfeito (rc=1).
+
+
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [403 esperado] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 412, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertEqual(rc, esperado, out[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : ida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+sdd/bin/verify-gate.sh: line 362: printf: write error: Broken pipe
+sdd/bin/verify-gate.sh: line 398: printf: write error: Broken pipe
+🛑 GATE VERMELHO (smoke) — pass_when: 'contains: 403' NÃO satisfeito (rc=0).
+
+
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [ferramenta ausente] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 412, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertEqual(rc, esperado, out[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 3 : │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+sdd/bin/verify-gate.sh: line 373: printf: write error: Broken pipe
+🛑 GATE VERMELHO (test) — pass_when: 'exit 0' NÃO satisfeito (rc=1).
+
+
+======================================================================
+FAIL: test_at009_sinal_no_comeco_de_saida_grande (test_f109_hotfix_cpf_mantido.GateTextoGrande.test_at009_sinal_no_comeco_de_saida_grande) [ruído e vermelho] (saida='grande')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 413, in test_at009_sinal_no_comeco_de_saida_grande
+    self.assertTrue(frase in out, f"sem {frase!r}: …{out[-600:]}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : sem 'declarou VERMELHO': …um da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+   │ linha comum da saida do programa, sem sinal nenhum
+RESULTADO: VERMELHO
+→ corrija o que o comando acima apontou e rode de novo.
+sdd/bin/verify-gate.sh: line 373: printf: write error: Broken pipe
+sdd/bin/verify-gate.sh: line 378: printf: write error: Broken pipe
+🛑 GATE VERMELHO (test) — pass_when: 'exit 0' NÃO satisfeito (rc=1).
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.491s
+
+FAILED (failures=8)
+[exit=1]

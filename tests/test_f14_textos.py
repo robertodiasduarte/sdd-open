@@ -336,14 +336,15 @@ class Pacote(unittest.TestCase):
 
     def test_versoes_e_linha_de_identificacao(self):
         for skill, versao in (("sdd-playbook", "2.3.4"), ("sdd-release", "2.34.0"), ("sdd-new-session", "1.16.3"),
-                              ("sdd-handoff", "2.7.2"), ("sdd-define", "2.15.0")):
+                              ("sdd-handoff", "2.7.2"), ("sdd-define", "2.15.1")):
             texto = ler(".agents/skills/%s/SKILL.md" % skill)
             with self.subTest(skill=skill):
                 self.assertIn('version: "%s"' % versao, texto)
-                mes = {"sdd-release": "dez", "sdd-define": "dez", "sdd-seguranca": "dez", "sdd-new-session": "dez",
-                       "sdd-handoff": "dez", "sdd-playbook": "dez"}.get(skill, "nov")   # F41 s3: a sdd-handoff subiu em dez/2026   # F36 S2: release, define e seguranca subiram em dez/2026; playbook 2.3.2 (fix da fila)
-                self.assertIn('updated: "2026-%s"' % ("12" if mes == "dez" else "11"), texto)
-                self.assertIn("`%s v%s · %s/2026`" % (skill, versao, mes), texto)
+                mes = {"sdd-define": "jan/2027", "sdd-release": "dez/2026", "sdd-new-session": "dez/2026",
+                       "sdd-handoff": "dez/2026", "sdd-playbook": "dez/2026"}[skill]   # F109: a sdd-define subiu em jan/2027
+                ano_mes = {"jan/2027": "2027-01", "dez/2026": "2026-12"}[mes]
+                self.assertIn('updated: "%s"' % ano_mes, texto)
+                self.assertIn("`%s v%s · %s`" % (skill, versao, mes), texto)
 
     def test_roadmap_e_doc_novo(self):
         for rel in ("README.md", "README.pt-BR.md"):

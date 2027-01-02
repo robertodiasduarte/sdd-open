@@ -1,0 +1,16 @@
+$ python3 -B -m unittest discover -s tests -p test_f109_hotfix_cpf_mantido.py -k test_at002
+.F
+======================================================================
+FAIL: test_at002_os_mesmos_numeros_nao_perguntam_de_novo (test_f109_hotfix_cpf_mantido.OutroNumero.test_at002_os_mesmos_numeros_nao_perguntam_de_novo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/751689933338/scratchpad/antes/tests/test_f109_hotfix_cpf_mantido.py", line 114, in test_at002_os_mesmos_numeros_nao_perguntam_de_novo
+    self.assertEqual(len(self.entradas()), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.010s
+
+FAILED (failures=1)
+[exit=1]

@@ -1,0 +1,71 @@
+$ bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_HOTFIX_CPF_MANTIDO.md
+▶ Verify Gate [test]: for n in 01 02 03 04 05 06 07 08 09 10 11 12; do grep -q 'def test_at0'$n'_' tests/test_f109_hotfix_cpf_mantido.py || { echo sem teste: AT-0$n; exit 1; }; done && python3 scripts/gerar-motor-revisao.py --conferir && python3 scripts/check-versions.py --base origin/main && python3 -B scripts/testes-por-modulo.py --paralelo 4 --so test_f109_hotfix_cpf_mantido,test_f103_irpf_review,test_f103_revisao_automatica,test_f87_motor_comum,test_verify_gate,test_verify_gate_trace,test_gate_baseline
+   │ RESULTADO: MOTOR IGUAL — 3 skills
+   │ PASS: check-versions — 31 skills com versão coerente, comparadas a origin/main.
+   │ RESULTADO: VERDE
+   │ → siga para o próximo passo.
+   │ fatia 1/1: 58 unidade(s), 313 teste(s); teto por unidade 900s; paralelo 4
+   │ test_f103_irpf_review.Cobertura              OK     testes=4    falhas=0   erros=0   pulados=0       5.2s
+   │ test_f103_irpf_review.Decisoes               OK     testes=5    falhas=0   erros=0   pulados=0       5.9s
+   │ test_f103_irpf_review.Escolha                OK     testes=4    falhas=0   erros=0   pulados=0       3.5s
+   │ test_f103_irpf_review.Alarme                 OK     testes=5    falhas=0   erros=0   pulados=0       8.7s
+   │ test_f103_irpf_review.CpfNoDefine            OK     testes=8    falhas=0   erros=0   pulados=0       9.2s
+   │ test_f103_irpf_review.Escopo                 OK     testes=3    falhas=0   erros=0   pulados=0       3.8s
+   │ test_f103_irpf_review.Gabarito               OK     testes=5    falhas=0   erros=0   pulados=0       1.8s
+   │ test_f103_irpf_review.Instalar               OK     testes=4    falhas=0   erros=0   pulados=0       1.9s
+   │ test_f103_irpf_review.Funil                  OK     testes=4    falhas=0   erros=0   pulados=0       3.0s
+   │ test_f103_irpf_review.MotorComum             OK     testes=4    falhas=0   erros=0   pulados=0       2.2s
+   │ test_f103_irpf_review.Fronteira              OK     testes=8    falhas=0   erros=0   pulados=0       7.4s
+   │ test_f103_irpf_review.Novidades[10de11]      OK     testes=8    falhas=0   erros=0   pulados=0       7.0s
+   │ test_f103_irpf_review.Novidades[11de11]      OK     testes=8    falhas=0   erros=0   pulados=0       8.4s
+   │ test_f103_irpf_review.Novidades[2de11]       OK     testes=8    falhas=0   erros=0   pulados=0       6.5s
+   │ test_f103_irpf_review.Novidades[3de11]       OK     testes=8    falhas=0   erros=0   pulados=0       5.8s
+   │ test_f103_irpf_review.Novidades[4de11]       OK     testes=8    falhas=0   erros=0   pulados=0       6.9s
+   │ test_f103_irpf_review.Novidades[1de11]       OK     testes=8    falhas=0   erros=0   pulados=0      14.8s
+   │ test_f103_irpf_review.Novidades[5de11]       OK     testes=8    falhas=0   erros=0   pulados=0       7.8s
+   │ test_f103_irpf_review.Novidades[6de11]       OK     testes=8    falhas=0   erros=0   pulados=0       6.9s
+   │ test_f103_irpf_review.Novidades[7de11]       OK     testes=8    falhas=0   erros=0   pulados=0       6.8s
+   │ test_f103_irpf_review.Novidades[9de11]       OK     testes=8    falhas=0   erros=0   pulados=0       4.8s
+   │ test_f103_irpf_review.RegistroDoCpf[1de2]    OK     testes=7    falhas=0   erros=0   pulados=0       6.1s
+   │ test_f103_irpf_review.RegistroDoCpf[2de2]    OK     testes=6    falhas=0   erros=0   pulados=0       5.4s
+   │ test_f103_irpf_review.Relatorio              OK     testes=5    falhas=0   erros=0   pulados=0       4.4s
+   │ test_f103_revisao_automatica.Fronteira       OK     testes=2    falhas=0   erros=0   pulados=0       0.3s
+   │ test_f103_revisao_automatica.CpfAntesDoRevisor[1de2] OK     testes=7    falhas=0   erros=0   pulados=0       5.2s
+   │ test_f103_revisao_automatica.CpfAntesDoRevisor[2de2] OK     testes=7    falhas=0   erros=0   pulados=0       3.7s
+   │ test_f103_irpf_review.Novidades[8de11]       OK     testes=8    falhas=0   erros=0   pulados=0      17.2s
+   │ test_f103_revisao_automatica.NaoRegressao    OK     testes=3    falhas=0   erros=0   pulados=0       2.9s
+   │ test_f103_revisao_automatica.Passo14         OK     testes=8    falhas=0   erros=0   pulados=0       4.0s
+   │ test_f103_revisao_automatica.Rtc             OK     testes=6    falhas=0   erros=0   pulados=0       2.3s
+   │ test_f103_revisao_automatica.TravaAntiga     OK     testes=5    falhas=0   erros=0   pulados=0       2.8s
+   │ test_f109_hotfix_cpf_mantido.BaselineTextoGrande OK     testes=1    falhas=0   erros=0   pulados=0       3.2s
+   │ test_f109_hotfix_cpf_mantido.ContaLenta      OK     testes=1    falhas=0   erros=0   pulados=0       1.2s
+   │ test_f103_revisao_automatica.LinhasIgnoradas OK     testes=5    falhas=0   erros=0   pulados=0      15.7s
+   │ test_f103_revisao_automatica.Trava           OK     testes=6    falhas=0   erros=0   pulados=0      10.6s
+   │ test_f103_revisao_automatica.Starter         OK     testes=3    falhas=0   erros=0   pulados=0      13.0s
+   │ test_f109_hotfix_cpf_mantido.GateTextoGrande OK     testes=3    falhas=0   erros=0   pulados=0       4.5s
+   │ test_f109_hotfix_cpf_mantido.NadaNoProjeto   OK     testes=2    falhas=0   erros=0   pulados=0       3.3s
+   │ test_f109_hotfix_cpf_mantido.LinhaDoRegistro OK     testes=2    falhas=0   erros=0   pulados=0       5.5s
+   │ test_f109_hotfix_cpf_mantido.NaoRegressao    OK     testes=3    falhas=0   erros=0   pulados=0       4.1s
+   │ test_f109_hotfix_cpf_mantido.OutroNumero     OK     testes=5    falhas=0   erros=0   pulados=0      12.2s
+   │ test_f109_hotfix_cpf_mantido.SemImpressao[2de2] OK     testes=7    falhas=0   erros=0   pulados=0      10.9s
+   │ test_f87_motor_comum.Divergencia[2de2]       OK     testes=5    falhas=0   erros=0   pulados=0       1.0s
+   │ test_f87_motor_comum.Divergencia[1de2]       OK     testes=5    falhas=0   erros=0   pulados=0       2.5s
+   │ test_f87_motor_comum.SkillSozinha            OK     testes=4    falhas=0   erros=0   pulados=0       1.3s
+   │ test_f109_hotfix_cpf_mantido.SemImpressao[1de2] OK     testes=7    falhas=0   erros=0   pulados=0      18.3s
+   │ test_f87_motor_comum.Adaptadores             OK     testes=1    falhas=0   erros=0   pulados=0      17.4s
+   │ test_gate_baseline.GateBaseline[1de2]        OK     testes=6    falhas=0   erros=0   pulados=0       7.1s
+   │ test_verify_gate.VerifyGate[1de4]            OK     testes=7    falhas=0   erros=0   pulados=0       1.5s
+   │ test_gate_baseline.GateBaseline[2de2]        OK     testes=5    falhas=0   erros=0   pulados=0       7.2s
+   │ test_verify_gate.VerifyGate[2de4]            OK     testes=7    falhas=0   erros=0   pulados=0       1.0s
+   │ test_verify_gate_trace.SemDefine             OK     testes=5    falhas=0   erros=0   pulados=0       0.5s
+   │ test_verify_gate.VerifyGate[4de4]            OK     testes=4    falhas=0   erros=0   pulados=0       1.4s
+   │ test_verify_gate.VerifyGate[3de4]            OK     testes=7    falhas=0   erros=0   pulados=0       1.8s
+   │ test_verify_gate.FixturesDoRepositorio       OK     testes=2    falhas=0   erros=0   pulados=0       6.3s
+   │ test_verify_gate_trace.Trace[2de2]           OK     testes=6    falhas=0   erros=0   pulados=0       3.6s
+   │ test_verify_gate_trace.Trace[1de2]           OK     testes=6    falhas=0   erros=0   pulados=0       4.9s
+   │ total: 58 unidade(s), 313 teste(s): 0 falha(s), 0 erro(s), 0 pulado(s) em 87.4s
+   │ RESULTADO: VERDE
+✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
+RESULTADO: VERDE
+→ siga para o próximo passo.
+[exit=0]

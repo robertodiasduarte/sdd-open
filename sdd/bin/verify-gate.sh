@@ -80,6 +80,14 @@ TRACE_KIND=""
 TRACE_DEFINE=""
 TRACE_GRAVOU=0
 CLARIFICAR_MOTIVO=marcador
+# contem <texto> <opções do grep…>: procura em texto de qualquer tamanho. O `grep -q` sai no 1º achado e, com pipefail, o
+# printf que ainda escrevia derrubava a condição: um VERMELHO declarado virava verde com 300 KB (F109). O cat lê o resto, e o
+# código devolvido é o do grep. Here-string não serve: no bash 3.2 ele depende de arquivo temporário.
+contem() {
+  local texto="${1}"; shift
+  printf '%s' "${texto}" | { grep -q "$@"; local rc=$?; cat >/dev/null; exit "${rc}"; }
+}
+
 json_esc() { printf '%s' "${1}" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'; }
 trace_gravar() {
   rc="$?"
@@ -200,7 +208,7 @@ tem_linha_irpf() { LC_ALL=C grep -Eq '^[[:space:]]*\|[[:space:]*]*Revis[^|]*IRPF
 # --print é isento (uso de autoria durante a redação do DEFINE).
 if [ "${PRINT_ONLY}" -eq 0 ]; then
   PENDENTES="$(awk '/^[[:space:]]*```/{f=!f;next} !f{print NR": "$0}' "${DEFINE_ABS}" | grep '\[NEEDS CLARIFICATION:' || true)"
-  if [ -n "${PENDENTES}" ] && printf '%s' "${PENDENTES}" | grep -q 'governança não rodou'; then
+  if [ -n "${PENDENTES}" ] && contem "${PENDENTES}" 'governança não rodou'; then
     # o marcador do passo 11: a mensagem é a da governança, com as 2 saídas
     CLARIFICAR_MOTIVO=governanca
     msg_governanca "o marcador \"governança não rodou\" na linha $(printf '%s' "${PENDENTES}" | grep 'governança não rodou' | head -1 | cut -d: -f1)"
@@ -216,7 +224,7 @@ if [ "${PRINT_ONLY}" -eq 0 ]; then
   if [ -n "${PENDENTES}" ]; then
     echo "🛑 CLARIFICAÇÃO PENDENTE (exit 5) — '${DEFINE}' tem marcador(es) ativo(s) de ambiguidade:" >&2
     printf '%s\n' "${PENDENTES}" | sed 's/^/   │ /' >&2
-    if printf '%s' "${PENDENTES}" | grep -Eq 'revisão (NBC|RTC|IRPF) não rodou'; then
+    if contem "${PENDENTES}" -E 'revisão (NBC|RTC|IRPF) não rodou'; then
       echo "   Revisão NBC, RTC ou IRPF que não rodou: numa sessão nova, peça \"rode só o passo 14 do sdd-define sobre ${DEFINE}\";" >&2
       echo "   ou dispense: na linha dela do ## Technical Context, dispensada — <motivo> | <nome>, <data>, e apague o marcador." >&2
       CLARIFICAR_MOTIVO=revisoes
@@ -259,7 +267,7 @@ if [ "${PRINT_ONLY}" -eq 0 ]; then
       n=split($0, c, "|"); v=c[3]; sub(/^[[:space:]]+/, "", v); sub(/[[:space:]]+$/, "", v)
       if (v == "") v="(vazio)"; print v; exit }
   ' "${DEFINE_ABS}")"
-  if ! printf '%s' "${GOV}" | grep -qE '^((N\.A\.|dispensada)[[:space:]]+(—|-)[[:space:]]+[^[:space:]<{]|GOVERNANCA_REVIEW_[^[:space:]<{])'; then
+  if ! contem "${GOV}" -E '^((N\.A\.|dispensada)[[:space:]]+(—|-)[[:space:]]+[^[:space:]<{]|GOVERNANCA_REVIEW_[^[:space:]<{])'; then
     CLARIFICAR_MOTIVO=governanca
     msg_governanca "${GOV:-ausente}"
     finalizar 5
@@ -359,29 +367,30 @@ RC=$?
 printf '%s\n' "${OUT}" | sed 's/^/   │ /'
 
 # ---- ruído de infra: smoke + 403 (WAF × IP do runner) não é regressão ---------------
-if [ "${KIND}" = "smoke" ] && printf '%s' "${OUT}" | grep -qE '(^|[^0-9])403([^0-9]|$)'; then
-  if ! printf '%s' "${PASS_WHEN}" | grep -qiE '403'; then
+if [ "${KIND}" = "smoke" ] && contem "${OUT}" -E '(^|[^0-9])403([^0-9]|$)'; then
+  if ! contem "${PASS_WHEN}" -iE '403'; then
     echo "⚠️  smoke recebeu 403 e o esperado NÃO era 403 → provável bloqueio de rede ao runner, não regressão."
     echo "    Rode o smoke de onde a rota é alcançável."
     finalizar 3
   fi
 fi
 
-# ---- ferramenta ausente = inconclusivo, não vermelho ---------------------------------
-# Só quando o gate NÃO emitiu veredito próprio: um gate que declarou VERMELHO é vermelho,
-# mesmo com ruído de ambiente na saída (um gate que não consegue ficar vermelho não é gate).
-if [ "${RC}" -eq 127 ] || { printf '%s' "${OUT}" | grep -qiE 'command not found|: not found' \
-     && ! printf '%s' "${OUT}" | grep -qE 'GATE (VERDE|VERMELHO)|RESULTADO: (VERDE|VERMELHO)'; }; then
-  echo "⚠️  ferramenta ausente ao rodar o gate (rc=${RC}) — INCONCLUSIVO, não trava por falta de tool."
-  finalizar 3
-fi
-if printf '%s' "${OUT}" | grep -qE 'GATE VERMELHO|RESULTADO: VERMELHO'; then
+# ---- vermelho declarado vem antes da ferramenta ausente: nem ruído de ambiente na saída nem o código 127 o escondem (um gate que não
+# consegue ficar vermelho não é gate) ---------------------------------------------------
+if contem "${OUT}" -E 'GATE VERMELHO|RESULTADO: VERMELHO'; then
   echo "🔴 o comando declarou VERMELHO — ruído de ambiente não mascara veredito."
   finalizar 2
 fi
+# ---- ferramenta ausente = inconclusivo, não vermelho ---------------------------------
+# O ruído na saída só conta quando o gate NÃO declarou VERDE.
+if [ "${RC}" -eq 127 ] || { contem "${OUT}" -iE 'command not found|: not found' \
+     && ! contem "${OUT}" -E 'GATE VERDE|RESULTADO: VERDE'; }; then
+  echo "⚠️  ferramenta ausente ao rodar o gate (rc=${RC}) — INCONCLUSIVO, não trava por falta de tool."
+  finalizar 3
+fi
 # Comando que DECLARA inconclusivo (rc=3 + 'INCONCLUSIVO' na saída) propaga, em vez de virar
 # falso vermelho no pass_when.
-if [ "${RC}" -eq 3 ] && printf '%s' "${OUT}" | grep -qi 'INCONCLUSIVO'; then
+if [ "${RC}" -eq 3 ] && contem "${OUT}" -i 'INCONCLUSIVO'; then
   echo "⚠️  o comando declarou INCONCLUSIVO (rc=3) — propagando; rode onde a dependência exista."
   finalizar 3
 fi
@@ -395,7 +404,7 @@ case "${PASS_WHEN}" in
     [ "${RC}" = "${want}" ] && passou=1 ;;
   contains:*)
     needle="$(printf '%s' "${PASS_WHEN}" | sed -E 's/^contains:[[:space:]]*//')"
-    printf '%s' "${OUT}" | grep -qF "${needle}" && passou=1 ;;
+    contem "${OUT}" -F "${needle}" && passou=1 ;;
   *)
     [ "${RC}" -eq 0 ] && passou=1 ;;
 esac
