@@ -389,7 +389,7 @@ corte: v2.31.1
 
 ## F78 Cartão de retomada: onde estou na frente, na fatia e na tarefa
 - features: CARTAO_RETOMADA
-- proxima: s2 em espera: Roberto avalia o cartão da s1 (v2.61.0) com alunos antes de decidir; depois, /sdd-brainstorm da s2
+- proxima: /sdd-brainstorm da s2, liberada pelo Roberto em 2027-01-02 (DEC-2)
 - por que: o aluno é interrompido no meio da frente (cliente, e-mail) e, ao voltar, não lembra o que é a frente, em que fatia e tarefa estava nem o que seria feito
 - prioridade: alta
 - esforco: girafa
