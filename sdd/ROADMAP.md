@@ -569,6 +569,7 @@ corte: v2.31.1
 - por que: trocar o modelo de um revisor hoje depende de teste à mão: em 10 diffs, os modelos baratos quase não reencontraram os defeitos conhecidos, e nada no método mede isso
 - esforco: elefante
 - branch: sdd-eval-review
+- decisao: encerrada 2027-01-02, s1 a s4 publicadas: 40 casos, 60 achados e 60 pares medem revisor, auditor, desempate e leitor; o auditor passou a ser o qwen3.7-plus; roteiro curto para medir modelo novo; as sobras estão em HANDOFF_SDD_EVAL_REVIEW.md
 
 ## F107 Acertos das bases NBC, da sdd-kb e do Starter
 - features: KB_ACERTOS
