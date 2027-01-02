@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest -v -k "test_s4_at007_" test_f106_s4_roteiro
+test_s4_at007_a_linha_da_tabela_vira_sugestao (test_f106_s4_roteiro.Revisores.test_s4_at007_a_linha_da_tabela_vira_sugestao) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.505s
+
+OK
+[exit=0]

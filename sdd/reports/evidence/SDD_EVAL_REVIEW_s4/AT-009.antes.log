@@ -1,0 +1,22 @@
+$ cd tests && python3 -B -m unittest -v -k "test_s4_at009_" test_f106_s4_roteiro
+# antes do conserto (2027-01-02), no commit c3a31d4c mais o teste novo
+ERROR: setUpClass (test_f106_s4_roteiro.Roteiro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f106_s4_roteiro.py", line 199, in setUpClass
+    cls.texto = ROTEIRO.read_text(encoding="utf-8")
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repo>/sdd/evals/SDD_EVAL_REVIEW/ROTEIRO.md'
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.001s
+
+FAILED (errors=1)
+Roteiro: Ran 0 tests in 0.001s ·  · FAILED (errors=1)
+[exit=1]

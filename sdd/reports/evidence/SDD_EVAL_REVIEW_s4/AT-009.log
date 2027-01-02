@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest -v -k "test_s4_at009_" test_f106_s4_roteiro
+test_s4_at009_fora_do_pacote_e_sem_publicar_versao (test_f106_s4_roteiro.Pacote.test_s4_at009_fora_do_pacote_e_sem_publicar_versao) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.021s
+
+OK
+[exit=0]

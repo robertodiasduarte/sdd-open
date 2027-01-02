@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest -v -k "test_s4_at008_" test_f106_s4_roteiro
+test_s4_at008_a_troca_grava_so_pelo_diagnostico_e_se_desfaz (test_f106_s4_roteiro.Revisores.test_s4_at008_a_troca_grava_so_pelo_diagnostico_e_se_desfaz) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.006s
+
+OK
+[exit=0]

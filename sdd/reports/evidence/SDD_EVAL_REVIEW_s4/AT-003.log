@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest -v -k "test_s4_at003_" test_f106_s4_roteiro
+test_s4_at003_provedor_ou_nome_ausente_nao_e_troca (test_f106_s4_roteiro.Mistura.test_s4_at003_provedor_ou_nome_ausente_nao_e_troca) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.425s
+
+OK
+[exit=0]

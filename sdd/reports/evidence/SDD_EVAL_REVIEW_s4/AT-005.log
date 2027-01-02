@@ -1,0 +1,24 @@
+$ cd tests && python3 -B -m unittest -v -k "test_s4_at005_" test_f106_s4_roteiro
+test_s4_at005_pela_linha_de_comando_sem_chamar_modelo (test_f106_s4_roteiro.Tipos.test_s4_at005_pela_linha_de_comando_sem_chamar_modelo) ... ok
+test_s4_at005_todo_campo_e_todo_tipo (test_f106_s4_roteiro.Tipos.test_s4_at005_todo_campo_e_todo_tipo)
+No mesmo processo, para caber em segundos; a linha de comando está no teste seguinte. ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 19.189s
+
+OK
+
+## As 12 provas adulteradas sobre cópia dos arquivos reais
+OK  cases teste=123 -> rc 2 plantado-15 ['🛑 plantado-15: o campo teste da prova tem de ser texto', '🛑 prova_revisor: 1 caso(s) reprovado(s)']
+OK  cases teste=["x"] -> rc 2 plantado-15 ['🛑 plantado-15: o campo teste da prova tem de ser texto', '🛑 prova_revisor: 1 caso(s) reprovado(s)']
+OK  cases teste={"a": 1} -> rc 2 plantado-15 ['🛑 plantado-15: o campo teste da prova tem de ser texto', '🛑 prova_revisor: 1 caso(s) reprovado(s)']
+OK  cases teste=true -> rc 2 plantado-15 ['🛑 plantado-15: o campo teste da prova tem de ser texto', '🛑 prova_revisor: 1 caso(s) reprovado(s)']
+OK  achados teste=123 -> rc 2 a60 ['🛑 a60: o campo teste da prova tem de ser texto', '🛑 prova_revisor: 1 item(ns) reprovado(s)']
+OK  achados teste=["x"] -> rc 2 a60 ['🛑 a60: o campo teste da prova tem de ser texto', '🛑 prova_revisor: 1 item(ns) reprovado(s)']
+OK  achados teste={"a": 1} -> rc 2 a60 ['🛑 a60: o campo teste da prova tem de ser texto', '🛑 prova_revisor: 1 item(ns) reprovado(s)']
+OK  achados teste=true -> rc 2 a60 ['🛑 a60: o campo teste da prova tem de ser texto', '🛑 prova_revisor: 1 item(ns) reprovado(s)']
+OK  pares teste=123 -> rc 2 p60 ['🛑 p60: o campo teste da prova tem de ser texto', '🛑 prova_revisor: 1 item(ns) reprovado(s)']
+OK  pares teste=["x"] -> rc 2 p60 ['🛑 p60: o campo teste da prova tem de ser texto', '🛑 prova_revisor: 1 item(ns) reprovado(s)']
+OK  pares teste={"a": 1} -> rc 2 p60 ['🛑 p60: o campo teste da prova tem de ser texto', '🛑 prova_revisor: 1 item(ns) reprovado(s)']
+OK  pares teste=true -> rc 2 p60 ['🛑 p60: o campo teste da prova tem de ser texto', '🛑 prova_revisor: 1 item(ns) reprovado(s)']
+[exit=0]

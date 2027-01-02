@@ -1,0 +1,5 @@
+$ cd tests && python3 -B -m unittest -v -k "test_s4_at010_" test_f106_s4_roteiro
+# antes do conserto (2027-01-02), no commit c3a31d4c mais o teste novo
+guarda: já passa antes, porque protege o que não pode mudar
+NadaMuda: Ran 2 tests in 5.148s ·  · OK
+[exit=0]

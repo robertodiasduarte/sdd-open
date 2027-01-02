@@ -110,13 +110,16 @@ class Conferentes:
         """Ids de caso e nomes de teste destas listas e dos casos."""
         return [c["id"] for c in self.conj.casos] + [
             n for x in itertools.chain(self.conj.casos, *listas) if isinstance(x, dict) and isinstance(x.get("prova"), dict)
-            for n in [(x["prova"].get("teste") or "").rpartition(".")[2]] if n]
+            for t in [x["prova"].get("teste")] if isinstance(t, str)   # o de outro tipo é acusado na vez do item dele
+            for n in [t.rpartition(".")[2]] if n]
 
     def cita_nome(self, *textos):
         achou = [n for n in self.nomes(self.achados, self.pares) if any(re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(n), t) for t in textos)]
         return "o texto do achado cita o gabarito: %s" % achou[0] if achou else None
 
     def forma_prova(self, p):
+        if isinstance(p, dict) and base.fora_do_texto(p):
+            return base.fora_do_texto(p)
         if not isinstance(p, dict) or not p.get("modulo") or not re.match(r"^(\w+\.)?test_\w+\Z", p.get("teste") or ""):
             return "não tem prova: faltam o módulo ou o teste"
         if not p.get("patch") or not os.path.isfile(os.path.join(self.conj.pasta, p["patch"])):
@@ -497,8 +500,11 @@ def placar(op, conj, papel):
         (len(numeros) < 2, "a medida tem menos de 2 modelos"),
         (registro.get("regra") != regra(), "a regra mudou desde o começo da medida"),
         (tamanho != COMPLETO, "o conjunto que recomenda tem %s" % ", ".join("%d %s" % (COMPLETO[o], o) for o in ORIGENS))) if vale]
+    quem = [base.conta_quem(m, [base.le_json(x) for a in achados for p in range(1, PASSADAS + 1)
+                                for x in [med.resposta(m, a["id"], p)] if os.path.isfile(x)]) for m in modelos]
+    impedimentos += [motivo for _, motivo in quem if motivo]
     l = ["# Placar%s do papel de %s — medida %s" % (" PARCIAL" if faltam else "", papel, med.id), "", "Modelo de hoje: %s." % atual, ""]
-    l += tabela(numeros) + [""]
+    l += tabela(numeros) + [""] + [linha for linha, _ in quem]
     if len(novos) < len(achados):
         l.append("- Sem os %d achados que algum dos modelos produziu ou julgou na época, os acertos em %d seriam: %s." % (
             len(achados) - len(novos), len(novos), " · ".join("%s %d" % (n["modelo"], n["acertou"]) for n in sem_conhecidos)))

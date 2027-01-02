@@ -1,0 +1,16 @@
+$ cd tests && python3 -B -m unittest -v -k "test_s4_at004_" test_f106_s4_roteiro
+# antes do conserto (2027-01-02), no commit c3a31d4c mais o teste novo
+FAIL: test_s4_at004_nome_sem_o_modelo_e_avisado_antes_do_gasto (test_f106_s4_roteiro.Mistura.test_s4_at004_nome_sem_o_modelo_e_avisado_antes_do_gasto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f106_s4_roteiro.py", line 99, in test_s4_at004_nome_sem_o_modelo_e_avisado_antes_do_gasto
+    self.assertIn("⚠️ claude não fixa o modelo", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '⚠️ claude não fixa o modelo' not found in 'Medida m · 3 casos × 3 passadas · conjunto d039c8f488ac\n- claude: 9 chamadas a fazer · custo: assinatura (limite de 120 chamadas)\n- openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · 
+
+----------------------------------------------------------------------
+Ran 7 tests in 17.955s
+
+FAILED (failures=6, errors=1)
+Mistura: Ran 7 tests in 17.955s ·  · FAILED (failures=6, errors=1)
+[exit=1]

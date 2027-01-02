@@ -1213,6 +1213,7 @@ tests/test_f104_papel_sem_bateria.py
 tests/test_f106_prova_revisor.py
 tests/test_f106_s2_recomendacao.py
 tests/test_f106_s3_conferentes.py
+tests/test_f106_s4_roteiro.py
 tests/test_f107_bases_s1.py
 tests/test_f107_kb_s2.py
 tests/test_f108_revisores_economicos.py

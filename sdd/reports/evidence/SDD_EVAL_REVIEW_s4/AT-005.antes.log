@@ -1,0 +1,116 @@
+$ cd tests && python3 -B -m unittest -v -k "test_s4_at005_" test_f106_s4_roteiro
+# antes do conserto (2027-01-02), no commit c3a31d4c mais o teste novo
+ERROR: test_s4_at005_todo_campo_e_todo_tipo (test_f106_s4_roteiro.Tipos.test_s4_at005_todo_campo_e_todo_tipo) (arquivo='achados', campo='teste', valor=123)
+No mesmo processo, para caber em segundos; a linha de comando está no teste seguinte.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f106_s4_roteiro.py", line 173, in test_s4_at005_todo_campo_e_todo_tipo
+    p.main(["casos", "--pasta", str(self.pasta)])
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_revisor.py", line 1381, in main
+    {"casos": cmd_casos, "rodar": cmd_rodar, "corrigir": cmd_corrigir, "placar": cmd_placar, "leitor": pc.leitor}[op.cmd](op, Conjunto(op.pasta))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_revisor.py", line 482, in cmd_casos
+    conferentes.conferir_achados(material, op.gravar_sha)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_conferentes.py", line 169, in conferir_achados
+    segredos = [s for c in self.conj.casos for s in base.segredos(c)] + self.nomes(self.achados) + [
+                                                                        ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_conferentes.py", line 113, in nomes
+    for n in [(x["prova"].get("teste") or "").rpartition(".")[2]] if n]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'rpartition'
+
+ERROR: test_s4_at005_todo_campo_e_todo_tipo (test_f106_s4_roteiro.Tipos.test_s4_at005_todo_campo_e_todo_tipo) (arquivo='achados', campo='teste', valor=['x'])
+No mesmo processo, para caber em segundos; a linha de comando está no teste seguinte.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f106_s4_roteiro.py", line 173, in test_s4_at005_todo_campo_e_todo_tipo
+    p.main(["casos", "--pasta", str(self.pasta)])
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_revisor.py", line 1381, in main
+    {"casos": cmd_casos, "rodar": cmd_rodar, "corrigir": cmd_corrigir, "placar": cmd_placar, "leitor": pc.leitor}[op.cmd](op, Conjunto(op.pasta))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_revisor.py", line 482, in cmd_casos
+    conferentes.conferir_achados(material, op.gravar_sha)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_conferentes.py", line 169, in conferir_achados
+    segredos = [s for c in self.conj.casos for s in base.segredos(c)] + self.nomes(self.achados) + [
+                                                                        ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_conferentes.py", line 113, in nomes
+    for n in [(x["prova"].get("teste") or "").rpartition(".")[2]] if n]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'rpartition'
+
+ERROR: test_s4_at005_todo_campo_e_todo_tipo (test_f106_s4_roteiro.Tipos.test_s4_at005_todo_campo_e_todo_tipo) (arquivo='achados', campo='teste', valor={'a': 1})
+No mesmo processo, para caber em segundos; a linha de comando está no teste seguinte.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f106_s4_roteiro.py", line 173, in test_s4_at005_todo_campo_e_todo_tipo
+    p.main(["casos", "--pasta", str(self.pasta)])
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_revisor.py", line 1381, in main
+    {"casos": cmd_casos, "rodar": cmd_rodar, "corrigir": cmd_corrigir, "placar": cmd_placar, "leitor": pc.leitor}[op.cmd](op, Conjunto(op.pasta))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_revisor.py", line 482, in cmd_casos
+    conferentes.conferir_achados(material, op.gravar_sha)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_conferentes.py", line 169, in conferir_achados
+    segredos = [s for c in self.conj.casos for s in base.segredos(c)] + self.nomes(self.achados) + [
+                                                                        ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_conferentes.py", line 113, in nomes
+    for n in [(x["prova"].get("teste") or "").rpartition(".")[2]] if n]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'rpartition'
+
+ERROR: test_s4_at005_todo_campo_e_todo_tipo (test_f106_s4_roteiro.Tipos.test_s4_at005_todo_campo_e_todo_tipo) (arquivo='achados', campo='teste', valor=True)
+No mesmo processo, para caber em segundos; a linha de comando está no teste seguinte.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f106_s4_roteiro.py", line 173, in test_s4_at005_todo_campo_e_todo_tipo
+    p.main(["casos", "--pasta", str(self.pasta)])
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_revisor.py", line 1381, in main
+    {"casos": cmd_casos, "rodar": cmd_rodar, "corrigir": cmd_corrigir, "placar": cmd_placar, "leitor": pc.leitor}[op.cmd](op, Conjunto(op.pasta))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_revisor.py", line 482, in cmd_casos
+    conferentes.conferir_achados(material, op.gravar_sha)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_conferentes.py", line 169, in conferir_achados
+    segredos = [s for c in self.conj.casos for s in base.segredos(c)] + self.nomes(self.achados) + [
+                                                                        ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/scripts/prova_conferentes.py", line 113, in nomes
+    for n in [(x["prova"].get("teste") or "").rpartition(".")[2]] if n]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'rpartition'
+
+FAIL: test_s4_at005_pela_linha_de_comando_sem_chamar_modelo (test_f106_s4_roteiro.Tipos.test_s4_at005_pela_linha_de_comando_sem_chamar_modelo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f106_s4_roteiro.py", line 188, in test_s4_at005_pela_linha_de_comando_sem_chamar_modelo
+    self.assertIn("🛑 %s: o campo teste da prova tem de ser texto" % xid, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '🛑 real-1: o campo teste da prova tem de ser texto' not found in "🛑 real-1: campo ausente ou fora da forma: expected string or bytes-like object, got 'int'\n🛑 prova_revisor: 1 caso(s) reprovado(s)\nRESULTADO: REPROVADO\n→ corrija os casos e rode `casos --provar` de novo; nenhum model
+
+FAIL: test_s4_at005_todo_campo_e_todo_tipo (test_f106_s4_roteiro.Tipos.test_s4_at005_todo_campo_e_todo_tipo) (arquivo='cases', campo='modulo', valor=123)
+No mesmo processo, para caber em segundos; a linha de comando está no teste seguinte.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f106_s4_roteiro.py", line 175, in test_s4_at005_todo_campo_e_todo_tipo
+    self.assertEqual(re.findall(r"(?m)^🛑 (\S+): (.*)$", err.getvalue())[:1], [(xid, "o campo %s da prova tem de ser texto" % campo)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('real-1', "o git não respondeu (show 10bcdcf6ce868d[127 chars]9'")] != [('real-1', 'o campo modulo da prova tem de ser texto')]
+
+First differing element 0:
+('real-1', "o git não respondeu (show 10bcdcf6ce868d[126 chars]f9'")
+('real-1', 'o campo modulo da prova tem de ser texto')
+
++ [('real-1', 'o campo modulo da prova tem de ser texto')]
+- [('real-1',
+-   'o git não respondeu (show '
+-   '10bcdcf6ce868d0610821d53d41b03e331ec78f9:tests/123.py): fatal: path '
+-   "'tests/123.py' does not exist in "
+-   "'10bcdcf6ce868d0610821d53d41b03e331ec78f9'")]
+
+Tipos: Ran 2 tests in 14.530s ·  · FAILED (failures=41, errors=4)
+[exit=1]

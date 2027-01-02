@@ -1,0 +1,8 @@
+$ cd tests && python3 -B -m unittest -v -k "test_s4_at004_" test_f106_s4_roteiro
+test_s4_at004_nome_sem_o_modelo_e_avisado_antes_do_gasto (test_f106_s4_roteiro.Mistura.test_s4_at004_nome_sem_o_modelo_e_avisado_antes_do_gasto) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.067s
+
+OK
+[exit=0]

@@ -1,0 +1,34 @@
+$ cd tests && python3 -B -m unittest -v -k "test_s4_at002_" test_f106_s4_roteiro
+test_s4_at002_placar_do_revisor (test_f106_s4_roteiro.Mistura.test_s4_at002_placar_do_revisor)
+Medida antiga, de antes do aviso: o placar conta o que está no disco. ... ok
+test_s4_at002_placar_dos_dois_papeis (test_f106_s4_roteiro.MisturaNoPapel.test_s4_at002_placar_dos_dois_papeis) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 8.257s
+
+OK
+
+## Placar das medidas guardadas, antes e depois (diff)
+### medida1
+13a14,16
+> - Quem respondeu como openrouter:openai/gpt-6.1-sol: 120 de openai/gpt-6.1-sol; 0 sem informar; total 120.
+> - Quem respondeu como openrouter:z-ai/glm-5.3-flash: 120 de z-ai/glm-5.3-flash; 0 sem informar; total 120.
+> - Quem respondeu como openrouter:deepseek/deepseek-v4.1-flash: 120 de deepseek/deepseek-v4.1-flash; 0 sem informar; total 120.
+### auditor1
+16a17,19
+> - Quem respondeu como openrouter:deepseek/deepseek-v4-flash: 60 de deepseek/deepseek-v4-flash; 0 sem informar; total 60.
+> - Quem respondeu como openrouter:qwen/qwen3.7-plus: 60 de qwen/qwen3.7-plus; 0 sem informar; total 60.
+> - Quem respondeu como openrouter:deepseek/deepseek-v4.1-flash: 60 de deepseek/deepseek-v4.1-flash; 0 sem informar; total 60.
+### desempate1
+14a15,16
+> - ⚠️ Quem respondeu como claude: 53 de claude-fable-5-2, 7 de claude-opus-5-5; 0 sem informar; total 60.
+> - Quem respondeu como openrouter:qwen/qwen3.7-plus: 60 de qwen/qwen3.7-plus; 0 sem informar; total 60.
+20c22
+< **Sem diferença comprovada.** Nenhum modelo medido mostrou vantagem comprovada sobre claude, o de hoje.
+---
+> **Nenhuma recomendação.** Motivo: as respostas de claude vieram de mais de um modelo (53 de claude-fable-5-2 e 7 de claude-opus-5-5).
+### desempate2
+14a15,16
+> - Quem respondeu como claude:claude-opus-5-5: 60 de claude-opus-5-5; 0 sem informar; total 60.
+> - Quem respondeu como openrouter:qwen/qwen3.7-plus: 60 de qwen/qwen3.7-plus; 0 sem informar; total 60.
+[exit=0]

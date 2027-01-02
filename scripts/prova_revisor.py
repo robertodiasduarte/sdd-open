@@ -51,6 +51,7 @@ import sys
 import tempfile
 import threading
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from decimal import ROUND_HALF_UP, Decimal, DefaultContext, InvalidOperation, setcontext
 
@@ -204,6 +205,14 @@ def segredos(caso):
     return [s for s in [caso["id"], caso["prova"].get("teste")] + [x["titulo"] for x in esp["defeitos"] + esp["conhecidos"]] + frases if s]
 
 
+def fora_do_texto(prova):
+    """O campo da prova que tem valor de outro tipo (número, lista, verdadeiro), ou None; o ausente e o null seguem as outras regras."""
+    for campo in ("modulo", "teste", "sem", "patch", "testes_de"):
+        if not isinstance(prova.get(campo), (str, type(None))):
+            return "o campo %s da prova tem de ser texto" % campo
+    return None
+
+
 class Conjunto:
     def __init__(self, pasta):
         self.pasta = os.path.abspath(pasta)
@@ -240,6 +249,8 @@ class Conjunto:
         """O que falta ou sobra no caso, ou None."""
         try:
             e, p, d, k = c["entrada"], c["prova"], c["esperado"]["defeitos"], c["esperado"]["conhecidos"]
+            if fora_do_texto(p):
+                return fora_do_texto(p)
             if c["origem"] not in ORIGENS:
                 return "origem desconhecida: %r" % c["origem"]
             limpo = c["origem"] == "limpo"
@@ -645,6 +656,22 @@ def classificar(e, d, rc, tempo, texto, saida, ler):
     return ("falha", "resposta vazia", [], "informado") if rc == 0 else ("pendente", "a engine falhou (exit %d)" % rc, [], "maximo")
 
 
+def quem_respondeu(r):
+    """O modelo que a engine disse ter usado, sem o provedor (`x/y via Z`); None quando ela não diz."""
+    dito = r.get("modelo_informado")
+    return dito.split(" via ", 1)[0].strip() or None if isinstance(dito, str) else None
+
+
+def conta_quem(mid, gravadas):
+    """(a linha do placar, o motivo de não recomendar ou None): quantas respostas de um nome vieram de cada modelo."""
+    n = Counter(quem_respondeu(r) for r in gravadas)
+    sem = n.pop(None, 0)
+    ditos = ["%d de %s" % (q, m) for m, q in n.most_common()]
+    linha = "- %sQuem respondeu como %s: %s%d sem informar; total %d." % (
+        "⚠️ " if len(ditos) > 1 else "", mid, ", ".join(ditos) + "; " if ditos else "", sem, len(gravadas))
+    return linha, "as respostas de %s vieram de mais de um modelo (%s)" % (mid, " e ".join(ditos)) if len(ditos) > 1 else None
+
+
 class Corrida:
     """Um modelo da medida: o teto, as reservas e a parada dele."""
 
@@ -654,6 +681,21 @@ class Corrida:
         self.assinatura = d["cobranca"] == "assinatura"
         self.reservado, self.voando = Decimal(0), 0
         self.parou, self.seguidas = None, 0
+        self.quem, self.misturou = None, False
+
+    def confere_quem(self, r):
+        """Para o nome quando o modelo por trás dele muda: a nota já não seria de um modelo só, e cada chamada a mais seria perdida."""
+        quem = quem_respondeu(r)
+        with self.med.trava:
+            if quem and self.quem and quem != self.quem and not self.misturou:
+                self.misturou, self.parou = True, "respondeu %s, e antes respondia %s" % (quem, self.quem)
+            self.quem = self.quem or quem
+
+    def retomar(self, pedidos):
+        """Confere as respostas que a medida já tem, da mais antiga para a mais nova."""
+        arqs = [self.med.resposta(self.id, *x) for x in pedidos]
+        for r in sorted((le_json(a) for a in arqs if os.path.isfile(a)), key=lambda r: r.get("quando") or ""):
+            self.confere_quem(r)
 
     def maximo(self, bytes_pedido):
         """O pior custo de uma chamada: cada token do pedido tem ao menos 1 byte, e a resposta vai até o limite do modelo."""
@@ -722,11 +764,13 @@ class Corrida:
             contado = Decimal(0) if conta == "zero" or self.assinatura else \
                 informado if conta == "informado" and informado is not None else maximo
             if sit in ("ok", "falha"):
-                grava_json(destino, {
+                resposta = {
                     "modelo": self.id, "caso": caso, "passada": passada, "situacao": sit, "motivo": motivo, "achados": achados,
                     "texto": texto, "modelo_informado": ext.get("modelo"), "tokens_entrada": ext.get("tokens_entrada"),
                     "tokens_saida": ext.get("tokens_saida"), "custo_usd": None if informado is None else str(informado),
-                    "custo_contado": "assinatura" if self.assinatura else str(contado), "segundos": segundos, "quando": agora()})
+                    "custo_contado": "assinatura" if self.assinatura else str(contado), "segundos": segundos, "quando": agora()}
+                grava_json(destino, resposta)
+                self.confere_quem(resposta)   # antes de liberar a reserva: quem espera por ela já vê a parada
             self.fechar(n, maximo, contado, situacao=sit, motivo=motivo, segundos=segundos,
                         informado=None if informado is None else str(informado))
             print("%s %s · passada %d · %s · %d s%s" % (
@@ -828,6 +872,11 @@ def executar(op, med, registro, corridas, pedidos, e, conferentes):
     """Estimativa, OK do gasto, prova e as chamadas que faltam: o único caminho que gasta dinheiro, igual nos três papéis."""
     conj, prompt = med.conj, registro["prompt"]
     for c in corridas:
+        if c.d["modelo"] in ("", "-", None):
+            print("⚠️ %s não fixa o modelo: ele pode mudar no meio da medida. Use o nome inteiro, na forma %s:<modelo>." % (c.id, c.d["engine"]))
+        c.retomar(pedidos)
+        if c.misturou:
+            print("⚠️ %s %s: nenhuma chamada dele será feita nesta medida." % (c.id, c.parou))
         faltam = [x for x in pedidos if not os.path.exists(med.resposta(c.id, *x))]
         if c.assinatura:
             print("- %s: %d chamadas a fazer · custo: assinatura (limite de %d chamadas)" % (c.id, len(faltam), c.chamadas))
@@ -851,6 +900,8 @@ def executar(op, med, registro, corridas, pedidos, e, conferentes):
     try:
         gravado = med.abrir(prompt, op.papel) or registro   # outra execução pode ter registrado um modelo antes desta pegar a trava
         registro["modelos"] = dict(registro["modelos"], **gravado["modelos"])
+        for c in corridas:   # e pode ter gravado respostas
+            c.retomar(pedidos)
         grava_json(os.path.join(med.pasta, "medida.json"), registro)
         e["VAZIA"] = os.path.join(tmp, "vazia")   # o modelo roda numa pasta vazia, como na revisão
         os.makedirs(e["VAZIA"])
@@ -866,8 +917,11 @@ def executar(op, med, registro, corridas, pedidos, e, conferentes):
         n = sum(1 for x in pedidos if not os.path.exists(med.resposta(c.id, *x)))
         faltam += n
         print("- %s: %d de %d respostas · custo: %s%s" % (c.id, len(pedidos) - n, len(pedidos),
-              "assinatura" if c.assinatura else usd(med.gasto(c.id)), " · parou: %s · faltam %d" % (c.parou, n) if n and c.parou else
+              "assinatura" if c.assinatura else usd(med.gasto(c.id)), " · parou: %s · faltam %d" % (c.parou, n) if c.parou and (n or c.misturou) else
               " · faltam %d" % n if n else ""))
+    if any(c.misturou for c in corridas):
+        sai(4, "O MODELO MUDOU NO MEIO", "as respostas ficaram guardadas, mas não valem nota; comece uma medida nova, com outro --id e o "
+            "nome inteiro do modelo.")
     if faltam:
         sai(4, "PAROU ANTES DO FIM", "resolva o motivo e rode o mesmo comando com --id %s: só o que falta é feito." % med.id)
     sai(0, "PRONTO", "rode `python3 scripts/prova_revisor.py %s --id %s`" % ("placar" if op.papel else "corrigir", med.id))
@@ -1327,6 +1381,11 @@ def cmd_placar(op, conj):
             duvida, defeitos, " · ".join("%s %d" % (m["modelo"], m["graves"][1] + m["outros"][1]) for m in numeros)))
     l.append("- Leitura e programa concordam em %d de %d da amostra (achados de outro arquivo, que o programa descarta sozinho)." % (
         concorda, len(amostra)))
+    quem = [conta_quem(m, [x[3] for x in todas if x[0] == m and x[3] is not None]) for m in registro["modelos"]]
+    l += [linha for linha, _ in quem]
+    misturados = [motivo for _, motivo in quem if motivo]
+    if misturados and tamanho != COMPLETO:
+        l.append("- ⚠️ Esta medida não serve para comparar: %s." % "; ".join(misturados))
     if discorda:
         l.append("- ⚠️ A concordância ficou abaixo de 9 em 10: a regra de correção precisa mudar antes de aumentar os casos.")
     if tamanho == COMPLETO:
@@ -1334,7 +1393,7 @@ def cmd_placar(op, conj):
             (len(numeros) < 2, "a medida tem menos de 2 modelos"),
             (faltam, "faltam %d chamadas" % faltam),
             (sem, "faltam %d itens da leitura, sem resposta ou sem motivo" % len(sem)),
-            (discorda, "a leitura e o programa concordaram em %d de %d da amostra, abaixo de 9 em 10" % (concorda, len(amostra)))) if vale]
+            (discorda, "a leitura e o programa concordaram em %d de %d da amostra, abaixo de 9 em 10" % (concorda, len(amostra)))) if vale] + misturados
         l += secao_recomendacao(conj, registro, numeros, impedimentos, leitor)
     publica(med, l, parcial)
 

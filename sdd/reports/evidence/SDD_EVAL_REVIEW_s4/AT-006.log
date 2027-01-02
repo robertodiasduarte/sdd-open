@@ -1,0 +1,11 @@
+$ cd tests && python3 -B -m unittest -v -k "test_s4_at006_" test_f106_s4_roteiro
+test_s4_at006_auditor_do_comeco_a_copia (test_f106_s4_roteiro.Roteiro.test_s4_at006_auditor_do_comeco_a_copia) ... ok
+test_s4_at006_desvio_do_leitor (test_f106_s4_roteiro.Roteiro.test_s4_at006_desvio_do_leitor) ... ok
+test_s4_at006_os_passos_e_os_tres_oks (test_f106_s4_roteiro.Roteiro.test_s4_at006_os_passos_e_os_tres_oks) ... ok
+test_s4_at006_revisor_com_a_leitura (test_f106_s4_roteiro.Roteiro.test_s4_at006_revisor_com_a_leitura) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 10.767s
+
+OK
+[exit=0]

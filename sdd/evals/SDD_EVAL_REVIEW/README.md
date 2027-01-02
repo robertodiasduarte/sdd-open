@@ -4,6 +4,8 @@ Mede quanto cada modelo acha de defeito conhecido quando faz o papel de revisor 
 revisor: o auditor, o desempate e quem lê a folha. Serve para quem mantém o pacote decidir, com número, qual modelo põe em cada papel. O
 programa **recomenda** um modelo, ou nenhum; ele nunca troca ninguém.
 
+Vai medir agora? Siga o [ROTEIRO.md](ROTEIRO.md): ele dá a ordem, as perguntas e os comandos. Esta página explica as regras.
+
 Os passos abaixo medem o revisor. Os dos outros papéis estão em "Como medir o auditor e o desempate" e "Como medir quem lê a folha".
 
 ## O que tem aqui
@@ -16,6 +18,7 @@ Os passos abaixo medem o revisor. Os dos outros papéis estão em "Como medir o 
 | `achados/` | 15 patches: cada um tornaria verdadeiro um dos achados falsos tirados do histórico |
 | `pares.jsonl` | 60 pares de defeito e achado, para medir quem lê a folha: em 30 é o mesmo defeito, em 30 é outro |
 | `pares/` | 30 patches: cada um planta o "outro defeito" de um par |
+| `ROTEIRO.md` | os passos da medição, para o agente que a conduz com você |
 | `precos.tsv` | o preço de cada modelo pago, de onde veio e quando foi conferido |
 | `runs/` | as respostas dos modelos e a sua leitura; fica só no seu computador, fora do git |
 
@@ -90,6 +93,15 @@ um `não sei` ou um custo não informado poderia mudar a escolha. Modelo por ass
 
 "Diferença comprovada" quer dizer que a sorte dificilmente explicaria a distância para o melhor (menos de 5% de chance). "Pode ser sorte"
 não quer dizer que os dois são iguais: 30 defeitos só separam diferenças grandes.
+
+## Quando o modelo muda no meio da medida
+
+Um nome sem o modelo, como `claude`, usa o modelo padrão do momento, e ele pode mudar. O programa avisa na estimativa. Se o modelo informado
+na resposta muda, ele para de chamar aquele nome, guarda o que já veio e termina com `O MODELO MUDOU NO MEIO`. Essa medida não recomenda
+ninguém: comece outra, com o nome inteiro, como `claude:claude-opus-5-5`.
+
+O placar traz, para cada nome, a linha **Quem respondeu como**, com quantas respostas vieram de cada modelo. Provedor diferente para o mesmo
+modelo não é mudança. O codex não informa o modelo: dele, o programa não percebe a troca, e as respostas aparecem como `sem informar`.
 
 ## Como ler o placar
 

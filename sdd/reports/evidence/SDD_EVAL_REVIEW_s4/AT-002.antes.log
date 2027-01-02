@@ -1,0 +1,26 @@
+$ cd tests && python3 -B -m unittest -v -k "test_s4_at002_" test_f106_s4_roteiro
+# antes do conserto (2027-01-02), no commit c3a31d4c mais o teste novo
+FAIL: test_s4_at002_placar_do_revisor (test_f106_s4_roteiro.Mistura.test_s4_at002_placar_do_revisor)
+Medida antiga, de antes do aviso: o placar conta o que está no disco.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f106_s4_roteiro.py", line 115, in test_s4_at002_placar_do_revisor
+    self.assertIn("- Quem respondeu como %s: 9 de modelo-secreto; 0 sem informar; total 9." % A, limpo)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '- Quem respondeu como openrouter:modelo/a: 9 de modelo-secreto; 0 sem informar; total 9.' not found in '# Placar — medida m\n\n| Modelo | Reais achados | Plantados achados | Total | Achados nos limpos | Fora do gabarito | Falhas | Custo |\n|---|---|---|---|---|---|---|---|\n| openro
+
+Mistura: Ran 7 tests in 17.955s ·  · FAILED (failures=6, errors=1)
+FAIL: test_s4_at002_placar_dos_dois_papeis (test_f106_s4_roteiro.MisturaNoPapel.test_s4_at002_placar_dos_dois_papeis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_f106_s4_roteiro.py", line 148, in test_s4_at002_placar_dos_dois_papeis
+    self.assertIn("**Nenhuma recomendação.** Motivo: as respostas de %s vieram de mais de um modelo (2 de um e 1 de dois)." % A, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '**Nenhuma recomendação.** Motivo: as respostas de openrouter:modelo/a vieram de mais de um modelo (2 de um e 1 de dois).' not found in '# Placar do papel de auditor — medida auditor\n\nModelo de hoje: openrouter:modelo/a.\n\n| Modelo | Acertou | Derrubou achado verdadeiro | Aceitou 
+
+----------------------------------------------------------------------
+Ran 1 test in 2.029s
+
+FAILED (failures=1)
+MisturaNoPapel: Ran 1 test in 2.029s ·  · FAILED (failures=1)
+[exit=1]

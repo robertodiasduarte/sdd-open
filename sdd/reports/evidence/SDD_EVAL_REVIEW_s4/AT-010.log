@@ -1,0 +1,9 @@
+$ cd tests && python3 -B -m unittest -v -k "test_s4_at010_" test_f106_s4_roteiro
+test_s4_at010_nenhum_comando_grava_configuracao_nem_tabela (test_f106_s4_roteiro.NadaMuda.test_s4_at010_nenhum_comando_grava_configuracao_nem_tabela) ... ok
+test_s4_at010_os_conjuntos_sao_os_mesmos (test_f106_s4_roteiro.NadaMuda.test_s4_at010_os_conjuntos_sao_os_mesmos) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.277s
+
+OK
+[exit=0]
