@@ -1,0 +1,26 @@
+feature_id: CARTAO_RETOMADA
+feature_codigo: F78.1
+slice_id: s2
+versao: 2.80.0
+data: 2027-01-02
+estado: shipado
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-010 verdes, cada um com o antes gravado (AT-010 é de continuidade); 4 sabotagens pegas; Verify Gate --strict exit 0 (446 testes) no commit b5dac493; suíte inteira com 5906 testes, 18 pulados e 1 falha conhecida; revisão externa em 6 rodadas, a última sem achado do revisor; raio de impacto com 3 leitores, sem consumidor quebrado"
+descricao: "O cartão de retomada sai sozinho quando cada fase abre, em até 5 linhas, e a construção mostra 2 linhas por tarefa: o que muda e quando está pronta. Frente, fatia, DEFINE e DESIGN novos trazem um texto em palavras simples de até 160 caracteres, e a conferência reprova o vazio ou o longo; documento antigo continua valendo. O cartão diz quando a frente está encerrada e avisa quando a fila não pode ser lida"
+deploy: release automática pelo workflow release.yml (push na main com a tag v2.80.0 no mesmo commit)
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20270102-132041 sha256=f508e1ba3093ac07a0538078f1bbf19860cd344e8a1dd0937756d3b0997e7125 diversidade=vendor"
+revisao_design: "dispensável — 2 arquivo(s) novo(s), sem superfície de segurança no manifest"
+avisos:
+  - "a mensagem com as 2 linhas antes de cada tarefa não é garantida: em 3 sessões novas do agente, elas saíram na resposta final nas 3 e antes de mexer no código em nenhuma"
+  - "a avaliação do agente teve só 5 sessões, no modo sem conversa; a conversa aberta não foi medida"
+  - "a fatia 1 foi avaliada só pelo mantenedor, no próprio uso; nenhum aluno viu o cartão ainda"
+  - "a conferência mede presença e tamanho do texto, não se ele é claro"
+  - "sdd-brainstorm, sdd-ux-review e sdd-release repetem o cartão sem o aviso de que o texto é dado, não instrução; o aviso está no script e nas outras skills"
+  - "os moldes da web e do Starter citam o cartão, que não roda sem terminal"
+  - "roadmap.sh ficha --checar não confere o 1º parágrafo do Objetivo; quem confere é o gravador"
+  - "a revisão do código passou do teto de 3 rodadas: a conferência do raio de impacto e as rodadas 4 e 5 mudaram o código"
+  - "a falha da suíte é o test_python_resolver.Limpeza, que reprova só na sessão do agente"
+  - "sem Windows nem Linux neste computador: eles rodam na CI, antes de a Release sair"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios"
