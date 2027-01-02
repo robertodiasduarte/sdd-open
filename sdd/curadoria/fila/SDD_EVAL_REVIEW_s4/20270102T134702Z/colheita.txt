@@ -1,0 +1,20 @@
+DELTA LM-001 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_SDD_EVAL_REVIEW_s4.md:237 · fp=4b7133be83,c45197d06f
+DELTA LM-009 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_SDD_EVAL_REVIEW_s4.md:238 · fp=a9fa3d6811,3b07019126
+DELTA LM-012 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_SDD_EVAL_REVIEW_s4.md:239 · fp=2dfe1fbb66
+DELTA LM-037 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_SDD_EVAL_REVIEW_s4.md:240 · fp=eb06932792,206db2f505
+DELTA LM-041 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_SDD_EVAL_REVIEW_s4.md:241 · fp=d97d0483d4,8e5bfcb946
+DELTA LM-054 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_SDD_EVAL_REVIEW_s4.md:243 · fp=68da36c572,ce439edcc6
+DELTA LM-068 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_SDD_EVAL_REVIEW_s4.md:244 · fp=d5a53cc7ed
+DELTA LM-080 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_SDD_EVAL_REVIEW_s4.md:245 · fp=03bfd32edc
+DELTA LM-089 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_SDD_EVAL_REVIEW_s4.md:246 · fp=ff783f9049,4832ba53c2
+DELTA LM-101 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_SDD_EVAL_REVIEW_s4.md:247 · fp=e8dd7616e3,088155d393
+DELTA LM-113 ajudou+1 · conf=2027-01-02 · evidencia=DESIGN_SDD_EVAL_REVIEW_s4.md:250 · fp=54876902a2,e69653cc2a
+CANDIDATO #1 → LM-115 · secao=Reviews / harness · sup=`ROTEIRO.md` `README.md` `<id>` · evidencia=tests/test_f106_s4_roteiro.py (test_s4_at006_desvio_do_leitor_com_a_medida_ja_aberta, vermelho no roteiro do commit e56391a0) · fp=749a6328e3
+   delta: ADD Reviews / harness :: sup: `ROTEIRO.md` `README.md` `<id>` :: Teste que troca a marca de um comando por um valor escolhido à mão esconde a colisão que o texto causa: o roteiro mandava usar o id da medida, e o teste usava outro. **Do instead:** executar os comandos na ordem do texto, com os mesmos valores e com os arquivos que o passo anterior deixou → ficha: — · promovido_para: —
+PROMOVER? LM-005 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-020 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-037 mordeu=2 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+PROMOVER? LM-061 mordeu=3 promovido_para=— :: promover a mecanismo? sugestão: hook em sdd/hooks/, comando de release.landmines_cmd ou asserção no Verify Gate, com um caso que falha antes (seção Reviews / harness)
+resumo: deltas=11 (ajudou=11 mordeu=0) candidatos=1 rejeitados=0 promocoes=4 sugestoes=0
+RESULTADO: HÁ O QUE JULGAR
+→ despache o curador com esta colheita; nada foi aplicado.
