@@ -9,7 +9,7 @@
 | **Feature** | HOTFIX_CPF_MANTIDO |
 | **Código** | F109 |
 | **Objetivo** | a autorização para manter um CPF no DEFINE vale só para o número autorizado; e o `verify-gate.sh` e o `gate-baseline.sh` dão o mesmo resultado com saída pequena e grande |
-| **Status** | ✅ publicada na v2.79.3, em 2027-01-02 |
+| **Status** | ✅ publicada na v2.79.3 e frente encerrada, em 2027-01-02 |
 | **Última sessão** | 2027-01-02 |
 | **Branch / pasta** | `hotfix-cpf-mantido` · worktree `sdd-open-f109-hotfix-cpf-mantido` |
 | **Artefatos** | `sdd/archive/HOTFIX_CPF_MANTIDO/` · `scripts/motor_revisao.py` · `sdd/bin/verify-gate.sh` · `sdd/bin/gate-baseline.sh` · `tests/test_f109_hotfix_cpf_mantido.py` |
@@ -25,7 +25,7 @@
 
 1. 🐛 **Tirar a marca de exceção local** na linha 219 do `verify-gate.sh`, no projeto que achou o defeito, depois de atualizar esse projeto para a v2.79.3.
 2. 🐛 **Frente própria:** a mesma busca (`printf` com `grep -q`) continua em outros 10 scripts de `sdd/bin`, por decisão do Roberto. Ainda não está na fila.
-3. ✨ **Encerrar a F109 na fila**, com o OK do Roberto.
+3. ✅ **F109 encerrada na fila** em 2027-01-02, com o OK do Roberto. Os itens 1 e 2 seguem abertos, fora desta frente.
 
 Curadoria: na fila (`sdd/curadoria/fila/HOTFIX_CPF_MANTIDO/`).
 
@@ -54,3 +54,4 @@ CONCERNS. A lista de avisos está no ledger da release. Linux, macOS e Windows, 
 - 2027-01-02 — Revisão IRPF dispensada pelo Roberto: a frente não cria nem aplica regra de imposto.
 - 2027-01-02 — A conferência da release achou uma quebra: relatório pronto, aberto em outro computador, seguia reprovado depois da decisão nova. Consertada antes do envio.
 - 2027-01-02 — A main andou com a F106 entre o OK e o envio. O commit foi refeito em cima dela, com o mesmo conteúdo. A v2.79.3 leva também os programas da s4 da F106.
+- 2027-01-02 — v2.79.3 no ar, com Linux, macOS e Windows verdes no GitHub e o pacote baixado conferido. Frente encerrada pelo Roberto.
