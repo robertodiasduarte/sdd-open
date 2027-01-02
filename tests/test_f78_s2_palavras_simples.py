@@ -317,7 +317,10 @@ class AT006_Reprova(Base):
         for cont in ("> e mais.", " > e mais.", "   >e mais.", "e mais."):   # a última é a mesma citação em Markdown
             with self.subTest(cont):
                 self.assertEqual(m.frase_do_define(" > **Em palavras simples:** x\n%s\n>\n> Outra.\n" % cont), (1, "x e mais."))
-        for fim in (">", "", "> **Outro:** y", "## Seção", "- item", "| a | b |", "---"):
+        for cont in ("> **sem abrir** a planilha.", "> **nota: sem abrir**", "> *já* vale"):   # negrito não é rótulo
+            with self.subTest(cont):
+                self.assertEqual(m.frase_do_define("> **Em palavras simples:** x\n%s\n" % cont), (1, "x " + cont[2:]))
+        for fim in (">", "", "> **Outro:** y", "> **Outro**: y", "## Seção", "- item", "| a | b |", "---"):
             with self.subTest(fim):
                 self.assertEqual(m.frase_do_define("> **Em palavras simples:** x\n%s\n" % fim), (1, "x"))
 
