@@ -4,14 +4,14 @@
 F16W: no Windows (Git Bash + Python nativo) a suíte inteira não cabe num job só, e um módulo pendurado comia o
 teto do job inteiro sem dizer qual era. Aqui a unidade é a classe de teste (`modulo.Classe`, lida pelo próprio
 unittest, que vê também os testes herdados): cada uma tem o seu teto, a sua linha no relatório e a sua saída
-guardada, e um módulo grande (test_sdd_open) se espalha por várias fatias; classe com mais de 12 testes vira partes
-(`modulo.Classe[1de3]`). Módulo que nem importa vira uma unidade
+guardada, e um módulo grande (test_sdd_open) se espalha por várias fatias; classe com mais de 8 testes, ou mais que o
+limite dela em GRUPO_DA_CLASSE, vira partes (`modulo.Classe[1de3]`). Módulo que nem importa vira uma unidade
 inteira, para o erro aparecer. A suíte se divide em fatias estáveis (--fatia I/N) para rodar em jobs paralelos.
 
 Uso (de quem mantém o pacote; o `init` não copia scripts/ para o projeto do aluno):
   python3 scripts/testes-por-modulo.py [--fatia I/N] [--teto-unidade S] [--paralelo K] [--saida DIR]
                                        [--so a,b] [--pasta DIR] [--lista]
-  --fatia I/N       roda só a fatia I de N (1 ≤ I ≤ N); as fatias saem do nº de testes de cada unidade, sempre iguais
+  --fatia I/N       roda só a fatia I de N (1 ≤ I ≤ N); as fatias saem do tempo esperado de cada unidade, sempre iguais
   --teto-unidade S  segundos por unidade (padrão 900); estourou ⇒ ela é morta, com os filhos, e conta como TETO
   --paralelo K      unidades ao mesmo tempo (padrão 1)
   --saida DIR       grava a saída inteira de cada unidade em DIR/<unidade>.log e o resumo em DIR/resumo.tsv
@@ -61,9 +61,88 @@ def _folhas(suite):
 
 GRUPO = 8   # testes por unidade, no máximo: uma classe maior se divide em partes (avaliador, ciclos 1 e 2: com 12,
 #             test_claude_adapter.Projeto levou 154 s no Mac, ~600 s no Windows: o teto da unidade)
-# Classe cujos testes são lentos demais para partes de GRUPO: no Windows, uma parte com 7 testes desta passou de 600 s
-# (F87 s3). Só ela muda, para não dobrar os processos do resto da suíte.
-GRUPO_DA_CLASSE = {"test_sdd_open.Projeto": 4}
+# Classes cujos testes são lentos demais para partes de GRUPO: no Windows, cada uma já teve parte perto ou acima de 400 s,
+# para um teto de 600 s (F87 s3 e F105). Com 2 testes por parte, a pior fica em cerca de 340 s. Só elas mudam, para não
+# aumentar os processos do resto da suíte.
+GRUPO_DA_CLASSE = {
+    "test_claude_adapter.Projeto": 2,
+    "test_f17c_gerador.ModoWeb": 2,
+    "test_f17c_textos.ModoWebGerado": 2,
+    "test_f22_upgrade.ComRegistro": 2,
+    "test_f22_upgrade.SemRegistro": 2,
+    "test_f51_assinatura.AT006_NaoConferida": 2,
+    "test_gerar_starter.Gera": 2,
+    "test_gerar_starter.SkillDeModo": 2,
+    "test_sdd_open.Projeto": 2,
+}
+# Segundos por teste no Windows das classes lentas (30 s ou mais), pelo pior tempo de 12 execuções do publish-gate de
+# 31/12/2026 a 02/01/2027 (F105). Serve só para repartir as fatias: pelo número de testes, as partes lentas caíam juntas e
+# uma fatia chegou a 44 dos 45 min. Para atualizar: segundos ÷ testes da parte, no resumo.tsv dos artefatos.
+SEGUNDOS_DA_CLASSE = {
+    "test_alarme.TestCopiaGerada": 44,
+    "test_apoio_ambiente.Ambiente": 70,
+    "test_claude_adapter.Projeto": 52,
+    "test_contexto_lint.Sabotagem": 35,
+    "test_drive.SelfTest": 78,
+    "test_f13_textos.Instalacao": 160,
+    "test_f16w2_processos.Contagem": 46,
+    "test_f17b_passo0.Gerador": 40,
+    "test_f17c_gerador.ModoWeb": 75,
+    "test_f17c_passo0.ExemploNoStarter": 70,
+    "test_f17c_textos.ModoWebGerado": 54,
+    "test_f17c_textos.UmJeitoSoDePasta": 64,
+    "test_f19_textos.NoProjeto": 45,
+    "test_f21_textos.NoProjeto": 51,
+    "test_f22_upgrade.ComRegistro": 100,
+    "test_f22_upgrade.SemRegistro": 74,
+    "test_f22_versao.AvisoNoDoctor": 33,
+    "test_f22_versao.HooksDeOutraWorktree": 40,
+    "test_f22_versao.StarterSemOAviso": 66,
+    "test_f26_marca_starter.Marca": 37,
+    "test_f26_marca_starter.OpenSemMarca": 44,
+    "test_f30_starter.AT008Starter": 66,
+    "test_f30_textos_s2.AT015Starter": 66,
+    "test_f30_textos_s3.AT022Starter": 70,
+    "test_f33s2_roadmap_ligacao.AT008_Starter": 64,
+    "test_f33s3_roadmap_quadro.AT006_Starter": 63,
+    "test_f41_custo_da_frente.AT005SemRegressao": 262,
+    "test_f51_assinatura.AT004_Conferida": 84,
+    "test_f51_assinatura.AT005_Reprovada": 64,
+    "test_f51_assinatura.AT006_NaoConferida": 96,
+    "test_f55_assinatura_instalacao.AT001_InstalarPelosDocumentos": 66,
+    "test_f55_assinatura_instalacao.AT002_AtualizarPelosDocumentos": 35,
+    "test_f55_assinatura_instalacao.AT005_InitConfere": 102,
+    "test_f55_assinatura_instalacao.AT006_Reprova": 47,
+    "test_f55_assinatura_instalacao.AT007_NaoConferida": 38,
+    "test_f55_assinatura_instalacao.AT008_VeioDaMainComArquivosIguais": 159,
+    "test_f55_assinatura_instalacao.AT009_VeioDaMainComArquivosNaoPublicados": 58,
+    "test_f55_assinatura_instalacao.AT011_NaoRegressao": 34,
+    "test_f55_assinatura_verificar.AT001_LinhaGravadoNoRegistro": 39,
+    "test_f55_assinatura_verificar.AT006_VerificarComDiferenca": 36,
+    "test_f55_assinatura_verificar.AT008_VerificarReprovado": 34,
+    "test_f60_chave_secreta.AT002Publicacao": 34,
+    "test_f63_seguranca_plataforma.AT003GabaritoCloudflare": 43,
+    "test_f63_seguranca_plataforma.AT004ComportamentosPortados": 44,
+    "test_f73_upgrade_atrasado.PacoteAtrasado": 112,
+    "test_f73_upgrade_atrasado.SaltoDaV2472": 120,
+    "test_f87_motor_comum.Adaptadores": 66,
+    "test_f88_s3_interfaces_recuperacao.AT007Gerado": 63,
+    "test_gerar_starter.CaminhoDoIniciante": 64,
+    "test_gerar_starter.Gera": 81,
+    "test_gerar_starter.Lint": 56,
+    "test_gerar_starter.SkillDeModo": 103,
+    "test_gerar_starter.Trava": 65,
+    "test_prompt_drift_scan.AutoTeste": 42,
+    "test_sdd_open.Hooks": 37,
+    "test_sdd_open.Projeto": 77,
+    "test_testes_por_modulo.SuiteReal": 30,
+}
+SEGUNDOS_COMUM = 3   # por teste, na classe fora da lista: a média medida é cerca de 2; com 3 a previsão errou menos
+
+
+def peso(unidade: str, testes: int) -> int:
+    """Quanto a unidade deve demorar no Windows, em segundos. Uma parte pesa pela classe dela."""
+    return testes * SEGUNDOS_DA_CLASSE.get(unidade.split("[", 1)[0], SEGUNDOS_COMUM)
 
 
 def unidades(pasta: Path) -> list:
@@ -251,7 +330,7 @@ def main(argv: list) -> int:
             return uso("módulo ou unidade inexistente: %s" % ", ".join(fora))
         escolhidos = [u for u in nomes if any(casa(u, x) for x in so)]
     else:
-        escolhidos = fatiar([(u, pesos[u]) for u in nomes], n)[fatia - 1]
+        escolhidos = fatiar([(u, peso(u, pesos[u])) for u in nomes], n)[fatia - 1]
     if lista:   # a lista de uma fatia vazia é informação: sai 0 sem linha
         if escolhidos:
             print("\n".join(escolhidos))
