@@ -1,0 +1,30 @@
+$ claude -p "/sdd-brainstorm quero que qualquer pessoa da equipe publique um texto no blog sozinha"
+modelo: claude-opus-5-6
+
+sdd-brainstorm v2.7.2 · dez/2026
+
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+- Frente: Blog (F2)
+- Para quê: Quem escreve publica o próprio texto no blog, sem depender de programador.
+- Fatia: s1: Escrever um texto e publicar na hora, sem pedir ajuda.
+- Fase: Brainstorm em andamento
+- Agora: entender o problema e escolher o caminho, uma pergunta por vez
+
+**Status** — `Brainstorm: ✅ 1 Entender · ▶️ 2 Perguntas · ⬜ 3 Amostras · ⬜ 4 Abordagens · ⬜ 5 Validar · ⬜ 6 Gravar`
+(Brainstorm é a conversa em que a gente entende o problema antes de decidir como resolver. Amostras são exemplos reais, como um texto já publicado. Abordagens são os jeitos possíveis de resolver.)
+
+**O que foi feito** — Li o projeto e a ficha da F2 (a frente do blog).
+- **Entendi assim:** quem escreve publica o próprio texto na hora, sem chamar um programador. Publicar em data marcada fica para depois.
+- **A ficha já traz:** a decisão de usar markdown (texto simples com marcas, como `**negrito**`) e uma pergunta em aberto, quem revisa o texto. Voltaremos às duas.
+- **O que não bate:** a ficha diz que "o editor atual trava", mas nesta pasta não há nenhum código de blog nem de editor.
+
+**Agora: etapa 2 — Perguntas** — Vou fazer pelo menos 3 perguntas, uma por vez. Começo pelo blog de hoje, porque consertar algo que já funciona é um trabalho bem diferente de criar do zero.
+
+**Sua decisão** — [D2 · muda o produto] **O blog já existe hoje, com textos publicados?**
+- **existe, em outro lugar** (recomendado) — é o que a ficha sugere. Você me diz onde ele está (WordPress, site próprio, outra pasta) e eu recomendo olhar como ele funciona antes de mudar algo (`/sdd-investigar`, que dá para pular).
+- **não existe** — pensamos um blog novo, do zero, e eu trato a frase sobre o editor como anotação antiga.
+- **existe, mas quero trocar** — pensamos um novo, e a mudança dos textos antigos entra na conversa.
+- **não sei** — me mande o endereço do site ou conte como o último texto foi publicado, e eu ajudo a descobrir.
+
+**Próximo passo** — Com a sua resposta, pergunto quem vai escrever e como essa pessoa publica hoje.
+[exit=0]

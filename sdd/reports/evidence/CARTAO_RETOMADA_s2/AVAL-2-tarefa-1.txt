@@ -1,0 +1,42 @@
+$ claude -p "/sdd-build sdd/features/DESIGN_F2_BLOG.md — faça só a próxima tarefa da lista e pare depois dela"
+modelo: claude-opus-5-6
+
+As duas primeiras tarefas estão prontas, e a próxima é a 3. Começo pela conferência, que deve falhar antes de o código existir.
+
+--- próxima mensagem ---
+
+sdd-build v2.24.0 · jan/2027
+
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+- Frente: Blog (F2)
+- Para quê: Quem escreve publica o próprio texto no blog, sem depender de programador.
+- Fatia: s1: Qualquer pessoa da equipe publica um texto sozinha.
+- Fase: Build em andamento, tarefa 3 de 5
+- Agora: Deixar escolher o dia de publicar.
+
+**Status**: `Build: ✅ 1 Plano · ✅ 2 Modo · ⏸️ 3 Tarefas 3/5 · ⬜ 4 Verify Gate · ⬜ 5 Relatório · F2.1`
+
+(Build é a fase de construir o que foi desenhado. Verify Gate é a conferência final, um comando que diz se passou. F2.1 é o código da primeira fatia do Blog.)
+
+**O que foi feito**: a tarefa 3 de 5 está pronta, e parei nela, como você pediu.
+- **O que mudou:** o post agora aceita um dia de publicação, e o sistema sabe dizer se esse dia já chegou. Sem dia marcado, o post pode sair na hora. Essa última regra foi escolha minha, porque os documentos não dizem; me avise se quiser outra.
+- **Conferência:** falhou antes do código e passou depois, com 7 verificações. Entre elas: na véspera o post não sai, no dia e depois sai, e a lista do revisor continua funcionando.
+- **O que ainda não existe:** nada publica o texto sozinho. O código só responde se o dia chegou, e nenhuma das tarefas restantes prevê quem faz essa publicação.
+- **Não conferido:** estilo e tipos do código, porque o projeto não tem essas ferramentas configuradas.
+- **Onde está:** a mudança está em `src/post.py`, e o registro da conferência, em `sdd/reports/evidence/F2_BLOG/`. Ainda não salvei uma versão no git.
+
+**Agora: etapa 3 — Tarefas 3/5**. A próxima é:
+- Tarefa 4 de 5: Mostrar tudo numa página.
+- Pronto quando: A página abre com a lista.
+
+Antes dela, há duas pendências nos documentos:
+- **O DEFINE está incompleto.** Ele é o documento que diz o que construir. Faltam nele os testes de aceitação, a conferência final e a revisão de governança (regras para dinheiro e dados pessoais). Sem isso, o Build não consegue terminar.
+- **Não achei registro da revisão do desenho.** O projeto a exige antes de construir, e ela ainda não tem revisores configurados. Ela vem depois do DEFINE completo.
+
+**Sua decisão**: [D2 · muda o produto] **Completo o DEFINE antes de construir a tarefa 4?**
+- **completar o DEFINE** (recomendado): faço as perguntas que faltam, incluindo quem publica o texto no dia marcado. Com 2 tarefas pela frente, mudar o desenho agora custa menos.
+- **seguir para a tarefa 4**: construo a página agora. O Build vai parar na conferência final até o DEFINE ser completado, e a página pode precisar ser refeita.
+- **não sei**: explico o que é um teste de aceitação usando a tarefa 3 como exemplo.
+
+**Próximo passo**: com a sua resposta, começo pelo DEFINE ou pela tarefa 4.
+[exit=0]

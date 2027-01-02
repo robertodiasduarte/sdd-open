@@ -1,0 +1,21 @@
+$ claude -p "voltei"
+modelo: claude-opus-5-6
+
+Vou ver em que ponto o projeto está.
+
+--- próxima mensagem ---
+
+sdd-roadmap v1.13.0 · jan/2027
+
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+
+> Frente: Blog (F2)
+> Para quê: Quem escreve publica o próprio texto no blog, sem depender de programador.
+> Fatia: s1: Qualquer pessoa da equipe publica um texto sozinha.
+> Fase: Build em andamento, tarefa 3 de 5
+> Agora: Deixar escolher o dia de publicar.
+> Espera de você: não fica registrado no projeto; veja a última mensagem da conversa
+> Fila inteira: peça "mostra a fila"
+
+Para continuar, diga *continue*; para ver as outras frentes, peça *mostra a fila*.
+[exit=0]

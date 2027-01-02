@@ -1,0 +1,13 @@
+$ cd tests && python3 -B -m unittest -k test_f78s2_at005 test_f78_s2_palavras_simples
+..<raiz>/sdd/bin/report-lint.py:260: ResourceWarning: unclosed file <_io.TextIOWrapper name='<raiz>/sdd/fixtures/f88s3/projeto/sdd/config.yaml' mode='r' encoding='utf-8'>
+  linhas = open(os.path.join(root, "sdd", "config.yaml"), encoding="utf-8", errors="replace").read().splitlines()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<raiz>/sdd/bin/report-lint.py:260: ResourceWarning: unclosed file <_io.TextIOWrapper name='<raiz>/sdd/fixtures/f88s3/projeto/sdd/config.yaml' mode='r' encoding='utf-8'>
+  linhas = open(os.path.join(root, "sdd", "config.yaml"), encoding="utf-8", errors="replace").read().splitlines()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..
+----------------------------------------------------------------------
+Ran 4 tests in 3.276s
+
+OK
+[exit=0]

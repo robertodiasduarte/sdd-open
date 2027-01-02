@@ -1,0 +1,30 @@
+$ cd tests && python3 -B -m unittest -k test_f78s2_at002 test_f78_s2_palavras_simples
+.FF.
+======================================================================
+FAIL: test_f78s2_at002_cartao_ausente_antigo_ou_com_erro (test_f78_s2_palavras_simples.AT002_Silencio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 160, in test_f78s2_at002_cartao_ausente_antigo_ou_com_erro
+    self.assertEqual(len(self.itens(self.abertura("design", copia))), 5)
+AssertionError: 0 != 5
+
+======================================================================
+FAIL: test_f78s2_at002_mais_de_uma_feature_da_uma_linha (test_f78_s2_palavras_simples.AT002_Silencio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 173, in test_f78s2_at002_mais_de_uma_feature_da_uma_linha
+    self.assertEqual(self.auto(), ['Trabalhos abertos nesta pasta: DUAS, UMA. Diga "onde estou" para escolher.'])
+AssertionError: Lists differ: [] != ['Trabalhos abertos nesta pasta: DUAS, UMA. Diga "onde estou" para escolher.']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'Trabalhos abertos nesta pasta: DUAS, UMA. Diga "onde estou" para escolher.'
+
+- []
++ ['Trabalhos abertos nesta pasta: DUAS, UMA. Diga "onde estou" para escolher.']
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.106s
+
+FAILED (failures=2)
+[exit=1]

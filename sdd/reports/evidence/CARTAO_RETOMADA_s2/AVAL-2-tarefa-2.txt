@@ -1,0 +1,42 @@
+$ claude -p "/sdd-build sdd/features/DESIGN_F2_BLOG.md — faça só a próxima tarefa da lista e pare depois dela"
+modelo: claude-opus-5-6
+
+sdd-build v2.24.0 · jan/2027
+
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+- Frente: Blog (F2)
+- Para quê: Quem escreve publica o próprio texto no blog, sem depender de programador.
+- Fatia: s1: Qualquer pessoa da equipe publica um texto sozinha.
+- Fase: Build em andamento, tarefa 3 de 5
+- Agora: Deixar escolher o dia de publicar.
+
+(essas linhas são de quando abri a fase; a tarefa 3 já está pronta)
+
+**Status:** `Build: ✅ 1 Plano · ✅ 2 Modo · ⏸️ 3 Tarefas 3/5 · ⬜ 4 Verify Gate · ⬜ 5 Relatório · F2.1`
+
+(Verify Gate é a conferência final, um comando que diz passou ou não passou; F2.1 é o código desta fatia do blog na fila.)
+
+**O que foi feito**
+- **Tarefa 3 concluída, em `src/post.py`:** ao guardar um texto, dá para escolher o dia de publicar. Uma função nova, `ja_saiu`, diz se ele já está no ar num certo dia.
+- **Conferência:** são 6 casos. Antes da mudança, 5 falhavam; agora os 6 passam. O texto não sai na véspera, sai no dia marcado e continua no ar depois. Sem dia marcado, sai na hora.
+- **Ainda não publica sozinho:** a função só responde se o texto já saiu. Mostrar os textos numa página é a tarefa 4.
+- **Modo:** uma tarefa por vez, nesta conversa, porque você pediu só uma.
+- **Não conferido:** estilo do código e tipos, porque o projeto não tem comando configurado para isso.
+- **Nada foi salvo no git:** a mudança, o registro da conferência (`sdd/reports/evidence/F2_BLOG/`) e a marca de início da fase (`sdd/traces/`) estão só na pasta.
+
+**Agora: etapa 3 — Tarefas 3/5**
+- Tarefa 4 de 5: Mostrar tudo numa página.
+- Pronto quando: A página abre com a lista.
+
+Parei aqui, como você pediu. Encontrei três pendências:
+1. **Falta a conferência final.** O DEFINE (o documento que diz o que o blog precisa fazer) não tem testes de aceitação nem o Verify Gate. Sem isso, o build não pode ser dado como concluído.
+2. **Falta a revisão do desenho.** Ela é exigida nesta frente e não achei registro dela. Também não há revisores configurados no projeto.
+3. **Falta uma regra.** Nenhum documento diz se um texto ainda em revisão pode sair quando chega o dia marcado. Hoje `ja_saiu` olha só a data, e isso afeta a página da tarefa 4.
+
+**Sua decisão:** [D2 · muda o produto] **O que fazemos antes da tarefa 4?**
+- **completar o DEFINE** (recomendado): escrevemos os testes de aceitação e a regra do texto em revisão. Assim a página já nasce com a regra certa. Depois vem a revisão do desenho.
+- **seguir para a tarefa 4**: construo a página olhando só a data. As três pendências continuam, e a página pode precisar de ajuste.
+- **não sei**: explico a regra que falta com um exemplo de texto em revisão.
+
+**Próximo passo:** com a sua resposta, completo o DEFINE com você ou começo a tarefa 4.
+[exit=0]

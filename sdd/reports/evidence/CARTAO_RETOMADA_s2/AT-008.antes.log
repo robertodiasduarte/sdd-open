@@ -1,0 +1,28 @@
+$ cd tests && python3 -B -m unittest -k test_f78s2_at008 test_f78_s2_palavras_simples
+FF
+======================================================================
+FAIL: test_f78s2_at008_nada_muda_sem_remoto (test_f78_s2_palavras_simples.AT008_DadoESoLeitura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 432, in test_f78s2_at008_nada_muda_sem_remoto
+    self.assertEqual(len(self.auto("build")), 5)
+AssertionError: 0 != 5
+
+======================================================================
+FAIL: test_f78s2_at008_uma_linha_sem_controle_ate_160 (test_f78_s2_palavras_simples.AT008_DadoESoLeitura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 420, in test_f78s2_at008_uma_linha_sem_controle_ate_160
+    itens, tarefa = self.auto("build"), self.da_tarefa()
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 94, in da_tarefa
+    self.assertEqual(saiu, rc, out + err)
+AssertionError: 64 != 0 : 🛑 cartao: opção desconhecida: --tarefa
+RESULTADO: ERRO DE USO
+→ bash sdd/bin/cartao.sh -h mostra o uso.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.557s
+
+FAILED (failures=2)
+[exit=1]

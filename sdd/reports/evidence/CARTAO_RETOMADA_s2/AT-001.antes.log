@@ -1,0 +1,122 @@
+$ cd tests && python3 -B -m unittest -k test_f78s2_at001 test_f78_s2_palavras_simples
+FF
+======================================================================
+FAIL: test_f78s2_at001_as_seis_fases (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura) [brainstorm]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 118, in test_f78s2_at001_as_seis_fases
+    self.assertEqual([l.split(":")[0] for l in itens], ["Frente", "Para quê", "Fatia", "Fase", "Agora"])
+AssertionError: Lists differ: [] != ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+Second list contains 5 additional elements.
+First extra element 0:
+'Frente'
+
+- []
++ ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+======================================================================
+FAIL: test_f78s2_at001_as_seis_fases (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura) [define]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 118, in test_f78s2_at001_as_seis_fases
+    self.assertEqual([l.split(":")[0] for l in itens], ["Frente", "Para quê", "Fatia", "Fase", "Agora"])
+AssertionError: Lists differ: [] != ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+Second list contains 5 additional elements.
+First extra element 0:
+'Frente'
+
+- []
++ ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+======================================================================
+FAIL: test_f78s2_at001_as_seis_fases (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura) [ux-review]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 118, in test_f78s2_at001_as_seis_fases
+    self.assertEqual([l.split(":")[0] for l in itens], ["Frente", "Para quê", "Fatia", "Fase", "Agora"])
+AssertionError: Lists differ: [] != ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+Second list contains 5 additional elements.
+First extra element 0:
+'Frente'
+
+- []
++ ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+======================================================================
+FAIL: test_f78s2_at001_as_seis_fases (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura) [design]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 118, in test_f78s2_at001_as_seis_fases
+    self.assertEqual([l.split(":")[0] for l in itens], ["Frente", "Para quê", "Fatia", "Fase", "Agora"])
+AssertionError: Lists differ: [] != ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+Second list contains 5 additional elements.
+First extra element 0:
+'Frente'
+
+- []
++ ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+======================================================================
+FAIL: test_f78s2_at001_as_seis_fases (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura) [build]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 118, in test_f78s2_at001_as_seis_fases
+    self.assertEqual([l.split(":")[0] for l in itens], ["Frente", "Para quê", "Fatia", "Fase", "Agora"])
+AssertionError: Lists differ: [] != ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+Second list contains 5 additional elements.
+First extra element 0:
+'Frente'
+
+- []
++ ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+======================================================================
+FAIL: test_f78s2_at001_as_seis_fases (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura) [release]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 118, in test_f78s2_at001_as_seis_fases
+    self.assertEqual([l.split(":")[0] for l in itens], ["Frente", "Para quê", "Fatia", "Fase", "Agora"])
+AssertionError: Lists differ: [] != ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+Second list contains 5 additional elements.
+First extra element 0:
+'Frente'
+
+- []
++ ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+======================================================================
+FAIL: test_f78s2_at001_build_retomado_e_frente_sem_documento (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 124, in test_f78s2_at001_build_retomado_e_frente_sem_documento
+    self.assertEqual(self.linha(self.auto("brainstorm"), "Fase"), "Brainstorm em andamento")
+  File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
+    self.assertEqual(len(achadas), 1, linhas)
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_f78s2_at001_sem_a_fila_quatro_itens (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 135, in test_f78s2_at001_sem_a_fila_quatro_itens
+    self.assertEqual([l.split(":")[0] for l in itens], ["Feature", "Para quê", "Fase", "Agora"])
+AssertionError: Lists differ: [] != ['Feature', 'Para quê', 'Fase', 'Agora']
+
+Second list contains 4 additional elements.
+First extra element 0:
+'Feature'
+
+- []
++ ['Feature', 'Para quê', 'Fase', 'Agora']
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.208s
+
+FAILED (failures=8)
+[exit=1]

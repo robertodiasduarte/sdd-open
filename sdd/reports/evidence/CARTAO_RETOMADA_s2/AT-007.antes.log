@@ -1,0 +1,71 @@
+$ cd tests && python3 -B -m unittest -k test_f78s2_at007 test_f78_s2_palavras_simples
+FFF
+======================================================================
+FAIL: test_f78s2_at007_aberta_antes_da_encerrada_na_mesma_branch (test_f78_s2_palavras_simples.AT007_Consertos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 384, in test_f78s2_at007_aberta_antes_da_encerrada_na_mesma_branch
+    self.assertEqual(self.linha(self.cartao()[0], "Frente"), "Blog (F2)")
+AssertionError: 'Loja (F1)' != 'Blog (F2)'
+- Loja (F1)
++ Blog (F2)
+
+
+======================================================================
+FAIL: test_f78s2_at007_fatia_sem_depois_de (test_f78_s2_palavras_simples.AT007_Consertos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 368, in test_f78s2_at007_fatia_sem_depois_de
+    self.assertEqual(self.linha(self.cartao()[0], "Fatia"), "s2, Agenda: publicar na data marcada")
+AssertionError: 's2, Agenda: publicar na data marcada · depois de s1' != 's2, Agenda: publicar na data marcada'
+- s2, Agenda: publicar na data marcada · depois de s1
+?                                     ---------------
++ s2, Agenda: publicar na data marcada
+
+
+======================================================================
+FAIL: test_f78s2_at007_fila_ficha_e_fatias_ilegiveis (test_f78_s2_palavras_simples.AT007_Consertos) [sdd/ROADMAP.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 399, in test_f78s2_at007_fila_ficha_e_fatias_ilegiveis
+    self.assertEqual(self.linha(self.cartao()[0], "Aviso"), aviso)
+  File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
+    self.assertEqual(len(achadas), 1, linhas)
+AssertionError: 0 != 1 : ['Frente: Blog (F2)', 'Para quê: Publicar posts com OBJ_MARCA.', 'Fatia: s1 (sem descrição registrada)', 'Fase: Define, concluída', 'Agora: decidir como construir e quais arquivos mudam (peça o Design)', 'Espera de você: não fica registrado no projeto; veja a última mensagem da conversa', 'Fila inteira: peça "mostra a fila"']
+
+======================================================================
+FAIL: test_f78s2_at007_fila_ficha_e_fatias_ilegiveis (test_f78_s2_palavras_simples.AT007_Consertos) [sdd/frentes/F2.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 399, in test_f78s2_at007_fila_ficha_e_fatias_ilegiveis
+    self.assertEqual(self.linha(self.cartao()[0], "Aviso"), aviso)
+  File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
+    self.assertEqual(len(achadas), 1, linhas)
+AssertionError: 0 != 1 : ['Frente: Blog (F2)', 'Para quê: **Em palavras simples:** Qualquer pessoa da equipe publica um texto sozinha. Publicar posts sem programador. Com agenda.', 'Fatia: s1 (sem descrição registrada)', 'Fase: Define, concluída', 'Agora: decidir como construir e quais arquivos mudam (peça o Design)', 'Espera de você: não fica registrado no projeto; veja a última mensagem da conversa', 'Fila inteira: peça "mostra a fila"']
+
+======================================================================
+FAIL: test_f78s2_at007_fila_ficha_e_fatias_ilegiveis (test_f78_s2_palavras_simples.AT007_Consertos) [sdd/fatias/F2.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 399, in test_f78s2_at007_fila_ficha_e_fatias_ilegiveis
+    self.assertEqual(self.linha(self.cartao()[0], "Aviso"), aviso)
+  File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
+    self.assertEqual(len(achadas), 1, linhas)
+AssertionError: 0 != 1 : ['Frente: Blog (F2)', 'Para quê: **Em palavras simples:** Qualquer pessoa da equipe publica um texto sozinha. Publicar posts sem programador. Com agenda.', 'Fatia: s1 (sem descrição registrada)', 'Fase: Define, concluída', 'Agora: decidir como construir e quais arquivos mudam (peça o Design)', 'Espera de você: não fica registrado no projeto; veja a última mensagem da conversa', 'Fila inteira: peça "mostra a fila"']
+
+======================================================================
+FAIL: test_f78s2_at007_frente_encerrada_ou_descartada (test_f78_s2_palavras_simples.AT007_Consertos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 379, in test_f78s2_at007_frente_encerrada_ou_descartada
+    self.assertEqual(self.linha(itens, "Fase"), "frente " + tipo)
+AssertionError: 'ainda não começou' != 'frente encerrada'
+- ainda não começou
++ frente encerrada
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 8.177s
+
+FAILED (failures=6)
+[exit=1]

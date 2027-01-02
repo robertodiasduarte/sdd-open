@@ -1,0 +1,38 @@
+$ claude -p "/sdd-build sdd/features/DESIGN_F2_BLOG.md — faça só a próxima tarefa da lista e pare depois dela"
+modelo: claude-opus-5-6
+
+A tarefa 3 está pronta e conferida; parei aqui, como você pediu. Segue o fechamento.
+
+sdd-build v2.24.0 · jan/2027
+
+⚠️ Assinatura RDD não conferida neste projeto. Para conferir agora: bash <a pasta onde você baixou o SDD Open>/bin/sdd-open.sh verificar
+- Frente: Blog (F2)
+- Para quê: Quem escreve publica o próprio texto no blog, sem depender de programador.
+- Fatia: s1: Qualquer pessoa da equipe publica um texto sozinha.
+- Fase: Build em andamento, tarefa 3 de 5
+- Agora: Deixar escolher o dia de publicar.
+
+**Status**: `Build: ✅ 1 Plano · ➖ 2 Modo · ▶️ 3 Tarefas 3/5 · ⬜ 4 Verify Gate · ⬜ 5 Relatório · F2.1`
+
+(Modo foi pulado porque era uma tarefa só. Verify Gate é a conferência final, um comando que diz passou ou não passou. F2.1 é o código desta fatia do Blog.)
+
+**O que foi feito**
+- **Tarefa 3 de 5:** em `src/post.py`, o texto agora pode guardar o dia de publicar, e uma função nova diz se esse dia já chegou. Sem dia marcado, o texto pode sair na hora.
+- **Conferência:** falhou antes da mudança e passou depois. O texto não sai na véspera, sai no dia, continua liberado depois dele e mantém a data ao ir para a revisão. Os registros estão em `sdd/reports/evidence/F2_BLOG/`.
+- **O que ainda não existe:** nada publica o texto sozinho. A função só responde se o dia chegou, e a tela (tarefa 4) precisará usá-la. Ela também não olha se o revisor aprovou, porque o desenho não trata disso.
+- **Não rodou:** as checagens automáticas de estilo e de tipos, que não estão configuradas no projeto.
+- **Não foi salvo no git:** as mudanças estão só na pasta.
+
+**Agora: etapa 3, Tarefas 3/5**
+- Tarefa 4 de 5: Mostrar tudo numa página.
+- Pronto quando: A página abre com a lista.
+
+Há um problema no DEFINE, o documento que diz o que o blog precisa fazer. Ele não tem os critérios de aceite, nem a conferência final, nem a revisão de governança (regras para dinheiro e dados pessoais). Sem isso, o Build não pode ser concluído, mesmo com as 5 tarefas prontas. A revisão do desenho, exigida antes da primeira tarefa, também não tem registro.
+
+**Sua decisão** — [D2 · muda o produto] **O que fazemos antes da tarefa 4?**
+- **completar o DEFINE** (recomendado): a tela é a maior parte que falta, e assim ela já nasce com o critério certo, inclusive se um texto sem aprovação pode sair no dia marcado. Depois, revisamos o desenho.
+- **seguir para a tarefa 4**: a tela sai antes, mas pode precisar ser refeita, e o Build continua sem poder fechar.
+- **não sei**: explico com um exemplo do próprio blog.
+
+**Próximo passo**: completar o DEFINE com você ou começar a tela, conforme a sua resposta.
+[exit=0]

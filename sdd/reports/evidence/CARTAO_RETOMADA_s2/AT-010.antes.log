@@ -1,0 +1,26 @@
+$ cd tests && python3 -B -m unittest -k test_f78s2_at010 test_f78_s2_palavras_simples
+F.E
+======================================================================
+ERROR: test_f78s2_at010_linha_de_fatia_antiga (test_f78_s2_palavras_simples.AT010_NadaQuebra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 481, in test_f78s2_at010_linha_de_fatia_antiga
+    self.assertIsNone(f.simples)
+AttributeError: 'Fatia' object has no attribute 'simples'
+
+======================================================================
+FAIL: test_f78s2_at010_cartao_a_pedido_ate_oito (test_f78_s2_palavras_simples.AT010_NadaQuebra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 495, in test_f78s2_at010_cartao_a_pedido_ate_oito
+    self.assertEqual(self.linha(linhas, "Agora"), TEXTOS[3][0])
+AssertionError: 'src/post.py: o post' != 'Deixar escolher o dia de publicar.'
+- src/post.py: o post
++ Deixar escolher o dia de publicar.
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.719s
+
+FAILED (failures=1, errors=1)
+[exit=1]
