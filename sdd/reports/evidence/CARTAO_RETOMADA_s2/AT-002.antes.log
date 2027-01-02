@@ -24,7 +24,7 @@ First extra element 0:
 + ['Trabalhos abertos nesta pasta: DUAS, UMA. Diga "onde estou" para escolher.']
 
 ----------------------------------------------------------------------
-Ran 4 tests in 3.106s
+Ran 4 tests in 1.684s
 
 FAILED (failures=2)
 [exit=1]

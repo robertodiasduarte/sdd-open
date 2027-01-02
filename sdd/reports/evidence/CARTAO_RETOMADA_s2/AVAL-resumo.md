@@ -12,7 +12,7 @@ pedido não cita o cartão. É amostra pequena.
 | voltar no meio | `voltei` | 1 | cartão a pedido, com a tarefa 3 de 5: 1 de 1 | `AVAL-3-voltei.txt` |
 
 **Leitura:** na resposta que a pessoa lê ao parar, o cartão apareceu sempre. A mensagem no meio do trabalho, antes de cada tarefa, está na
-instrução, mas não é garantida; na conversa aberta ela não foi medida. Depois destas sessões, a `sdd-build` mudou só na frase do modo `briefs`.
+instrução, mas não é garantida; na conversa aberta ela não foi medida. Depois destas sessões, a `sdd-build` mudou só na frase do modo `briefs`, e o cartão, só no número da tarefa quando há prontas fora de ordem.
 
 ## Redações descartadas (situação "começar uma tarefa")
 

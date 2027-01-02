@@ -1,22 +1,22 @@
-..F.
+$ cd tests && /usr/bin/python3 -B -m unittest -k test_f78s2_at003 test_f78_s2_palavras_simples
+# sabotagem: sdd/bin/cartao.sh: «onde = "tarefa %d de %d" % (posicao + 1, total)» → «onde = "tarefa %d de %d" % (feitas + 1, total)» (cópia de HEAD b5dac493)
+# sem a sabotagem: exit 0
+..F..
 ======================================================================
-FAIL: test_f78s2_at003_tarefa_certa (test_f78_s2_palavras_simples.AT003_CartaoDaTarefa)
+FAIL: test_f78s2_at003_prontas_fora_de_ordem (test_f78_s2_palavras_simples.AT003_CartaoDaTarefa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f78_s2_palavras_simples.py", line 181, in test_f78s2_at003_tarefa_certa
-    self.assertEqual(self.da_tarefa(), ["Tarefa %d de 5: %s" % (prontas + 1, muda), "Pronto quando: " + pronto])
-AssertionError: Lists differ: ['Tarefa 3 de 5: Guardar o texto escrito.', 'Pronto quando[36 chars]vo.'] != ['Tarefa 3 de 5: Deixar escolher o dia de publicar.', 'Pro[36 chars]do.']
+  File "<tmp>", line 186, in test_f78s2_at003_prontas_fora_de_ordem
+    self.assertEqual(self.da_tarefa()[0], "Tarefa 2 de 5: " + TEXTOS[2][0])
+AssertionError: 'Tarefa 3 de 5: Ligar quem escreve a quem revisa.' != 'Tarefa 2 de 5: Ligar quem escreve a quem revisa.'
+- Tarefa 3 de 5: Ligar quem escreve a quem revisa.
+?        ^
++ Tarefa 2 de 5: Ligar quem escreve a quem revisa.
+?        ^
 
-First differing element 0:
-'Tarefa 3 de 5: Guardar o texto escrito.'
-'Tarefa 3 de 5: Deixar escolher o dia de publicar.'
-
-- ['Tarefa 3 de 5: Guardar o texto escrito.',
--  'Pronto quando: O texto volta igual ao abrir de novo.']
-+ ['Tarefa 3 de 5: Deixar escolher o dia de publicar.',
-+  'Pronto quando: O texto sai no dia marcado.']
 
 ----------------------------------------------------------------------
-Ran 4 tests in 4.840s
+Ran 5 tests in 4.461s
 
 FAILED (failures=1)
+[exit=1]

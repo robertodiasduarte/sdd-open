@@ -1,7 +1,7 @@
 $ cd tests && python3 -B -m unittest -k test_f78s2_at006 test_f78_s2_palavras_simples
-.....
+........
 ----------------------------------------------------------------------
-Ran 5 tests in 8.037s
+Ran 8 tests in 9.397s
 
 OK
 [exit=0]

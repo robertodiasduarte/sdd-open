@@ -116,7 +116,7 @@ First extra element 0:
 + ['Feature', 'Para quê', 'Fase', 'Agora']
 
 ----------------------------------------------------------------------
-Ran 3 tests in 2.208s
+Ran 3 tests in 1.207s
 
 FAILED (failures=8)
 [exit=1]

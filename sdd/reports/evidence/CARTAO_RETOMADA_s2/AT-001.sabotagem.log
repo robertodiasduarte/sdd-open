@@ -1,9 +1,12 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -k test_f78s2_at001 test_f78_s2_palavras_simples
+# sabotagem: sdd/bin/abertura.sh: «sdd-define|sdd-ux-review|» → «sdd-define|» (cópia de HEAD b5dac493)
+# sem a sabotagem: exit 0
 ..
 ======================================================================
 FAIL: test_f78s2_at001_as_seis_fases (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura) [ux-review]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f78_s2_palavras_simples.py", line 118, in test_f78s2_at001_as_seis_fases
+  File "<tmp>", line 118, in test_f78s2_at001_as_seis_fases
     self.assertEqual([l.split(":")[0] for l in itens], ["Frente", "Para quê", "Fatia", "Fase", "Agora"])
 AssertionError: Lists differ: [] != ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
 
@@ -15,6 +18,7 @@ First extra element 0:
 + ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
 
 ----------------------------------------------------------------------
-Ran 3 tests in 6.996s
+Ran 3 tests in 5.360s
 
 FAILED (failures=1)
+[exit=1]

@@ -19,127 +19,127 @@ $ bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_CARTAO_RETOMADA_s2.md
    │   ✅ docs present, cross-linked, attribution in place
    │ ──────────────────────────────────────────────────────────────────
    │ ✅ publish-gate GREEN — tree is publishable (human review of the file list still required)
-   │ fatia 1/1: 119 unidade(s), 441 teste(s); teto por unidade 900s; paralelo 6
-   │ test_drive.Aguardar                          OK     testes=3    falhas=0   erros=0   pulados=0       2.8s
-   │ test_drive.EstadoSoUmPorVez[1de2]            OK     testes=6    falhas=0   erros=0   pulados=0       5.0s
-   │ test_drive.Barreira                          OK     testes=2    falhas=0   erros=0   pulados=0       5.4s
-   │ test_drive.Concluir[2de2]                    OK     testes=5    falhas=0   erros=0   pulados=0       7.1s
-   │ test_drive.Gravacao                          OK     testes=8    falhas=0   erros=0   pulados=1       3.2s
-   │ test_drive.Iniciar                           OK     testes=3    falhas=0   erros=0   pulados=0       1.8s
-   │ test_drive.EstadoSoUmPorVez[2de2]            OK     testes=5    falhas=0   erros=0   pulados=0       7.1s
-   │ test_drive.Limite                            OK     testes=2    falhas=0   erros=0   pulados=0       1.9s
-   │ test_drive.ParadaResolvida                   OK     testes=1    falhas=0   erros=0   pulados=0       1.4s
-   │ test_drive.Concluir[1de2]                    OK     testes=6    falhas=0   erros=0   pulados=0      13.3s
-   │ test_drive.Recusas[1de2]                     OK     testes=7    falhas=0   erros=0   pulados=0       4.4s
-   │ test_drive.ImpressaoDigital                  OK     testes=8    falhas=0   erros=0   pulados=0      13.2s
-   │ test_drive.Proxima[2de3]                     OK     testes=6    falhas=0   erros=0   pulados=0      10.1s
-   │ test_drive.Proxima[3de3]                     OK     testes=6    falhas=0   erros=0   pulados=0      11.1s
-   │ test_drive.Proxima[1de3]                     OK     testes=6    falhas=0   erros=0   pulados=0      12.0s
-   │ test_drive.Recusas[2de2]                     OK     testes=7    falhas=0   erros=0   pulados=0       4.5s
-   │ test_drive.Relatorio                         OK     testes=4    falhas=0   erros=0   pulados=0       5.3s
-   │ test_drive.CommitDuranteOGate                OK     testes=7    falhas=0   erros=0   pulados=0      28.5s
-   │ test_drive.Retomada[1de2]                    OK     testes=5    falhas=0   erros=0   pulados=0       8.5s
-   │ test_drive.Retomada[2de2]                    OK     testes=5    falhas=0   erros=0   pulados=0       7.5s
-   │ test_drive.Simulacao                         OK     testes=1    falhas=0   erros=0   pulados=0       0.5s
-   │ test_drive.SegundoPlano[2de2]                OK     testes=4    falhas=0   erros=0   pulados=0       9.6s
-   │ test_f38_ficha_da_frente.AT001_Etiquetas     OK     testes=2    falhas=0   erros=0   pulados=0       1.9s
+   │ fatia 1/1: 119 unidade(s), 446 teste(s); teto por unidade 900s; paralelo 6
+   │ test_drive.Aguardar                          OK     testes=3    falhas=0   erros=0   pulados=0       2.7s
+   │ test_drive.EstadoSoUmPorVez[1de2]            OK     testes=6    falhas=0   erros=0   pulados=0       4.9s
+   │ test_drive.Barreira                          OK     testes=2    falhas=0   erros=0   pulados=0       5.1s
+   │ test_drive.Concluir[2de2]                    OK     testes=5    falhas=0   erros=0   pulados=0       6.7s
+   │ test_drive.Gravacao                          OK     testes=8    falhas=0   erros=0   pulados=1       2.9s
+   │ test_drive.Iniciar                           OK     testes=3    falhas=0   erros=0   pulados=0       1.6s
+   │ test_drive.EstadoSoUmPorVez[2de2]            OK     testes=5    falhas=0   erros=0   pulados=0       7.0s
+   │ test_drive.ParadaResolvida                   OK     testes=1    falhas=0   erros=0   pulados=0       1.5s
+   │ test_drive.Limite                            OK     testes=2    falhas=0   erros=0   pulados=0       2.1s
+   │ test_drive.Concluir[1de2]                    OK     testes=6    falhas=0   erros=0   pulados=0      12.5s
+   │ test_drive.Recusas[1de2]                     OK     testes=7    falhas=0   erros=0   pulados=0       3.0s
+   │ test_drive.ImpressaoDigital                  OK     testes=8    falhas=0   erros=0   pulados=0      11.1s
+   │ test_drive.Proxima[2de3]                     OK     testes=6    falhas=0   erros=0   pulados=0       7.5s
+   │ test_drive.Proxima[3de3]                     OK     testes=6    falhas=0   erros=0   pulados=0       8.1s
+   │ test_drive.Proxima[1de3]                     OK     testes=6    falhas=0   erros=0   pulados=0       8.8s
+   │ test_drive.Recusas[2de2]                     OK     testes=7    falhas=0   erros=0   pulados=0       3.1s
+   │ test_drive.Relatorio                         OK     testes=4    falhas=0   erros=0   pulados=0       3.7s
+   │ test_drive.Retomada[2de2]                    OK     testes=5    falhas=0   erros=0   pulados=0       6.6s
+   │ test_drive.Retomada[1de2]                    OK     testes=5    falhas=0   erros=0   pulados=0       7.3s
+   │ test_drive.Simulacao                         OK     testes=1    falhas=0   erros=0   pulados=0       0.4s
+   │ test_drive.CommitDuranteOGate                OK     testes=7    falhas=0   erros=0   pulados=0      25.5s
+   │ test_drive.SegundoPlano[2de2]                OK     testes=4    falhas=0   erros=0   pulados=0       9.1s
+   │ test_f38_ficha_da_frente.AT001_Etiquetas     OK     testes=2    falhas=0   erros=0   pulados=0       1.8s
    │ test_f38_ficha_da_frente.AT002_ValorForaDaLista OK     testes=2    falhas=0   erros=0   pulados=0       2.0s
    │ test_f38_ficha_da_frente.AT003_PrioridadeEhEtiqueta OK     testes=2    falhas=0   erros=0   pulados=0       1.7s
-   │ test_drive.Verificar[3de3]                   OK     testes=7    falhas=0   erros=0   pulados=0      11.1s
    │ test_f38_ficha_da_frente.AT004_ResumoNoJson  OK     testes=3    falhas=0   erros=0   pulados=0       2.6s
+   │ test_drive.Verificar[3de3]                   OK     testes=7    falhas=0   erros=0   pulados=0      10.8s
    │ test_f38_ficha_da_frente.AT005_FichaNaoEhFase OK     testes=1    falhas=0   erros=0   pulados=0       1.0s
    │ test_f38_ficha_da_frente.AT007_FichaMudouNoMeio OK     testes=1    falhas=0   erros=0   pulados=0       1.6s
-   │ test_drive.Verificar[2de3]                   OK     testes=7    falhas=0   erros=0   pulados=0      14.5s
+   │ test_drive.Verificar[2de3]                   OK     testes=7    falhas=0   erros=0   pulados=0      14.2s
    │ test_f38_ficha_da_frente.AT009_Compatibilidade OK     testes=1    falhas=0   erros=0   pulados=0       1.0s
    │ test_f38_ficha_da_frente.AT008_ComandoFicha  OK     testes=2    falhas=0   erros=0   pulados=0       1.8s
    │ test_f38_ficha_da_frente.AT010_SkillsEMolde  OK     testes=3    falhas=0   erros=0   pulados=0       0.1s
-   │ test_f38_ficha_da_frente.AT006_GravadorUmCommit OK     testes=3    falhas=0   erros=0   pulados=0       4.5s
-   │ test_drive.Verificar[1de3]                   OK     testes=7    falhas=0   erros=0   pulados=0      18.8s
-   │ test_drive.SegundoPlano[1de2]                OK     testes=5    falhas=0   erros=0   pulados=0      28.8s
-   │ test_f62_fatia.AT004_Varredura               OK     testes=3    falhas=0   erros=0   pulados=0       5.2s
-   │ test_f62_fatia.AT001_Incluir                 OK     testes=6    falhas=0   erros=0   pulados=0       8.6s
-   │ test_f62_fatia.AT002_EditarDescartar         OK     testes=6    falhas=0   erros=0   pulados=0      12.0s
-   │ test_f62_fatia.AT005_Leitor                  OK     testes=5    falhas=0   erros=0   pulados=0       6.5s
-   │ test_f62_fatia.AT003_Recusas                 OK     testes=5    falhas=0   erros=0   pulados=0      15.0s
+   │ test_f38_ficha_da_frente.AT006_GravadorUmCommit OK     testes=3    falhas=0   erros=0   pulados=0       4.4s
+   │ test_drive.Verificar[1de3]                   OK     testes=7    falhas=0   erros=0   pulados=0      18.5s
+   │ test_drive.SegundoPlano[1de2]                OK     testes=5    falhas=0   erros=0   pulados=0      28.2s
+   │ test_f62_fatia.AT004_Varredura               OK     testes=3    falhas=0   erros=0   pulados=0       4.9s
+   │ test_f62_fatia.AT001_Incluir                 OK     testes=6    falhas=0   erros=0   pulados=0       8.1s
+   │ test_f62_fatia.AT002_EditarDescartar         OK     testes=6    falhas=0   erros=0   pulados=0      10.7s
+   │ test_f62_fatia.AT005_Leitor                  OK     testes=5    falhas=0   erros=0   pulados=0       5.3s
+   │ test_f62_fatia.AT003_Recusas                 OK     testes=5    falhas=0   erros=0   pulados=0      13.7s
    │ test_f62_fatia.AT010_Docs                    OK     testes=5    falhas=0   erros=0   pulados=0       0.1s
+   │ test_f62_fatia.AT006_EstadoProximoPrompt     OK     testes=8    falhas=0   erros=0   pulados=0       8.6s
    │ test_f62_fatia.AT009_ContinuaIgual           OK     testes=3    falhas=0   erros=0   pulados=0       4.9s
-   │ test_f62_fatia.AT006_EstadoProximoPrompt     OK     testes=8    falhas=0   erros=0   pulados=0       9.5s
-   │ test_f66_abertura.ConferidaEmDia             OK     testes=4    falhas=0   erros=0   pulados=0       2.3s
-   │ test_drive.SelfTest                          OK     testes=3    falhas=0   erros=0   pulados=0      40.6s
-   │ test_f62_fatia.AT007_Reenvio                 OK     testes=6    falhas=0   erros=0   pulados=0      12.3s
-   │ test_f66_abertura.Documentos                 OK     testes=3    falhas=0   erros=0   pulados=0       0.1s
-   │ test_f62_fatia.AT008_Versao                  OK     testes=8    falhas=0   erros=0   pulados=0       9.0s
+   │ test_drive.SelfTest                          OK     testes=3    falhas=0   erros=0   pulados=0      38.0s
+   │ test_f66_abertura.ConferidaEmDia             OK     testes=4    falhas=0   erros=0   pulados=0       2.2s
+   │ test_f62_fatia.AT008_Versao                  OK     testes=8    falhas=0   erros=0   pulados=0       7.9s
+   │ test_f66_abertura.Documentos                 OK     testes=3    falhas=0   erros=0   pulados=0       0.0s
    │ test_f66_abertura.InstrucaoEmTodaSkill       OK     testes=4    falhas=0   erros=0   pulados=0       0.1s
-   │ test_f66_abertura.NaoConferida               OK     testes=1    falhas=0   erros=0   pulados=0       1.5s
-   │ test_f66_abertura.Desligada                  OK     testes=2    falhas=0   erros=0   pulados=0       2.6s
-   │ test_f66_abertura.CopiaDaSkill               OK     testes=6    falhas=0   erros=0   pulados=0       6.3s
-   │ test_f66_abertura.CacheDoDia                 OK     testes=7    falhas=0   erros=0   pulados=0       9.8s
-   │ test_f66_abertura.Desatualizado              OK     testes=5    falhas=0   erros=0   pulados=0       5.2s
-   │ test_f78_cartao.AT004_ProjetoSemFila         OK     testes=2    falhas=0   erros=0   pulados=0       1.3s
-   │ test_f78_cartao.AT001_ComAFila               OK     testes=4    falhas=0   erros=0   pulados=0       4.5s
-   │ test_f78_cartao.AT004_SemFila                OK     testes=1    falhas=0   erros=0   pulados=0       1.0s
-   │ test_f78_cartao.AT002_Tarefa                 OK     testes=3    falhas=0   erros=0   pulados=0       3.4s
+   │ test_f62_fatia.AT007_Reenvio                 OK     testes=6    falhas=0   erros=0   pulados=0      10.8s
+   │ test_f66_abertura.NaoConferida               OK     testes=1    falhas=0   erros=0   pulados=0       1.7s
+   │ test_f66_abertura.Desligada                  OK     testes=2    falhas=0   erros=0   pulados=0       2.7s
+   │ test_f66_abertura.CopiaDaSkill               OK     testes=6    falhas=0   erros=0   pulados=0       5.7s
+   │ test_f66_abertura.Desatualizado              OK     testes=5    falhas=0   erros=0   pulados=0       5.0s
+   │ test_f66_abertura.CacheDoDia                 OK     testes=7    falhas=0   erros=0   pulados=0       9.3s
+   │ test_f78_cartao.AT004_ProjetoSemFila         OK     testes=2    falhas=0   erros=0   pulados=0       1.2s
+   │ test_f78_cartao.AT002_Tarefa                 OK     testes=3    falhas=0   erros=0   pulados=0       3.2s
+   │ test_f78_cartao.AT001_ComAFila               OK     testes=4    falhas=0   erros=0   pulados=0       4.4s
+   │ test_f78_cartao.AT004_SemFila                OK     testes=1    falhas=0   erros=0   pulados=0       0.8s
    │ test_f78_cartao.AT007_Texto                  OK     testes=1    falhas=0   erros=0   pulados=0       1.1s
-   │ test_f78_cartao.AT005_SemLista               OK     testes=1    falhas=0   erros=0   pulados=0       1.8s
+   │ test_f66_abertura.Regressao                  OK     testes=2    falhas=0   erros=0   pulados=0       6.5s
    │ test_f78_cartao.AT009_Textos                 OK     testes=4    falhas=0   erros=0   pulados=0       0.2s
-   │ test_f66_abertura.Regressao                  OK     testes=2    falhas=0   erros=0   pulados=0       6.8s
+   │ test_f78_cartao.AT005_SemLista               OK     testes=1    falhas=0   erros=0   pulados=0       1.8s
    │ test_f78_cartao.AT010_Drive                  OK     testes=1    falhas=0   erros=0   pulados=0       0.9s
    │ test_f78_cartao.AT008_SoLe                   OK     testes=1    falhas=0   erros=0   pulados=0       2.0s
-   │ test_f78_cartao.AT003_Fase                   OK     testes=6    falhas=0   erros=0   pulados=0       7.4s
+   │ test_f78_cartao.AT003_Fase                   OK     testes=6    falhas=0   erros=0   pulados=0       7.0s
    │ test_f66_abertura.NuncaBloqueia              OK     testes=7    falhas=0   erros=0   pulados=0      11.4s
-   │ test_f78_cartao.AT006_ForaDaFrente           OK     testes=4    falhas=0   erros=0   pulados=0       5.5s
-   │ test_f78_s2_palavras_simples.AT002_Silencio  OK     testes=4    falhas=0   erros=0   pulados=0       3.5s
-   │ test_f78_s2_palavras_simples.AT003_CartaoDaTarefa OK     testes=4    falhas=0   erros=0   pulados=0       5.1s
-   │ test_f78_s2_palavras_simples.AT005_DocumentoAntigo OK     testes=4    falhas=0   erros=0   pulados=0       3.9s
+   │ test_f78_cartao.AT006_ForaDaFrente           OK     testes=4    falhas=0   erros=0   pulados=0       5.2s
+   │ test_f78_s2_palavras_simples.AT002_Silencio  OK     testes=4    falhas=0   erros=0   pulados=0       3.2s
+   │ test_f78_s2_palavras_simples.AT005_DocumentoAntigo OK     testes=4    falhas=0   erros=0   pulados=0       3.8s
+   │ test_f78_s2_palavras_simples.AT004_TextoSimples OK     testes=2    falhas=0   erros=0   pulados=0       4.9s
    │ test_f78_s2_palavras_simples.AT009_Textos    OK     testes=3    falhas=0   erros=0   pulados=0       0.1s
-   │ test_f78_s2_palavras_simples.AT001_CartaoNaAbertura OK     testes=3    falhas=0   erros=0   pulados=0       8.1s
-   │ test_f78_s2_palavras_simples.AT004_TextoSimples OK     testes=2    falhas=0   erros=0   pulados=0       5.1s
+   │ test_f78_s2_palavras_simples.AT003_CartaoDaTarefa OK     testes=5    falhas=0   erros=0   pulados=0       6.2s
+   │ test_f78_s2_palavras_simples.AT001_CartaoNaAbertura OK     testes=3    falhas=0   erros=0   pulados=0       7.8s
    │ test_f88_s2_classe_condicionais.AT002Lint    OK     testes=3    falhas=0   erros=0   pulados=0       0.3s
-   │ test_f78_s2_palavras_simples.AT008_DadoESoLeitura OK     testes=2    falhas=0   erros=0   pulados=0       3.0s
-   │ test_f78_s2_palavras_simples.AT010_NadaQuebra OK     testes=3    falhas=0   erros=0   pulados=0       2.1s
+   │ test_f78_s2_palavras_simples.AT010_NadaQuebra OK     testes=4    falhas=0   erros=0   pulados=0       2.3s
+   │ test_f78_s2_palavras_simples.AT008_DadoESoLeitura OK     testes=2    falhas=0   erros=0   pulados=0       2.9s
    │ test_f88_s2_classe_condicionais.AT004Eval    OK     testes=1    falhas=0   erros=0   pulados=0       0.3s
    │ test_f88_s2_classe_condicionais.AT005Custo   OK     testes=1    falhas=0   erros=0   pulados=0       0.9s
    │ test_f88_s2_classe_condicionais.AT006Templates OK     testes=3    falhas=0   erros=0   pulados=0       0.8s
-   │ test_f88_s2_classe_condicionais.AT007Molde   OK     testes=2    falhas=0   erros=0   pulados=0       0.2s
+   │ test_f88_s2_classe_condicionais.AT007Molde   OK     testes=2    falhas=0   erros=0   pulados=0       0.1s
    │ test_f88_s2_classe_condicionais.AT008Loop    OK     testes=3    falhas=0   erros=0   pulados=0       1.2s
    │ test_f88_s2_classe_condicionais.AT009Seguir  OK     testes=1    falhas=0   erros=0   pulados=0       0.4s
    │ test_f88_s2_classe_condicionais.AT010Cerca   OK     testes=3    falhas=0   erros=0   pulados=0       1.8s
    │ test_f88_s3_interfaces_recuperacao.AT001Templates OK     testes=2    falhas=0   erros=0   pulados=0       0.1s
-   │ test_f78_s2_palavras_simples.AT006_Reprova   OK     testes=5    falhas=0   erros=0   pulados=0      10.4s
-   │ test_f88_s3_interfaces_recuperacao.AT002Efeito[1de2] OK     testes=5    falhas=0   erros=0   pulados=0       0.9s
-   │ test_f88_s3_interfaces_recuperacao.AT002Efeito[2de2] OK     testes=5    falhas=0   erros=0   pulados=0       0.9s
-   │ test_f88_s3_interfaces_recuperacao.AT003Linha OK     testes=2    falhas=0   erros=0   pulados=0       0.8s
-   │ test_f88_s3_interfaces_recuperacao.AT004Interfaces OK     testes=3    falhas=0   erros=0   pulados=0       1.3s
-   │ test_f88_s2_classe_condicionais.AT001Lint    OK     testes=2    falhas=0   erros=0   pulados=0       8.8s
+   │ test_f78_s2_palavras_simples.AT006_Reprova   OK     testes=8    falhas=0   erros=0   pulados=0      11.6s
+   │ test_f88_s3_interfaces_recuperacao.AT002Efeito[1de2] OK     testes=5    falhas=0   erros=0   pulados=0       1.0s
+   │ test_f88_s3_interfaces_recuperacao.AT003Linha OK     testes=2    falhas=0   erros=0   pulados=0       0.9s
+   │ test_f88_s3_interfaces_recuperacao.AT002Efeito[2de2] OK     testes=5    falhas=0   erros=0   pulados=0       1.0s
+   │ test_f88_s2_classe_condicionais.AT001Lint    OK     testes=2    falhas=0   erros=0   pulados=0       8.6s
+   │ test_f88_s3_interfaces_recuperacao.AT004Interfaces OK     testes=3    falhas=0   erros=0   pulados=0       1.1s
    │ test_f88_s3_interfaces_recuperacao.AT006Cerca OK     testes=3    falhas=0   erros=0   pulados=0       0.9s
    │ test_f88_s3_interfaces_recuperacao.AT007Skill OK     testes=2    falhas=0   erros=0   pulados=0       0.1s
-   │ test_f88_s2_classe_condicionais.AT008Revisao OK     testes=4    falhas=0   erros=0   pulados=0       6.8s
+   │ test_f88_s2_classe_condicionais.AT008Revisao OK     testes=4    falhas=0   erros=0   pulados=0       6.7s
    │ test_f88_s3_interfaces_recuperacao.AT008Sondagem OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
    │ test_f88_s3_interfaces_recuperacao.AT009Drive OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
-   │ test_f88_s3_interfaces_recuperacao.AT010Ledger OK     testes=1    falhas=0   erros=0   pulados=0       0.2s
+   │ test_f88_s3_interfaces_recuperacao.AT010Ledger OK     testes=1    falhas=0   erros=0   pulados=0       0.3s
    │ test_f88_s3_interfaces_recuperacao.AT010NotaWeb OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
    │ test_f88_s3_interfaces_recuperacao.AT010Loop OK     testes=1    falhas=0   erros=0   pulados=0       0.4s
-   │ test_fluxo.Estado                            OK     testes=1    falhas=0   erros=0   pulados=0       0.7s
+   │ test_f78_s2_palavras_simples.AT007_Consertos OK     testes=4    falhas=0   erros=0   pulados=0      14.3s
    │ test_fluxo.Fragmentos                        OK     testes=2    falhas=0   erros=0   pulados=0       0.1s
-   │ test_f78_s2_palavras_simples.AT007_Consertos OK     testes=4    falhas=0   erros=0   pulados=0      14.5s
-   │ test_fluxo.Despachar                         OK     testes=8    falhas=0   erros=0   pulados=0       1.4s
-   │ test_fluxo.LoopF10[1de2]                     OK     testes=6    falhas=0   erros=0   pulados=0       0.7s
+   │ test_fluxo.Estado                            OK     testes=1    falhas=0   erros=0   pulados=0       0.8s
+   │ test_fluxo.LoopF10[1de2]                     OK     testes=6    falhas=0   erros=0   pulados=0       0.8s
    │ test_fluxo.LoopF10[2de2]                     OK     testes=6    falhas=0   erros=0   pulados=0       0.6s
-   │ test_fluxo.Loop[2de2]                        OK     testes=6    falhas=0   erros=0   pulados=0       1.2s
+   │ test_fluxo.Despachar                         OK     testes=8    falhas=0   erros=0   pulados=0       1.5s
    │ test_fluxo.ReviewDesign                      OK     testes=7    falhas=0   erros=0   pulados=0       1.1s
+   │ test_fluxo.Loop[2de2]                        OK     testes=6    falhas=0   erros=0   pulados=0       1.3s
    │ test_fluxo.SeguirDoDrive                     OK     testes=4    falhas=0   erros=0   pulados=0       1.0s
-   │ test_fluxo.Loop[1de2]                        OK     testes=7    falhas=0   erros=0   pulados=0       2.7s
+   │ test_fluxo.Loop[1de2]                        OK     testes=7    falhas=0   erros=0   pulados=0       2.6s
    │ test_fluxo.Seguir[1de2]                      OK     testes=5    falhas=0   erros=0   pulados=0       2.2s
    │ test_fluxo.Slots                             OK     testes=1    falhas=0   erros=0   pulados=0       0.1s
    │ test_fluxo.Subsecao                          OK     testes=2    falhas=0   erros=0   pulados=0       0.1s
    │ test_fluxo.TextoDoPorte                      OK     testes=5    falhas=0   erros=0   pulados=0       0.1s
-   │ test_fluxo.UsoESemPython                     OK     testes=2    falhas=0   erros=0   pulados=0       0.2s
-   │ test_f88_s3_interfaces_recuperacao.AT007Gerado OK     testes=1    falhas=0   erros=0   pulados=0       6.6s
+   │ test_fluxo.UsoESemPython                     OK     testes=2    falhas=0   erros=0   pulados=0       0.1s
+   │ test_f88_s3_interfaces_recuperacao.AT007Gerado OK     testes=1    falhas=0   erros=0   pulados=0       6.9s
    │ test_fluxo.Seguir[2de2]                      OK     testes=5    falhas=0   erros=0   pulados=0       3.4s
-   │ test_f88_s2_classe_condicionais.AT003Equivalencia OK     testes=2    falhas=0   erros=0   pulados=0      17.4s
-   │ test_fluxo.SelfTest                          OK     testes=2    falhas=0   erros=0   pulados=0      12.0s
-   │ test_f88_s3_interfaces_recuperacao.AT005Continua OK     testes=5    falhas=0   erros=0   pulados=0      20.0s
-   │ total: 119 unidade(s), 441 teste(s): 0 falha(s), 0 erro(s), 1 pulado(s) em 109.5s
+   │ test_f88_s2_classe_condicionais.AT003Equivalencia OK     testes=2    falhas=0   erros=0   pulados=0      17.5s
+   │ test_fluxo.SelfTest                          OK     testes=2    falhas=0   erros=0   pulados=0      13.0s
+   │ test_f88_s3_interfaces_recuperacao.AT005Continua OK     testes=5    falhas=0   erros=0   pulados=0      20.2s
+   │ total: 119 unidade(s), 446 teste(s): 0 falha(s), 0 erro(s), 1 pulado(s) em 103.9s
    │ RESULTADO: VERDE
 ✅ GATE VERDE (test) — pass_when: 'exit 0' satisfeito (rc=0).
 RESULTADO: VERDE

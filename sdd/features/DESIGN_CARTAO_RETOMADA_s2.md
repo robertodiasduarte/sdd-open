@@ -366,6 +366,7 @@ N.A. — comando local, sem serviço.
 |---------|------|--------|---------|
 | 1.0 | 2027-01-02 | design-agent | Initial version |
 | 1.1 | 2027-01-02 | build-agent | #10 ganha o DEFINE de exemplo; #17 troca `test_f66_abertura.py`, que passou sem mudança, por `test_design_lint.py` |
+| 1.2 | 2027-01-02 | build-agent | avaliação, raio de impacto e revisões: as 2 linhas da tarefa também na resposta que termina com tarefa pendente; número da tarefa é o da 1ª pendente; formas do rótulo e do campo listadas no código (INV-005); `sdd-iterate` 2.2.5 |
 
 ---
 

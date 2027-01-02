@@ -4,7 +4,7 @@ FFF
 FAIL: test_f78s2_at007_aberta_antes_da_encerrada_na_mesma_branch (test_f78_s2_palavras_simples.AT007_Consertos)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 384, in test_f78s2_at007_aberta_antes_da_encerrada_na_mesma_branch
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 421, in test_f78s2_at007_aberta_antes_da_encerrada_na_mesma_branch
     self.assertEqual(self.linha(self.cartao()[0], "Frente"), "Blog (F2)")
 AssertionError: 'Loja (F1)' != 'Blog (F2)'
 - Loja (F1)
@@ -15,7 +15,7 @@ AssertionError: 'Loja (F1)' != 'Blog (F2)'
 FAIL: test_f78s2_at007_fatia_sem_depois_de (test_f78_s2_palavras_simples.AT007_Consertos)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 368, in test_f78s2_at007_fatia_sem_depois_de
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 405, in test_f78s2_at007_fatia_sem_depois_de
     self.assertEqual(self.linha(self.cartao()[0], "Fatia"), "s2, Agenda: publicar na data marcada")
 AssertionError: 's2, Agenda: publicar na data marcada · depois de s1' != 's2, Agenda: publicar na data marcada'
 - s2, Agenda: publicar na data marcada · depois de s1
@@ -27,7 +27,7 @@ AssertionError: 's2, Agenda: publicar na data marcada · depois de s1' != 's2, A
 FAIL: test_f78s2_at007_fila_ficha_e_fatias_ilegiveis (test_f78_s2_palavras_simples.AT007_Consertos) [sdd/ROADMAP.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 399, in test_f78s2_at007_fila_ficha_e_fatias_ilegiveis
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 436, in test_f78s2_at007_fila_ficha_e_fatias_ilegiveis
     self.assertEqual(self.linha(self.cartao()[0], "Aviso"), aviso)
   File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
     self.assertEqual(len(achadas), 1, linhas)
@@ -37,7 +37,7 @@ AssertionError: 0 != 1 : ['Frente: Blog (F2)', 'Para quê: Publicar posts com OB
 FAIL: test_f78s2_at007_fila_ficha_e_fatias_ilegiveis (test_f78_s2_palavras_simples.AT007_Consertos) [sdd/frentes/F2.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 399, in test_f78s2_at007_fila_ficha_e_fatias_ilegiveis
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 436, in test_f78s2_at007_fila_ficha_e_fatias_ilegiveis
     self.assertEqual(self.linha(self.cartao()[0], "Aviso"), aviso)
   File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
     self.assertEqual(len(achadas), 1, linhas)
@@ -47,7 +47,7 @@ AssertionError: 0 != 1 : ['Frente: Blog (F2)', 'Para quê: **Em palavras simples
 FAIL: test_f78s2_at007_fila_ficha_e_fatias_ilegiveis (test_f78_s2_palavras_simples.AT007_Consertos) [sdd/fatias/F2.md]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 399, in test_f78s2_at007_fila_ficha_e_fatias_ilegiveis
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 436, in test_f78s2_at007_fila_ficha_e_fatias_ilegiveis
     self.assertEqual(self.linha(self.cartao()[0], "Aviso"), aviso)
   File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
     self.assertEqual(len(achadas), 1, linhas)
@@ -57,7 +57,7 @@ AssertionError: 0 != 1 : ['Frente: Blog (F2)', 'Para quê: **Em palavras simples
 FAIL: test_f78s2_at007_frente_encerrada_ou_descartada (test_f78_s2_palavras_simples.AT007_Consertos)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 379, in test_f78s2_at007_frente_encerrada_ou_descartada
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 416, in test_f78s2_at007_frente_encerrada_ou_descartada
     self.assertEqual(self.linha(itens, "Fase"), "frente " + tipo)
 AssertionError: 'ainda não começou' != 'frente encerrada'
 - ainda não começou
@@ -65,7 +65,7 @@ AssertionError: 'ainda não começou' != 'frente encerrada'
 
 
 ----------------------------------------------------------------------
-Ran 4 tests in 8.177s
+Ran 4 tests in 4.508s
 
 FAILED (failures=6)
 [exit=1]

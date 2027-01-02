@@ -4,7 +4,7 @@ FF
 FAIL: test_f78s2_at004_cento_e_sessenta_sai_inteiro (test_f78_s2_palavras_simples.AT004_TextoSimples)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 229, in test_f78s2_at004_cento_e_sessenta_sai_inteiro
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 235, in test_f78s2_at004_cento_e_sessenta_sai_inteiro
     self.assertEqual(self.linha(itens, "Para quê"), cheio)
   File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
     self.assertEqual(len(achadas), 1, linhas)
@@ -14,14 +14,14 @@ AssertionError: 0 != 1 : []
 FAIL: test_f78s2_at004_define_acima_da_fatia (test_f78_s2_palavras_simples.AT004_TextoSimples)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 217, in test_f78s2_at004_define_acima_da_fatia
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 223, in test_f78s2_at004_define_acima_da_fatia
     self.assertEqual(self.linha(self.auto(), "Fatia"), "s1: Escrever e publicar sem ajuda.")
   File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
     self.assertEqual(len(achadas), 1, linhas)
 AssertionError: 0 != 1 : []
 
 ----------------------------------------------------------------------
-Ran 2 tests in 1.814s
+Ran 2 tests in 1.057s
 
 FAILED (failures=2)
 [exit=1]

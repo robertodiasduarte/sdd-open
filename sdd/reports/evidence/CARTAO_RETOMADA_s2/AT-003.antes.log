@@ -1,11 +1,24 @@
 $ cd tests && python3 -B -m unittest -k test_f78s2_at003 test_f78_s2_palavras_simples
-F.FF
+F.FFF
 ======================================================================
 FAIL: test_f78s2_at003_feature_pedida (test_f78_s2_palavras_simples.AT003_CartaoDaTarefa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 192, in test_f78s2_at003_feature_pedida
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 198, in test_f78s2_at003_feature_pedida
     self.assertTrue(self.da_tarefa("--feature", "F2_BLOG")[0].startswith("Tarefa 2 de 5: "))
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 94, in da_tarefa
+    self.assertEqual(saiu, rc, out + err)
+AssertionError: 64 != 0 : 🛑 cartao: opção desconhecida: --tarefa
+RESULTADO: ERRO DE USO
+→ bash sdd/bin/cartao.sh -h mostra o uso.
+
+
+======================================================================
+FAIL: test_f78s2_at003_prontas_fora_de_ordem (test_f78_s2_palavras_simples.AT003_CartaoDaTarefa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 186, in test_f78s2_at003_prontas_fora_de_ordem
+    self.assertEqual(self.da_tarefa()[0], "Tarefa 2 de 5: " + TEXTOS[2][0])
   File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 94, in da_tarefa
     self.assertEqual(saiu, rc, out + err)
 AssertionError: 64 != 0 : 🛑 cartao: opção desconhecida: --tarefa
@@ -30,7 +43,7 @@ RESULTADO: ERRO DE USO
 FAIL: test_f78s2_at003_todas_prontas_e_sem_lista (test_f78_s2_palavras_simples.AT003_CartaoDaTarefa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 185, in test_f78s2_at003_todas_prontas_e_sem_lista
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 191, in test_f78s2_at003_todas_prontas_e_sem_lista
     self.assertEqual(self.da_tarefa(), ["5 de 5 tarefas prontas; falta o teste final e o relatório do build"])
   File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 94, in da_tarefa
     self.assertEqual(saiu, rc, out + err)
@@ -40,7 +53,7 @@ RESULTADO: ERRO DE USO
 
 
 ----------------------------------------------------------------------
-Ran 4 tests in 4.389s
+Ran 5 tests in 2.852s
 
-FAILED (failures=3)
+FAILED (failures=4)
 [exit=1]

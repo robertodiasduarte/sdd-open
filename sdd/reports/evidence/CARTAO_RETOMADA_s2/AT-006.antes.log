@@ -1,10 +1,45 @@
 $ cd tests && python3 -B -m unittest -k test_f78s2_at006 test_f78_s2_palavras_simples
-FFFF
+FEFEFFF
+======================================================================
+ERROR: test_f78s2_at006_continuacao_da_frase (test_f78_s2_palavras_simples.AT006_Reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 316, in test_f78s2_at006_continuacao_da_frase
+    m = modulo("simples")
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 65, in modulo
+    spec.loader.exec_module(m)
+  File "<frozen importlib._bootstrap_external>", line 846, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 982, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1039, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<raiz>/sdd/bin/simples.py'
+
+======================================================================
+ERROR: test_f78s2_at006_formas_do_rotulo (test_f78_s2_palavras_simples.AT006_Reprova)
+INV-005: as formas do rótulo do DEFINE (lista em simples.py). As lidas reprovam vazias; as outras não são o campo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 304, in test_f78s2_at006_formas_do_rotulo
+    m = modulo("simples")
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 65, in modulo
+    spec.loader.exec_module(m)
+  File "<frozen importlib._bootstrap_external>", line 846, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 982, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1039, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<raiz>/sdd/bin/simples.py'
+
+======================================================================
+FAIL: test_f78s2_at006_a_dica_da_fila_traz_o_texto_simples (test_f78_s2_palavras_simples.AT006_Reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 378, in test_f78s2_at006_a_dica_da_fila_traz_o_texto_simples
+    self.assertIn("--simples", out + err)
+AssertionError: '--simples' not found in 'a frente F1 não tem fatias (nem ledger de fatia, nem sdd/fatias/F1.md em origin/main).\n→ para planejar uma: bash sdd/bin/roadmap-gravar.sh fatia F1 --nome "…" --entrega "…" (a skill sdd-roadmap conduz).\nRESULTADO: NADA A FAZER\n'
+
 ======================================================================
 FAIL: test_f78s2_at006_define (test_f78_s2_palavras_simples.AT006_Reprova) []
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 290, in test_f78s2_at006_define
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 296, in test_f78s2_at006_define
     self.assertIn(motivo, out)
 AssertionError: 'vazi' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<raiz>/sdd/bin/simples.py': [Errno 2] No such file or directory\n"
 
@@ -12,7 +47,7 @@ AssertionError: 'vazi' not found in "/Library/Developer/CommandLineTools/usr/bin
 FAIL: test_f78s2_at006_define (test_f78_s2_palavras_simples.AT006_Reprova) [—]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 290, in test_f78s2_at006_define
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 296, in test_f78s2_at006_define
     self.assertIn(motivo, out)
 AssertionError: 'vazi' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<raiz>/sdd/bin/simples.py': [Errno 2] No such file or directory\n"
 
@@ -20,7 +55,7 @@ AssertionError: 'vazi' not found in "/Library/Developer/CommandLineTools/usr/bin
 FAIL: test_f78s2_at006_define (test_f78_s2_palavras_simples.AT006_Reprova) [{o que muda para a p]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 290, in test_f78s2_at006_define
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 296, in test_f78s2_at006_define
     self.assertIn(motivo, out)
 AssertionError: 'molde' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<raiz>/sdd/bin/simples.py': [Errno 2] No such file or directory\n"
 
@@ -28,7 +63,7 @@ AssertionError: 'molde' not found in "/Library/Developer/CommandLineTools/usr/bi
 FAIL: test_f78s2_at006_define (test_f78_s2_palavras_simples.AT006_Reprova) [Entregar {o que muda]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 290, in test_f78s2_at006_define
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 296, in test_f78s2_at006_define
     self.assertIn(motivo, out)
 AssertionError: 'molde' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<raiz>/sdd/bin/simples.py': [Errno 2] No such file or directory\n"
 
@@ -36,7 +71,7 @@ AssertionError: 'molde' not found in "/Library/Developer/CommandLineTools/usr/bi
 FAIL: test_f78s2_at006_define (test_f78_s2_palavras_simples.AT006_Reprova) [aaaaaaaaaaaaaaaaaaaa]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 290, in test_f78s2_at006_define
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 296, in test_f78s2_at006_define
     self.assertIn(motivo, out)
 AssertionError: '161' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<raiz>/sdd/bin/simples.py': [Errno 2] No such file or directory\n"
 
@@ -44,7 +79,7 @@ AssertionError: '161' not found in "/Library/Developer/CommandLineTools/usr/bin/
 FAIL: test_f78s2_at006_define (test_f78_s2_palavras_simples.AT006_Reprova)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 294, in test_f78s2_at006_define
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 300, in test_f78s2_at006_define
     self.assertEqual(self.py("simples.py", *args)[0], 64)
 AssertionError: 2 != 64
 
@@ -52,7 +87,7 @@ AssertionError: 2 != 64
 FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [vazi]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 304, in test_f78s2_at006_design
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 335, in test_f78s2_at006_design
     self.assertEqual(rc, 1, out)
 AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 
@@ -61,7 +96,7 @@ AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [vazi]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 304, in test_f78s2_at006_design
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 335, in test_f78s2_at006_design
     self.assertEqual(rc, 1, out)
 AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 
@@ -70,7 +105,7 @@ AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [molde]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 306, in test_f78s2_at006_design
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 337, in test_f78s2_at006_design
     self.assertTrue(achado, out)
 AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: linha 35: placeholder do template sem preencher: {o que muda para a pessoa}
 RESULTADO: VERMELHO
@@ -81,7 +116,7 @@ RESULTADO: VERMELHO
 FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [molde]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 306, in test_f78s2_at006_design
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 337, in test_f78s2_at006_design
     self.assertTrue(achado, out)
 AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: linha 35: placeholder do template sem preencher: {o que muda para a pessoa}
 RESULTADO: VERMELHO
@@ -92,7 +127,7 @@ RESULTADO: VERMELHO
 FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [161]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 304, in test_f78s2_at006_design
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 335, in test_f78s2_at006_design
     self.assertEqual(rc, 1, out)
 AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 
@@ -101,7 +136,7 @@ AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [vazi]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 304, in test_f78s2_at006_design
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 335, in test_f78s2_at006_design
     self.assertEqual(rc, 1, out)
 AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 
@@ -110,7 +145,7 @@ AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [vazi]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 304, in test_f78s2_at006_design
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 335, in test_f78s2_at006_design
     self.assertEqual(rc, 1, out)
 AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 
@@ -119,7 +154,7 @@ AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [molde]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 306, in test_f78s2_at006_design
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 337, in test_f78s2_at006_design
     self.assertTrue(achado, out)
 AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: linha 35: placeholder do template sem preencher: {o que muda para a pessoa}
 RESULTADO: VERMELHO
@@ -130,7 +165,7 @@ RESULTADO: VERMELHO
 FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [molde]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 306, in test_f78s2_at006_design
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 337, in test_f78s2_at006_design
     self.assertTrue(achado, out)
 AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: linha 35: placeholder do template sem preencher: {o que muda para a pessoa}
 RESULTADO: VERMELHO
@@ -141,7 +176,7 @@ RESULTADO: VERMELHO
 FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [161]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 304, in test_f78s2_at006_design
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 335, in test_f78s2_at006_design
     self.assertEqual(rc, 1, out)
 AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 
@@ -150,7 +185,7 @@ AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [4]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 304, in test_f78s2_at006_design
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 335, in test_f78s2_at006_design
     self.assertEqual(rc, 1, out)
 AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 
@@ -159,7 +194,7 @@ AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [9]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 304, in test_f78s2_at006_design
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 335, in test_f78s2_at006_design
     self.assertEqual(rc, 1, out)
 AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 
@@ -168,7 +203,7 @@ AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [#]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 304, in test_f78s2_at006_design
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 335, in test_f78s2_at006_design
     self.assertEqual(rc, 1, out)
 AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 
@@ -177,7 +212,7 @@ AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [tabela]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 304, in test_f78s2_at006_design
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 335, in test_f78s2_at006_design
     self.assertEqual(rc, 1, out)
 AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 
@@ -186,7 +221,7 @@ AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
 FAIL: test_f78s2_at006_gravador_fatia_nova (test_f78_s2_palavras_simples.AT006_Reprova)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 330, in test_f78s2_at006_gravador_fatia_nova
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 361, in test_f78s2_at006_gravador_fatia_nova
     self.assertEqual(rc, 64, out)
 AssertionError: 0 != 64 : ENVIADO: c7fc9fe na origin/main (roadmap: fatia F2 s3)
 → nas outras pastas, git fetch origin para ver a fila nova.
@@ -197,7 +232,7 @@ RESULTADO: OK
 FAIL: test_f78s2_at006_gravador_frente_nova (test_f78_s2_palavras_simples.AT006_Reprova) []
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 317, in test_f78s2_at006_gravador_frente_nova
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 348, in test_f78s2_at006_gravador_frente_nova
     self.assertEqual(rc, 2, out)
 AssertionError: 0 != 2 : CODIGO: F3
 ENVIADO: 31a09ea na origin/main (roadmap: incluir F3)
@@ -209,7 +244,7 @@ RESULTADO: OK
 FAIL: test_f78s2_at006_gravador_frente_nova (test_f78_s2_palavras_simples.AT006_Reprova) [—]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 318, in test_f78s2_at006_gravador_frente_nova
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 349, in test_f78s2_at006_gravador_frente_nova
     self.assertIn(motivo, out)
 AssertionError: 'vazi' not found in '🛑 ERRO · sdd/ROADMAP.md, linha 17: a feature F3_X já está na frente F3.\n    → uma feature pertence a uma frente só.\n\n1 erro\n🛑 roadmap-gravar: a fila ficaria inválida; nada foi enviado\n→ corrija o pedido (os erros acima dizem a linha).\nRESULTADO: REPROVOU\n'
 
@@ -217,7 +252,7 @@ AssertionError: 'vazi' not found in '🛑 ERRO · sdd/ROADMAP.md, linha 17: a fe
 FAIL: test_f78s2_at006_gravador_frente_nova (test_f78_s2_palavras_simples.AT006_Reprova) [{o que muda para a p]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 318, in test_f78s2_at006_gravador_frente_nova
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 349, in test_f78s2_at006_gravador_frente_nova
     self.assertIn(motivo, out)
 AssertionError: 'molde' not found in '🛑 ERRO · sdd/ROADMAP.md, linha 17: a feature F3_X já está na frente F3.\n    → uma feature pertence a uma frente só.\n\n1 erro\n🛑 roadmap-gravar: a fila ficaria inválida; nada foi enviado\n→ corrija o pedido (os erros acima dizem a linha).\nRESULTADO: REPROVOU\n'
 
@@ -225,7 +260,7 @@ AssertionError: 'molde' not found in '🛑 ERRO · sdd/ROADMAP.md, linha 17: a f
 FAIL: test_f78s2_at006_gravador_frente_nova (test_f78_s2_palavras_simples.AT006_Reprova) [Entregar {o que muda]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 318, in test_f78s2_at006_gravador_frente_nova
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 349, in test_f78s2_at006_gravador_frente_nova
     self.assertIn(motivo, out)
 AssertionError: 'molde' not found in '🛑 ERRO · sdd/ROADMAP.md, linha 17: a feature F3_X já está na frente F3.\n    → uma feature pertence a uma frente só.\n\n1 erro\n🛑 roadmap-gravar: a fila ficaria inválida; nada foi enviado\n→ corrija o pedido (os erros acima dizem a linha).\nRESULTADO: REPROVOU\n'
 
@@ -233,7 +268,7 @@ AssertionError: 'molde' not found in '🛑 ERRO · sdd/ROADMAP.md, linha 17: a f
 FAIL: test_f78s2_at006_gravador_frente_nova (test_f78_s2_palavras_simples.AT006_Reprova) [aaaaaaaaaaaaaaaaaaaa]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 318, in test_f78s2_at006_gravador_frente_nova
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 349, in test_f78s2_at006_gravador_frente_nova
     self.assertIn(motivo, out)
 AssertionError: '161' not found in '🛑 ERRO · sdd/ROADMAP.md, linha 17: a feature F3_X já está na frente F3.\n    → uma feature pertence a uma frente só.\n\n1 erro\n🛑 roadmap-gravar: a fila ficaria inválida; nada foi enviado\n→ corrija o pedido (os erros acima dizem a linha).\nRESULTADO: REPROVOU\n'
 
@@ -241,7 +276,7 @@ AssertionError: '161' not found in '🛑 ERRO · sdd/ROADMAP.md, linha 17: a fea
 FAIL: test_f78s2_at006_gravador_frente_nova (test_f78_s2_palavras_simples.AT006_Reprova)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 320, in test_f78s2_at006_gravador_frente_nova
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 351, in test_f78s2_at006_gravador_frente_nova
     self.assertEqual(self.git(self.bare, "rev-parse", "main"), antes)
 AssertionError: '31a09ea3aceb6d406ff760f070c3edc4975124ce\n' != '0ba458be22db7ac2d0c82639383d742025275c5e\n'
 - 31a09ea3aceb6d406ff760f070c3edc4975124ce
@@ -252,12 +287,12 @@ AssertionError: '31a09ea3aceb6d406ff760f070c3edc4975124ce\n' != '0ba458be22db7ac
 FAIL: test_f78s2_at006_o_que_ja_existe_so_avisa (test_f78_s2_palavras_simples.AT006_Reprova)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 348, in test_f78s2_at006_o_que_ja_existe_so_avisa
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 385, in test_f78s2_at006_o_que_ja_existe_so_avisa
     self.assertRegex(out, r"⚠️ .*Objetivo.*160")
 AssertionError: Regex didn't match: '⚠️ .*Objetivo.*160' not found in 'ENVIADO: 9a94835 na origin/main (roadmap: ficha F2)\n→ nas outras pastas, git fetch origin para ver a fila nova.\nRESULTADO: OK\n'
 
 ----------------------------------------------------------------------
-Ran 5 tests in 9.485s
+Ran 8 tests in 6.394s
 
-FAILED (failures=28)
+FAILED (failures=29, errors=2)
 [exit=1]

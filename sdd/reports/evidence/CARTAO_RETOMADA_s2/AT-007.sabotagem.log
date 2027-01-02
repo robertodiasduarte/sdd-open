@@ -1,9 +1,12 @@
+$ cd tests && /usr/bin/python3 -B -m unittest -k test_f78s2_at007 test_f78_s2_palavras_simples
+# sabotagem: sdd/bin/cartao.sh: «DECISAO_DA_FRENTE = FRENTE[3] if FRENTE else ""» → «DECISAO_DA_FRENTE = ""» (cópia de HEAD b5dac493)
+# sem a sabotagem: exit 0
 ...F
 ======================================================================
 FAIL: test_f78s2_at007_frente_encerrada_ou_descartada (test_f78_s2_palavras_simples.AT007_Consertos)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copia>/tests/test_f78_s2_palavras_simples.py", line 377, in test_f78s2_at007_frente_encerrada_ou_descartada
+  File "<tmp>", line 416, in test_f78s2_at007_frente_encerrada_ou_descartada
     self.assertEqual(self.linha(itens, "Fase"), "frente " + tipo)
 AssertionError: 'ainda não começou' != 'frente encerrada'
 - ainda não começou
@@ -11,6 +14,7 @@ AssertionError: 'ainda não começou' != 'frente encerrada'
 
 
 ----------------------------------------------------------------------
-Ran 4 tests in 9.242s
+Ran 4 tests in 6.989s
 
 FAILED (failures=1)
+[exit=1]

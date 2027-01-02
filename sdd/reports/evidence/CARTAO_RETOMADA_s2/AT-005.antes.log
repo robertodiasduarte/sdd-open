@@ -4,7 +4,7 @@ FFE.
 ERROR: test_f78s2_at005_documentos_do_repositorio (test_f78_s2_palavras_simples.AT005_DocumentoAntigo)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 262, in test_f78s2_at005_documentos_do_repositorio
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 268, in test_f78s2_at005_documentos_do_repositorio
     lint, simples = modulo("design-lint"), modulo("simples")
   File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 65, in modulo
     spec.loader.exec_module(m)
@@ -17,7 +17,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '<raiz>/sdd/bin/simples.
 FAIL: test_f78s2_at005_cartao_usa_o_texto_tecnico (test_f78_s2_palavras_simples.AT005_DocumentoAntigo)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 242, in test_f78s2_at005_cartao_usa_o_texto_tecnico
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 248, in test_f78s2_at005_cartao_usa_o_texto_tecnico
     self.assertEqual(self.linha(itens, "Fatia"), "s1, Editor: escrever e publicar um post")
   File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
     self.assertEqual(len(achadas), 1, linhas)
@@ -27,12 +27,12 @@ AssertionError: 0 != 1 : []
 FAIL: test_f78s2_at005_conferencia_so_avisa (test_f78_s2_palavras_simples.AT005_DocumentoAntigo)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 250, in test_f78s2_at005_conferencia_so_avisa
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 256, in test_f78s2_at005_conferencia_so_avisa
     self.assertRegex(out, r"⚠️ .*Tarefas em palavras simples.*não reprova")
 AssertionError: Regex didn't match: '⚠️ .*Tarefas em palavras simples.*não reprova' not found in '✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido\n'
 
 ----------------------------------------------------------------------
-Ran 4 tests in 2.687s
+Ran 4 tests in 1.499s
 
 FAILED (failures=2, errors=1)
 [exit=1]
