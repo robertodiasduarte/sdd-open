@@ -1,0 +1,22 @@
+feature_id: SDD_EVAL_REVIEW
+feature_codigo: F106.1
+slice_id: s4
+data: 2027-01-02
+estado: parcial
+veredito: CONCERNS
+waived: null
+dod: "AT-001 a AT-010 com teste e o antes gravado; 5 de 5 sabotagens pegas; Verify Gate da s4 exit 0 com a main junta; 4 medidas guardadas com o placar refeito, e só a que misturou dois modelos mudou; revisão externa do código em 2 rodadas, a última sem achado que proceda"
+descricao: "roteiro curto, só para quem mantém o pacote, para medir e escolher os modelos da revisão externa: 9 passos, com um OK para gastar, um para a tabela dos alunos e um para a troca no computador. O programa avisa quando o nome do modelo é genérico, para o nome cujo modelo mudou no meio da medida e não recomenda ninguém nesse caso. Prova editada à mão com valor de outro tipo é acusada pelo item e pelo campo. Nenhum modelo configurado muda"
+deploy: no-op
+trilha: completa
+review_externo: "sdd/reports/reviews/EXTERNAL_REVIEW_20270102-083603 sha256=52662814e10ed75e7fed2615c0b3e6d81c595a2e528b4ba6b7e2374f499e1156 diversidade=vendor"
+revisao_design: "dispensável — 2 arquivo(s) novo(s), sem superfície de segurança no manifest"
+avisos:
+  - "última das 4 fatias da F106; o encerramento da frente é decisão do mantenedor"
+  - "o codex não informa qual modelo respondeu: dele, a troca no meio da medida não é percebida"
+  - "os testes provam os comandos do roteiro, não que o agente vai seguir o texto; isso só se vê na primeira medição conduzida por ele"
+  - "suíte inteira com a main junta: 5836 testes, 18 pulados e 1 falha, que não é desta fatia: o test_python_resolver.Limpeza reprova só na sessão do agente"
+  - "sem versão nova: o release.yml não dispara com estes arquivos; o publish-gate.yml roda a suíte no push da main; os programas e o teste entram no pacote na próxima versão, e o roteiro não entra"
+  - "sem Windows neste computador: o publish-gate.yml do push confere"
+  - "a conta da F106 em sdd/contas/ ainda é a de 2026-12-29, de antes de o programa existir"
+  - "lint, landmines, drift, testes do diff e smokes pulados: slots vazios"
