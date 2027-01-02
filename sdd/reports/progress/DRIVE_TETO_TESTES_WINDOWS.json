@@ -1,0 +1,27 @@
+{
+ "versao": 2,
+ "feature": "TETO_TESTES_WINDOWS",
+ "define": "sdd/features/DEFINE_TETO_TESTES_WINDOWS.md",
+ "gate_sha": "d07940050951d2323ff3087dae83d15e02287c6816c1b7107dc2e924d4552157",
+ "gate_cmd": "python3 -B scripts/testes-por-modulo.py --paralelo 4 --so test_testes_por_modulo,test_release_workflow,test_f87_revisoes_automaticas.Divisao && python3 -B sdd/reports/evidence/TETO_TESTES_WINDOWS/conferir.py autoteste && python3 -B sdd/reports/evidence/TETO_TESTES_WINDOWS/conferir.py contagem && python3 -B sdd/reports/evidence/TETO_TESTES_WINDOWS/conferir.py windows && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && bash sdd/bin/docs-varredura.sh .",
+ "inicio": "524b2e442430900da981ab7a0cf8cfc04f9295a0",
+ "maximo": 3,
+ "gate_linhas": [
+  "kind:       test",
+  "cmd:        python3 -B scripts/testes-por-modulo.py --paralelo 4 --so test_testes_por_modulo,test_release_workflow,test_f87_revisoes_automaticas.Divisao && python3 -B sdd/reports/evidence/TETO_TESTES_WINDOWS/conferir.py autoteste && python3 -B sdd/reports/evidence/TETO_TESTES_WINDOWS/conferir.py contagem && python3 -B sdd/reports/evidence/TETO_TESTES_WINDOWS/conferir.py windows && P=$(bash scripts/montar-pacote.sh) && PUBLISH_GATE_MODE=ci bash scripts/publish-gate.sh $P && bash sdd/bin/docs-varredura.sh .",
+  "pass_when:  exit 0",
+  "threshold:  —",
+  "manual_fallback: —"
+ ],
+ "gates": [],
+ "trocas_gate": [],
+ "recibos": [],
+ "repeticao": {
+  "chave": "VERIFICAR||f88dbe8bde5ce06e7069cee7ceb24160e1d90ace|63992a3cf8ff0063b1fbde46f5292838ff12c76b178051af092848ac4c9cffa5",
+  "n": 1
+ },
+ "motivo": "",
+ "detalhe": "",
+ "parada_gate": "",
+ "avisou_paradas": false
+}
