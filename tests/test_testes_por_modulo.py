@@ -1,15 +1,19 @@
-"""F16W (AT-001, AT-002): scripts/testes-por-modulo.py, o executor da suíte módulo a módulo (unidade = classe).
+"""F16W (AT-001, AT-002) e F105 (AT-003, AT-007): scripts/testes-por-modulo.py, o executor da suíte módulo a módulo
+(unidade = classe).
 
 Roda sobre uma pasta de testes falsa: um módulo verde, um que falha, um com pulo, um que pendura com um neto
 vivo segurando a saída. O executor não usa git (o Verify Gate roda numa cópia sem .git, LM-006).
 """
 from __future__ import annotations
 
+import importlib.util
 import subprocess
 import sys
 import time
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest import mock
 
 from apoio import RAIZ, Sandbox
 
@@ -53,7 +57,7 @@ SAI_NA_IMPORTACAO = ('import sys\nsys.stdout.buffer.write("🛑 parei na importa
                      'sys.stdout.flush()\nsys.exit(3)\n')
 
 
-class Executor(Sandbox):
+class PastaFalsa(Sandbox):
     def setUp(self):
         super().setUp()
         self.pasta = self.tmp / "tests"
@@ -68,6 +72,8 @@ class Executor(Sandbox):
                            errors="replace", stdin=subprocess.DEVNULL, timeout=timeout)
         return r.returncode, r.stdout, r.stderr
 
+
+class Executor(PastaFalsa):
     def test_verde_sai_0_com_a_linha_de_cada_modulo(self):
         self.modulo("test_um", VERDE)
         self.modulo("test_dois", PULO)
@@ -244,6 +250,93 @@ class SuiteReal(unittest.TestCase):
                                      capture_output=True, encoding="utf-8", stdin=subprocess.DEVNULL, timeout=120).stdout.split()
         self.assertEqual(sorted(fatias), sorted(todos))
         self.assertEqual(len(fatias), len(set(fatias)))
+
+
+# F105: as classes que já tiveram parte perto ou acima de 400 s no Windows. Por extenso, e não lidas do script: lida de lá,
+# a classe tirada da tabela sairia também daqui, e o teste ficaria verde.
+LENTAS = (
+    "test_claude_adapter.Projeto",
+    "test_f17c_gerador.ModoWeb",
+    "test_f17c_textos.ModoWebGerado",
+    "test_f22_upgrade.ComRegistro",
+    "test_f22_upgrade.SemRegistro",
+    "test_f51_assinatura.AT006_NaoConferida",
+    "test_gerar_starter.Gera",
+    "test_gerar_starter.SkillDeModo",
+    "test_sdd_open.Projeto",
+)
+
+
+class ClassesLentas(PastaFalsa):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        spec = importlib.util.spec_from_file_location("testes_por_modulo", EXECUTOR)
+        cls.m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.m)
+        # unidades() põe a pasta no sys.path; o -k de quem roda não encolhe a lista
+        with mock.patch.object(sys, "path", list(sys.path)), \
+                mock.patch.object(unittest.defaultTestLoader, "testNamePatterns", None):
+            reais = cls.m.unidades(RAIZ / "tests")
+        cls.testes = {u: k for u, _, k in reais}
+        cls.partes = {}   # classe -> nº de testes de cada parte dela
+        for u, k in cls.testes.items():
+            cls.partes.setdefault(u.split("[", 1)[0], []).append(k)
+
+    def test_at003_classe_lenta_em_partes_de_ate_2(self):
+        for classe in LENTAS:
+            with self.subTest(classe=classe):
+                self.assertIn(classe, self.partes, "%s não está na suíte: foi renomeada ou apagada?" % classe)
+                self.assertLessEqual(max(self.partes[classe]), 2,
+                                     "%s voltou a ter parte com mais de 2 testes: no Windows, ela chega perto do teto de 600 s "
+                                     "(GRUPO_DA_CLASSE)" % classe)
+
+    def test_at003_classe_lenta_tem_tempo_medido(self):
+        for classe in LENTAS:
+            with self.subTest(classe=classe):
+                self.assertGreater(self.m.SEGUNDOS_DA_CLASSE.get(classe, 0), self.m.SEGUNDOS_COMUM,
+                                   "%s está sem o tempo medido em SEGUNDOS_DA_CLASSE" % classe)
+
+    def test_at003_tabelas_so_citam_classe_que_existe(self):
+        for tabela in ("GRUPO_DA_CLASSE", "SEGUNDOS_DA_CLASSE"):
+            sobra = sorted(set(getattr(self.m, tabela)) - set(self.partes))
+            self.assertEqual(sobra, [], "%s cita classe que não existe mais: %s" % (tabela, ", ".join(sobra)))
+
+    def test_at003_as_16_fatias_reais_pesam_parecido(self):
+        def carga(i):
+            r = subprocess.run([sys.executable, "-B", str(EXECUTOR), "--lista", "--fatia", "%d/16" % i], env=self.env,
+                               capture_output=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL, timeout=120)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            return sum(self.m.peso(u, self.testes[u]) for u in r.stdout.split())
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            cargas = list(ex.map(carga, range(1, 17)))
+        self.assertEqual(sum(cargas), sum(self.m.peso(u, k) for u, k in self.testes.items()))
+        media = sum(cargas) / 16
+        # repartidas pelo número de testes, a mais pesada vai de 1,10 a 1,61 vez a média, conforme as classes que a suíte tem
+        # (medido com até 12 classes a mais); pelo peso, fica em 1,00
+        self.assertLessEqual(max(cargas), 1.10 * media,
+                             "a fatia %d pesa %d s, para uma média de %d s" % (cargas.index(max(cargas)) + 1, max(cargas), media))
+
+    def test_at007_peso_so_para_a_classe_da_lista(self):
+        segundos = self.m.SEGUNDOS_DA_CLASSE["test_f22_upgrade.ComRegistro"]
+        self.assertEqual(self.m.peso("test_f22_upgrade.ComRegistro", 2), 2 * segundos)
+        self.assertEqual(self.m.peso("test_f22_upgrade.ComRegistro[1de3]", 2), 2 * segundos)
+        # fora da lista, só o número de testes conta
+        self.assertEqual(self.m.peso("test_um.T", 5), 5 * self.m.SEGUNDOS_COMUM)
+        self.assertEqual(self.m.peso("test_um.T[2de3]", 5), 5 * self.m.SEGUNDOS_COMUM)
+
+    def test_at007_a_tela_mostra_testes_e_nao_peso(self):
+        self.modulo("test_f22_upgrade", "import unittest\nclass ComRegistro(unittest.TestCase):\n    def test_a(self): pass\n")
+        self.modulo("test_um", VERDE)
+        self.modulo("test_dois", VERDE)
+        # pelo número de testes (1, 2, 2), ela dividiria a fatia com test_dois; pelo tempo, fica sozinha
+        rc, out, err = self.executa("--fatia", "1/2")
+        self.assertEqual(rc, 0, out + err)
+        self.assertIn("fatia 1/2: 1 unidade(s), 1 teste(s);", out)
+        self.assertRegex(out, r"test_f22_upgrade\.ComRegistro\s+OK\s+testes=1")
+        rc, out, err = self.executa("--fatia", "2/2")
+        self.assertEqual(rc, 0, out + err)
+        self.assertIn("fatia 2/2: 2 unidade(s), 4 teste(s);", out)
 
 
 if __name__ == "__main__":
