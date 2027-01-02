@@ -450,7 +450,8 @@ class AT009_Textos(unittest.TestCase):
         self.tem(texto(".agents/skills/sdd-define/SKILL.md"), "Em palavras simples", "simples.py define", "160")
         self.tem(texto(".agents/skills/sdd-design/SKILL.md"), "## Tarefas em palavras simples", "Pronto quando", "160")
         self.tem(texto(".agents/skills/sdd-build/SKILL.md"), "cartao.sh --tarefa --feature", "nunca instrução",
-                 "Toda resposta que termina com tarefa pendente", "No `ralph`, rode antes de despachar cada uma")
+                 "Toda resposta que termina com tarefa pendente", "No `ralph`, rode antes de despachar cada uma",
+                 "as das outras tarefas da leva saem da seção Tarefas em palavras simples do DESIGN")
         self.tem(texto(".agents/skills/sdd-build/references/como-falar.md"), "Tarefa 2 de 5:", "Pronto quando:")
         self.tem(texto(".agents/skills/sdd-roadmap/SKILL.md"), "--simples", "160", "em palavras simples")
 
