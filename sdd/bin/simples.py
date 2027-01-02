@@ -22,6 +22,8 @@ COLUNAS = ("#", "O que muda", "Pronto quando")
 # com espaço antes dos dois-pontos, sem espaço depois do ">", com até 3 espaços antes dele e em qualquer caixa. Não são o
 # campo: sem negrito, fora da citação, sem dois-pontos ou com outras palavras no rótulo.
 ROTULO = re.compile(r"^ {0,3}>\s*\*\*Em palavras simples(?:\s*:\s*\*\*|\s*\*\*\s*:)[ \t]*(.*)$", re.I)
+CITACAO = re.compile(r"^ {0,3}>(.*)$")
+OUTRO_BLOCO = re.compile(r"^ {0,3}(#|\||[-*+]\s|[0-9]+[.)]\s|(-\s*){3,}$)")   # sem ">", só texto corrido continua a citação
 VAZIO = re.compile(r"^[\s`*_–—-]*$")
 MOLDE = re.compile(r"\{[^{}]*\}")   # em qualquer ponto: "Entregar {o que muda}." é molde pela metade
 CERCA = re.compile(r"^ {0,3}(`{3,}|~{3,})")
@@ -97,7 +99,8 @@ def frase_do_define(texto: str) -> tuple[int, str] | None:
             continue
         partes = [m.group(1)]
         for s in linhas[i + 1:]:
-            resto = s[1:].strip() if s.startswith(">") else ""
+            m = CITACAO.match(s)
+            resto = (m.group(1) if m else "" if OUTRO_BLOCO.match(s) else s).strip()
             if not resto or resto.startswith("**"):
                 break
             partes.append(resto)

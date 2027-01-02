@@ -180,6 +180,12 @@ class AT003_CartaoDaTarefa(Base):
             muda, pronto = TEXTOS[prontas + 1]
             self.assertEqual(self.da_tarefa(), ["Tarefa %d de 5: %s" % (prontas + 1, muda), "Pronto quando: " + pronto])
 
+    def test_f78s2_at003_prontas_fora_de_ordem(self):
+        fora = lista(1).replace("- [ ] src/post.py", "- [x] src/post.py")   # prontas a 1 e a 3; falta a 2
+        self.poe(define=DEFINE, design=design(), progress=fora)
+        self.assertEqual(self.da_tarefa()[0], "Tarefa 2 de 5: " + TEXTOS[2][0])
+        self.assertEqual(self.linha(self.auto("build"), "Fase"), "Build em andamento, tarefa 2 de 5")
+
     def test_f78s2_at003_todas_prontas_e_sem_lista(self):
         self.poe(design=design(), progress=lista(5))
         self.assertEqual(self.da_tarefa(), ["5 de 5 tarefas prontas; falta o teste final e o relatório do build"])
@@ -305,6 +311,15 @@ class AT006_Reprova(Base):
                   "> **Em palavras simples e curtas:** x", "> **Em palavras simples** x"):
             with self.subTest(l):
                 self.assertIsNone(m.frase_do_define("# D\n\n" + l + "\n"))
+
+    def test_f78s2_at006_continuacao_da_frase(self):
+        m = modulo("simples")
+        for cont in ("> e mais.", " > e mais.", "   >e mais.", "e mais."):   # a última é a mesma citação em Markdown
+            with self.subTest(cont):
+                self.assertEqual(m.frase_do_define(" > **Em palavras simples:** x\n%s\n>\n> Outra.\n" % cont), (1, "x e mais."))
+        for fim in (">", "", "> **Outro:** y", "## Seção", "- item", "| a | b |", "---"):
+            with self.subTest(fim):
+                self.assertEqual(m.frase_do_define("> **Em palavras simples:** x\n%s\n" % fim), (1, "x"))
 
     def test_f78s2_at006_design(self):
         casos = [({**TEXTOS, 2: (r, "ok")}, m) for r, m in RUINS] + [({**TEXTOS, 2: ("ok", r)}, m) for r, m in RUINS]

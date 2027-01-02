@@ -378,7 +378,7 @@ def tarefa(feature):
         return "%d de %d tarefas prontas" % (total, total), "falta o teste final e o relatório do build", ""
     posicao = next(i for i, (x, _) in enumerate(itens) if x == " ")
     linhas_do_manifest = manifest(feature)
-    onde = "tarefa %d de %d" % (feitas + 1, total)
+    onde = "tarefa %d de %d" % (posicao + 1, total)   # a 1ª pendente: numa leva, as prontas saem fora de ordem
     arquivo = casado(itens[posicao][1], linhas_do_manifest)
     if arquivo is None:
         return onde, limpo(itens[posicao][1].replace("`", ""), TETO_NOME), ""
