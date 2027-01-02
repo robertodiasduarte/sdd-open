@@ -562,6 +562,7 @@ corte: v2.31.1
 - apetite: 2 h
 - prioridade: alta
 - esforco: formiga
+- branch: teto-testes-windows
 
 ## F106 Eval dos revisores externos (sdd-eval-review)
 - features: SDD_EVAL_REVIEW
