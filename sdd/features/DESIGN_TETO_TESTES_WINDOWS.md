@@ -308,7 +308,7 @@ Nomes de teste obrigatórios (a evidência por AT os cita):
 | `test_at003_classe_lenta_em_partes_de_ate_2` | na suíte real, cada uma das 9 classes, escritas por extenso no teste, sai em partes de até 2 testes; a mensagem diz a classe |
 | `test_at003_classe_lenta_tem_tempo_medido` | cada uma das 9 está em `SEGUNDOS_DA_CLASSE`, acima de `SEGUNDOS_COMUM` |
 | `test_at003_tabelas_so_citam_classe_que_existe` | todo nome das 2 tabelas é uma classe da suíte real |
-| `test_at003_as_16_fatias_reais_pesam_parecido` | pelo comando (`--lista --fatia i/16`), a fatia mais pesada não passa de 1,10 vez a média (pelo número de testes, passa de 1,35) |
+| `test_at003_as_16_fatias_reais_pesam_parecido` | pelo comando (`--lista --fatia i/16`), a fatia mais pesada não passa de 1,10 vez a média (pelo número de testes, fica em cerca de 1,18 na suíte com esta classe, e era 1,35 antes dela) |
 | `test_at007_peso_so_para_a_classe_da_lista` | `peso()` de classe da lista, de parte `[1de3]` e de classe fora dela |
 | `test_at007_a_tela_mostra_testes_e_nao_peso` | numa pasta falsa com uma classe da lista, ela fica sozinha na fatia e a tela diz `1 teste(s)` |
 
