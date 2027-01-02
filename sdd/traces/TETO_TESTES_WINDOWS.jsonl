@@ -1,2 +1,4 @@
 {"ts":"2027-01-02T19:38:15Z","feature":"TETO_TESTES_WINDOWS","src":"fase","evento":"inicio","fase":"define"}
 {"ts":"2027-01-02T19:39:23Z","feature":"TETO_TESTES_WINDOWS","src":"fase","evento":"fim","fase":"define"}
+{"ts":"2027-01-02T19:40:00Z","feature":"TETO_TESTES_WINDOWS","src":"fase","evento":"inicio","fase":"design"}
+{"ts":"2027-01-02T19:41:32Z","feature":"TETO_TESTES_WINDOWS","src":"fase","evento":"fim","fase":"design"}
