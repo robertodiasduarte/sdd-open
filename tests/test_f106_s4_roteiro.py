@@ -275,11 +275,18 @@ class Roteiro(Passos, s3.Base):
         rc, out = self.executa(self.troca(self.comandos(6)[0]))
         self.assertEqual(rc, 0, out)
 
-    def test_s4_at006_desvio_do_leitor(self):
-        cmd = next(c for c in self.comandos(5) if "leitor --gerar" in c)
-        rc, out = self.executa(self.troca(cmd, id="leitor1"))
+    def test_s4_at006_desvio_do_leitor_com_a_medida_ja_aberta(self):
+        """A pasta da medida já existe no passo 5: o leitor precisa de outro id, e as folhas dela não mudam."""
+        folha = self.runs / "m" / "folha-1.md"
+        folha.parent.mkdir(parents=True)
+        folha.write_bytes(b"da medida\n")
+        gera, confere = (next(c for c in self.comandos(5) if "leitor --" + modo in c) for modo in ("gerar", "conferir"))
+        rc, out = self.executa(self.troca(gera, **{"id do leitor": "leitor1"}))
         self.assertEqual(rc, 0, out)
         self.assertEqual(len(list((self.runs / "leitor1").glob("folha-*.md"))), 2)
+        self.assertEqual(folha.read_bytes(), b"da medida\n")
+        rc, out = self.executa(self.troca(confere, **{"id do leitor": "leitor1"}))
+        self.assertNotIn("não existe", out)
 
 
 class Revisores(Passos, f28.Base):
@@ -323,6 +330,7 @@ class Revisores(Passos, f28.Base):
             self.git(d, "config", "--local", chave, v)
         marcas = {"revisor de hoje": antes[0], "auditor de hoje": antes[1], "revisor": antes[0], "auditor": "openrouter:prov/novo"}
         mostra, desfaz, grava = (self.troca(c, **marcas) for c in cmds)
+        apaga = re.search(r"Com os dois vazios, é `([^`]+)`", t).group(1)
         rc, out = self.executa(mostra, d)
         self.assertEqual((rc, tuple(out.split())), (0, antes))
         for cmd, auditor in ((grava, "openrouter:prov/novo"), (desfaz, antes[1])):
@@ -332,6 +340,10 @@ class Revisores(Passos, f28.Base):
         rc, out = self.executa(self.troca(cmds[2], **dict(marcas, auditor=antes[0])), d)
         self.assertNotEqual(rc, 0, out)   # o mesmo nome nos dois papéis é recusado
         self.assertEqual(self.git(d, "config", "--get", "sdd.auditor").strip(), antes[1])
+        self.assertEqual(self.executa(apaga, d)[0], 0)   # quem não tinha par volta a não ter
+        rc, out = self.executa(mostra, d)
+        self.assertEqual(out.strip(), "")
+        self.assertIn("um saiu vazio, não ofereça a troca aqui", t)
 
 
 class Pacote(unittest.TestCase):
