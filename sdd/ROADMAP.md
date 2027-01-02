@@ -389,7 +389,7 @@ corte: v2.31.1
 
 ## F78 Cartão de retomada: onde estou na frente, na fatia e na tarefa
 - features: CARTAO_RETOMADA
-- proxima: s2 em espera: Roberto avalia o cartão da s1 (v2.61.0) com alunos antes de decidir; depois, /sdd-brainstorm da s2
+- proxima: /sdd-brainstorm da s2, liberada pelo Roberto em 2027-01-02 (DEC-2)
 - por que: o aluno é interrompido no meio da frente (cliente, e-mail) e, ao voltar, não lembra o que é a frente, em que fatia e tarefa estava nem o que seria feito
 - prioridade: alta
 - esforco: girafa
@@ -572,7 +572,7 @@ corte: v2.31.1
 
 ## F107 Acertos das bases NBC, da sdd-kb e do Starter
 - features: KB_ACERTOS
-- proxima: as três fatias saíram (v2.77.1, v2.79.0 e Starter v1.6.3); decidir com o Roberto se a frente se encerra ou se alguma sobra da ficha vira fatia
+- proxima: nenhuma: frente encerrada; as oito sobras estão na ficha HANDOFF_KB_ACERTOS.md, e retomar uma delas pede frente nova
 - por que: a F93 deixou acertos pequenos já conferidos; sem uma frente, eles se perdem e o Starter continua com as versões antigas
 - prioridade: baixa
 - esforco: girafa
@@ -581,8 +581,16 @@ corte: v2.31.1
 
 ## F108 Revisores econômicos: gastar menos sem enfraquecer a revisão
 - features: REVISORES_ECONOMICOS
-- proxima: o conserto saiu na v2.79.1; a trava do modelo pago e a reserva paga ficaram guardadas: decidir com o Roberto se a frente se encerra
+- proxima: nenhuma: frente encerrada; retomar a trava e a reserva paga se houver novo gasto sem aviso, ou se cuidar dos revisores tomar 3 ou mais vezes por mês
 - por que: quem tem um agente só não vê o caminho mais barato, e um revisor pago no comando passa por cima da configuração sem avisar
 - esforco: girafa
 - branch: revisores-economicos
 - decisao: encerrada 2027-01-01, a s1 (o conserto da sugestão de revisores) saiu na v2.79.1; a trava do modelo pago e a reserva paga ficaram guardadas, com as decisões na ficha, porque a conta deu não fazer
+
+## F109 Hotfix: CPF mantido vale só para o número autorizado
+- features: HOTFIX_CPF_MANTIDO
+- branch: hotfix-cpf-mantido
+- proxima: /sdd-define na worktree hotfix-cpf-mantido, resolvendo as perguntas abertas da ficha
+- por que: a decisão de manter um CPF na sdd-irpf-review vale para outro CPF de mesmo final, e o novo segue para a IA sem decisão; junto, o printf com grep -q do verify-gate.sh, que falha com texto grande
+- prioridade: alta
+- esforco: formiga

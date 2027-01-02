@@ -9,9 +9,9 @@
 | **Feature** | KB_ACERTOS |
 | **Código** | F107 |
 | **Objetivo** | os acertos pequenos que sobraram da F93 chegarem ao aluno: bases NBC mais exatas para 2027, a skill `sdd-kb` sem os pontos que confundem e o Starter com as versões novas |
-| **Status** | 🚢 s1 (as bases NBC) publicada na v2.77.1 em 2026-12-30 e s2 (os acertos da `sdd-kb`) publicada na v2.79.0 em 2026-12-31. s3 (preços e Starter v1.6.3) publicada em 2026-12-31, sem versão nova do SDD Open. As fatias planejadas acabaram; encerrar a frente é decisão do Roberto |
-| **Última sessão** | 2026-12-31 |
-| **Branch / pasta** | `kb-acertos` · worktree `sdd-open-f107-kb-acertos` |
+| **Status** | 🚢 s1 (as bases NBC) publicada na v2.77.1 em 2026-12-30 e s2 (os acertos da `sdd-kb`) publicada na v2.79.0 em 2026-12-31. s3 (preços e Starter v1.6.3) publicada em 2026-12-31, sem versão nova do SDD Open. Frente encerrada em 2027-01-01 por decisão do Roberto; as oito sobras da seção Falta ficam anotadas, sem fatia |
+| **Última sessão** | 2027-01-02 |
+| **Branch / pasta** | nenhuma: a branch `kb-acertos` e a worktree `sdd-open-f107-kb-acertos` foram apagadas em 2027-01-01, com tudo na main |
 | **Artefatos** | por fatia: `sdd/features/DEFINE_KB_ACERTOS_s<n>.md` · `sdd/features/DESIGN_KB_ACERTOS_s<n>.md` · `sdd/reports/BUILD_REPORT_KB_ACERTOS_s<n>.md` · `sdd/reports/evidence/KB_ACERTOS_s<n>/` · `sdd/reports/CUSTO_KB_ACERTOS_s<n>.md`. Da s1: `sdd/anexos/F107/s1-prototipo.patch` · `tests/test_f107_bases_s1.py`. Da s2: `tests/test_f107_kb_s2.py` · `sdd/reports/DRIVE_REPORT_KB_ACERTOS_s2.md` · `sdd/reviews/LEDGER_REVISAO_KB_ACERTOS_s2.md`. Da s3: `sdd/reports/evidence/KB_ACERTOS_s3/STARTER.md` · `sdd/reviews/LEDGER_REVISAO_KB_ACERTOS_s3.md` |
 | **Verify Gate** | s1 verde em 2026-12-30 (`sdd/reports/evidence/KB_ACERTOS_s1/GATE.log`); s2 verde em 2026-12-31, avaliador aprovado no 4º ciclo (`sdd/reviews/AVALIACAO_KB_ACERTOS_s2_20261231-1006.md`); s3 verde em 2026-12-31, avaliador aprovado no 1º ciclo (`sdd/reviews/AVALIACAO_KB_ACERTOS_s3_20261231-2021.md`) |
 
@@ -41,7 +41,7 @@
 7. ✨ O claude-haiku-5-5 segue sem preço, por decisão do Roberto em 2026-12-04 (o preço muda por faixa de tamanho), e a tabela não guarda desde quando cada preço vale. O custo de quem o usa sai em parte `n/d`.
 8. ✨ `custo-feature.sh --frente F107` sai sem dados: ele não soma os relatórios por fatia.
 
-Curadoria: na fila (`sdd/curadoria/fila/KB_ACERTOS_s1/`, `sdd/curadoria/fila/KB_ACERTOS_s2/` e `sdd/curadoria/fila/KB_ACERTOS_s3/`).
+Curadoria: as três fatias foram julgadas no lote de 2027-01-01, publicado na v2.79.2 (`sdd/reports/evidence/LOTE_20270101/`).
 
 ## Definition of Done
 
@@ -73,13 +73,14 @@ Curadoria: na fila (`sdd/curadoria/fila/KB_ACERTOS_s1/`, `sdd/curadoria/fila/KB_
 - 2026-12-31 — O envio esperou o conserto de um teste de Windows que reprovava a main, feito por outra frente (v2.78.2).
 - 2026-12-31 — Release v2.79.0 no ar às 15h05.
 - 2026-12-31 — s3 na main do SDD Open e Starter v1.6.3 no ar; Roberto autorizou ir até o fim.
+- 2027-01-01 — Frente encerrada na fila por decisão do Roberto; curadoria das três fatias publicada na v2.79.2.
 
 ## Prompt de retomada
 
 ```text
 Frente F107 do SDD Open: acertos das bases NBC, da sdd-kb e do Starter. Responda em português, em linguagem simples.
-As três fatias saíram: s1 na v2.77.1, s2 na v2.79.0 e s3 no Starter v1.6.3. Só restam as sobras pequenas da seção Falta.
+A frente está encerrada desde 2027-01-01. As três fatias saíram: s1 na v2.77.1, s2 na v2.79.0 e s3 no Starter v1.6.3. Só restam as sobras pequenas da seção Falta.
 Leia antes: bash sdd/bin/roadmap.sh ficha F107 e sdd/handoffs/HANDOFF_KB_ACERTOS.md (Falta e Landmines).
-Pergunte ao Roberto se a frente se encerra ou se alguma sobra vira fatia nova; não construa nem publique sem o OK dele.
+Pergunte ao Roberto qual sobra ele quer retomar e abra uma frente nova para ela; não construa nem publique sem o OK dele.
 Cuidado: o preço dos modelos se copia da página oficial, nunca de memória; e mudar texto da sdd-kb pede refazer 24 execuções.
 ```
