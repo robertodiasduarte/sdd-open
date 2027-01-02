@@ -581,7 +581,7 @@ corte: v2.31.1
 
 ## F108 Revisores econômicos: gastar menos sem enfraquecer a revisão
 - features: REVISORES_ECONOMICOS
-- proxima: o conserto saiu na v2.79.1; a trava do modelo pago e a reserva paga ficaram guardadas: decidir com o Roberto se a frente se encerra
+- proxima: nenhuma: frente encerrada; retomar a trava e a reserva paga se houver novo gasto sem aviso, ou se cuidar dos revisores tomar 3 ou mais vezes por mês
 - por que: quem tem um agente só não vê o caminho mais barato, e um revisor pago no comando passa por cima da configuração sem avisar
 - esforco: girafa
 - branch: revisores-economicos
