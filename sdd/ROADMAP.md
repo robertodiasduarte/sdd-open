@@ -586,3 +586,11 @@ corte: v2.31.1
 - esforco: girafa
 - branch: revisores-economicos
 - decisao: encerrada 2027-01-01, a s1 (o conserto da sugestão de revisores) saiu na v2.79.1; a trava do modelo pago e a reserva paga ficaram guardadas, com as decisões na ficha, porque a conta deu não fazer
+
+## F109 Hotfix: CPF mantido vale só para o número autorizado
+- features: HOTFIX_CPF_MANTIDO
+- branch: hotfix-cpf-mantido
+- proxima: /sdd-define na worktree hotfix-cpf-mantido, resolvendo as perguntas abertas da ficha
+- por que: a decisão de manter um CPF na sdd-irpf-review vale para outro CPF de mesmo final, e o novo segue para a IA sem decisão; junto, o printf com grep -q do verify-gate.sh, que falha com texto grande
+- prioridade: alta
+- esforco: formiga
