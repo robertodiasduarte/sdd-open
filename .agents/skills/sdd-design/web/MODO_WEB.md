@@ -6,7 +6,7 @@ compatibility: "Funciona na web (claude.ai, ChatGPT), onde o documento sai no ch
 # SDD Design
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-design v2.20.0 · dez/2026`
+`sdd-design v2.21.0 · jan/2027`
 
 ## Quick start
 
@@ -239,7 +239,9 @@ Listar todos os arquivos que o Build deverá criar, modificar ou excluir.
 
 Cada linha deve conter número, caminho, ação, propósito, owner/agent e dependências; nenhuma coluna a mais.
 
-Logo depois do manifest, `## Recuperação` (`| # | Efeito | Como desfazer | Reversível? |`): uma linha por migration, edge function, cron ou escrita em dado de produção do manifest, com a estratégia na irreversível (`references/design-protocol.md`, Gate do File Manifest); sem efeito, `N.A. — <motivo>`.
+Logo depois do manifest, `## Tarefas em palavras simples` (`| # | O que muda | Pronto quando |`): uma linha por `#`, cada texto com até 160 caracteres, dizendo o que muda para a pessoa e o que dá para conferir, sem nome de arquivo nem termo do método. O `design-lint.py` a confere quando o DESIGN entra no projeto.
+
+Em seguida, `## Recuperação` (`| # | Efeito | Como desfazer | Reversível? |`): uma linha por migration, edge function, cron ou escrita em dado de produção do manifest, com a estratégia na irreversível (`references/design-protocol.md`, Gate do File Manifest); sem efeito, `N.A. — <motivo>`.
 
 Regras:
 - usar caminhos reais do projeto quando disponíveis;

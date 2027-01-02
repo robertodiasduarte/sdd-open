@@ -165,14 +165,14 @@ mudaria o formato que o `sdd-drive.sh` lê.
 | 7 | `sdd/bin/cartao.sh` | Modify | `--abrindo`, `--tarefa`, texto simples, Decision 7 | 2, 4 |
 | 8 | `sdd/bin/abertura.sh` | Modify | cartão no fim, nas 6 fases; cabeçalho de uso | 7 |
 | 9 | `sdd/templates/DEFINE_TEMPLATE.md`, `sdd/templates/DESIGN_TEMPLATE.md`, `sdd/templates/FICHA_FRENTE_TEMPLATE.md` | Modify | campo e exemplo aprovado | 2 |
-| 10 | `.agents/skills/sdd-define/web/assets/DEFINE_TEMPLATE.md`, `.agents/skills/sdd-design/web/assets/DESIGN_TEMPLATE.md` | Modify | os mesmos campos no modo web | 9 |
+| 10 | `.agents/skills/sdd-define/web/assets/DEFINE_TEMPLATE.md`, `.agents/skills/sdd-define/web/assets/DEFINE_EXEMPLO.md`, `.agents/skills/sdd-design/web/assets/DESIGN_TEMPLATE.md` | Modify | os mesmos campos no modo web | 9 |
 | 11 | `.agents/skills/sdd-define/SKILL.md`, `.agents/skills/sdd-define/web/MODO_WEB.md` | Modify | escrever a frase e rodar `simples.py define`; versão | 2, 9 |
 | 12 | `.agents/skills/sdd-design/SKILL.md`, `.agents/skills/sdd-design/web/MODO_WEB.md` | Modify | escrever a seção; o que o lint cobra; versão | 6, 9 |
 | 13 | `.agents/skills/sdd-build/SKILL.md`, `.agents/skills/sdd-build/references/como-falar.md`, `.agents/skills/sdd-build/web/MODO_WEB.md` | Modify | cartão da tarefa antes de cada uma; exemplo; versão | 7 |
 | 14 | `.agents/skills/sdd-roadmap/SKILL.md`, `.agents/skills/sdd-roadmap/references/como-falar.md` | Modify | Objetivo em palavras simples, `--simples`, cartão; versão | 5, 7 |
 | 15 | `docs/fronts-queue.md`, `docs/pt-BR/fronts-queue.md`, `docs/pt-BR/guia-do-aluno.md`, `docs/cli-conventions.md` | Modify | os dois cartões, o texto simples, os exits | 5, 7 |
 | 16 | `sdd/WORKFLOW_CONTRACTS.yaml`, `MANIFEST.txt` | Modify | contrato do cartão; 2 arquivos novos no pacote | 1, 2, 7 |
-| 17 | `tests/test_f78_cartao.py`, `tests/test_f62_fatia.py`, `tests/test_f66_abertura.py` | Modify | linha sem "depois de"; `--simples` nas inclusões; abertura com o vizinho novo | 5, 7, 8 |
+| 17 | `tests/test_f78_cartao.py`, `tests/test_f62_fatia.py`, `tests/test_design_lint.py` | Modify | linha sem "depois de"; `--simples` nas inclusões; aviso novo fora das comparações com o lint antigo | 5, 6, 7 |
 | 18 | `tests/test_f14_textos.py`, `tests/test_f18_f20_textos.py`, `tests/test_f27_textos.py`, `tests/test_contrato_build_release.py`, `tests/test_correcoes_w0.py`, `tests/test_f15_slots_textos.py`, `tests/test_f19_textos.py`, `tests/test_f73_upgrade_atrasado.py` | Modify | versões das 4 skills | 11, 12, 13, 14 |
 
 **Total Files:** 18
@@ -365,6 +365,7 @@ N.A. — comando local, sem serviço.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2027-01-02 | design-agent | Initial version |
+| 1.1 | 2027-01-02 | build-agent | #10 ganha o DEFINE de exemplo; #17 troca `test_f66_abertura.py`, que passou sem mudança, por `test_design_lint.py` |
 
 ---
 

@@ -33,6 +33,8 @@ Regras:
   - Avisos, sem reprovar (F88): AT do DEFINE ao lado não citado no DESIGN (faixas `AT-001 a AT-010`, `até`, `…`,
     `–` e `..` contam o intervalo; o hífen simples não); `### Decision N:` sem `**Context:**`, `**Choice:**`,
     `**Rationale:**` ou `**Alternatives Rejected:**` com conteúdo; documento com mais de 800 linhas.
+  - Com a seção `## Tarefas em palavras simples` (F78 s2): tabela `| # | O que muda | Pronto quando |` com cada # do File
+    Manifest uma vez, os dois textos preenchidos e de até 160 caracteres (a regra é do simples.py). Sem a seção: aviso.
   - Nenhum placeholder do template fora de código: nome em MAIÚSCULAS entre chaves, ou prosa entre
     chaves (o template só usa chaves; « » é aspa comum em português). Bloco cercado por ``` e trecho
     entre crases não contam.
@@ -86,6 +88,7 @@ TETO_LINHAS = 800
 EFEITO_PREFIXOS = ("supabase/migrations/", "supabase/functions/")
 TITULO_RECUPERACAO = "Recuperação"
 TITULO_INTERFACES = "Interfaces entre camadas"
+TITULO_SIMPLES = "Tarefas em palavras simples"   # F78 s2: o texto que o cartão de retomada mostra
 CITA_MANIFEST = re.compile(r"#?\s*(\d+)")
 
 
@@ -588,6 +591,26 @@ def lint_obrigatorio(linhas: list, caminho) -> list:
     return erros
 
 
+def carregar_simples():
+    """O simples.py desta pasta (F78 s2): a regra do texto em palavras simples, a mesma do cartao.sh. Sem __pycache__."""
+    alvo = Path(__file__).resolve().with_name("simples.py")
+    modulo = {"__name__": "simples", "__file__": str(alvo)}
+    exec(compile(alvo.read_text(encoding="utf-8"), str(alvo), "exec"), modulo)
+    return modulo
+
+
+def lint_simples(linhas: list, arquivos: dict) -> list:
+    """F78 s2: a seção "## Tarefas em palavras simples", só quando existe (o DESIGN de antes dela não muda)."""
+    if secao(linhas, TITULO_SIMPLES) is None:
+        return []
+    try:
+        erros = carregar_simples()["conferir_tarefas"]("\n".join(linhas), set(arquivos))
+    except (OSError, SyntaxError, UnicodeDecodeError, KeyError) as e:
+        motivo = getattr(e, "strerror", None) or e.__class__.__name__
+        return ["não consegui carregar sdd/bin/simples.py, que confere ## %s (%s)" % (TITULO_SIMPLES, motivo)]
+    return ["## %s: %s" % (TITULO_SIMPLES, e) for e in erros or []]
+
+
 def lint(texto: str, caminho=None) -> list:
     erros = []
     linhas = sem_cerca(texto).splitlines()
@@ -634,6 +657,7 @@ def lint(texto: str, caminho=None) -> list:
         if c is not None:
             erros.append(f"dependências do manifest formam ciclo (passa pela linha {c})")
         erros += lint_recuperacao_interfaces(linhas, arquivos, caminho)
+        erros += lint_simples(linhas, arquivos)
 
     for n, ln in enumerate(CRASE.sub("", sem_cerca(texto)).splitlines(), 1):
         m = PLACEHOLDER.search(ln)
@@ -712,6 +736,9 @@ def avisos(caminho, texto: str) -> list:
                 faltam.append(rotulo)
         if faltam:
             saida.append("Decision %s sem %s com conteúdo (campos do ADR); não reprova" % (m.group(1), ", ".join(faltam)))
+    if secao(linhas, "File Manifest") is not None and secao(linhas, TITULO_SIMPLES) is None:
+        saida.append("sem a seção ## %s, o cartão de retomada mostra o propósito técnico de cada tarefa; não reprova"
+                     % TITULO_SIMPLES)
     n = len(texto.splitlines())
     if n > TETO_LINHAS:
         saida.append("o DESIGN tem %d linhas (acima de %d): cite sdd/patterns/ ou arquivo:linha em vez de colar "

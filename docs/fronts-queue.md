@@ -48,16 +48,27 @@ use the network, and exit `11` with no warning when the queue does not exist.
 
 **The resume card: `cartao.sh`.** `estado` shows the whole queue; whoever comes back from an interruption wants only
 the work of the folder they are in. `bash sdd/bin/cartao.sh` answers in up to 8 lines: the front, what it is for, the
-slice, the phase, the task in progress and how to see the queue. In the conversation, ask "onde estou?" or "voltei".
+slice, the phase, the task in progress and how to see the queue. In the conversation, ask "onde estou?" or "voltei". A smaller
+card also shows up by itself when each phase opens (Brainstorm, Define, UX Review, Design, Build and Release) and, in Build,
+before each task.
 
 | Command | Answers | Exit codes |
 |---|---|---|
+| `bash sdd/bin/cartao.sh --abrindo <phase>` | the opening card, a list of up to 5 items, with that phase in progress; more than one open feature: one item with the names. `abertura.sh` calls it and stays silent outside `0` | `0` · `10` · `64` |
+| `bash sdd/bin/cartao.sh --tarefa [--feature <FEATURE>]` | the Build task in progress, in up to 2 items: "Tarefa N de M" and "Pronto quando" | `0` · `10` also without the task list · `20` · `64` |
 | `bash sdd/bin/cartao.sh [--feature <FEATURE>] [--raiz <dir>]` | the card of this folder's branch | `0` · `10` outside a front (default branch, detached HEAD, nothing started) · `20` more than one open feature: pick one with `--feature` · `64` |
 
 - **Where it comes from.** The front, from the queue (the one with this folder's branch); "Para quê", from the
   Objetivo of the front's card; the slice, from `roadmap.sh fatias`; the phase, from the documents the branch changed
   and the last phase mark; the task, from the first `- [ ]` of `sdd/reports/progress/PROGRESS_<FEATURE>.md`, which
   `sdd-build` writes in every build.
+- **In plain words.** Each text has a place for the version anyone understands, up to 160 characters, and the card shows it
+  first: the 1st paragraph of the card's Objetivo; the slice's `--simples`; the "Em palavras simples" sentence at the top of the
+  DEFINE, which wins over the slice's; and the "Tarefas em palavras simples" section of the DESIGN. In new documents the checks
+  (`simples.py define`, `design-lint.py` and the writer) refuse an empty or long text; an old document stays valid, and the card
+  shows the technical text.
+- **Closed front and unreadable file.** With `decisao:` in the queue, the card says "frente encerrada" (or "descartada") and
+  nothing to do. With the queue, the front's card or the slices out of format, one Aviso line says which.
 - **What is not recorded is said so**, never guessed: "tarefa não registrada", "sem descrição registrada". What waits
   for you exists only in the conversation.
 - **Without the queue**, or on a branch with no front, the smaller card comes out: feature, what for, phase and task.
@@ -120,7 +131,7 @@ forces.
 | `investigacao <ID> --de <file> [--nome <name>]` | writes or replaces the front's initial investigation (one commit with only it; UTF-8 text, not empty, up to 100 KB); with `--nome`, an extra investigation at `sdd/investigacoes/<ID>/<nome>.md` (name reduced to `[a-z0-9-]`, up to 60) |
 | `apontamento <ID> --para <path> --texto <sentence>` · `apontamento <ID> --para <path> --retirar` | points, from front `<ID>`, to another front's investigation or attachment in `sdd/apontamentos/<ID>.md` (one commit with only it; see below) |
 | `decisao <ID> --texto <text> [--decidida] [--por <who>] [--substitui DEC-<n>]` · `decisao <ID> --confirma DEC-<n> --por <who>` | appends a dated decision to `sdd/decisoes/<ID>.md` (one commit with only it; see below) |
-| `fatia <ID> --nome <name> --entrega <text> [--depois-de s<j>] [--antes-de s<j>]` · `fatia <ID> s<m> [--nome …] [--entrega …] [--depois-de s<j>\|""] [--antes-de s<j> \| --fim]` · `fatia <ID> s<m> --descartar --motivo <text>` | adds, edits or drops a planned slice in `sdd/fatias/<ID>.md` (one commit with only it; see below) |
+| `fatia <ID> --nome <name> --entrega <text> --simples <text> [--depois-de s<j>] [--antes-de s<j>]` · `fatia <ID> s<m> [--nome …] [--entrega …] [--simples …] [--depois-de s<j>\|""] [--antes-de s<j> \| --fim]` · `fatia <ID> s<m> --descartar --motivo <text>` | adds, edits or drops a planned slice in `sdd/fatias/<ID>.md` (one commit with only it; see below) |
 | `anexo <ID> --de <file> [--nome <name>] [--aceito-nao-conferido]` | writes or replaces a supporting document of the front at `sdd/anexos/<ID>/<name>.<ext>` (one commit with only it; name reduced to `[a-z0-9-]`, up to 60; `md`, `txt`, `csv`, `json`, `yaml` or `yml`; up to 100 KB) |
 | `feature <ID> <FEATURE>` | adds a feature to a front |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | moves a front |
@@ -240,7 +251,7 @@ records `branch:` when it opens a front, `sdd-release` and `sdd-handoff` end wit
   person reads it whole before attaching it at the destination. `quadro` and `--json` never read these files; an old
   `roadmap.sh` lint warns about the extra investigations without failing. Needs package `v2.67.0` or newer.
 - **Writer version.** In every verb, with or without `--push`, the writer and the neighbours it runs (`roadmap.sh`,
-  `decisoes.py`, `fatias.py`, `apontamentos.py`, `carteira.sh`, `docs-varredura.sh` and `.py`) are compared with `sdd/bin/<name>` of `origin/<default>`: equal to
+  `decisoes.py`, `fatias.py`, `simples.py`, `apontamentos.py`, `carteira.sh`, `docs-varredura.sh` and `.py`) are compared with `sdd/bin/<name>` of `origin/<default>`: equal to
   an old version in its history ⇒ 2, nothing sent (update the folder: `git pull`, or `git merge origin/<default>` in a
   front); different and outside the history ⇒ one warning line, and it writes; missing in the default branch ⇒ nothing.
 - **Removing personal data that got in.** Attachments, investigations (also the extra ones), decisions, planned slices

@@ -11,6 +11,7 @@ O CPF e o e-mail de teste são montados em tempo de execução (LM-012, LM-054),
 from __future__ import annotations
 
 import datetime
+import re
 import shutil
 import subprocess
 import unittest
@@ -24,6 +25,7 @@ GRAVAR = RAIZ / "sdd" / "bin" / "roadmap-gravar.sh"
 LER = RAIZ / "sdd" / "bin" / "roadmap.sh"
 ARQ = "sdd/fatias/F1.md"
 HOJE = "2026-12-16"   # fixa, e o gravador também a vê (relogio_fixo): a suíte pode atravessar a meia-noite (F75)
+SIMPLES = "Texto simples."
 CABECALHO = ("# Fatias da frente F1\n\n<!-- Gravado só pelo gravador (roadmap-gravar.sh fatia); a ordem das linhas é a "
              "ordem planejada. -->\n\n")
 LEDGER = "estado: %s\nslice_id: s%d\nversao: 1.%d.0\ndata: 2026-12-0%d\n"
@@ -35,7 +37,10 @@ class Base(s1.Base):
         self.env = relogio_fixo(self.env, HOJE)
 
     def fatia(self, *args: str, env: dict | None = None) -> tuple[int, str]:
-        return self.grava("fatia", *args, env=env)
+        # F78 s2: incluir exige --simples; aqui vai sempre o mesmo, e o linhas() o tira. A linha inteira, com o campo, é
+        # conferida no test_f78_s2_palavras_simples.py
+        incluir = "--nome" in args and "--entrega" in args and not re.match(r"s[0-9]+$", (args + ("", ""))[1])
+        return self.grava("fatia", *args, *(("--simples", SIMPLES) if incluir else ()), env=env)
 
     def ok(self, *args: str) -> str:
         rc, out = self.fatia(*args, "--push")
@@ -43,7 +48,8 @@ class Base(s1.Base):
         return out
 
     def linhas(self, rel: str = ARQ) -> list[str]:
-        return [l for l in (self.no_bare(rel) or "").splitlines() if l.startswith("- s")]
+        return [l.replace(" · em palavras simples: " + SIMPLES, "")
+                for l in (self.no_bare(rel) or "").splitlines() if l.startswith("- s")]
 
     def duas_features(self) -> None:
         self.com_fila(f38.FILA.replace("- features: F1_LOJA", "- features: F1_LOJA, F1_CUPOM"))
@@ -65,7 +71,7 @@ class AT001_Incluir(Base):
         self.assertEqual(self.commits_main(), antes + 1)
         self.assertEqual(self.arquivos_do_topo(), {ARQ})
         self.assertEqual(self.topo_msg(), "roadmap: fatia F1 s1")
-        self.assertEqual(self.no_bare(ARQ), CABECALHO + "- s1 · carrinho · o carrinho com cupom\n")
+        self.assertEqual(self.no_bare(ARQ), CABECALHO + "- s1 · carrinho · o carrinho com cupom · em palavras simples: %s\n" % SIMPLES)
         self.assertEqual(self.no_bare(), fila, "a fila mudou")
         self.assertEqual(self.git(self.a, "status", "--porcelain").strip(), "", "a pasta de trabalho mudou")
 
@@ -126,7 +132,8 @@ class AT002_EditarDescartar(Base):
         self.ok("F1", "--nome", "d", "--entrega", "o d")
         bruto = subprocess.run(["git", "show", "main:" + ARQ], cwd=str(self.bare), stdout=subprocess.PIPE,
                                check=True).stdout.decode("utf-8")
-        self.assertEqual(bruto, CABECALHO + "- s3 · c · o c\r\n- s1 · a · o a\r\n- s2 · b · o b novo\n- s4 · d · o d\n")
+        self.assertEqual(bruto, CABECALHO + "- s3 · c · o c\r\n- s1 · a · o a\r\n- s2 · b · o b novo\n"
+                         "- s4 · d · o d · em palavras simples: %s\n" % SIMPLES)
 
     def test_ultima_linha_sem_quebra_fica_sem_quebra(self):
         # revisão do código, rodada 4, R1: a última linha sem quebra de linha não muda quando outra é editada
@@ -503,7 +510,7 @@ class AT008_Versao(Base):
         self.no_semente("sdd/bin/roadmap-gravar.sh", velho)
         self.no_semente("sdd/bin/roadmap-gravar.sh", velho + "# a versão nova\n")
         antes = self.commits_main()
-        for args in (("fatia", "F1", "--nome", "a", "--entrega", "o a"), ("editar", "F1", "--proxima", "x", "--push"),
+        for args in (("fatia", "F1", "--nome", "a", "--entrega", "o a", "--simples", SIMPLES), ("editar", "F1", "--proxima", "x", "--push"),
                      ("decisao", "F1", "--texto", "x", "--push")):
             rc, out, err = self.roda_cmd([BASH, copia, *args])
             self.assertEqual(rc, 2, out + err)
@@ -534,7 +541,7 @@ class AT008_Versao(Base):
         self.git(sem, "push", "-q", str(self.bare), "main:refs/heads/main")
         self.git(self.a, "fetch", "-q", "origin")
         antes = self.commits_main()
-        rc, out, err = self.roda_cmd([BASH, copia, "fatia", "F1", "--nome", "a", "--entrega", "o a", "--push"])
+        rc, out, err = self.roda_cmd([BASH, copia, "fatia", "F1", "--nome", "a", "--entrega", "o a", "--simples", SIMPLES, "--push"])
         self.assertEqual(rc, 2, out + err)
         self.assertIn("versão antiga", out + err)
         self.assertEqual(self.commits_main(), antes)
@@ -546,7 +553,7 @@ class AT008_Versao(Base):
         fat.write_bytes(lf.replace(b"\n", b"\r\n"))
         self.no_semente("sdd/bin/fatias.py", lf.decode("utf-8"))
         self.git(self.a, "config", "core.autocrlf", "true")
-        rc, out, err = self.roda_cmd([BASH, copia, "fatia", "F1", "--nome", "a", "--entrega", "o a"])
+        rc, out, err = self.roda_cmd([BASH, copia, "fatia", "F1", "--nome", "a", "--entrega", "o a", "--simples", SIMPLES])
         self.assertEqual(rc, 0, out + err)
         self.assertNotIn("difere", out + err)
 
@@ -555,7 +562,7 @@ class AT008_Versao(Base):
         fat = (RAIZ / "sdd" / "bin" / "fatias.py").read_text(encoding="utf-8")
         self.no_semente("sdd/bin/fatias.py", fat)
         self.no_semente("sdd/bin/fatias.py", fat + "# nova\n")
-        rc, out, err = self.roda_cmd([BASH, copia, "fatia", "F1", "--nome", "a", "--entrega", "o a", "--push"])
+        rc, out, err = self.roda_cmd([BASH, copia, "fatia", "F1", "--nome", "a", "--entrega", "o a", "--simples", SIMPLES, "--push"])
         self.assertEqual(rc, 2, out + err)
         self.assertIn("sdd/bin/fatias.py", out + err)
 
@@ -565,7 +572,7 @@ class AT008_Versao(Base):
         self.no_semente("sdd/bin/" + nome, txt)
         self.no_semente("sdd/bin/" + nome, txt + "# nova\n")
         antes = self.commits_main()
-        rc, out, err = self.roda_cmd([BASH, copia, "fatia", "F1", "--nome", "a", "--entrega", "o a", "--push"])
+        rc, out, err = self.roda_cmd([BASH, copia, "fatia", "F1", "--nome", "a", "--entrega", "o a", "--simples", SIMPLES, "--push"])
         self.assertEqual(rc, 2, out + err)
         self.assertIn("sdd/bin/" + nome, out + err)
         self.assertIn("versão antiga", out + err)

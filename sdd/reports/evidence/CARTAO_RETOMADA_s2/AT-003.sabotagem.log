@@ -1,0 +1,22 @@
+..F.
+======================================================================
+FAIL: test_f78s2_at003_tarefa_certa (test_f78_s2_palavras_simples.AT003_CartaoDaTarefa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f78_s2_palavras_simples.py", line 181, in test_f78s2_at003_tarefa_certa
+    self.assertEqual(self.da_tarefa(), ["Tarefa %d de 5: %s" % (prontas + 1, muda), "Pronto quando: " + pronto])
+AssertionError: Lists differ: ['Tarefa 3 de 5: Guardar o texto escrito.', 'Pronto quando[36 chars]vo.'] != ['Tarefa 3 de 5: Deixar escolher o dia de publicar.', 'Pro[36 chars]do.']
+
+First differing element 0:
+'Tarefa 3 de 5: Guardar o texto escrito.'
+'Tarefa 3 de 5: Deixar escolher o dia de publicar.'
+
+- ['Tarefa 3 de 5: Guardar o texto escrito.',
+-  'Pronto quando: O texto volta igual ao abrir de novo.']
++ ['Tarefa 3 de 5: Deixar escolher o dia de publicar.',
++  'Pronto quando: O texto sai no dia marcado.']
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.840s
+
+FAILED (failures=1)

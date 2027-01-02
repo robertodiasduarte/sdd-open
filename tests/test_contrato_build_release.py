@@ -72,7 +72,7 @@ class SddRelease(unittest.TestCase):
 
 class SddBuild(unittest.TestCase):
     def test_versao(self):
-        self.assertEqual(versao(BUILD), "2.23.0")
+        self.assertEqual(versao(BUILD), "2.24.0")
 
     def test_passo_4b_manda_ler_a_referencia(self):
         passo = ler(BUILD).split("### 4b. Migration", 1)[1].split("### 5.", 1)[0]
@@ -267,7 +267,7 @@ class RevisaoAdversarial(unittest.TestCase):
         self.assertIn("nunca os dois em paralelo", s)
         self.assertIn("--um-engine", s)
         self.assertIn("diversidade: nenhuma", s)
-        self.assertEqual(versao(DESIGN), "2.20.0")   # F103 s3: a conferência lê a revisão IRPF
+        self.assertEqual(versao(DESIGN), "2.21.0")   # F103 s3: a conferência lê a revisão IRPF
 
     def test_templates_citam_o_script(self):
         for rel in ("sdd/templates/fragments/RESUMO_ETAPA.md", "sdd/templates/fragments/ADVISOR_CONSULT.md",

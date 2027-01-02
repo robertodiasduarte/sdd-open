@@ -62,8 +62,13 @@ Situação: o aluno escolheu o modo default; a tarefa 1 terminou e a tarefa 2 va
 **O que foi feito** — Você escolheu o modo **default**. Tarefa 1 de 5 concluída: o leitor de XML passou a
 devolver o número da nota e o valor; a conferência dessa tarefa passou (12 XMLs da amostra lidos, 0 erros).
 
-**Agora: etapa 3 — Tarefas 2/5** — Vou construir o arquivo que marca a planilha a partir do que o leitor
-devolve. Leva uns minutos: escrevo o arquivo e rodo a conferência dele. Você não precisa responder nada
+**Agora: etapa 3 — Tarefas 2/5**
+- Tarefa 2 de 5: Marcar na planilha cada nota que já foi lida.
+- Pronto quando: A planilha de exemplo sai com as 12 notas marcadas.
+
+(as 2 linhas vêm do `bash sdd/bin/cartao.sh --tarefa`, como estão)
+
+Leva uns minutos: escrevo o arquivo e rodo a conferência dele. Você não precisa responder nada
 agora; eu volto com o resultado. Só os arquivos previstos na lista do design são alterados.
 
 **Próximo passo** — Tarefa 2 conferida ⇒ tarefa 3 (marcar notas repetidas).

@@ -1,0 +1,16 @@
+...F
+======================================================================
+FAIL: test_f78s2_at007_frente_encerrada_ou_descartada (test_f78_s2_palavras_simples.AT007_Consertos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f78_s2_palavras_simples.py", line 377, in test_f78s2_at007_frente_encerrada_ou_descartada
+    self.assertEqual(self.linha(itens, "Fase"), "frente " + tipo)
+AssertionError: 'ainda não começou' != 'frente encerrada'
+- ainda não começou
++ frente encerrada
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 9.242s
+
+FAILED (failures=1)

@@ -5,8 +5,8 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/playbook-lint.sh -
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.20.0"
-  updated: "2026-12"
+  version: "2.21.0"
+  updated: "2027-01"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "2"
 ---
@@ -14,9 +14,9 @@ metadata:
 # sdd-design — Fase 2
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-design v2.20.0 · dez/2026`
+`sdd-design v2.21.0 · jan/2027`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-design --versao 2.20.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-design --versao 2.21.0` e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -184,6 +184,11 @@ montar o índice `docs/adr/index.md` (um título renomeado tira a decisão do í
 Todo arquivo a criar ou modificar. Sem dependência circular. Cada arquivo deve funcionar
 sozinho. Nenhuma coluna nova: dois scripts leem estas colunas.
 
+**`## Tarefas em palavras simples`** (logo depois do manifest, `| # | O que muda | Pronto quando |`): uma linha por `#` do
+manifest. É o que o cartão de retomada mostra antes de cada tarefa do Build. O que muda para a pessoa e o que dá para ver ou
+conferir quando a tarefa termina, cada texto com até 160 caracteres, sem nome de arquivo nem termo do método; o exemplo está
+no molde. O lint reprova `#` que falta ou sobra, texto vazio e texto longo; se é claro, só uma pessoa diz.
+
 **`## Recuperação`** (logo depois do manifest, `| # | Efeito | Como desfazer | Reversível? |`): exigida por efeito, não
 pelo número de camadas. Uma linha com o `#` do manifest para cada arquivo em `supabase/migrations/`, em
 `supabase/functions/` ou no glob `layers: sql:` (o lint reprova a falta), e para todo cron e toda escrita em dado de
@@ -288,10 +293,11 @@ no cabeçalho, `#` inteiro e único, `**Total Files:**` igual às linhas de dado
 `Dependencies` e sem ciclo); `## Landmines aplicáveis` com linha de tabela ou `0 aplicáveis`; `## Testing Strategy`
 com linha de tabela; o Status começando por `Ready for Build`; `## LLM Prompts` quando o flag que vale é `true`, com o
 inventário completo; migration ou edge do manifest com a linha em `## Recuperação` (com `#` que existe, Reversível?
-`sim` ou `não` e Como desfazer escrito); 2 ou mais camadas com `## Interfaces entre camadas`; nenhum placeholder. Bloco
+`sim` ou `não` e Como desfazer escrito); 2 ou mais camadas com `## Interfaces entre camadas`; `## Tarefas em palavras
+simples`, quando existe, com todo `#` do manifest e cada texto de 1 a 160 caracteres; nenhum placeholder. Bloco
 cercado e comentário não contam. Vermelho ⇒ corrija o DESIGN e rode de novo antes de entregar.
 Os `⚠️` não reprovam: item de segurança aplicado no Define sem a seção `## Segurança`, AT do DEFINE que o DESIGN não
-cita, decisão sem algum campo do ADR, documento acima de 800 linhas. Trate cada um e rode de novo.
+cita, decisão sem algum campo do ADR, DESIGN sem `## Tarefas em palavras simples`, documento acima de 800 linhas. Trate cada um e rode de novo.
 
 ## Review adversarial do DESIGN (recomendado)
 

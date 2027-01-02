@@ -379,8 +379,11 @@ FATIAS_PEDIDO = None   # F62 s3 (Decision 7d): o texto de sdd/fatias/<ID>.md qua
 
 
 def linha_fatia(x, estado, existem=None):
-    """Uma fatia como o leitor a mostra: s<m> · <estado> · <nome> · <entrega>[ · depois de s<j>][ ⚠️ …]."""
+    """Uma fatia como o leitor a mostra: s<m> · <estado> · <nome> · <entrega>[ · em palavras simples: …][ · depois de s<j>]
+    [ ⚠️ …]."""
     linha = "s%d · %s · %s · %s" % (x.m, estado, x.nome, x.entrega)
+    if getattr(x, "simples", None):   # F78 s2; um fatias.py de antes não tem o campo
+        linha += " · em palavras simples: " + x.simples
     if x.depende is not None:
         linha += " · depois de s%d" % x.depende
         if existem is not None and x.depende not in existem:

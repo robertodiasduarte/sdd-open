@@ -48,15 +48,25 @@ saem `11` sem aviso quando a fila não existe.
 
 **O cartão de retomada: `cartao.sh`.** O `estado` mostra a fila inteira; quem volta de uma interrupção quer só o
 trabalho da pasta em que está. `bash sdd/bin/cartao.sh` responde em até 8 linhas: a frente, para quê, a fatia, a fase,
-a tarefa em andamento e como ver a fila. Na conversa, peça "onde estou?" ou "voltei".
+a tarefa em andamento e como ver a fila. Na conversa, peça "onde estou?" ou "voltei". Ele também aparece sozinho, menor, ao
+abrir cada fase (Brainstorm, Define, Revisão de UX, Design, Build e Release) e, no Build, antes de cada tarefa.
 
 | Comando | Responde | Exit codes |
 |---|---|---|
+| `bash sdd/bin/cartao.sh --abrindo <fase>` | o cartão da abertura, em lista de até 5 itens, com essa fase em andamento; mais de uma feature aberta: um item com os nomes. Quem o chama é o `abertura.sh`, que fica calado fora do `0` | `0` · `10` · `64` |
+| `bash sdd/bin/cartao.sh --tarefa [--feature <FEATURE>]` | a tarefa do Build em andamento, em até 2 itens: "Tarefa N de M" e "Pronto quando" | `0` · `10` também sem a lista de tarefas · `20` · `64` |
 | `bash sdd/bin/cartao.sh [--feature <FEATURE>] [--raiz <pasta>]` | o cartão da branch desta pasta | `0` · `10` fora de uma frente (branch padrão, HEAD solto, nada começado) · `20` mais de uma feature aberta: escolha com `--feature` · `64` |
 
 - **De onde vem.** A frente, da fila (a da branch desta pasta); o "Para quê", do Objetivo da ficha; a fatia, do
   `roadmap.sh fatias`; a fase, dos documentos que a branch mudou e da última marca de fase; a tarefa, da primeira
   `- [ ]` de `sdd/reports/progress/PROGRESS_<FEATURE>.md`, que a `sdd-build` grava em todo build.
+- **Em palavras simples.** Cada texto tem um lugar para a versão que qualquer pessoa entende, até 160 caracteres, e o cartão
+  a mostra primeiro: o 1º parágrafo do Objetivo da ficha; o `--simples` da fatia; a frase "Em palavras simples" do topo do
+  DEFINE, que vale mais que a da fatia; e a seção "Tarefas em palavras simples" do DESIGN. Nos documentos novos, a conferência
+  (`simples.py define`, `design-lint.py` e o gravador) recusa o texto vazio ou longo; o documento antigo continua válido, e o
+  cartão mostra o texto técnico.
+- **Frente encerrada e arquivo ilegível.** Com `decisao:` na fila, o cartão diz "frente encerrada" (ou "descartada") e nada a
+  fazer. Com a fila, a ficha ou as fatias fora do formato, uma linha Aviso diz qual.
 - **O que não está registrado é dito**, nunca deduzido: "tarefa não registrada", "sem descrição registrada". O que
   espera por você só existe na conversa.
 - **Sem a fila**, ou numa branch sem frente, sai o cartão menor: feature, para quê, fase e tarefa.
@@ -119,7 +129,7 @@ sessão mudou a mesma frente nesse meio-tempo, ele para). Nunca força.
 | `investigacao <ID> --de <arquivo> [--nome <nome>]` | grava ou troca a investigação inicial da frente (um commit só com ela; texto em UTF-8, não vazio, até 100 KB); com `--nome`, uma investigação extra em `sdd/investigacoes/<ID>/<nome>.md` (nome reduzido a `[a-z0-9-]`, até 60) |
 | `apontamento <ID> --para <caminho> --texto <frase>` · `apontamento <ID> --para <caminho> --retirar` | aponta, da frente `<ID>`, a investigação ou o anexo de outra frente em `sdd/apontamentos/<ID>.md` (um commit só com ele; veja abaixo) |
 | `decisao <ID> --texto <texto> [--decidida] [--por <quem>] [--substitui DEC-<n>]` · `decisao <ID> --confirma DEC-<n> --por <quem>` | acrescenta uma decisão datada a `sdd/decisoes/<ID>.md` (um commit só com ele; veja abaixo) |
-| `fatia <ID> --nome <nome> --entrega <texto> [--depois-de s<j>] [--antes-de s<j>]` · `fatia <ID> s<m> [--nome …] [--entrega …] [--depois-de s<j>\|""] [--antes-de s<j> \| --fim]` · `fatia <ID> s<m> --descartar --motivo <texto>` | inclui, edita ou descarta uma fatia planejada em `sdd/fatias/<ID>.md` (um commit só com ele; veja abaixo) |
+| `fatia <ID> --nome <nome> --entrega <texto> --simples <texto> [--depois-de s<j>] [--antes-de s<j>]` · `fatia <ID> s<m> [--nome …] [--entrega …] [--simples …] [--depois-de s<j>\|""] [--antes-de s<j> \| --fim]` · `fatia <ID> s<m> --descartar --motivo <texto>` | inclui, edita ou descarta uma fatia planejada em `sdd/fatias/<ID>.md` (um commit só com ele; veja abaixo) |
 | `anexo <ID> --de <arquivo> [--nome <nome>] [--aceito-nao-conferido]` | grava ou troca um documento de apoio da frente em `sdd/anexos/<ID>/<nome>.<ext>` (um commit só com ele; nome reduzido a `[a-z0-9-]`, até 60; `md`, `txt`, `csv`, `json`, `yaml` ou `yml`; até 100 KB) |
 | `feature <ID> <FEATURE>` | acrescenta uma feature à frente |
 | `mover <ID> (--antes-de <ID> \| --topo \| --fim)` | muda a posição |
@@ -227,7 +237,7 @@ nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi r
   anexá-lo no destino. O `quadro` e o `--json` nunca leem esses arquivos; um `roadmap.sh` antigo avisa no `lint` sobre
   as investigações extras, sem reprovar. Pede o pacote `v2.67.0` ou mais novo.
 - **Versão do gravador.** Em todo verbo, com e sem `--push`, o gravador e os vizinhos que ele roda (`roadmap.sh`,
-  `decisoes.py`, `fatias.py`, `apontamentos.py`, `carteira.sh`, `docs-varredura.sh` e `.py`) são comparados com o `sdd/bin/<nome>` da `origin/<padrão>`: igual a
+  `decisoes.py`, `fatias.py`, `simples.py`, `apontamentos.py`, `carteira.sh`, `docs-varredura.sh` e `.py`) são comparados com o `sdd/bin/<nome>` da `origin/<padrão>`: igual a
   uma versão antiga do histórico dela ⇒ 2, nada enviado (atualize a pasta: `git pull`, ou `git merge origin/<padrão>`
   numa frente); diferente e fora do histórico ⇒ uma linha de aviso, e grava; ausente na padrão ⇒ nada.
 - **Tirar um dado pessoal que entrou.** Anexo, investigação (também a extra), decisão, fatia planejada (`sdd/fatias/`) e

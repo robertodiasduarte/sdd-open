@@ -222,7 +222,10 @@ slot:
 cartao:
   script: "`sdd/bin/cartao.sh`"
   doc: "`docs/fronts-queue.md`"
-  argumentos: "[--feature <FEATURE>] [--raiz <pasta>]"
+  argumentos: "[--feature <FEATURE>] [--abrindo <fase> | --tarefa] [--raiz <pasta>]"
+  abertura: "o abertura.sh roda --abrindo <fase> nas 6 fases e imprime a lista (até 5 itens) só no exit 0"
+  tarefa: "a sdd-build roda --tarefa antes de cada tarefa (até 2 itens)"
+  palavras_simples: "até 160 caracteres (`sdd/bin/simples.py`): 1º parágrafo do Objetivo da ficha; ' · em palavras simples: ' na linha da fatia; a frase do topo do DEFINE; a seção Tarefas em palavras simples do DESIGN. Cobrado só nos documentos novos"
   lista: "sdd/reports/progress/PROGRESS_<FEATURE>.md, gravada pela sdd-build em todo modo (sem sdd/bin/, no modo web, só no ralph): - [ ] <arquivo> pendente, - [x] pronta"
   exits:
     ok: "0"

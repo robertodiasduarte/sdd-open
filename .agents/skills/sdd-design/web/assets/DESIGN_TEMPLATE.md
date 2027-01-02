@@ -91,6 +91,19 @@
 
 ---
 
+## Tarefas em palavras simples
+
+> O que o cartão de retomada mostra antes de cada tarefa do Build: uma linha por `#` do manifest, cada texto com até 160
+> caracteres, sem nome de arquivo nem termo do método. Exemplo, para a tarefa que documenta os códigos de saída de um
+> comando: "Explicar, no manual, o que significa cada resposta que o comando do cartão dá ao terminar."
+
+| # | O que muda | Pronto quando |
+|---|---|---|
+| 1 | {o que muda para a pessoa} | {o que dá para ver ou conferir} |
+| 2 | {o que muda para a pessoa} | {o que dá para ver ou conferir} |
+
+---
+
 ## Recuperação
 
 > Exigida **por efeito**, não pelo número de camadas: uma linha para cada linha do manifest nas pastas

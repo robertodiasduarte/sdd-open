@@ -6,7 +6,7 @@ compatibility: "Funciona na web (claude.ai, ChatGPT), onde o documento sai no ch
 # SDD Define
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só:
-`sdd-define v2.15.1 · jan/2027`
+`sdd-define v2.16.0 · jan/2027`
 
 ## Quick start
 
@@ -132,6 +132,8 @@ Technical Context a linha `Investigação` (o documento, `N.A. — <motivo>` ou 
 Usar [assets/DEFINE_TEMPLATE.md](assets/DEFINE_TEMPLATE.md) como única fonte de verdade estrutural para o documento final.
 
 Não reconstruir um template alternativo de memória.
+
+Preencher a frase **Em palavras simples**, no topo: o que muda para a pessoa, até 160 caracteres, sem nome de arquivo nem termo do método.
 
 Preencher somente com:
 - conteúdo explicitamente presente no Brainstorm;

@@ -1,5 +1,7 @@
 # DEFINE: Cadastro de cliente com CPF
 
+> **Em palavras simples:** Ninguém mais cadastra um cliente com o CPF errado.
+>
 > Exemplo pronto para copiar. O cadastro de cliente recusa CPF inválido antes de gravar. Veja a seção Verify Gate: o gate usa `kind: test` (existe comando) e, logo abaixo, mostra a troca para `kind: manual-ux` (não existe comando).
 
 ## Metadata

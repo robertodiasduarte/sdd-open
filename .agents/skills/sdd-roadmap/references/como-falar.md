@@ -38,13 +38,16 @@ O aluno volta de uma reunião e escreve "voltei". O cartão vem do `bash sdd/bin
 
 > Frente: Relatório mensal (F4)
 > Para quê: O cliente recebe o relatório do mês sem ninguém montar planilha.
-> Fatia: s1, Tela do relatório: escolher o mês e ver os totais
+> Fatia: s1: A pessoa escolhe o mês e vê os totais na tela.
 > Fase: Build em andamento, tarefa 3 de 5
-> Agora: src/totais.py: soma as entradas e as saídas do mês
+> Agora: Somar o que entrou e o que saiu no mês.
 > Espera de você: escolher se o relatório abre no mês atual ou no anterior
 > Fila inteira: peça "mostra a fila"
 
 Para continuar, diga *continue*; para ver as outras frentes, peça *mostra a fila*.
+
+Os textos em palavras simples vêm do topo do DEFINE, da linha da fatia e da seção "Tarefas em palavras simples" do DESIGN;
+documento antigo, sem eles, mostra o texto técnico.
 
 ## Exemplo — pergunta curta da ficha (Incluir)
 

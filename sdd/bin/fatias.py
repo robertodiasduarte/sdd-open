@@ -4,8 +4,10 @@ Lido pelo gravador (roadmap-gravar.sh fatia) e pelo leitor (roadmap.sh fatias, e
 importam da própria pasta: dois leitores do mesmo molde descolariam. Só Python 3.9 stdlib, sem rede, sem git e sem
 escrever nada; quem sabe dos ledgers e dos documentos é quem chama.
 
-Linha: "- s<m> · <nome> · <o que entrega>[ · depois de s<j>][ · descartada AAAA-MM-DD: <motivo>]". A ordem das linhas é a
-ordem planejada. O estado (planejada, em construção, publicada) não se escreve: o leitor o deriva do disco; só
+Linha: "- s<m> · <nome> · <o que entrega>[ · em palavras simples: <texto>][ · depois de s<j>][ · descartada AAAA-MM-DD:
+<motivo>]". A ordem das linhas é a ordem planejada. O texto em palavras simples (F78 s2) é o que o cartão de retomada mostra;
+a linha de antes, sem ele, continua válida, e um leitor antigo o lê como parte do que entrega. Quem confere o tamanho dele é
+o simples.py, no gravador. O estado (planejada, em construção, publicada) não se escreve: o leitor o deriva do disco; só
 "descartada" é escrita, e a linha nunca sai do arquivo.
 Desenho: DESIGN_ROADMAP_SEM_PERDA_DE_DETALHE_s3 (Decisions 1 a 4).
 """
@@ -18,7 +20,8 @@ COMENTARIO = "<!-- Gravado só pelo gravador (roadmap-gravar.sh fatia); a ordem 
 LINHA = re.compile(r"^- s([1-9][0-9]*) · ([^·\n]*[^·\s]) · (\S.*)$")
 DESCARTE = re.compile(r"^(.*?\S) · descartada ([0-9]{4}-[0-9]{2}-[0-9]{2}): (\S.*)$")
 DEPENDE = re.compile(r"^(.*\S) · depois de s([1-9][0-9]*)$")
-FIM_PROIBIDO = re.compile(r"·\s*(depois\s+de\s+s[0-9]+\s*$|descartada\b)", re.I)
+SIMPLES = re.compile(r"^(.*?\S) · em palavras simples: (\S[^·]*)$")
+FIM_PROIBIDO = re.compile(r"·\s*(depois\s+de\s+s[0-9]+\s*$|descartada\b|em\s+palavras\s+simples\s*:)", re.I)
 CODIGO = re.compile(r"^s([1-9][0-9]*)$")
 TETO_NOME = 80
 TETO_ENTREGA = 300
@@ -26,17 +29,20 @@ TETO_MOTIVO = 200
 
 
 class Fatia:
-    """Uma linha lida: código (int), nome, entrega, depende (int ou None), descarte ((data, motivo) ou None)."""
+    """Uma linha lida: código (int), nome, entrega, depende (int ou None), descarte ((data, motivo) ou None), simples (o
+    texto em palavras simples, ou None)."""
 
     def __init__(self, m: int, nome: str, entrega: str, depende: int | None, descarte: tuple[str, str] | None,
-                 linha: int, bruta: str) -> None:
+                 linha: int, bruta: str, simples: str | None = None) -> None:
         self.m, self.nome, self.entrega, self.depende, self.descarte = m, nome, entrega, depende, descarte
-        self.linha, self.bruta = linha, bruta
+        self.linha, self.bruta, self.simples = linha, bruta, simples
 
 
 def montar(m: int, nome: str, entrega: str, depende: int | None = None,
-           descarte: tuple[str, str] | None = None) -> str:
+           descarte: tuple[str, str] | None = None, simples: str | None = None) -> str:
     linha = "- s%d · %s · %s" % (m, nome, entrega)
+    if simples is not None:
+        linha += " · em palavras simples: %s" % simples
     if depende is not None:
         linha += " · depois de s%d" % depende
     if descarte is not None:
@@ -95,6 +101,10 @@ def ler(texto: str) -> tuple[list[Fatia], list[tuple[int, str]]]:
         p = DEPENDE.match(resto)
         if p:
             resto, depende = p.group(1), int(p.group(2))
+        s = SIMPLES.match(resto)
+        simples = s.group(2).strip() if s else None
+        if s:
+            resto = s.group(1)
         if n in vistos:
             erros.append((i, "o código s%d repete o da linha %d" % (n, vistos[n])))
             continue
@@ -102,7 +112,7 @@ def ler(texto: str) -> tuple[list[Fatia], list[tuple[int, str]]]:
             erros.append((i, "s%d depende dela mesma" % n))
             continue
         vistos[n] = i
-        fatias.append(Fatia(n, nome, resto.strip(), depende, descarte, i, l))
+        fatias.append(Fatia(n, nome, resto.strip(), depende, descarte, i, l, simples))
     for n, i in sorted(_ciclo(fatias).items(), key=lambda x: x[1]):
         erros.append((i, "s%d está num ciclo de dependência" % n))
     return fatias, erros
@@ -128,7 +138,8 @@ def recusa_entrega(entrega: str) -> str | None:
     if len(entrega) > TETO_ENTREGA:
         return "o \"o que entrega\" tem %d caracteres, acima do teto de %d" % (len(entrega), TETO_ENTREGA)
     if FIM_PROIBIDO.search(entrega):
-        return "o \"o que entrega\" tem \"· depois de s<j>\" ou \"· descartada\", que o leitor tomaria pelo fim da linha"
+        return ("o \"o que entrega\" tem \"· depois de s<j>\", \"· em palavras simples:\" ou \"· descartada\", que o leitor "
+                "tomaria por outro campo da linha")
     return None
 
 

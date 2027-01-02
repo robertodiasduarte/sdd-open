@@ -1,0 +1,75 @@
+FFF
+======================================================================
+FAIL: test_f78s2_at006_define (test_f78_s2_palavras_simples.AT006_Reprova) [aaaaaaaaaaaaaaaaaaaa]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f78_s2_palavras_simples.py", line 287, in test_f78s2_at006_define
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ✅ sdd/features/DEFINE_F2_BLOG.md: frase em palavras simples conferida
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [161]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f78_s2_palavras_simples.py", line 302, in test_f78s2_at006_design
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [161]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f78_s2_palavras_simples.py", line 302, in test_f78s2_at006_design
+    self.assertEqual(rc, 1, out)
+AssertionError: 0 != 1 : ✅ sdd/features/DESIGN_F2_BLOG.md: DESIGN válido
+
+
+======================================================================
+FAIL: test_f78s2_at006_gravador_fatia_nova (test_f78_s2_palavras_simples.AT006_Reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f78_s2_palavras_simples.py", line 332, in test_f78s2_at006_gravador_fatia_nova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : ENVIADO: 9b6b1d3 na origin/main (roadmap: fatia F2 s3)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_f78s2_at006_gravador_frente_nova (test_f78_s2_palavras_simples.AT006_Reprova) [aaaaaaaaaaaaaaaaaaaa]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f78_s2_palavras_simples.py", line 315, in test_f78s2_at006_gravador_frente_nova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : CODIGO: F3
+ENVIADO: a8fdda0 na origin/main (roadmap: incluir F3)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_f78s2_at006_gravador_frente_nova (test_f78_s2_palavras_simples.AT006_Reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f78_s2_palavras_simples.py", line 318, in test_f78s2_at006_gravador_frente_nova
+    self.assertEqual(self.git(self.bare, "rev-parse", "main"), antes)
+AssertionError: 'a8fdda072ea2b3db9bb47aa54a12038be76b3f34\n' != '0ba458be22db7ac2d0c82639383d742025275c5e\n'
+- a8fdda072ea2b3db9bb47aa54a12038be76b3f34
++ 0ba458be22db7ac2d0c82639383d742025275c5e
+
+
+======================================================================
+FAIL: test_f78s2_at006_o_que_ja_existe_so_avisa (test_f78_s2_palavras_simples.AT006_Reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copia>/tests/test_f78_s2_palavras_simples.py", line 346, in test_f78s2_at006_o_que_ja_existe_so_avisa
+    self.assertRegex(out, r"⚠️ .*Objetivo.*160")
+AssertionError: Regex didn't match: '⚠️ .*Objetivo.*160' not found in 'ENVIADO: 9a94835 na origin/main (roadmap: ficha F2)\n→ nas outras pastas, git fetch origin para ver a fila nova.\nRESULTADO: OK\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.617s
+
+FAILED (failures=7)

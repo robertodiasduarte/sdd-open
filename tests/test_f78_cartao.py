@@ -192,7 +192,7 @@ class AT003_Fase(Base):
 
     def test_at003_fatia_do_sufixo(self):
         self.poe(define=DEFINE, feat="F2_BLOG_s2")
-        self.assertEqual(self.linha(self.cartao()[0], "Fatia"), "s2, Agenda: publicar na data marcada · depois de s1")
+        self.assertEqual(self.linha(self.cartao()[0], "Fatia"), "s2, Agenda: publicar na data marcada")
 
     def test_at003_fatia_sem_descricao(self):
         self.poe(define=DEFINE, feat="F2_BLOG_s7")

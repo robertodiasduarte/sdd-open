@@ -1,6 +1,11 @@
 # DEFINE: {Feature Name}
 
+> **Em palavras simples:** {o que muda para a pessoa, numa frase de até 160 caracteres, sem nome de arquivo nem termo do método}
+>
 > One-sentence description of what we're building
+
+<!-- "Em palavras simples" é a frase que o cartão de retomada mostra a quem volta ao trabalho. Exemplo: "O resumo aparece sozinho, sem precisar pedir, e com palavras que qualquer pessoa entende."
+     Confira: python3 sdd/bin/simples.py define <este arquivo> -->
 
 ## Metadata
 

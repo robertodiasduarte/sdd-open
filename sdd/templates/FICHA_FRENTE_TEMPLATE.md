@@ -12,7 +12,10 @@
 
 ## Objetivo
 
-<!-- Em 1 ou 2 frases: o que esta frente entrega quando estiver pronta. -->
+<!-- 1º parágrafo: uma frase de até 160 caracteres, em palavras simples, com o que muda para a pessoa. É o "Para quê" do
+     cartão de retomada, e o gravador recusa a frente nova sem ela. Exemplo:
+     "Quem parou no meio do trabalho volta e sabe, em segundos, o que estava fazendo e o que vem agora."
+     O detalhe técnico, se houver, vai do 2º parágrafo em diante. -->
 
 ## Benefícios
 

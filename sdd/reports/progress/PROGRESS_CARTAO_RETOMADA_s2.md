@@ -1,0 +1,20 @@
+# PROGRESS: CARTAO_RETOMADA_s2
+
+- [x] tests/test_f78_s2_palavras_simples.py
+- [x] sdd/bin/simples.py
+- [x] sdd/bin/fatias.py
+- [x] sdd/bin/roadmap.sh
+- [x] sdd/bin/roadmap-gravar.sh
+- [x] sdd/bin/design-lint.py
+- [x] sdd/bin/cartao.sh
+- [x] sdd/bin/abertura.sh
+- [x] sdd/templates/DEFINE_TEMPLATE.md
+- [x] .agents/skills/sdd-define/web/assets/DEFINE_TEMPLATE.md
+- [x] .agents/skills/sdd-define/SKILL.md
+- [x] .agents/skills/sdd-design/SKILL.md
+- [x] .agents/skills/sdd-build/SKILL.md
+- [x] .agents/skills/sdd-roadmap/SKILL.md
+- [x] docs/fronts-queue.md
+- [x] sdd/WORKFLOW_CONTRACTS.yaml
+- [x] tests/test_f78_cartao.py
+- [x] tests/test_f14_textos.py

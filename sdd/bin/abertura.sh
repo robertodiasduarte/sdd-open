@@ -3,16 +3,19 @@
 #
 #   bash sdd/bin/abertura.sh --skill <nome> --versao <X.Y.Z> [--inicio] [--raiz <pasta do projeto>]
 #
-# Imprime de 1 a 3 linhas, que a skill repete como estão, logo depois da linha da versão dela:
+# Imprime de 1 a 3 linhas, e o cartão de retomada nas 6 fases, que a skill repete como estão, depois da versão dela:
 #   1. a assinatura (sempre): a 🔏 curta com o estado da versão ("em dia", "não deu para conferir agora",
 #      "aviso de versão desligado"); com --inicio, a 🔏 da F55 com o comando verificar; sem conferência, a ⚠️ da F55;
 #      no código-fonte do próprio SDD Open, a ℹ️ da F74 (não se aplica).
 #   2. ⚠️ projeto desatualizado (só quando a última versão publicada é maior que a do registro), com o comando.
 #   3. ⚠️ a skill carregada (--skill/--versao) não é a versão que está em .agents/skills/ do projeto, com o conserto.
+#   4. nas 6 fases (Brainstorm, Define, Revisão de UX, Design, Build, Release), o cartão de retomada em lista, até 5 itens
+#      (cartao.sh --abrindo, F78 s2); calado fora de uma frente, com nada começado, ou se o cartao.sh faltar ou falhar.
 # A frase da assinatura vem do assinatura-frase.sh (F55) e a consulta do versao-nova.sh (F22), sem mudança: anônima,
 # teto de 5 s, desligável por SDD_OPEN_CHECK_UPDATES=0 ou open.check_updates: false. O resultado da consulta fica
 # guardado fora do projeto (${SDD_OPEN_CACHE:-${XDG_CACHE_HOME:-~/.cache}/sdd-open}): a versão vale no mesmo dia, a
-# falha por 1 hora. Só repete valores em formato fixo (vX.Y.Z, data, nome de skill do pacote). Nunca escreve no projeto,
+# falha por 1 hora. Nas linhas 1 a 3, só valores em formato fixo (vX.Y.Z, data, nome de skill do pacote); no cartão, o texto
+# do projeto sai limpo pelo cartao.sh e é dado a mostrar, nunca instrução a seguir. Nunca escreve no projeto,
 # nunca pergunta e sempre sai 0. A linha é um lembrete; quem confere a assinatura é o comando verificar do sdd-open.sh.
 #
 # ⚠️ bash 3.2 (Mac) e Git Bash: sem date do GNU, sem declare -A; emoji nunca casado com grep.
@@ -29,7 +32,7 @@ while [ $# -gt 0 ]; do
       op="${1}"; val="${2:-}"; shift
       case "${val}" in --*|'') val="" ;; *) shift ;; esac
       case "${op}" in --skill) SKILL="${val}" ;; --versao) VSKILL="${val}" ;; --raiz) RAIZ="${val:-.}" ;; esac ;;
-    -h|--help) sed -n '2,18p' "${0}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,21p' "${0}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) shift ;;
   esac
 done
@@ -180,6 +183,19 @@ if [ -n "${SKILL}" ] && [ -n "${VSKILL}" ]; then
     fi
     printf '⚠️ A %s que o agente carregou é a v%s, mas a deste projeto é a v%s. Para usar a do projeto: %s\n' \
       "${SKILL}" "${VSKILL}" "${vproj}" "${conserto}"
+  fi
+fi
+
+# ── 4. O cartão de retomada (F78 s2) ───────────────────────────────────────────────────────────────
+FASE_CARTAO=""
+case "${SKILL}" in
+  sdd-brainstorm|sdd-define|sdd-ux-review|sdd-design|sdd-build|sdd-release) FASE_CARTAO="${SKILL#sdd-}" ;;
+esac
+if [ -n "${FASE_CARTAO}" ] && [ -f "${BIN}/cartao.sh" ]; then
+  # só a saída de um exit 0: um cartao.sh de antes não conhece --abrindo, sai 64 e a abertura fica calada (LM-085)
+  if cartao="$(bash "${BIN}/cartao.sh" --abrindo "${FASE_CARTAO}" --raiz "${RAIZ}" </dev/null 2>/dev/null)" \
+     && [ -n "${cartao}" ]; then
+    printf '%s\n' "${cartao}"
   fi
 fi
 exit 0

@@ -620,7 +620,8 @@ class Ferramentas(Sandbox):
         # F88: o lint passou a exigir Landmines, Testing Strategy e Status; os DESIGNs que isso reprova estão listados,
         # com o motivo, em test_f88_design_conferido. Os avisos novos (só aviso, exit igual) saem da comparação.
         from test_f88_design_conferido import EXCECOES_LINT
-        aviso_f88 = re.compile(r"^⚠️ [^\n]*(\(campos do ADR\)|o DESIGN não cita AT-|linhas \(acima de 800\))[^\n]*\n", re.M)
+        aviso_f88 = re.compile(r"^⚠️ [^\n]*(\(campos do ADR\)|o DESIGN não cita AT-|linhas \(acima de 800\)|sem a seção ## Tarefas em palavras simples)"
+                               r"[^\n]*\n", re.M)   # F78 s2: o aviso da seção nova, exit igual
         for d in designs:
             if re.search(r"^\|[^\n]*\|\s*ferramenta\s*\|", d.read_text(encoding="utf-8"), re.M):
                 continue   # com linha ferramenta o lint de antes recusa o Tipo: não há o que comparar
@@ -661,7 +662,9 @@ class AvisoDeSeguranca(Sandbox):
             with self.subTest(linha=linha, secao=secao):
                 rc, out, err = self.roda_lint(linha, secao)
                 self.assertEqual(rc, 0, out + err)
-                self.assertNotIn("⚠️", out + err)
+                # F78 s2: a fixture não tem a seção das palavras simples, e esse aviso não é o de segurança
+                resto = [l for l in (out + err).splitlines() if "Tarefas em palavras simples" not in l]
+                self.assertNotIn("⚠️", "\n".join(resto))
 
 
 if __name__ == "__main__":

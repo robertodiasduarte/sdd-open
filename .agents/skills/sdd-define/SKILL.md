@@ -5,7 +5,7 @@ compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/verify-gate.sh --p
 license: MIT
 metadata:
   author: Roberto Dias Duarte
-  version: "2.15.1"
+  version: "2.16.0"
   updated: "2027-01"
   source: "https://github.com/robertodiasduarte/sdd-open/releases/latest"
   fase: "1"
@@ -14,9 +14,9 @@ metadata:
 # sdd-define — Fase 1
 
 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status:
-`sdd-define v2.15.1 · jan/2027`
+`sdd-define v2.16.0 · jan/2027`
 
-**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-define --versao 2.15.1` (com `--inicio` quando a frente não tem `sdd/features/BRAINSTORM_{FEATURE}.md`) e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
+**Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-define --versao 2.16.0` (com `--inicio` quando a frente não tem `sdd/features/BRAINSTORM_{FEATURE}.md`) e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada.
 
 **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md`
 desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`.
@@ -254,6 +254,9 @@ precisa de **baseline vermelho**: rode contra a árvore antes da mudança; se j�
 `Governança` = `pendente` (o passo 11 escreve a final), a linha **Código** com a saída de `bash sdd/bin/roadmap.sh
 codigo {FEATURE}` (a linha `CODIGO:`; com outra saída, ou sem o script, a linha fica de fora) e a linha **Investigação**: `INVESTIGACAO_{F}.md · conferida em
 AAAA-MM-DD`, `N.A. — <motivo>` ou `pulada — <motivo>` (sem ela, o `verify-gate.sh` só avisa).
+A frase **Em palavras simples**, no topo, diz em até 160 caracteres o que muda para a pessoa, sem nome de arquivo nem termo
+do método: é ela que o cartão de retomada mostra. Mostre-a ao aluno e rode `python3 sdd/bin/simples.py define
+sdd/features/DEFINE_{FEATURE}.md`: exit 2 ⇒ corrija a frase e rode de novo.
 
 ### 10. Conferir o KB Domains
 

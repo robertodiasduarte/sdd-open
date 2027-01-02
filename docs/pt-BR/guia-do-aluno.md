@@ -88,6 +88,12 @@ Toda skill abre com uma linha de abertura, logo depois da versão dela:
 🔏 quando a assinatura foi conferida, com a versão do projeto e se ela está em dia; ⚠️ quando não foi. No começo de cada frente, a linha traz também o comando para
 conferir quando quiser: peça ao agente para rodá-lo. A linha é um lembrete; quem confere é esse comando.
 
+Ao abrir uma fase (Brainstorm, Define, Revisão de UX, Design, Build ou Release) de um trabalho já começado, o **cartão de
+retomada** aparece sozinho, logo depois dessa linha: qual é a frente, para quê, em que fatia e fase você está e o que vem
+agora. No Build, 2 linhas saem antes de cada tarefa: o que ela muda e quando está pronta. Voltou no meio do trabalho? Diga
+*"voltei"* e o cartão completo aparece. Num documento antigo, o texto pode sair técnico; os novos pedem uma frase em palavras
+simples.
+
 Às vezes vem mais uma linha com ⚠️, sempre com o que fazer:
 
 - **SDD Open desatualizado:** saiu uma versão mais nova que a do projeto. A linha diz as duas versões e o comando para

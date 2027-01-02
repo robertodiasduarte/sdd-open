@@ -1,6 +1,10 @@
 # DEFINE: {Feature Name}
 
+> **Em palavras simples:** {o que muda para a pessoa, numa frase de até 160 caracteres, sem nome de arquivo nem termo do método}
+>
 > {One-sentence description}
+
+<!-- "Em palavras simples" é a frase que o cartão de retomada mostra a quem volta ao trabalho. Exemplo: "O resumo aparece sozinho, sem precisar pedir, e com palavras que qualquer pessoa entende." -->
 
 ## Metadata
 

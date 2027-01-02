@@ -1087,6 +1087,7 @@ scripts/docs-migracao.py
 scripts/kb-frescor.py
 sdd/bin/decisoes.py
 sdd/bin/fatias.py
+sdd/bin/simples.py
 sdd/bin/apontamentos.py
 sdd/bin/investigacao-resumo.sh
 sdd/bin/docs-varredura.py
@@ -1196,6 +1197,7 @@ tests/test_f73_upgrade_atrasado.py
 tests/test_f74_codigo_fonte.py
 tests/test_f75_chave_e_data.py
 tests/test_f78_cartao.py
+tests/test_f78_s2_palavras_simples.py
 tests/test_f79_nbc_review.py
 tests/test_f79_nbc_s2.py
 tests/test_f87_motor_comum.py

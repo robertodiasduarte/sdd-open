@@ -1,0 +1,613 @@
+FF.FF.F.FFFFFFEFFFFFFFFFFFFF.E
+======================================================================
+ERROR: test_f78s2_at005_documentos_do_repositorio (test_f78_s2_palavras_simples.AT005_DocumentoAntigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 261, in test_f78s2_at005_documentos_do_repositorio
+    lint, simples = modulo("design-lint"), modulo("simples")
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 63, in modulo
+    spec.loader.exec_module(m)
+  File "<frozen importlib._bootstrap_external>", line 846, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 982, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1039, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<raiz>/sdd/bin/simples.py'
+
+======================================================================
+ERROR: test_f78s2_at010_linha_de_fatia_antiga (test_f78_s2_palavras_simples.AT010_NadaQuebra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 477, in test_f78s2_at010_linha_de_fatia_antiga
+    self.assertIsNone(f.simples)
+AttributeError: 'Fatia' object has no attribute 'simples'
+
+======================================================================
+FAIL: test_f78s2_at001_as_seis_fases (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura) [brainstorm]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 116, in test_f78s2_at001_as_seis_fases
+    self.assertEqual([l.split(":")[0] for l in itens], ["Frente", "Para quê", "Fatia", "Fase", "Agora"])
+AssertionError: Lists differ: [] != ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+Second list contains 5 additional elements.
+First extra element 0:
+'Frente'
+
+- []
++ ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+======================================================================
+FAIL: test_f78s2_at001_as_seis_fases (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura) [define]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 116, in test_f78s2_at001_as_seis_fases
+    self.assertEqual([l.split(":")[0] for l in itens], ["Frente", "Para quê", "Fatia", "Fase", "Agora"])
+AssertionError: Lists differ: [] != ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+Second list contains 5 additional elements.
+First extra element 0:
+'Frente'
+
+- []
++ ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+======================================================================
+FAIL: test_f78s2_at001_as_seis_fases (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura) [ux-review]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 116, in test_f78s2_at001_as_seis_fases
+    self.assertEqual([l.split(":")[0] for l in itens], ["Frente", "Para quê", "Fatia", "Fase", "Agora"])
+AssertionError: Lists differ: [] != ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+Second list contains 5 additional elements.
+First extra element 0:
+'Frente'
+
+- []
++ ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+======================================================================
+FAIL: test_f78s2_at001_as_seis_fases (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura) [design]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 116, in test_f78s2_at001_as_seis_fases
+    self.assertEqual([l.split(":")[0] for l in itens], ["Frente", "Para quê", "Fatia", "Fase", "Agora"])
+AssertionError: Lists differ: [] != ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+Second list contains 5 additional elements.
+First extra element 0:
+'Frente'
+
+- []
++ ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+======================================================================
+FAIL: test_f78s2_at001_as_seis_fases (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura) [build]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 116, in test_f78s2_at001_as_seis_fases
+    self.assertEqual([l.split(":")[0] for l in itens], ["Frente", "Para quê", "Fatia", "Fase", "Agora"])
+AssertionError: Lists differ: [] != ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+Second list contains 5 additional elements.
+First extra element 0:
+'Frente'
+
+- []
++ ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+======================================================================
+FAIL: test_f78s2_at001_as_seis_fases (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura) [release]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 116, in test_f78s2_at001_as_seis_fases
+    self.assertEqual([l.split(":")[0] for l in itens], ["Frente", "Para quê", "Fatia", "Fase", "Agora"])
+AssertionError: Lists differ: [] != ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+Second list contains 5 additional elements.
+First extra element 0:
+'Frente'
+
+- []
++ ['Frente', 'Para quê', 'Fatia', 'Fase', 'Agora']
+
+======================================================================
+FAIL: test_f78s2_at001_build_retomado_e_frente_sem_documento (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 122, in test_f78s2_at001_build_retomado_e_frente_sem_documento
+    self.assertEqual(self.linha(self.auto("brainstorm"), "Fase"), "Brainstorm em andamento")
+  File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
+    self.assertEqual(len(achadas), 1, linhas)
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_f78s2_at001_sem_a_fila_quatro_itens (test_f78_s2_palavras_simples.AT001_CartaoNaAbertura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 133, in test_f78s2_at001_sem_a_fila_quatro_itens
+    self.assertEqual([l.split(":")[0] for l in itens], ["Feature", "Para quê", "Fase", "Agora"])
+AssertionError: Lists differ: [] != ['Feature', 'Para quê', 'Fase', 'Agora']
+
+Second list contains 4 additional elements.
+First extra element 0:
+'Feature'
+
+- []
++ ['Feature', 'Para quê', 'Fase', 'Agora']
+
+======================================================================
+FAIL: test_f78s2_at002_cartao_ausente_antigo_ou_com_erro (test_f78_s2_palavras_simples.AT002_Silencio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 158, in test_f78s2_at002_cartao_ausente_antigo_ou_com_erro
+    self.assertEqual(len(self.itens(self.abertura("design", copia))), 5)
+AssertionError: 0 != 5
+
+======================================================================
+FAIL: test_f78s2_at002_mais_de_uma_feature_da_uma_linha (test_f78_s2_palavras_simples.AT002_Silencio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 171, in test_f78s2_at002_mais_de_uma_feature_da_uma_linha
+    self.assertEqual(self.auto(), ['Trabalhos abertos nesta pasta: DUAS, UMA. Diga "onde estou" para escolher.'])
+AssertionError: Lists differ: [] != ['Trabalhos abertos nesta pasta: DUAS, UMA. Diga "onde estou" para escolher.']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'Trabalhos abertos nesta pasta: DUAS, UMA. Diga "onde estou" para escolher.'
+
+- []
++ ['Trabalhos abertos nesta pasta: DUAS, UMA. Diga "onde estou" para escolher.']
+
+======================================================================
+FAIL: test_f78s2_at003_feature_pedida (test_f78_s2_palavras_simples.AT003_CartaoDaTarefa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 190, in test_f78s2_at003_feature_pedida
+    self.assertTrue(self.da_tarefa("--feature", "F2_BLOG")[0].startswith("Tarefa 2 de 5: "))
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 92, in da_tarefa
+    self.assertEqual(saiu, rc, out + err)
+AssertionError: 64 != 0 : 🛑 cartao: opção desconhecida: --tarefa
+RESULTADO: ERRO DE USO
+→ bash sdd/bin/cartao.sh -h mostra o uso.
+
+
+======================================================================
+FAIL: test_f78s2_at003_tarefa_certa (test_f78_s2_palavras_simples.AT003_CartaoDaTarefa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 179, in test_f78s2_at003_tarefa_certa
+    self.assertEqual(self.da_tarefa(), ["Tarefa %d de 5: %s" % (prontas + 1, muda), "Pronto quando: " + pronto])
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 92, in da_tarefa
+    self.assertEqual(saiu, rc, out + err)
+AssertionError: 64 != 0 : 🛑 cartao: opção desconhecida: --tarefa
+RESULTADO: ERRO DE USO
+→ bash sdd/bin/cartao.sh -h mostra o uso.
+
+
+======================================================================
+FAIL: test_f78s2_at003_todas_prontas_e_sem_lista (test_f78_s2_palavras_simples.AT003_CartaoDaTarefa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 183, in test_f78s2_at003_todas_prontas_e_sem_lista
+    self.assertEqual(self.da_tarefa(), ["5 de 5 tarefas prontas; falta o teste final e o relatório do build"])
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 92, in da_tarefa
+    self.assertEqual(saiu, rc, out + err)
+AssertionError: 64 != 0 : 🛑 cartao: opção desconhecida: --tarefa
+RESULTADO: ERRO DE USO
+→ bash sdd/bin/cartao.sh -h mostra o uso.
+
+
+======================================================================
+FAIL: test_f78s2_at004_cento_e_sessenta_sai_inteiro (test_f78_s2_palavras_simples.AT004_TextoSimples)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 227, in test_f78s2_at004_cento_e_sessenta_sai_inteiro
+    self.assertEqual(self.linha(itens, "Para quê"), cheio)
+  File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
+    self.assertEqual(len(achadas), 1, linhas)
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_f78s2_at004_define_acima_da_fatia (test_f78_s2_palavras_simples.AT004_TextoSimples)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 215, in test_f78s2_at004_define_acima_da_fatia
+    self.assertEqual(self.linha(self.auto(), "Fatia"), "s1: Escrever e publicar sem ajuda.")
+  File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
+    self.assertEqual(len(achadas), 1, linhas)
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_f78s2_at005_cartao_usa_o_texto_tecnico (test_f78_s2_palavras_simples.AT005_DocumentoAntigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 240, in test_f78s2_at005_cartao_usa_o_texto_tecnico
+    self.assertEqual(self.linha(itens, "Fatia"), "s1, Editor: escrever e publicar um post")
+  File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
+    self.assertEqual(len(achadas), 1, linhas)
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_f78s2_at005_conferencia_so_avisa (test_f78_s2_palavras_simples.AT005_DocumentoAntigo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 247, in test_f78s2_at005_conferencia_so_avisa
+    self.assertEqual(rc, 0, out)
+AssertionError: 1 != 0 : 🛑 sdd/features/DESIGN_F2_BLOG.md: falta a seção ## Key Decisions
+RESULTADO: VERMELHO
+→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo
+
+
+======================================================================
+FAIL: test_f78s2_at006_define (test_f78_s2_palavras_simples.AT006_Reprova) []
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 287, in test_f78s2_at006_define
+    self.assertIn(motivo, out)
+AssertionError: 'vazi' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<raiz>/sdd/bin/simples.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_f78s2_at006_define (test_f78_s2_palavras_simples.AT006_Reprova) [—]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 287, in test_f78s2_at006_define
+    self.assertIn(motivo, out)
+AssertionError: 'vazi' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<raiz>/sdd/bin/simples.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_f78s2_at006_define (test_f78_s2_palavras_simples.AT006_Reprova) [{o que muda para a p]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 287, in test_f78s2_at006_define
+    self.assertIn(motivo, out)
+AssertionError: 'molde' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<raiz>/sdd/bin/simples.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_f78s2_at006_define (test_f78_s2_palavras_simples.AT006_Reprova) [aaaaaaaaaaaaaaaaaaaa]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 287, in test_f78s2_at006_define
+    self.assertIn(motivo, out)
+AssertionError: '161' not found in "/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '<raiz>/sdd/bin/simples.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_f78s2_at006_define (test_f78_s2_palavras_simples.AT006_Reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 291, in test_f78s2_at006_define
+    self.assertEqual(self.py("simples.py", *args)[0], 64)
+AssertionError: 2 != 64
+
+======================================================================
+FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [vazi]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 303, in test_f78s2_at006_design
+    self.assertTrue(achado, out)
+AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: falta a seção ## Key Decisions
+RESULTADO: VERMELHO
+→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo
+
+
+======================================================================
+FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [vazi]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 303, in test_f78s2_at006_design
+    self.assertTrue(achado, out)
+AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: falta a seção ## Key Decisions
+RESULTADO: VERMELHO
+→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo
+
+
+======================================================================
+FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [molde]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 303, in test_f78s2_at006_design
+    self.assertTrue(achado, out)
+AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: falta a seção ## Key Decisions
+🛑 sdd/features/DESIGN_F2_BLOG.md: linha 26: placeholder do template sem preencher: {o que muda para a pessoa}
+RESULTADO: VERMELHO
+→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo
+
+
+======================================================================
+FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [161]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 303, in test_f78s2_at006_design
+    self.assertTrue(achado, out)
+AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: falta a seção ## Key Decisions
+RESULTADO: VERMELHO
+→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo
+
+
+======================================================================
+FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [vazi]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 303, in test_f78s2_at006_design
+    self.assertTrue(achado, out)
+AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: falta a seção ## Key Decisions
+RESULTADO: VERMELHO
+→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo
+
+
+======================================================================
+FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [vazi]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 303, in test_f78s2_at006_design
+    self.assertTrue(achado, out)
+AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: falta a seção ## Key Decisions
+RESULTADO: VERMELHO
+→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo
+
+
+======================================================================
+FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [molde]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 303, in test_f78s2_at006_design
+    self.assertTrue(achado, out)
+AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: falta a seção ## Key Decisions
+🛑 sdd/features/DESIGN_F2_BLOG.md: linha 26: placeholder do template sem preencher: {o que muda para a pessoa}
+RESULTADO: VERMELHO
+→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo
+
+
+======================================================================
+FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [161]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 303, in test_f78s2_at006_design
+    self.assertTrue(achado, out)
+AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: falta a seção ## Key Decisions
+RESULTADO: VERMELHO
+→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo
+
+
+======================================================================
+FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [4]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 303, in test_f78s2_at006_design
+    self.assertTrue(achado, out)
+AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: falta a seção ## Key Decisions
+RESULTADO: VERMELHO
+→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo
+
+
+======================================================================
+FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [9]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 303, in test_f78s2_at006_design
+    self.assertTrue(achado, out)
+AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: falta a seção ## Key Decisions
+RESULTADO: VERMELHO
+→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo
+
+
+======================================================================
+FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [#]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 303, in test_f78s2_at006_design
+    self.assertTrue(achado, out)
+AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: falta a seção ## Key Decisions
+RESULTADO: VERMELHO
+→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo
+
+
+======================================================================
+FAIL: test_f78s2_at006_design (test_f78_s2_palavras_simples.AT006_Reprova) [tabela]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 303, in test_f78s2_at006_design
+    self.assertTrue(achado, out)
+AssertionError: [] is not true : 🛑 sdd/features/DESIGN_F2_BLOG.md: falta a seção ## Key Decisions
+RESULTADO: VERMELHO
+→ corrija o DESIGN nos pontos acima (molde: sdd/templates/DESIGN_TEMPLATE.md) e rode de novo
+
+
+======================================================================
+FAIL: test_f78s2_at006_gravador_fatia_nova (test_f78_s2_palavras_simples.AT006_Reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 327, in test_f78s2_at006_gravador_fatia_nova
+    self.assertEqual(rc, 64, out)
+AssertionError: 0 != 64 : ENVIADO: c7fc9fe na origin/main (roadmap: fatia F2 s3)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_f78s2_at006_gravador_frente_nova (test_f78_s2_palavras_simples.AT006_Reprova) []
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 314, in test_f78s2_at006_gravador_frente_nova
+    self.assertEqual(rc, 2, out)
+AssertionError: 0 != 2 : CODIGO: F3
+ENVIADO: 31a09ea na origin/main (roadmap: incluir F3)
+→ nas outras pastas, git fetch origin para ver a fila nova.
+RESULTADO: OK
+
+
+======================================================================
+FAIL: test_f78s2_at006_gravador_frente_nova (test_f78_s2_palavras_simples.AT006_Reprova) [—]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 315, in test_f78s2_at006_gravador_frente_nova
+    self.assertIn(motivo, out)
+AssertionError: 'vazi' not found in '🛑 ERRO · sdd/ROADMAP.md, linha 17: a feature F3_X já está na frente F3.\n    → uma feature pertence a uma frente só.\n\n1 erro\n🛑 roadmap-gravar: a fila ficaria inválida; nada foi enviado\n→ corrija o pedido (os erros acima dizem a linha).\nRESULTADO: REPROVOU\n'
+
+======================================================================
+FAIL: test_f78s2_at006_gravador_frente_nova (test_f78_s2_palavras_simples.AT006_Reprova) [{o que muda para a p]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 315, in test_f78s2_at006_gravador_frente_nova
+    self.assertIn(motivo, out)
+AssertionError: 'molde' not found in '🛑 ERRO · sdd/ROADMAP.md, linha 17: a feature F3_X já está na frente F3.\n    → uma feature pertence a uma frente só.\n\n1 erro\n🛑 roadmap-gravar: a fila ficaria inválida; nada foi enviado\n→ corrija o pedido (os erros acima dizem a linha).\nRESULTADO: REPROVOU\n'
+
+======================================================================
+FAIL: test_f78s2_at006_gravador_frente_nova (test_f78_s2_palavras_simples.AT006_Reprova) [aaaaaaaaaaaaaaaaaaaa]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 315, in test_f78s2_at006_gravador_frente_nova
+    self.assertIn(motivo, out)
+AssertionError: '161' not found in '🛑 ERRO · sdd/ROADMAP.md, linha 17: a feature F3_X já está na frente F3.\n    → uma feature pertence a uma frente só.\n\n1 erro\n🛑 roadmap-gravar: a fila ficaria inválida; nada foi enviado\n→ corrija o pedido (os erros acima dizem a linha).\nRESULTADO: REPROVOU\n'
+
+======================================================================
+FAIL: test_f78s2_at006_gravador_frente_nova (test_f78_s2_palavras_simples.AT006_Reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 317, in test_f78s2_at006_gravador_frente_nova
+    self.assertEqual(self.git(self.bare, "rev-parse", "main"), antes)
+AssertionError: '31a09ea3aceb6d406ff760f070c3edc4975124ce\n' != '0ba458be22db7ac2d0c82639383d742025275c5e\n'
+- 31a09ea3aceb6d406ff760f070c3edc4975124ce
++ 0ba458be22db7ac2d0c82639383d742025275c5e
+
+
+======================================================================
+FAIL: test_f78s2_at006_o_que_ja_existe_so_avisa (test_f78_s2_palavras_simples.AT006_Reprova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 345, in test_f78s2_at006_o_que_ja_existe_so_avisa
+    self.assertRegex(out, r"⚠️ .*Objetivo.*160")
+AssertionError: Regex didn't match: '⚠️ .*Objetivo.*160' not found in 'ENVIADO: 9a94835 na origin/main (roadmap: ficha F2)\n→ nas outras pastas, git fetch origin para ver a fila nova.\nRESULTADO: OK\n'
+
+======================================================================
+FAIL: test_f78s2_at007_aberta_antes_da_encerrada_na_mesma_branch (test_f78_s2_palavras_simples.AT007_Consertos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 381, in test_f78s2_at007_aberta_antes_da_encerrada_na_mesma_branch
+    self.assertEqual(self.linha(self.cartao()[0], "Frente"), "Blog (F2)")
+AssertionError: 'Loja (F1)' != 'Blog (F2)'
+- Loja (F1)
++ Blog (F2)
+
+
+======================================================================
+FAIL: test_f78s2_at007_fatia_sem_depois_de (test_f78_s2_palavras_simples.AT007_Consertos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 365, in test_f78s2_at007_fatia_sem_depois_de
+    self.assertEqual(self.linha(self.cartao()[0], "Fatia"), "s2, Agenda: publicar na data marcada")
+AssertionError: 's2, Agenda: publicar na data marcada · depois de s1' != 's2, Agenda: publicar na data marcada'
+- s2, Agenda: publicar na data marcada · depois de s1
+?                                     ---------------
++ s2, Agenda: publicar na data marcada
+
+
+======================================================================
+FAIL: test_f78s2_at007_fila_ficha_e_fatias_ilegiveis (test_f78_s2_palavras_simples.AT007_Consertos) [sdd/ROADMAP.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 396, in test_f78s2_at007_fila_ficha_e_fatias_ilegiveis
+    self.assertEqual(self.linha(self.cartao()[0], "Aviso"), aviso)
+  File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
+    self.assertEqual(len(achadas), 1, linhas)
+AssertionError: 0 != 1 : ['Frente: Blog (F2)', 'Para quê: Publicar posts com OBJ_MARCA.', 'Fatia: s1 (sem descrição registrada)', 'Fase: Define, concluída', 'Agora: decidir como construir e quais arquivos mudam (peça o Design)', 'Espera de você: não fica registrado no projeto; veja a última mensagem da conversa', 'Fila inteira: peça "mostra a fila"']
+
+======================================================================
+FAIL: test_f78s2_at007_fila_ficha_e_fatias_ilegiveis (test_f78_s2_palavras_simples.AT007_Consertos) [sdd/frentes/F2.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 396, in test_f78s2_at007_fila_ficha_e_fatias_ilegiveis
+    self.assertEqual(self.linha(self.cartao()[0], "Aviso"), aviso)
+  File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
+    self.assertEqual(len(achadas), 1, linhas)
+AssertionError: 0 != 1 : ['Frente: Blog (F2)', 'Para quê: **Em palavras simples:** Qualquer pessoa da equipe publica um texto sozinha. Publicar posts sem programador. Com agenda.', 'Fatia: s1 (sem descrição registrada)', 'Fase: Define, concluída', 'Agora: decidir como construir e quais arquivos mudam (peça o Design)', 'Espera de você: não fica registrado no projeto; veja a última mensagem da conversa', 'Fila inteira: peça "mostra a fila"']
+
+======================================================================
+FAIL: test_f78s2_at007_fila_ficha_e_fatias_ilegiveis (test_f78_s2_palavras_simples.AT007_Consertos) [sdd/fatias/F2.md]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 396, in test_f78s2_at007_fila_ficha_e_fatias_ilegiveis
+    self.assertEqual(self.linha(self.cartao()[0], "Aviso"), aviso)
+  File "<raiz>/tests/test_f78_cartao.py", line 113, in linha
+    self.assertEqual(len(achadas), 1, linhas)
+AssertionError: 0 != 1 : ['Frente: Blog (F2)', 'Para quê: **Em palavras simples:** Qualquer pessoa da equipe publica um texto sozinha. Publicar posts sem programador. Com agenda.', 'Fatia: s1 (sem descrição registrada)', 'Fase: Define, concluída', 'Agora: decidir como construir e quais arquivos mudam (peça o Design)', 'Espera de você: não fica registrado no projeto; veja a última mensagem da conversa', 'Fila inteira: peça "mostra a fila"']
+
+======================================================================
+FAIL: test_f78s2_at007_frente_encerrada_ou_descartada (test_f78_s2_palavras_simples.AT007_Consertos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 376, in test_f78s2_at007_frente_encerrada_ou_descartada
+    self.assertEqual(self.linha(itens, "Fase"), "frente " + tipo)
+AssertionError: 'ainda não começou' != 'frente encerrada'
+- ainda não começou
++ frente encerrada
+
+
+======================================================================
+FAIL: test_f78s2_at008_nada_muda_sem_remoto (test_f78_s2_palavras_simples.AT008_DadoESoLeitura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 429, in test_f78s2_at008_nada_muda_sem_remoto
+    self.assertEqual(len(self.auto("build")), 5)
+AssertionError: 0 != 5
+
+======================================================================
+FAIL: test_f78s2_at008_uma_linha_sem_controle_ate_160 (test_f78_s2_palavras_simples.AT008_DadoESoLeitura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 417, in test_f78s2_at008_uma_linha_sem_controle_ate_160
+    itens, tarefa = self.auto("build"), self.da_tarefa()
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 92, in da_tarefa
+    self.assertEqual(saiu, rc, out + err)
+AssertionError: 64 != 0 : 🛑 cartao: opção desconhecida: --tarefa
+RESULTADO: ERRO DE USO
+→ bash sdd/bin/cartao.sh -h mostra o uso.
+
+
+======================================================================
+FAIL: test_f78s2_at009_guias_e_contrato (test_f78_s2_palavras_simples.AT009_Textos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 462, in test_f78s2_at009_guias_e_contrato
+    self.tem(texto(p), "--abrindo", "--tarefa", "160")
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 444, in tem
+    self.assertIn(t, corpo)
+AssertionError: '--abrindo' not found in '<!-- Idioma: **Português** · [English](../fronts-queue.md) --> # A fila de frentes: `sdd/ROADMAP.md` e `roadmap.sh` As fases (Define, Design, Build, Release) controlam o que acontece **dentro** de uma feature. Quando o projeto tem várias frentes ao mesmo tempo, três perguntas ficam sem comando: *o que eu faço agora?*, *o que está aberto e esquecido?* e *o plano escrito ainda é verdade?* A fila de frentes responde. ## A fila guarda só o que uma pessoa decide `sdd/ROADMAP.md` mora na branch padrão. Para começar, copie [o molde](../../sdd/templates/ROADMAP_TEMPLATE.md). ```markdown formato: 1 corte: v2.30.0 ## F33 Roadmap - features: F33_ROADMAP - branch: feat/f33-roadmap - por que: uma linha com o motivo desta posição ## F34 Smoke - depois de: F33 - features: F34_SMOKE ``` - **A posição é a ordem.** Uma frente "em espera" fica mais abaixo na fila. - **Chaves:** `features` (as features da frente: uma fatia com id próprio, ou uma feature cujo ledger tem `s1`, `s2`…), `depois de` (só quando a dependência é real), `branch`, `proxima` (a próxima fatia, nunca "2 de 3"), `por que` e `decisao: encerrada|descartada AAAA-MM-DD, motivo`, para a frente encerrada ou descartada sem ledger final. - **Sem status.** Fase, fatias publicadas e "em andamento" são derivados a cada chamada, dos documentos, dos ledgers da release, das worktrees e das branches. Uma chave de status é recusada. - **`corte`** (tag ou data) marca o passado: o que foi publicado até ali não pede linha. - **Um escritor só:** a fila só muda na branch padrão. ## Os comandos Todos leem a fila de `origin/<branch padrão>` (ou da branch local, sem o remoto), nunca gravam, nunca vão à rede e saem `11` sem aviso quando a fila não existe. | Comando | Responde | Exit codes | |---|---|---| | `bash sdd/bin/roadmap.sh estado` | a fila na ordem: estado, fase, fatias, onde está, último movimento, quantas abertas | `0` · `2` fila malformada · `10` vazia | | `bash sdd/bin/roadmap.sh quadro` | as mesmas frentes do `estado`, nas colunas do quadro NÃO INICIADO (sem começar) · PRÓXIMO (a frente do `proximo`, se ainda não começou) · EM ANDAMENTO (abertas) · PUBLICADO (encerradas); as descartadas ficam fora das colunas | os mesmos do `estado` | | `bash sdd/bin/roadmap.sh proximo` | uma frente: a primeira não encerrada com as dependências encerradas, com a próxima ação e o comando que a começa | `0` · `10` nada a fazer · `20` bloqueado (`depois de` desconhecido, `corte` que não resolve, só frentes que dependem de uma descartada) · `2` | | `bash sdd/bin/roadmap.sh lint` | erros de escrita na fila (reprova) e descolamento do disco (avisa) | `0` · `2` | | `bash sdd/bin/roadmap.sh codigo <FEATURE>` | o código de catálogo da feature, `CODIGO: F<n>.<k>` (veja abaixo); `<FEATURE>_s<m>` dá `CODIGO: F<n>.<k>/s<m>` | `0` · `10` sem código · `2` · `64` | **O cartão de retomada: `cartao.sh`.** O `estado` mostra a fila inteira; quem volta de uma interrupção quer só o trabalho da pasta em que está. `bash sdd/bin/cartao.sh` responde em até 8 linhas: a frente, para quê, a fatia, a fase, a tarefa em andamento e como ver a fila. Na conversa, peça "onde estou?" ou "voltei". | Comando | Responde | Exit codes | |---|---|---| | `bash sdd/bin/cartao.sh [--feature <FEATURE>] [--raiz <pasta>]` | o cartão da branch desta pasta | `0` · `10` fora de uma frente (branch padrão, HEAD solto, nada começado) · `20` mais de uma feature aberta: escolha com `--feature` · `64` | - **De onde vem.** A frente, da fila (a da branch desta pasta); o "Para quê", do Objetivo da ficha; a fatia, do `roadmap.sh fatias`; a fase, dos documentos que a branch mudou e da última marca de fase; a tarefa, da primeira `- [ ]` de `sdd/reports/progress/PROGRESS_<FEATURE>.md`, que a `sdd-build` grava em todo build. - **O que não está registrado é dito**, nunca deduzido: "tarefa não registrada", "sem descrição registrada". O que espera por você só existe na conversa. - **Sem a fila**, ou numa branch sem frente, sai o cartão menor: feature, para quê, fase e tarefa. - Só lê e não vai à rede. O cartão sai no stdout; o `RESULTADO:`, no stderr. Cada texto do projeto vira uma linha, até 160 caracteres, sem caractere de controle. **Uma frente está encerrada** quando tem `decisao:`, ou o último ledger de cada uma das suas features é `shipado`, e nenhuma worktree nem branch dela está aberta. Na dúvida, vale o estado mais baixo: um ledger `pausa` ou uma worktree aberta a mantêm aberta. **O `lint` reprova** chave ou formato desconhecidos, `decisao` fora do molde, feature em duas frentes, frente sem `features`, nome fora do molde, `depois de` para frente que não está na fila, `corte` que não resolve e a fila alterada numa branch que não é a padrão. **Ele avisa** worktree ou branch sem linha (o conserto pequeno da trilha curta, sem documento de fase, fica de fora), feature posterior ao corte sem frente, trabalho começado antes de a dependência estar encerrada e `decisao` com a worktree ainda aberta. `--fila <arquivo>` lê a fila de um rascunho em vez da branch padrão, para ensaiar uma fila antes de commitá-la. **Regras da próxima.** Uma frente descartada (`decisao: descartada`) não libera as que dependem dela: elas nunca são a próxima, o `estado` mostra `espera <ID> (descartada)`, o `lint` avisa e, sem nenhuma outra, o `proximo` sai `20` nomeando a linha do `depois de`. Quando a primeira candidata não começou e há uma candidata aberta abaixo dela, o `proximo` devolve a aberta, com a linha "há frente aberta abaixo de <ID>: retome-a, ou desça <ID> na fila." `lint --so-fila` confere só o texto da fila e o corte, sem ler o disco (o gravador valida assim). **Fatia aberta.** Quando a frente está aberta numa branch com commits fora da padrão e nascida depois do último ledger da frente (ainda `parcial` ou `pausa`), a fase vem dos documentos de fase que essa branch acrescentou ou mudou; sem nenhum, a próxima ação é o Brainstorm. Até o 1º commit da worktree nova, aparece a próxima ação de antes. **`--json`** (no `estado` e no `quadro`): o stdout é só um documento JSON, o mesmo nos dois comandos (o `"comando"` diz qual), com `"formato": 1`; as mensagens e a linha `RESULTADO:` vão para o stderr, e fora do exit `0` o stdout fica vazio. No topo: `formato`, `comando`, `fila` (`ref`, `commit`, `data`, `ensaio`), `corte`, `proximo` (`id`, `acao`, `nota`), `referencias_quebradas`, `resumo` (`abertas`, `sem_comecar`, `encerradas`), `frentes`. Cada frente: `id`, `nome`, `posicao`, `estado`, `coluna` (`depois`, `proximo`, `em_andamento`, `publicado`, `descartada`), `fase`, `features`, `depois_de`, `espera`, `branch`, `onde` (`tipo`, `remota`), `ultimo_movimento`, `fatias`, `proxima`, `por_que`, `decisao`, `apetite` (`horas`, `ate`), `prioridade` (`alta`, `media`, `baixa` ou `null`), `esforco` (`formiga`, `girafa`, `elefante` ou `null`) e `ficha` (`null`, ou `objetivo`, `beneficios` e `funcoes`, até 600 caracteres cada; o resto da ficha nunca entra), `cadastro` (`AAAA-MM-DD` do commit que pôs a frente na fila; renomear não muda), `conclusao` (só na frente encerrada: a data da `decisao`, ou a do ledger `shipado` mais recente; senão `null`) e `investigacao` (`{"data": "AAAA-MM-DD"}` do commit que criou `sdd/investigacoes/<ID>.md`, ou `null`; nunca o caminho nem o conteúdo). Desde a `v2.50.0`, cada frente traz também `codigos` (`{"<feature>": "F<n>.<k>", …}` na ordem de `features`, ou `null` na frente de ID em texto) e cada item de `fatias` traz `codigo` (`F<n>.<k>/s<m>`, ou `null` sem código ou com `slice_id` fora de `s<m>`). Chave só entra, nunca muda de nome nem sai. Nenhum caminho, comando, nome de máquina ou de pessoa entra nele; os textos da fila entram (nome da frente, `por que`, `proxima`, o motivo da decisão): cuidado com o que escreve neles se o quadro sair do computador. ## Gravar a fila: `roadmap-gravar.sh` A fila só muda por `bash sdd/bin/roadmap-gravar.sh <verbo> … [--push]`: ele busca a `origin/<branch padrão>`, aplica a mudança em memória, valida com `roadmap.sh lint --so-fila` e monta um commit de uma linha sobre a branch buscada, sem tocar em pasta de trabalho, índice nem branch local. Sem `--push`, mostra a mudança e não envia nada; com `--push`, envia e, se o envio for recusado, busca de novo, reaplica o verbo sobre a fila nova e tenta mais uma vez (se outra sessão mudou a mesma frente nesse meio-tempo, ele para). Nunca força. | Verbo | Faz | |---|---| | `criar --de <arquivo>` | cria a fila (só quando ela não existe) | | `incluir --nome … --features A,B [--depois-de …] [--branch …] [--proxima …] [--por-que …] [--apetite …] [--antes-de <ID>] [--prioridade …] [--esforco …] [--ficha <arquivo>] [--investigacao <arquivo>]` | frente nova (sem posição: no fim), com o código dado pelo gravador (veja abaixo); com `--ficha`, a fila e `sdd/frentes/F<n>.md` no mesmo commit; com `--investigacao`, também `sdd/investigacoes/F<n>.md` | | `ficha <ID> --de <arquivo>` | grava ou troca a ficha da frente (um commit só com ela) | | `investigacao <ID> --de <arquivo> [--nome <nome>]` | grava ou troca a investigação inicial da frente (um commit só com ela; texto em UTF-8, não vazio, até 100 KB); com `--nome`, uma investigação extra em `sdd/investigacoes/<ID>/<nome>.md` (nome reduzido a `[a-z0-9-]`, até 60) | | `apontamento <ID> --para <caminho> --texto <frase>` · `apontamento <ID> --para <caminho> --retirar` | aponta, da frente `<ID>`, a investigação ou o anexo de outra frente em `sdd/apontamentos/<ID>.md` (um commit só com ele; veja abaixo) | | `decisao <ID> --texto <texto> [--decidida] [--por <quem>] [--substitui DEC-<n>]` · `decisao <ID> --confirma DEC-<n> --por <quem>` | acrescenta uma decisão datada a `sdd/decisoes/<ID>.md` (um commit só com ele; veja abaixo) | | `fatia <ID> --nome <nome> --entrega <texto> [--depois-de s<j>] [--antes-de s<j>]` · `fatia <ID> s<m> [--nome …] [--entrega …] [--depois-de s<j>\\|""] [--antes-de s<j> \\| --fim]` · `fatia <ID> s<m> --descartar --motivo <texto>` | inclui, edita ou descarta uma fatia planejada em `sdd/fatias/<ID>.md` (um commit só com ele; veja abaixo) | | `anexo <ID> --de <arquivo> [--nome <nome>] [--aceito-nao-conferido]` | grava ou troca um documento de apoio da frente em `sdd/anexos/<ID>/<nome>.<ext>` (um commit só com ele; nome reduzido a `[a-z0-9-]`, até 60; `md`, `txt`, `csv`, `json`, `yaml` ou `yml`; até 100 KB) | | `feature <ID> <FEATURE>` | acrescenta uma feature à frente | | `mover <ID> (--antes-de <ID> \\| --topo \\| --fim)` | muda a posição | | `editar <ID> [--nome\\|--branch\\|--depois-de\\|--proxima\\|--por-que\\|--apetite\\|--prioridade\\|--esforco <valor>]` | muda uma chave (`""` apaga) | | `encerrar\\|descartar <ID> --motivo … [--data AAAA-MM-DD]` | grava a decisão (a data: hoje, salvo a passada) | | `conta <ID> --de <arquivo>` | grava ou troca a conta da frente (`incluir … --conta <arquivo>` para a frente nova) | **O código da frente.** O `incluir` não recebe ID: o gravador dá o código `F<n>`, com n = 1 + o maior número entre os IDs `F<n>` da fila e as fichas e investigações `F<n>.md` da branch padrão buscada (`F1` numa fila sem nenhum; sem zeros à esquerda). Se o envio é recusado porque outra sessão incluiu uma frente, o número é recalculado na 2ª tentativa ("o código mudou: F60 → F61"). A saída diz o código na linha `CODIGO: F<n>`; sem `--push`, `CODIGO PROVISÓRIO: F<n>`, que pode mudar no envio. Na ficha e na investigação, escreva `{{CODIGO}}` no título e onde citaria o número: o gravador o troca pelo código (nos verbos `ficha <ID>` e `investigacao <ID>`, pelo `<ID>` dado). Um título de ficha com código escrito à mão é recusado (`2`); `incluir` com ID é erro de uso (`64`). Frentes antigas com ID em texto continuam valendo; o `lint` avisa frente em texto cadastrada depois da primeira `F<n>` (veio de uma pasta com pacote mais velho que `v2.48.0`) e ID com zero à esquerda (`F059`). **O código da feature e da fatia** (`v2.50.0`). O código da feature é `F<n>.<k>`: `k` é a posição dela, a partir de 1, na linha `features` da frente `F<n>` (o gravador só acrescenta no fim, então o código não anda); o da fatia é `F<n>.<k>/s<m>`. `bash sdd/bin/roadmap.sh codigo <FEATURE>` imprime `CODIGO: F59.1`, e `codigo CODIGO_DE_CATALOGO_s2` (o nome do DEFINE próprio de uma fatia) imprime `CODIGO: F59.1/s2` (a feature cujo nome inteiro termina em `_s<m>` vale primeiro). Fora da fila, ou numa frente de ID em texto, sai `10` sem a linha `CODIGO:`. As skills de fase terminam a linha de Status com o código, o DEFINE ganha a linha `Código` e o ledger da release o campo `feature_codigo`; sem código, ficam de fora, e DEFINE e ledger antigos continuam valendo. Quando o código gravado difere da posição (alguém reordenou a linha `features` à mão), o `lint` avisa `código gravado diferente da posição`, citando o arquivo, o gravado e o da posição; o ledger não se edita. Exit codes: `0` OK · `2` a fila ficaria inválida (também frente que não existe, id repetido, segunda decisão) · `10` nada muda · `11` sem fila (use `criar`) · `20` a busca falhou ou o envio foi recusado duas vezes · `64` uso (sem `origin`, sem identidade do git). A skill `sdd-roadmap` conduz a conversa e pede um OK antes do `--push`; a `sdd-new-session` grava o `branch:` ao abrir a frente, a `sdd-release` e a `sdd-handoff` terminam com a linha do `proximo`, e a `sdd-checar-ambiente` marca a worktree aberta sem linha. Sem a fila, nenhuma delas muda. ## Como usar a fila - **Puxe a próxima.** Comece a frente que o `proximo` indica; deixe as abertas no topo, para terminar antes de começar. - **Poucas frentes abertas.** O `estado` termina com a contagem de abertas. Não há limite fixo; duas ou três é uma boa referência para uma pessoa. - **Apetite.** Decida antes quantas horas e até que data a frente vale: `- apetite: 20 h`, `- apetite: até 2026-12-15` ou os dois (`20 h até 2026-12-15`). O `estado`, o `quadro` e o JSON mostram; nada é calculado a partir dele. Acabou o apetite, pare e decida: cortar escopo, descer na fila ou descartar (o disjuntor). Fila com `apetite` pede o pacote `v2.33.0` ou mais novo em todas as worktrees: um `roadmap.sh` mais velho recusa a chave até a worktree ser atualizada. - **Prioridade e esforço.** `- prioridade: alta` (ou `média`, `baixa`) é etiqueta: não muda a ordem, e o `lint` avisa quando uma "alta" está abaixo de uma "baixa". `- esforco: girafa` diz o tamanho: `formiga` até 1 dia, `girafa` de 2 a 5 dias, `elefante` mais de 1 semana. Convive com o `apetite` (o teto que você aceita gastar). Pede o pacote `v2.38.0` ou mais novo em todas as worktrees. - **Ficha da frente.** `sdd/frentes/<ID>.md` (molde `sdd/templates/FICHA_FRENTE_TEMPLATE.md`), com 7 seções fixas: Objetivo, Benefícios, Principais funções, Diagnóstico, Decisões, Perguntas abertas e Prompt de início. Só muda pelo gravador; não conta como documento de fase (a frente só com ficha continua sem começar). `roadmap.sh ficha <ID>` mostra a ficha, `--prompt` só o Prompt de início (a `sdd-new-session` o entrega ao abrir a frente), e `roadmap.sh ficha --checar <arquivo>` confere um rascunho. Só Objetivo, Benefícios e Principais funções saem no JSON; não escreva dado pessoal de terceiros na ficha: ela fica no histórico do git. - **Investigação inicial.** `sdd/investigacoes/<ID>.md`: o que se pesquisou **antes** de começar a frente (como o sistema funciona hoje, quantos casos, o que já existe). É permanente: ao contrário do `INVESTIGACAO_<F>.md` da `sdd-investigar`, não sai na release. Só muda pelo gravador (`incluir … --investigacao` ou `investigacao <ID> --de`), não conta como documento de fase, e o JSON leva só a data em que ela entrou; o `lint` avisa a investigação sem frente na fila. Sem dado pessoal de terceiros: ela fica no histórico do git. Pede o pacote `v2.39.0` ou mais novo. - **Anexos.** `sdd/anexos/<ID>/`: os documentos de apoio da frente (insumo, pesquisa com as fontes, avaliação, desenho de uma fatia), vários por frente, gravados de qualquer pasta pelo verbo `anexo`. O `ficha <ID> --prompt` termina com a linha `Anexos da frente (sdd/anexos/<ID>/): …`; o quadro e o JSON não os mostram. Antes do envio, o anexo e a investigação passam pelo `docs-varredura.sh`: segredo, e-mail de pessoa, CPF/CNPJ válido, certificado, chave privada ou compactado recusam, sem mostrar o trecho. Sem o gitleaks a varredura sai não conferida e o gravador recusa; `--aceito-nao-conferido`, com o OK da pessoa, grava com as outras regras valendo. Pede o pacote `v2.53.0` ou mais novo. - **Decisões datadas.** `sdd/decisoes/<ID>.md`: uma linha por decisão, só por acréscimo, gravada pelo verbo `decisao` — `- DEC-<n> · AAAA-MM-DD · <estado> · <texto>[ · substitui DEC-<m>]`, estado `decidida por <quem>`, `proposta por <quem>` ou `proposta`. O gravador dá o código; sem `--decidida` a linha é proposta; `--decidida` exige `--por`. `--substitui DEC-<m>` faz a linha nova substituir uma que ainda vale; `--confirma DEC-<m> --por <quem>` transforma uma proposta em decisão, copiando o texto dela. Texto numa linha, até 500 caracteres; `--por` até 60, sem `·`; `--data` é hoje por padrão e nunca no futuro. Texto e `--por` passam pelo `docs-varredura`, e a dispensa `docs-varredura: aceito` é recusada aqui. O `ficha <ID> --prompt` termina com as decididas e depois as propostas que valem; `roadmap.sh decisoes <ID>` lista todas, com `vale` ou `substituída por DEC-<m>`, e `roadmap.sh decisoes --checar <arquivo>` confere o molde. `roadmap.sh decisoes --na-ficha [<ID>]` lista, só lendo, o texto de `## Decisões` das fichas da branch padrão (`<ID> · <k> · <texto>`, com a contagem do registro da frente), para a `sdd-roadmap` propor gravar cada uma com `decisao`, uma por vez e com OK. Não é a chave `decisao:` da fila (encerrada ou descartada). Dois limites: o gravador não sabe quem decidiu de verdade (o `--por` é o que o agente digita; a barreira é o OK da pessoa na linha inteira); e um clone desatualizado, com o `roadmap.sh` antigo, mostra o Prompt de início sem as decisões. Pede o pacote `v2.56.0` ou mais novo. - **Fatias planejadas.** `sdd/fatias/<ID>.md`: uma linha por fatia, na ordem planejada, gravada só pelo verbo `fatia` — `- s<m> · <nome> · <o que entrega>[ · depois de s<j>][ · descartada AAAA-MM-DD: <motivo>]`. O gravador dá o código (1 + o maior do arquivo, dos ledgers e dos documentos de fase de todas as features da frente). Editar muda só a linha `s<m>` (e a posição, com `--antes-de` ou `--fim`); descartar deixa a linha, com a data e o motivo, e a publicada não se descarta. Nome até 80 caracteres, sem `·`; o que entrega até 300; motivo até 200; os três passam pelo `docs-varredura`, sem a dispensa `docs-varredura: aceito`. O estado não se escreve: `roadmap.sh fatias <ID>` o deriva (`publicada <rótulo>` pelo ledger, `em construção` quando há documento de fase da fatia na padrão ou na branch aberta da frente, `planejada`, ou o `descartada` escrito) e marca com ⚠️ a dependência que não existe; o `estado` acrescenta as não publicadas à linha `fatias:`, o `proximo` diz `s<m> <nome>` da primeira planejada em vez de "decidir a próxima fatia" (só sem `proxima:`) e o `ficha <ID> --prompt` termina com a lista. `roadmap.sh fatias --checar <arquivo>` confere o molde. O `quadro` e o `--json` nunca leem `sdd/fatias/`. Frente com as fatias em texto na ficha passa-as à mão, uma por chamada. Pede o pacote `v2.57.0` ou mais novo. - **Investigações e apontamentos.** A frente pode ter investigações extras, `sdd/investigacoes/<ID>/<nome>.md`, gravadas por `investigacao <ID> --de <arquivo> --nome <nome>` (a principal não muda). Quando a frente precisa da investigação ou do anexo de outra frente, ela guarda um apontamento em vez de uma cópia: `sdd/apontamentos/<ID>.md`, uma linha por alvo, `- <caminho do alvo> · <frase>`, gravada só por `apontamento <ID> --para <caminho> --texto <frase>`. O alvo é `sdd/investigacoes/<ID2>.md`, `sdd/investigacoes/<ID2>/<nome>.md` ou `sdd/anexos/<ID2>/<arquivo>`, de outra frente, existindo na padrão; o mesmo alvo de novo troca a frase no lugar, e `--retirar` tira a linha. Frase numa linha, até 300 caracteres, pelo `docs-varredura`, sem a dispensa. Sem `--push`, o gravador mostra o diff e um aviso: a varredura não reconhece nome de cliente nem outro dado pessoal em texto livre; leia antes de enviar. `roadmap.sh investigacoes <ID>` (e o `ficha <ID> --prompt`, depois do prompt e antes dos anexos) mostra as investigações, cada uma com `conferida em AAAA-MM-DD` (do cabeçalho `Conferido em:`) ou `gravada em AAAA-MM-DD` (o último commit), e os apontamentos, com ⚠️ quando o alvo não existe mais; `0` OK, `11` nada, `2` arquivo de apontamentos fora do molde. Para levar uma descoberta a **outro repositório**, `bash sdd/bin/investigacao-resumo.sh <arquivo> --listar`, depois `--itens I-01,I-03` e/ou `--secoes 2,5` `--para <arquivo novo fora de repositório git>`: só os itens (com o cabeçalho da tabela) ou as seções escolhidas, um cabeçalho com a frente, a data e a versão do código (nunca o nome do repositório nem o do arquivo), pelo `docs-varredura`; a pessoa o lê inteiro antes de anexá-lo no destino. O `quadro` e o `--json` nunca leem esses arquivos; um `roadmap.sh` antigo avisa no `lint` sobre as investigações extras, sem reprovar. Pede o pacote `v2.67.0` ou mais novo. - **Versão do gravador.** Em todo verbo, com e sem `--push`, o gravador e os vizinhos que ele roda (`roadmap.sh`, `decisoes.py`, `fatias.py`, `apontamentos.py`, `carteira.sh`, `docs-varredura.sh` e `.py`) são comparados com o `sdd/bin/<nome>` da `origin/<padrão>`: igual a uma versão antiga do histórico dela ⇒ 2, nada enviado (atualize a pasta: `git pull`, ou `git merge origin/<padrão>` numa frente); diferente e fora do histórico ⇒ uma linha de aviso, e grava; ausente na padrão ⇒ nada. - **Tirar um dado pessoal que entrou.** Anexo, investigação (também a extra), decisão, fatia planejada (`sdd/fatias/`) e apontamento (`sdd/apontamentos/`) ficam no histórico do git: regravar o arquivo, ou `apontamento … --retirar`, não apaga a versão antiga. Se um dado pessoal entrou, tirá-lo é decisão do dono do repositório: reescrever o histórico com `git filter-repo` (por exemplo, `git filter-repo --replace-text <arquivo>`), enviar a branch padrão com força e pedir a quem tem clone ou fork que clone de novo; até lá, eles guardam uma cópia. A varredura antes do envio continua sendo a barreira. - **Revisão semanal.** `lint` → `estado` → `carteira.sh lista` (alguma frente "sem conta" ganhou os números?) → reordenar → `proximo`, uma decisão por vez. - **Descartar uma frente** pede rever quem depende dela: essas ficam bloqueadas até alguém tirar o `depois de`. - **A worktree isola arquivos, não o banco nem os serviços externos:** duas frentes abertas no mesmo banco ainda podem se atropelar. ## A conta da frente: `carteira.sh` Antes de uma frente entrar na fila, a `sdd-roadmap` (1.5.0) pergunta o esforço e **4 perguntas, uma por vez**: quem faz hoje e como (o cargo, nunca o nome da pessoa); quantas vezes por mês e quanto tempo cada vez (ou quanto dinheiro entra ou deixa de sair); quanto vale a hora de quem faz (`nao sei` vale quando tudo vem em horas); e quanto a frente custa por mês para manter (ferramenta ou IA, gente revisando, exceções). Os números vêm do script, nunca da conta de cabeça: | Comando | Faz | Exit codes | |---|---|---| | `carteira.sh conta --de <arquivo> [--json]` | o resultado: o payback (já descontado o custo de manter), o ponto de equilíbrio em vezes por mês para se pagar em 12 meses, o custo por unidade hoje e com a solução, e um veredito | `0` · `2` conta inválida · `64` uso | | `carteira.sh conferir <arquivo>` | confere o arquivo da conta: chaves, números, o veredito gravado igual ao calculado, o motivo de quem contraria o veredito | `0` · `2` · `64` | | `carteira.sh lista [--raiz <pasta>]` | as frentes "não fazer" com as horas poupadas e o total, e as "sem conta" com o que falta | `0` · `11` sem fila · `64` | - **Fórmula.** Ganho = vezes × minutos ÷ 60 (ou vezes × reais ÷ valor da hora); manter = reais para manter ÷ valor da hora + horas para manter; payback = horas de implantação ÷ (ganho − manter). Horas de implantação: o número que o aluno disser, ou formiga 8, girafa 24, elefante 60. Frações exatas; os vereditos comparam o valor exato antes de arredondar. - **Vereditos.** Líquido ≤ 0 ou payback acima de 36 meses ⇒ **não fazer** ("nunca se paga" quando o líquido ≤ 0); elefante (ou mais de 40 h) ⇒ **fatiar**; payback até 12 meses ⇒ **fazer agora**; senão **estacionar**. Frente obrigatória (lei, segurança ou defeito em algo já publicado) entra sem conta, com um teto de horas. Faltou um número ⇒ **sem conta**; faltou o custo de manter ⇒ o melhor caso, em que só os vereditos ruins valem. A conta é de ordem de grandeza: separa 5 semanas de 30 anos, não 5 de 6 meses. - **O arquivo da conta.** `sdd/contas/<ID>.md` (molde `sdd/templates/CONTA_FRENTE_TEMPLATE.md`), uma linha `- chave: valor` por resposta, mais `veredito`, `escolha` e `motivo`. Só muda pelo gravador (`incluir … --conta` ou `conta <ID> --de`), no mesmo commit da linha da fila, depois do `carteira.sh conferir`; linha com quebra ou caractere de controle é recusada. O quadro nunca o lê, mas ele fica no git: num repositório público, qualquer pessoa vê o valor da hora, e por isso a skill oferece responder em horas. - **"Não fazer".** Aceito, grava a frente já descartada: `decisao: descartada <data>, não fazer: <motivo>; poupa <N> h`. O `carteira.sh lista` soma as horas poupadas. Contrariar um veredito grava o motivo na conta. - **Nenhum real no quadro.** O gravador recusa `R$` seguido de número em `--nome`, `--por-que`, `--proxima`, `--motivo` e no motivo do "não fazer", e o `roadmap.sh ficha --checar` recusa nas 3 seções públicas da ficha. O `quadro --json` mascara como `R$ …` todo `R$ <número>` já gravado, com as mesmas chaves. Pede o pacote `v2.49.0` ou mais novo. ### A tese do projeto: `sdd/TESE.md` Uma vez por aplicativo, antes da primeira conta, a `sdd-roadmap` (1.6.0) faz **3 perguntas, uma por vez**: que problema o aplicativo resolve e para quem (o tipo de cliente, nunca nomes); o que muda para a equipe ou para o cliente; como o escritório quer ser conhecido. Quem decide se pergunta é o script, não a memória do agente: | Comando | Faz | Exit codes | |---|---|---| | `carteira.sh tese [--raiz <pasta>]` | a tese lida da ref da fila (`roadmap.sh ref`): os aplicativos e as respostas `nao sei` | `0` gravada · `2` fora do molde · `10` sem a tese · `11` sem fila · `64` | | `carteira.sh conferir-tese <arquivo>` | confere a tese: uma seção `## <aplicativo>` com `problema`, `muda`, `marca` e `data`, uma linha por resposta, até 300 caracteres, sem caractere de controle | `0` · `2` · `64` | | `carteira.sh conferir <conta> --tese <arquivo>` | a conta que cita a tese: o trecho tem de estar nela | `0` · `2` · `64` | | `roadmap.sh ref [--raiz <pasta>]` | `REF: <nome>`, a ref de onde a fila (e a tese) são lidas, também com a fila vazia | `0` · `11` sem fila · `64` | - **Uma vez só.** Sem `sdd/TESE.md` na padrão, a inclusão faz as 3 perguntas antes da conta; com ela, nenhuma. "Depois" não bloqueia: a frente entra só com a conta, e a 1ª linha do `carteira.sh lista` lembra ("📝 Falta a tese do projeto"). A tese nasce no mesmo commit da frente (`incluir … --tese <arquivo>`; recusado se ela já existe) e só muda pelo `roadmap-gravar.sh tese --de <arquivo>`, quando o aluno pede. O agente nunca a reescreve sozinho. - **Nenhuma pergunta a mais por frente.** O agente confere a frente contra a tese e só alerta quando copia, palavra por palavra, um trecho de uma resposta (3 palavras ou mais, nunca `nao sei`) que a frente contraria. A conta grava `tese_trecho` e `tese_porque`, e o veredito ganha um teto: **fazer agora** e **fatiar** viram **estacionar**; o resto fica. Seguir outro caminho pede o motivo, como em qualquer veredito. O gravador confere o trecho contra a tese que estará na padrão depois do envio e recusa o que não está nela. - **Nada no quadro.** O quadro e o `quadro --json` nunca leem `sdd/TESE.md`: as chaves de cada frente não mudam. A tese fica no git; num repositório público, qualquer pessoa a vê. Pede o pacote `v2.51.0` ou mais novo. ## Publicar o quadro: `roadmap-publicar.sh` Para mostrar o quadro em outro lugar (uma plataforma de ensino, uma página do time), ponha um comando seu no slot `roadmap.publicar_cmd` do `sdd/config.yaml`. O `bash sdd/bin/roadmap-publicar.sh` o roda no fim da `sdd-new-session`, da `sdd-release` e da `sdd-handoff`, por `bash -c` na raiz do repositório, com o documento do `quadro --json` no stdin e teto de 60 s. O SDD Open não conhece plataforma nenhuma: o comando decide o que envia e para onde. | Exit | Significa | |---|---| | `0` | o comando saiu `0` (uma linha: "publicado") | | `11` | nada a fazer: slot vazio, sem `sdd/config.yaml`, sem fila, ou fila sem frentes; nada roda | | `20` | não publicado: o comando falhou, não foi encontrado, passou do teto (é interrompido), o slot tem aspas sem fechar, ou a fila não pôde ser lida; uma linha de aviso | | `64` | uso | Ele nunca para a skill que o chama e nunca mostra o comando nem a saída dele, para um token não vazar no terminal nem no relatório. A skill que o chama repete a linha de aviso no resumo final: quadro não publicado fica velho até alguém fazer o conserto que a linha diz. Para ver o que o comando recebe: `bash sdd/bin/roadmap.sh quadro --json`. **Custo das frentes (F41 s3).** Desligado por padrão: quem vê o quadro veria quanto o projeto gastou, e quem decide é você. `roadmap.publicar_custo: sim` (ou `git config sdd.quadro-publicar-custo sim`) acrescenta a cada frente a chave `custo`: `null` sem `sdd/reports/CUSTO_FRENTE_<ID>.md` no commit de onde veio a fila (ou com linha fora do molde); senão `gerado`, `features` (`com_relatorio`, `total`), `parcial` (feature sem relatório, `sem divisão por fase`, `sem modelo` ou `n/d` no total), `total`, `fases` (cada uma com `modelos`) e `modelos`, com tokens (`entrada`, `saida`, `cache_lido`, `cache_criado`) e `pago` e `nominal` como `{"texto", "valor", "nd"}` (`valor` `null` quando a célula é só `n/d`: nunca zero). Vazio ou ausente: o envio é o mesmo do `quadro --json`, byte a byte, e sai a linha `ℹ️ custo:`, que as skills repetem para você decidir; `nao`: o mesmo envio, sem a linha. Outro valor: sem custo e uma linha de aviso. O `roadmap.sh quadro --json` não muda: o custo é acrescentado só no envio. ### Guardar o token: `quadro-token.sh` O token nunca vai no `sdd/config.yaml` (ele vai para o git), e um `export` no perfil do terminal não chega a toda sessão do agente (sessão aberta antes, app de janela, Windows) e faz a IA mexer no valor. Guarde-o num arquivo seu, gravado por você: 1. Numa janela de terminal **sua** (nunca pelo agente): `bash sdd/bin/quadro-token.sh guardar <nome>`, em que `<nome>` é o apelido do projeto na plataforma (`a-z`, `0-9`, `-`). Cole o token: ele não aparece. Ele fica em `${XDG_CONFIG_HOME:-~/.config}/sdd/quadro/<nome>`, pasta `700`, arquivo `600`. Sem terminal, sai `64`. 2. No `sdd/config.yaml`, na seção `roadmap:`, acrescente `publicar_token: "<nome>"`. 3. No comando, use `$SDD_QUADRO_TOKEN`: o publicador lê o arquivo e entrega o valor só ao comando, nessa variável. Exemplo: `publicar_cmd: \'curl -sf --max-time 20 -X POST -H "Authorization: Bearer $SDD_QUADRO_TOKEN" -H "Content-Type: application/json" --data-binary @- https://<plataforma>/publicar\'`. `bash sdd/bin/quadro-token.sh conferir <nome>` diz se o token está guardado (`0`), não guardado (`1`) ou legível por outros usuários (`2`: `chmod 600 <arquivo>`, ou `chmod 700` na pasta `sdd` ou `quadro`), sem nunca mostrá-lo. No Windows (Git Bash) a permissão não é conferida. **Sem o `sdd/config.yaml` no git** (cada pasta de frente nasceria sem o slot), use o git config local do repositório, que todas as worktrees enxergam e nada commita: `git config sdd.quadro-publicar-cmd \'<comando>\'` e `git config sdd.quadro-token <nome>`. O valor do `sdd/config.yaml` vence quando os dois existem. O jeito antigo, um comando que lê uma variável de ambiente sua, continua funcionando igual. | Aviso (exit `20`) | Conserto | |---|---| | o token do quadro não está guardado neste computador (o aviso nunca mostra o apelido: ele pode ser o próprio token posto ali por engano) | `bash sdd/bin/quadro-token.sh guardar <apelido>`, num terminal seu | | o arquivo do token pode ser lido por outros usuários | `chmod 600 <arquivo>` | | a pasta do token (`sdd` ou `quadro`) pode ser lida ou alterada por outros usuários | `chmod 700 <pasta>` | | o arquivo do token é um atalho para outro arquivo, ou a pasta é um atalho para outra pasta | apague o atalho e guarde de novo | | o caminho do token não é um arquivo comum, o arquivo passa de 4096 bytes, ou o token tem espaço, quebra de linha ou outro caractere que um token não tem | guarde de novo | | o nome do token em `publicar_token` não é válido (o valor não é mostrado: pode ser o próprio token) | ponha ali o apelido, não o token | | a fila não pôde ser lida (`roadmap.sh` saiu 2): ela tem erro, ou o SDD Open desta pasta é mais velho que ela | `bash sdd/bin/roadmap.sh lint`; com "chave desconhecida", atualize o SDD Open desta pasta (`bin/sdd-open.sh upgrade`) | | o comando saiu 22 (com `curl -f`, a plataforma recusou o envio: token errado, vencido ou de outro projeto) | guarde o token de novo, ou confira o comando |'
+
+======================================================================
+FAIL: test_f78s2_at009_moldes (test_f78_s2_palavras_simples.AT009_Textos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 455, in test_f78s2_at009_moldes
+    self.tem(texto(p), "> **Em palavras simples:** {", self.EXEMPLOS[1])
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 444, in tem
+    self.assertIn(t, corpo)
+AssertionError: '> **Em palavras simples:** {' not found in '# DEFINE: {Feature Name} > One-sentence description of what we\'re building ## Metadata | Attribute | Value | |-----------|-------| | **Feature** | {FEATURE_NAME} | | **Código** | {F<n>.<k> ou F<n>.<k>/s<m>: a linha CODIGO: de `bash sdd/bin/roadmap.sh codigo {FEATURE_NAME}`; sem código (saída ≠ 0) ou sem o script, apague esta linha} | | **Date** | {YYYY-MM-DD} | | **Author** | {author} | | **Status** | {Draft / In Progress / Needs Clarification / Ready for Design} | | **Clarity Score** | {X}/15 | --- ## Problem Statement {1-2 sentences describing the pain point we\'re solving. Be specific about who has the problem and what the impact is.} --- ## Target Users | User | Role | Pain Point | |------|------|------------| | {User 1} | {Their role} | {What frustrates them} | | {User 2} | {Their role} | {What frustrates them} | --- ## Goals What success looks like (prioritized): | Priority | Goal | |----------|------| | **MUST** | {Primary goal - non-negotiable for MVP} | | **MUST** | {Another critical goal} | | **SHOULD** | {Important but can defer if timeline tight} | | **COULD** | {Nice-to-have if time permits} | **Priority Guide:** - **MUST** = MVP fails without this - **SHOULD** = Important, but workaround exists - **COULD** = Nice-to-have, cut first if needed --- ## Success Criteria Measurable outcomes (must include numbers): - [ ] {Metric 1: e.g., "Handle 1000 requests per minute"} - [ ] {Metric 2: e.g., "Achieve 99.9% uptime"} - [ ] {Metric 3: e.g., "Response time under 200ms"} --- ## Acceptance Tests > Gramática **EARS** obrigatória em DEFINE novo/retocado (keywords em inglês, corpo em PT-BR) — > padrões, exemplos e mapa padrão→`kind` de gate em > [`fragments/EARS.md`](fragments/EARS.md). Regras que a `sdd-define` recusa se faltarem: > ≥1 AT **If/Then** (unwanted) quando houver gatilho indesejado plausível; padrões > **While/If-Then/Where** considerados (AT presente ou N.A. justificado — estado não lido · > erro silencioso · flag de config são as 3 classes que mais mordem); em **bugfix**, > ≥1 cláusula **shall continue to** (não-regressão). Máx ~10 ATs. Cada AT mapeia no > `## Verify Gate` pela coluna `Gate (kind)`. ⛔ UX visual NÃO vira AT EARS (é `manual-ux`). | ID | Padrão | Critério (EARS) | Gate (`kind`) | |----|--------|-----------------|---------------| | AT-001 | Event-driven | **When** {trigger}, the system **shall** {response} | test | | AT-002 | Unwanted | **If** {gatilho indesejado}, **then** the system **shall** {tratamento} | test/smoke negativo | | AT-003 | State-driven | **While** {estado}, the system **shall** {response} | test | | AT-00N | Non-regression (bugfix) | The system **shall continue to** {comportamento existente} | test | --- ## Clarifications > **Regra de honestidade:** ambiguidade não vira suposição — vira marcador ativo no lugar > exato da dúvida, na forma canônica abaixo (protocolo completo, 9 categorias e convenção de > menção em [`fragments/CLARIFY.md`](fragments/CLARIFY.md)): > > ``` > [NEEDS CLARIFICATION: <pergunta específica>] > ``` > > Enquanto houver marcador ativo, `sdd/bin/verify-gate.sh` devolve **exit 5** e > a `sdd-build` e a fase Release param. Resolver pelo protocolo de `fragments/CLARIFY.md` (≤5 por rodada), > integrar a resposta NO CORPO da spec e logar abaixo. ### Session {YYYY-MM-DD} - [x] ({categoria}) {pergunta} → {resposta}; integrado em {seção} --- ## Verify Gate > **Gate executável de aceite (pass/fail).** A `sdd-build` (passo 5) e a fase Release (Fase 0a) rodam isto via > `sdd/bin/verify-gate.sh` e tratam como **BLOQUEANTE** — não é prosa, é comando. > Habilitador da F1 (loop engineering): o critério de parada de qualquer loop. > Taxonomia completa: [`fragments/VERIFY_GATE.md`](fragments/VERIFY_GATE.md). ```yaml verify_gate: kind: test cmd: "npm test -- src/{modulo}.test.ts" pass_when: "exit 0" threshold: "—" manual_fallback: "—" ``` **Preencher exatamente um bloco** (substitua o exemplo acima pelo gate real da feature): - `kind`: `test` | `smoke` | `eval` | `typecheck` | `manual-ux` - `cmd`: comando executável; em `manual-ux` use `"N/A (manual-ux)"` - `pass_when`: `exit 0` (default) | `exit N` | `contains: TEXTO` - `threshold`: só `eval` (ex.: `"recall >= 0.80"` — limiar embutido no `cmd`) - `manual_fallback`: só `manual-ux` — checklist humano assinado no BUILD_REPORT **Regras:** `manual-ux` é gate HUMANO (não finge automação): 3 a 5 frases "Eu abri … e vi …". Smoke bloqueado pela rede de quem roda (ex.: 403 de um firewall) = inconclusivo, não vermelho. Nenhum gate cruza a fase Release. Rodar localmente: `sdd/bin/verify-gate.sh sdd/features/DEFINE_{FEATURE_NAME}.md` --- ## Out of Scope Explicitly NOT included in this feature: - {Item 1: What we\'re NOT doing} - {Item 2: What\'s deferred to future} - {Item 3: What\'s explicitly excluded} --- ## Constraints | Type | Constraint | Impact | |------|------------|--------| | Technical | {e.g., "Must use existing database schema"} | {How this affects design} | | Timeline | {e.g., "Must ship by Q1"} | {How this affects scope} | | Resource | {e.g., "No additional infrastructure budget"} | {How this affects approach} | --- ## Technical Context > Essential context for Design phase - prevents misplaced files and missed infrastructure needs. | Aspect | Value | Notes | |--------|-------|-------| | **Deployment Location** | {pasta(s) do projeto onde a mudança mora} | {Why this location} | | **KB Domains** | {bases de conhecimento do projeto a consultar (nomes de pasta em `sdd/kb/`, de `ls sdd/kb/`), ou `nenhum` explícito} | {Which patterns to consult} | | **IaC Impact** | {New resources \\| Modify existing \\| None \\| TBD} | {recursos de infraestrutura que mudam, ou nenhum} | | **LLM Prompts** | {true \\| false} | {Set true se a feature cria/edita prompts runtime — system prompts, passes de pipeline, classificadores. Quando true, a fase Design inventaria cada prompt e a fase Build trata cada um como entregável com contrato próprio.} | | **CONTEXTO de domínio** | {contexto/<slug>.md · sha <7 hex> · válido em AAAA-MM-DD \\| nenhum (<motivo>)} | {Preenchido pelo passo 1.5 do sdd-define (cartógrafo). O Design lê as Regras vigentes dele.} | | **Investigação** | {INVESTIGACAO_<F>.md · conferida em AAAA-MM-DD \\| sdd/investigacoes/<ID>.md · conferida em AAAA-MM-DD \\| N.A. — <motivo> \\| pulada — <motivo>} | {Skill sdd-investigar, antes do Brainstorm, quando a feature altera algo que já existe. Sem um desses valores, o verify-gate.sh só avisa: nunca trava.} | | **Governança** | {pendente — o passo 11 escreve: N.A. — <motivo> \\| GOVERNANCA_REVIEW_<F>.md · a aplicadas · r recusadas · d adiadas \\| dispensada — <motivo>} | {Escrita só pelo passo 11 do sdd-define (ou pela dispensa da pessoa). Sem um desses 3 valores finais, o verify-gate.sh sai 5.} | | **Segurança** | {pendente — o passo 12 escreve: N.A. — <motivo> \\| a aplicados (Snn, …) · r recusados (Snn, …) · d adiados (Snn, …)} | {Escrita pelo passo 12 do sdd-define (skill sdd-seguranca). É registro, não trava: o Design e o Build a leem.} | | **Desempenho** | {pendente — o passo 13 escreve: N.A. — <motivo> \\| volume <n>/ano · a aplicadas (Pnn, …) · r recusadas · d adiadas · fichas para o Design: Pnn, …} | {Escrita pelo passo 13 do sdd-define (skill sdd-desempenho-banco). É registro, não trava: o Design a lê.} | | **Revisão NBC** | {pendente — o passo 14 escreve: N.A. — <motivo> \\| NBC_REVIEW_<F>.md · a aplicados · r recusados · d adiados \\| dispensada — <motivo>} | {Escrita pelo passo 14 do sdd-define (skill sdd-nbc-review); na dispensa, aqui vai <nome>, <data>. Sem um desses valores, ou com achado sem decisão no relatório, o verify-gate.sh sai 5.} | | **Revisão RTC** | {pendente — o passo 14 escreve: N.A. — <motivo> \\| RTC_REVIEW_<F>.md · a aplicados · r recusados · d adiados \\| dispensada — <motivo>} | {Idem, com a skill sdd-rtc-review. Uma linha ausente (DEFINE anterior a esta versão) só dá aviso.} | | **Revisão IRPF** | {pendente — o passo 14 escreve: N.A. — <motivo> \\| IRPF_REVIEW_<F>.md · a aplicados · r recusados · d adiados \\| dispensada — <motivo>} | {Idem, com a skill sdd-irpf-review.} | **Why This Matters:** - **Location** → Design phase uses correct project structure, prevents misplaced files - **KB Domains** → a fase Design puxa os padrões certos da base de conhecimento do projeto - **IaC Impact** → Triggers infrastructure planning, avoids "works locally" failures - **CONTEXTO de domínio** → o Define e o Design partem das regras que o código já impõe, com arquivo:linha - **Governança** → nenhum DEFINE chega ao build sem a revisão de governança (ou sem a dispensa escrita) - **Revisões do passo 14** → nenhum DEFINE chega ao Design com achado contábil ou tributário sem decisão - **Desempenho** → o Design escreve, na seção `## Desempenho`, as decisões das fichas listadas (índice, política, paginação) - **Segurança** → o Design escreve o "como evitar" de cada item aplicado, e o Build lista os recusados e adiados - **LLM Prompts** → Gate condicional para a etapa de engenharia de prompts; evita overhead em features sem LLM **LLM Prompts — gatilhos para marcar `true`:** A feature provavelmente envolve prompts runtime se aparecer qualquer um dos sinais abaixo (literal no texto da feature ou inferido do escopo): - Palavras: `LLM`, `GPT`, `Claude`, `Anthropic`, `OpenAI`, `Gemini`, `Vercel AI` - Conceitos: `system prompt`, `user prompt`, `prompt`, `embeddings`, `RAG`, `vector search`, `completion`, `classificador`, `sintetizador`, `pass de pipeline` - Paths: `**/prompts/**`, arquivos de template de prompt, código que chama `messages.create` / `chat.completions` - Atores do produto que conversam com o usuário ou classificam texto (chatbot, assistente, indexador) Em dúvida, marcar `true` e justificar em **Notes**. Reverter para `false` durante a fase Design só se a heurística confirmar que nenhum arquivo do manifest contém prompt runtime. --- ## Assumptions Assumptions that if wrong could invalidate the design: | ID | Assumption | If Wrong, Impact | Validated? | |----|------------|------------------|------------| | A-001 | {e.g., "Database can handle expected load"} | {Would need caching layer} | [ ] | | A-002 | {e.g., "Request volume stays under 1000/hour"} | {Would need rate limiting} | [ ] | | A-003 | {e.g., "Users have modern browsers"} | {Would need polyfills for legacy support} | [ ] | **Note:** Validate critical assumptions before DESIGN phase. Unvalidated assumptions become risks. --- ## Clarity Score Breakdown | Element | Score (0-3) | Notes | |---------|-------------|-------| | Problem | {0-3} | {Why this score} | | Users | {0-3} | {Why this score} | | Goals | {0-3} | {Why this score} | | Success | {0-3} | {Why this score} | | Scope | {0-3} | {Why this score} | | **Total** | **{X}/15** | | **Scoring Guide:** - 0 = Missing entirely - 1 = Vague or incomplete - 2 = Clear but missing details - 3 = Crystal clear, actionable **Minimum to proceed: 12/15** --- ## Open Questions {List any remaining questions that need answers before Design phase. If none, state "None - ready for Design."} --- ## Revision History | Version | Date | Author | Changes | |---------|------|--------|---------| | 1.0 | {YYYY-MM-DD} | define-agent | Initial version | --- ## Next Step **Ready for:** `/sdd-design sdd/features/DEFINE_{FEATURE_NAME}.md`'
+
+======================================================================
+FAIL: test_f78s2_at009_skills (test_f78_s2_palavras_simples.AT009_Textos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 447, in test_f78s2_at009_skills
+    self.tem(texto(".agents/skills/sdd-define/SKILL.md"), "Em palavras simples", "simples.py define", "160")
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 444, in tem
+    self.assertIn(t, corpo)
+AssertionError: 'Em palavras simples' not found in '--- name: sdd-define description: Fase 1 do SDD Open — transforma um brainstorm, notas ou pedido direto em especificação com testes de aceitação em EARS, protocolo de ambiguidade (NEEDS CLARIFICATION) e um Verify Gate executável, gravando sdd/features/DEFINE_{FEATURE}.md. Use quando o usuário pedir para especificar, definir requisitos, escrever a spec, ou disser /sdd-define. compatibility: Requer bash >= 3.2 e git >= 2.20; roda sdd/bin/verify-gate.sh --print para validar o bloco do gate. license: MIT metadata: author: Roberto Dias Duarte version: "2.15.1" updated: "2027-01" source: "https://github.com/robertodiasduarte/sdd-open/releases/latest" fase: "1" --- # sdd-define — Fase 1 Na primeira resposta desta skill, informe a versão numa linha, uma vez só, antes do Status: `sdd-define v2.15.1 · jan/2027` **Abertura.** Rode `bash sdd/bin/abertura.sh --skill sdd-define --versao 2.15.1` (com `--inicio` quando a frente não tem `sdd/features/BRAINSTORM_{FEATURE}.md`) e repita, logo depois da versão, as linhas que ele imprimir, como estão. Sem esse arquivo no projeto: se houver `sdd/bin/versao-nova.sh`, rode-o e repita a linha dele só quando sair 10; sem os dois, nada. **Projeto sem `sdd/bin/` (sem o `init`) ou sem acesso aos arquivos (claude.ai, ChatGPT)?** Siga `web/MODO_WEB.md` desta skill; os caminhos que ele cita (`references/`, `assets/`) são os de dentro de `web/`. Capturar requisitos e validá-los numa passada só. O DEFINE é o **contrato**: tudo que vem depois (design, build, release) é julgado contra ele. Por isso ele sai com um **Verify Gate executável** — um comando com exit code, não prosa. ## Como falar com o aluno Leia `references/como-falar.md` antes da primeira resposta: o glossário desta skill, o Status preenchido e um exemplo completo. Pergunta e parada seguem `sdd/templates/fragments/PERGUNTA_DECISAO.md`. Quem usa esta skill, em geral, nunca usou git nem terminal. | Etapa | Nome para o aluno | Passos desta skill | |---|---|---| | 1 | Ler o brainstorm | 1, 1.5 e 2 | | 2 | Requisitos | 3 | | 3 | Testes de aceitação | 4 e 5 | | 4 | Perguntas | 6 e 7 | | 5 | Verify Gate | 8 | | 6 | Gravar | 9 e 10 | | 7 | Governança | 11 | | 8 | Segurança | 12 | | 9 | Desempenho | 13 | | 10 | Revisões NBC, RTC e IRPF | 14 | Toda resposta, nesta ordem (pule a parte sem conteúdo): 1. **Status** — uma linha que começa pelo nome da fase: `Define: ✅ 1 Ler o brainstorm · ✅ 2 Requisitos · ▶️ 3 Testes de aceitação · ⬜ 4 Perguntas · ⬜ 5 Verify Gate · ⬜ 6 Gravar · ⬜ 7 Governança · ⬜ 8 Segurança · ⬜ 9 Desempenho · ⬜ 10 Revisões NBC, RTC e IRPF` (✅ concluída, não só visitada · ▶️ a de agora · ⬜ por fazer · ⏸️ parada · ➖ pulada). Ao voltar a uma etapa, o motivo vai em Agora. Com `bash sdd/bin/roadmap.sh codigo <FEATURE>` saindo 0 (rode uma vez, ao começar a fase; `<FEATURE>` é o dos documentos, com `_s<m>` na fatia), a linha termina com o código da linha `CODIGO:` (ex.: `· F59.1/s2`); com outra saída, ou sem o script, nada muda. 2. **O que foi feito** — frases curtas, sem saída de comando; registra em 1 linha a escolha do aluno. 3. **Agora: etapa N — nome** — 2 a 4 frases. Antes de algo demorado, diga o que vai rodar e que o aluno não precisa responder. 4. **Sua decisão** — autorização: a pergunta em negrito e as opções com o efeito de cada uma, a recomendada primeiro e com o porquê, sempre **não sei**, nunca **Outro**. Pergunta aberta: a pergunta em negrito e como responder, com a saída "não sei". Várias de uma vez: numeradas. 5. **Próximo passo** — uma linha, até 100 caracteres: o que acontece depois da resposta. - Uma etapa por resposta: termine na decisão e pare. - Termo técnico só com a explicação junto, na primeira vez, inclusive os do Status. - Código de frente, fatia, tarefa ou decisão (F62, s2, AT-005, D-4) sempre com uma frase curta do que é, toda vez que aparece, não só na primeira: "a F62 (a fila que não perde detalhe)", "a s2 (o verbo `decisao`)". Nas opções de uma pergunta, o código vai no fim, entre parênteses (item 5 do `PERGUNTA_DECISAO.md`). - Saída de comando nunca crua: quantos, quais, o que preocupa; nomes até 10, com "e mais N". Comando só quando o aluno precisa rodá-lo, um por passo numerado, com o que esperar na tela. - Explique o porquê com o motivo do aluno, em vez de mencionar passos da skill ("conforme o passo N"). - Resposta que não casa com nenhuma opção ⇒ responda a dúvida e repita as opções. - Parada: Status com ⏸️, o motivo em uma frase, onde a ação acontece, passos numerados com o resultado esperado, o que **não** foi feito e, se o aluno tem algo a fazer, "Quando terminar, me peça de novo, eu continuo daqui." - No fecho da fase, o resumo de etapa vem depois do Status; a pergunta dele segue o mesmo formato. ## Entrada `/sdd-define <BRAINSTORM_*.md | notas.md | "pedido direto">`. Vindo de um BRAINSTORM, a extração é direta: perguntas já respondidas, abordagem já escolhida, YAGNI já aplicado. ## Processo **Custo da fase.** Ao começar, rode `bash sdd/bin/marca-fase.sh inicio define <FEATURE>`; no encerramento, antes do resumo de etapa, `bash sdd/bin/marca-fase.sh fim define <FEATURE>`. Sem terminal, ou sem o script no projeto, siga sem a marca (o porquê está em `sdd/templates/fragments/MARCA_FASE.md`). ### 1. Contexto Leia `sdd/templates/DEFINE_TEMPLATE.md`, `AGENTS.md`, a entrada, e os 3 fragmentos que regem esta fase: `sdd/templates/fragments/EARS.md`, `CLARIFY.md`, `VERIFY_GATE.md`. Leia `## Sempre` de `sdd/playbook.md`. **Sem acesso, não finja:** não diga que leu, inspecionou, escreveu, gravou ou rodou o que não leu, inspecionou, escreveu, gravou ou rodou; sem o código à vista, não invente caminho, comando nem biblioteca: o que falta vira pergunta ou suposição rotulada. **Algo que já existe vai mudar?** Com `sdd/features/INVESTIGACAO_{F}.md` (skill `sdd-investigar`), leia-o e cite os `I-nn` em vez de investigar de novo. Sem ele: pista clara de que a entrada altera um comportamento que já existe (cita tabela, função ou tela do código, ou fala em "hoje", "atual", "mudar", "regra") ⇒ recomende `/sdd-investigar` numa linha, com a opção de pular; na dúvida, pergunte uma vez "Isso muda algo que já funciona hoje?"; ideia nova, sem pista ⇒ nada. Pular nunca trava: o DEFINE registra a linha `Investigação`. ### 1.5. Contexto de domínio (cartógrafo) Antes de escrever a spec, saiba que regras o código **já** impõe no domínio que a feature toca. Quem mapeia é o cartógrafo, um agente fresco que não viu esta conversa e grava `sdd/contexto/<slug>.md` com `arquivo:linha` em cada afirmação (brief: `references/cartografo.md`; formato: `sdd/bin/contexto-lint.sh`). O cartógrafo **ajuda, não trava**: se falhar, o Define segue sem ele. 1. **Recomendação.** `bash sdd/bin/contexto-lint.sh --sugerir <entrada>` (o BRAINSTORM ou as notas; pedido direto sem arquivo vai antes para um arquivo em `"$(mktemp -d)"/entrada.md`) lê o mapa `sdd/patterns/dominio.md` e as camadas de `layers:` e imprime até 2 domínios candidatos e uma linha `recomendacao: gerar | reusar | pular (<motivo>)`. Aplique como decisão `[auto · de rotina]` (com o encadeamento ligado, vai para o recibo "Decidi sozinho" com o sinal e como desfazer): **Sua decisão** — [auto · de rotina] **Mapeio as regras do domínio de pedidos antes de escrever a spec?** - **gerar o mapa agora** (recomendado) — um agente novo lê o código de pedidos e anota as regras que já valem, com o arquivo e a linha; leva alguns minutos e não muda nada no código. - **seguir sem o mapa** — o Define fica mais rápido, mas pode repetir ou contrariar uma regra que o código já tem. - **não sei** — explico com um exemplo de regra que o mapa acharia. 2. **pular** ⇒ uma linha ao aluno: `🗺️ contexto: pulado — <motivo em palavras>. Sem problema: o Define segue.` Sem mapa de domínios, acrescente: `Para ter o mapa, veja sdd/patterns/README.md.` No DEFINE: `CONTEXTO de domínio` = `nenhum (pulado: <motivo>)`. 3. **reusar** ⇒ `bash sdd/bin/contexto-lint.sh --validade sdd/contexto/<slug>.md`: 0 ⇒ `✅ contexto: reusando sdd/contexto/<slug>.md (nada mudou desde <data>)`; 1 ⇒ `⚠️ contexto: venceu (<n> arquivos mudaram)` e ofereça gerar. 4. **gerar** ⇒ imprima `🗺️ contexto: mapeando ctx:<slug> em contexto fresco (alguns minutos)` e: 1. no degrau sem subagente, grave **antes** o brief em `sdd/reports/briefs/BRIEF_cartografo_<F>.md` (gravado depois do snapshot, ele apareceria como escrita fora do permitido); depois `T="${TMPDIR:-/tmp}/sdd-fronteira-$(git rev-parse --show-toplevel | git hash-object --stdin | cut -c1-12)/<F>/cartografo-<slug>"; mkdir -p "$T"` (na pasta temporária, fora do projeto e gravável mesmo em agente com sandbox; o nome vem da raiz do projeto, então uma sessão nova o refaz igual depois de uma parada) e `bash sdd/bin/governanca-fronteira.sh --snapshot <raiz> "$T/antes" <raiz>/sdd/contexto/<slug>.md` imediatamente antes do despacho; 2. despache pela escada de `sdd-build/references/contexto-fresco.md` com **só** os 4 campos `ctx: ctx:<slug> · saida: sdd/contexto/<slug>.md · worktree: <raiz> · dominio: sdd/patterns/dominio.md` e o brief `references/cartografo.md` (nada do pedido, nada desta conversa). Sem subagente, com o brief já gravado no item 1, rode `bash sdd/bin/sdd-fluxo.sh despachar cartografo <F> sdd/reports/briefs/BRIEF_cartografo_<F>.md` e pare no exit 40 repassando a parada; quando as duas paradas deste Define vão acontecer, escreva antes `⏸️ parada 1 de 2 deste Define (o cartógrafo); a 2ª é a revisão de governança.`; 3. logo que o bloco `<<<CONTEXTO … >>>` voltar, **sem editar nada no meio**: `--snapshot … "$T/depois"` e `bash sdd/bin/governanca-fronteira.sh --comparar "$T/antes" "$T/depois" <raiz>/sdd/contexto/<slug>.md`; depois `bash sdd/bin/contexto-lint.sh sdd/contexto/<slug>.md`; 4. falha = `--comparar` ≠ 0, lint ≠ 0 ou bloco ilegível. `FORA:` ⇒ liste os caminhos, não apague nada. **1 redespacho** fresco, com a saída do lint como 5º campo `lint:` (o único extra que o brief aceita sem marcar contaminação), **refazendo antes** o brief (sem subagente) e o snapshot de antes (o que ficou da 1ª tentativa não pode condenar a 2ª); 2ª falha ⇒ `⚠️ contexto: o mapa não ficou válido (<motivo em palavras>); o Define segue sem ele.` e `nenhum (<motivo>)`. 5. **Preencha** a linha `CONTEXTO de domínio` do Technical Context: `contexto/<slug>.md · sha <7 hex> · válido em <AAAA-MM-DD>` ou `nenhum (<motivo>)`. O que o CONTEXTO diz em `## Regras vigentes` entra nos ATs e nas Constraints como **regra existente**, não como suposição. 6. **No máximo 2 domínios por feature**, um despacho por vez (o 2º só depois que a fronteira do 1º fechou: em paralelo, um cartógrafo veria o arquivo do outro como escrita fora do permitido). Mais que isso é sinal de feature grande: proponha dividir. ### 2. Classificar a entrada | Tipo | Foco | |---|---| | BRAINSTORM | extrair direto; validado | | notas de reunião | decisões e requisitos | | conversa / pedido direto | problema central, usuários | | fontes mistas | consolidar, deduplicar | ### 3. Extrair Problema · Usuários (com a dor de cada um) · Objetivos (MUST/SHOULD/COULD) · Critérios de sucesso (com números) · Testes de aceitação · Restrições · Fora de escopo. **KB Domains** (Technical Context): só nomes de `ls sdd/kb/` (as pastas; o `_index.yaml` não conta) ou `nenhum`, conferidos de novo a cada Define. Sem `sdd/kb/`, escreva `nenhum` e diga ao aluno, em 1 frase, que a `sdd-kb` cria uma base. Ao mostrar um domínio pela 1ª vez, ponha ao lado o `name:` dele no `sdd/kb/_index.yaml`. ### 4. Testes de aceitação em EARS (obrigatório) Reescreva cada AT na gramática de `fragments/EARS.md`: keywords em inglês (**When / While / If–Then / Where / shall / shall continue to**), corpo na língua do projeto. **Recuse** o DEFINE (não grave) se: - algum AT está fora dos padrões (sem keyword); - há gatilho indesejado plausível (provedor fora, permissão negada, fila cheia) e **nenhum** AT If/Then; - é bugfix e não há ≥1 **shall continue to**; - há adjetivo sem número ("rápido" → "em <2 s"); - While / If–Then / Where não foram **considerados** (AT presente ou N.A. em 1 linha); - há mais de ~10 ATs; - há AT de UX visual (isso é gate `manual-ux`, fora do EARS); - algum AT está sem `kind` na coluna Gate ou sem cobertura no `cmd` do Verify Gate. ### 5. Clarity Score Pontue Problema · Usuários · Objetivos · Sucesso · Escopo de 0 a 3. **Mínimo 12/15.** Abaixo disso, pergunte (múltipla escolha, recomendada primeiro) até fechar as lacunas. ### 6. Clarify — marcar, nunca chutar Protocolo em `fragments/CLARIFY.md`. Ambiguidade real vira marcador **no lugar exato da dúvida**, na forma canônica (colchete + NEEDS CLARIFICATION + dois-pontos + pergunta). Varra as 9 categorias (escopo, dados, UX, NFRs, integrações, edge cases, restrições, terminologia, sinal de conclusão). Resolva por rodadas de ≤5 perguntas; a resposta entra **no corpo** da spec e no log `## Clarifications / ### Session YYYY-MM-DD`. Enquanto houver marcador ativo, `sdd/bin/verify-gate.sh` devolve exit **5** e nenhuma fase avança. ### 7. LLM Prompts (flag binário) A feature cria ou edita prompt que roda em produção (system prompt, classificador, passe de pipeline)? Sinais: nomes de provedor, "prompt", "embeddings", "RAG", paths `**/prompts/**`, chamadas `messages.create`/`chat.completions`. Marque `true`/`false` em Technical Context com justificativa. Nomes de provedor citados como **plataforma-alvo** não contam. Pontue os sinais: | Sinal | Exemplos | Peso | |---|---|---| | forte | provedor ou modelo nomeado como dependência, `messages.create`/`chat.completions`, `**/prompts/**`, "system prompt" | 1 forte → `true` | | fraco | "prompt", "RAG", "embeddings", "classificar", "resumir", "chatbot" | 2 fracos → `true`; 1 fraco → `true` com a nota "conservador" | | loop | agente, "até convergir", "a cada resposta", várias chamadas encadeadas | anote "candidato a loop" na justificativa | ### 8. Verify Gate (obrigatório — recuse DEFINE sem gate) Derive o gate dos ATs e critérios de sucesso, seguindo `fragments/VERIFY_GATE.md`: | Natureza do aceite | `kind` | `cmd` típico | |---|---|---| | lógica testável | `test` | `{{TEST_CMD}} -- <arquivo>.test` | | rota/HTTP responde | `smoke` | `curl -sS -o /dev/null -w \'%{http_code}\' <url>` | | qualidade com limiar | `eval` | limiar embutido no comando | | tipos/compilação | `typecheck` | `{{TYPECHECK_CMD}}` | | UX pura | `manual-ux` | `N/A (manual-ux)` + `manual_fallback` = checklist | Os slots `{{TEST_CMD}}`/`{{TYPECHECK_CMD}}` vêm de `sdd/config.yaml`. Slot vazio: pergunte o comando real; nunca adivinhe. Na **1ª vez** (slot vazio e nenhum comando de teste no projeto), a pergunta é uma só: "**existe um comando que devolve 0 quando funciona?**" Sim ⇒ `kind: test` com ele. Não ⇒ `kind: manual-ux`, com 3 a 5 frases "Eu abri … e vi …" no `manual_fallback`. `manual-ux` nunca é atalho para não perguntar; só a UX pura (aparência, que nenhum comando julga) vai direto a `manual-ux`, como na tabela acima. Valide o bloco: ```bash sdd/bin/verify-gate.sh --print sdd/features/DEFINE_{FEATURE}.md # lista kind/cmd/pass_when sem erro 64 ``` Anti-padrões a recusar: gate de prosa; `kind: test` com `cmd` vazio; feature de UX marcada `test` só para "passar técnico". **Gate composto** (feature com vários ATs automatizáveis): escreva um script `sdd/bin/gates/gate-{feature}.sh` com **um bloco por AT**, e aponte o `cmd` para ele. Cada bloco imprime uma linha que começa pelo id e conta os casos do AT, `AT-001 ❌ saque acima do saldo (PASS 0 · FAIL 2)`, com o erro de carga (módulo que ainda não existe) somado em FAIL: sem ela, um AT sem teste herda o vermelho dos outros. Toda asserção precisa de **baseline vermelho**: rode contra a árvore antes da mudança; se já passa, ela não prova nada. ### 9. Gravar `sdd/features/DEFINE_{FEATURE}.md` com o template preenchido, Status `Ready for Design` (ou `Ready for UX Review` se há interface), a linha `CONTEXTO de domínio` do passo 1.5, a linha `Governança` = `pendente` (o passo 11 escreve a final), a linha **Código** com a saída de `bash sdd/bin/roadmap.sh codigo {FEATURE}` (a linha `CODIGO:`; com outra saída, ou sem o script, a linha fica de fora) e a linha **Investigação**: `INVESTIGACAO_{F}.md · conferida em AAAA-MM-DD`, `N.A. — <motivo>` ou `pulada — <motivo>` (sem ela, o `verify-gate.sh` só avisa). ### 10. Conferir o KB Domains `python3 sdd/bin/kb-dominios.py sdd/features/DEFINE_{FEATURE}.md` sobre o arquivo gravado: o KB Domains só cita pastas de `sdd/kb/`, ou diz `nenhum`. Exit 0 segue; exit 1 ⇒ corrija o campo e rode de novo antes de entregar. Os testes que ele listar (`<domínio>: <REGRA> → <teste>`, das regras de uma base normativa) entram no `cmd` do Verify Gate; se algum não entrar, registre o motivo no DEFINE e rode `verify-gate.sh --print` de novo. ### 11. Governança (sempre, inclusive com `--parar`) Num sistema que trata dinheiro, tributo, folha ou dado pessoal, a revisão de governança acha o que a spec devia exigir antes que o código endureça. Ela roda em **todo** Define (o Step 6.5 do PORTE): sem tema, o revisor responde N.A. e isso fica registrado. **Quem escreveu o DEFINE não se revisa**: os passos 1 a 4 da `sdd-governanca` são do revisor, um agente fresco (brief `.agents/skills/sdd-governanca/references/revisor.md`); as decisões e a aplicação (passos 5 e 6) são desta sessão. `--parar` desliga o encadeamento, nunca este passo. 1. **Antes de tudo, a trava.** Grave no DEFINE, em `## Clarifications`, uma sessão nova com o marcador de governança (colchete + `NEEDS CLARIFICATION` + `: governança não rodou — rode só os passos 11 e 12 do sdd-define numa sessão nova, ou dispense com motivo`, fora de cerca) e deixe a linha `Governança` = `pendente`. Assim, se a sessão parar aqui (exit 40 ou a pessoa fecha a janela), o `verify-gate.sh` sai 5 e o build não passa sem a revisão. Com outro marcador de dúvida aberto, espere a resposta e rode este passo depois; se o Define terminar com dúvida aberta, a trava fica e a linha diz `pendente — clarificação aberta`. A linha `Governança` é **sempre a linha da tabela** do `## Technical Context` — `| **Governança** | <valor> | <nota> |` —, a única que o `verify-gate.sh` lê. 2. Imprima `⚖️ governança: revisando em contexto fresco (alguns minutos)`. No degrau sem subagente, grave **antes** o brief em `sdd/reports/briefs/BRIEF_revisor-governanca_<F>.md` (depois do snapshot ele apareceria como escrita fora do permitido). `T="${TMPDIR:-/tmp}/sdd-fronteira-$(git rev-parse --show-toplevel | git hash-object --stdin | cut -c1-12)/<F>/governanca"; mkdir -p "$T"` — na pasta temporária, fora do projeto e gravável mesmo em agente com sandbox; o nome vem da raiz do projeto, então uma sessão nova que retoma depois da parada (exit 40) o refaz igual e acha o snapshot e a cópia do DEFINE. Se a pasta temporária tiver sido limpa, o `--comparar` sai 64 e isso conta como falha: refaça e redespache; **Sessão que retoma depois da parada** (o `"$T/antes"` já existe e a volta do revisor ainda não foi conferida): recalcule só o `T` e vá para o item 4; refazer a cópia e o snapshot de antes agora tomaria por linha de base o que o revisor já escreveu. `cp sdd/features/DEFINE_<F>.md "$T/DEFINE.antes"` (o snapshot só guarda o sha: é esta cópia que permite restaurar o DEFINE se o revisor o mexer); `bash sdd/bin/governanca-fronteira.sh --snapshot <raiz> "$T/antes" <raiz>/sdd/reviews/GOVERNANCA_REVIEW_<F>.md` imediatamente antes do despacho. 3. **Despache** pela escada de `sdd-build/references/contexto-fresco.md` com **só** os 5 campos absolutos (também no redespacho): `define: <raiz>/sdd/features/DEFINE_<F>.md · skill: <raiz>/.agents/skills/sdd-governanca/ · padrao: <raiz>/sdd/GOVERNANCA_PADRAO.md · worktree: <raiz> · saida: <raiz>/sdd/reviews/GOVERNANCA_REVIEW_<F>.md`. Sem subagente, com o brief já gravado no item 2, rode `bash sdd/bin/sdd-fluxo.sh despachar revisor-governanca <F> sdd/reports/briefs/BRIEF_revisor-governanca_<F>.md` e pare no exit 40 (`⏸️ parada 2 de 2 deste Define` quando houve a do cartógrafo). A trava do item 1 segura o build até o bloco voltar. 4. **Na volta, sem editar nada no meio:** grave a resposta do revisor em `"$T/resposta.txt"`; `--snapshot … "$T/depois"`; `bash sdd/bin/governanca-fronteira.sh --comparar "$T/antes" "$T/depois" <raiz>/sdd/reviews/GOVERNANCA_REVIEW_<F>.md > "$T/comparar.txt"`; e confira o bloco com `python3 sdd/bin/governanca-bloco.py "$T/resposta.txt" --saida <raiz>/sdd/reviews/GOVERNANCA_REVIEW_<F>.md --comparar "$T/comparar.txt"` (0 bloco válido · 1 `resultado: FALHA` · 2 bloco inválido). 5. **Falha** = `--comparar` ≠ 0 (1 = `FORA:`; 64 = fronteira não verificada) ou `governanca-bloco.py` ≠ 0 (1 = `resultado: FALHA`; 2 = bloco inválido: sem o par `<<<GOVERNANCA`/`>>>`, `resultado` fora da lista, `lacuna:` sem os 3 campos ou sem `muda:`/`porque:`, `relatorio:` diferente do `saida:`, Gnn do bloco diferente dos títulos `### Gnn — ` de `## Lacunas`, `REVISADO` sem `MUDOU: <saida>`, ou outro resultado com o relatório gravado). Tratamento, **nada destrutivo**: DEFINE em `FORA:` ⇒ `rm -f sdd/features/DEFINE_<F>.md.restaurando && cp "$T/DEFINE.antes" sdd/features/DEFINE_<F>.md.restaurando && rm -f sdd/features/DEFINE_<F>.md && mv sdd/features/DEFINE_<F>.md.restaurando sdd/features/DEFINE_<F>.md && cmp "$T/DEFINE.antes" sdd/features/DEFINE_<F>.md`, recalculando o `T` pela fórmula do item 2 na mesma chamada (variável de shell não passa de uma chamada para a outra; com o `T` vazio, a cópia falha primeiro e o DEFINE fica onde está). A cópia vem **antes** do `rm` do DEFINE: se ela não for alcançada, nada é apagado. O 1º `rm` tira um link que o agente tenha posto no nome intermediário: um `cp` sobre ele escreveria no arquivo para onde ele aponta. O `cmp` no fim confere o resultado. DEFINE trocado por uma pasta ⇒ não apague: mostre à pessoa. (o `rm` antes desfaz um link que o agente tenha posto no lugar do DEFINE: um `cp` sobre o link escreveria no arquivo para onde ele aponta); outros `FORA:` ⇒ liste, não apague; o `saida:` que estava `AUSENTE` no antes ⇒ remova. Imprima `↻ governança: a 1ª tentativa falhou (<motivo>); tentando de novo em contexto fresco.`, refaça o snapshot de antes e **redespache uma vez**, com os mesmos 5 campos (o motivo fica nesta sessão). 2ª falha ⇒ item 9. 6. **`PADRAO_AUSENTE`** (achou tema e o projeto não tem `sdd/GOVERNANCA_PADRAO.md`) ⇒ uma frase: `A revisão achou <tema> neste Define e o projeto ainda não tem o padrão de governança; são 5 perguntas, uma vez por projeto.` Pergunte os 5 campos do passo 2 da `sdd-governanca`, com a marca `[D2 · muda o produto]`, grave o padrão pelo `assets/GOVERNANCA_PADRAO_TEMPLATE.md` dela, **refaça o snapshot de antes** (o padrão recém-gravado é escrita desta sessão, não do revisor; sem o snapshot novo ele apareceria como `FORA:`) e redespache (não conta como falha). Projeto com revisão N.A. nunca ouve essas perguntas. 7. **`NA`** ⇒ `✅ governança: N.A. — <motivo>` e a linha `| **Governança** | N.A. — <motivo> | revisor fresco, <data> |`. Nenhum arquivo. **`REVISADO` com 0 lacunas** ⇒ `✅ governança: 0 lacunas — <cobertura>` e item 8 sem perguntas. 8. **`REVISADO` com lacunas** ⇒ `⚖️ governança: <n> lacuna(s) — <n> pergunta(s)` e o caminho do relatório (uma vez). **Uma pergunta por lacuna**, em ordem de severidade, no formato do passo 5 da `sdd-governanca` (`[D2 · muda o produto]`: aplicar no DEFINE · recusar com motivo · adiar; o AT que contradiz o requisito mostrado antes e depois; nunca "aplicar todas"). Depois, o passo 6 da skill, por esta sessão: AT contradito reescrito primeiro; AT novo no próximo ID; e, para cada lacuna aplicada que tem `prova_script` no catálogo, **este passo é o dono da prova** (o Design só a lista no manifest): grave o script adaptado em `sdd/tests/governanca/<F>_<Gnn>.sql` e acrescente `psql -v ON_ERROR_STOP=1 -f sdd/tests/governanca/<F>_<Gnn>.sql` ao `cmd` do bloco `verify_gate` existente, contra banco de desenvolvimento, de teste ou branch — **nunca produção**. Projeto só com o banco de produção: escreva isso no DEFINE e use o `prova_manual` até existir um de teste. No relatório: *Riscos aceitos* e *Aplicado no DEFINE*. Linha `| **Governança** | GOVERNANCA_REVIEW_<F>.md · <a> aplicadas · <r> recusadas · <d> adiadas | <data> |`. Toda saída que escreve a linha final (itens 7 e 8) **remove o marcador de governança** do item 1. 9. **2ª falha** ⇒ o marcador fica e a linha diz `| **Governança** | falhou — <motivo> | <data> |`. Mensagem: `🛑 governança não rodou — <motivo em palavras>. Efeito: o build e a release param até resolver.` e as 2 saídas numeradas: (1) numa sessão nova, pedir "rode só os passos 11 (Governança) e 12 (Segurança) do sdd-define sobre <DEFINE>" — não o Define inteiro, que regravaria a spec; (2) dispensar: trocar a linha da tabela por `| **Governança** | dispensada — <motivo> | <nome, data> |` **e** trocar o marcador por `- [x] (governança) dispensada — <motivo>` (com o marcador no arquivo, o gate continua em 5). A linha `Governança` só é escrita por este passo (ou pela dispensa da pessoa). O `verify-gate.sh` sai 5 enquanto ela não tiver um valor final: `N.A. — …`, `GOVERNANCA_REVIEW_…` ou `dispensada — …`. ### 12. Segurança (sempre, nesta sessão) Todo app com login, rota pública, dado de terceiros, envio de arquivo, banco ou chamada paga tem as falhas de segurança mais comuns de app feito com IA ao alcance; perguntar aqui custa uma linha de AT, e no build custa retrabalho. Este passo roda **nesta sessão** (sem revisor fresco) e **não trava** o gate: é alerta, não bloqueio. 1. Siga o **modo Define** da skill `sdd-seguranca` (`.agents/skills/sdd-seguranca/SKILL.md`) sobre este DEFINE, com o `## Perfil de risco` do BRAINSTORM se existir: gatilhos pelo sentido; sem gatilho, `✅ segurança: N.A. — <motivo>` em 1 linha e nenhuma pergunta; com gatilho, os itens da stack (até 5 por rodada, do mais grave), uma pergunta por item, no formato do exemplo da skill. 2. **Aplicado** ⇒ AT novo no próximo id, em EARS, com o lado negativo, coberto pelo `cmd` do bloco `verify_gate` existente; rode `verify-gate.sh --print` de novo. **Recusado** e **adiado** ⇒ uma linha cada na sessão `### Segurança` de `## Clarifications`, com o motivo (o Build as copia para o BUILD_REPORT). 3. Escreva a linha da tabela do `## Technical Context`: `| **Segurança** | <a> aplicados (Snn, …) · <r> recusados (Snn, …) · <d> adiados (Snn, …) | <data> |` ou `| **Segurança** | N.A. — <motivo> | <data> |`. O Design lê a linha: com item aplicado, ele escreve o "como evitar" na seção `## Segurança`. 4. Com gatilho, grave também, na sessão `### Segurança` de `## Clarifications`, a linha `- [x] (segurança) gatilhos: <lista>` (os gatilhos achados, separados por vírgula, sem crases). A publicação a lê para saber se os achados do app publicado são desta frente (`rota-publica`, `login`, `banco` ou `upload`) ou do site. ### 13. Desempenho do banco (sempre, nesta sessão) A lentidão nasce na migration e na consulta e só aparece quando a tabela cresce. Este passo roda **nesta sessão** e **não trava** o gate: é alerta, não bloqueio. Siga o **modo Define** da skill `sdd-desempenho-banco` (`.agents/skills/sdd-desempenho-banco/SKILL.md`) sobre este DEFINE: sem banco (tabela, migration, consulta, função do banco), `✅ desempenho: N.A. — <motivo>` em 1 linha e nenhuma pergunta; com banco, **no máximo 1 pergunta** (o volume da maior tabela em um ano); com menos de 10 mil linhas, nenhuma proposta; com mais, ou "não sei", as fichas da fase `define` que o DEFINE aciona, uma decisão por ficha. Aplicada ⇒ AT novo em EARS no `cmd` do bloco `verify_gate` existente (rode `verify-gate.sh --print` de novo); recusada e adiada ⇒ uma linha cada em `### Desempenho` de `## Clarifications`. Escreva a linha `| **Desempenho** | … | <data> |` do `## Technical Context`, que o Design lê para a seção `## Desempenho`. ### 14. Revisões NBC, RTC e IRPF (sempre, nesta ordem) Um alarme por termos decide se o DEFINE traz regra contábil (NBC), da reforma tributária (RTC) ou do imposto de renda da pessoa física (IRPF); só então um revisor fresco roda. Mensagens, CPF, marcador, falha e retomada: `references/revisoes-automaticas.md`, que você lê antes de começar. Faça `/sdd-nbc-review` inteira, com as decisões e o `aplicar`; depois `/sdd-rtc-review`; por fim `/sdd-irpf-review`: cada uma sobre o DEFINE já atualizado. Em cada uma: 1. **Alarme:** `python3 .agents/skills/sdd-<tema>-review/scripts/<tema>_review.py alarme <DEFINE>` (`<tema>`: nbc, rtc ou irpf). `RESULTADO: SEM ALARME` ⇒ grave a linha `| **Revisão <TEMA>** | N.A. — sem termo do alarme | <data> |` e diga em 1 linha que a revisão pode ser pedida à mão. Sem revisor, sem pergunta. 2. **CPF:** com `RESULTADO: ALARME`, rode `python3 .agents/skills/sdd-irpf-review/scripts/irpf_review.py cpf <DEFINE> --exigir`. Saiu 0 ⇒ siga. `CPF SEM DECISÃO` ⇒ linha `pendente — CPF sem decisão`, marcador e a pergunta; ninguém lê antes da resposta. 3. **Revisor:** grave antes do despacho a linha `pendente — tentativa 1 de 2` e o marcador; avise que uma IA vai ler o DEFINE inteiro; siga a skill do passo 1 ao `aplicar`, uma pergunta por achado. No fim, a linha `<relatório> · <a> aplicados · <r> recusados · <d> adiados`, e o marcador sai. 4. **Falha** (sem relatório, relatório reprovado, escrita fora dele, alarme ou CPF sem resposta) ⇒ no máximo 2 por revisão; depois, a linha `falhou — <motivo>`, o marcador fica e a pessoa escolhe: sessão nova só com o passo 14, ou dispensa com motivo, nome e data. Nenhum DEFINE vai ao Design com achado sem decisão: o `verify-gate.sh`, com `--checar`, sai 5 enquanto houver um. ## Quality Gate ```text [ ] Problema claro e específico · ≥1 persona · critérios de sucesso com números [ ] ATs em EARS: keyword em cada um · If/Then presente se há gatilho indesejado · While/If-Then/Where considerados · ≤~10 · zero UX visual · bugfix com shall continue to [ ] Rastreabilidade AT→gate: todo AT tem kind e está coberto pelo cmd do Verify Gate [ ] Zero marcadores ativos (verify-gate.sh não devolve 5) [ ] Fora de escopo explícito · Clarity ≥12/15 · LLM Prompts true/false com nota [ ] ## Verify Gate com kind+cmd+pass_when executáveis (ou manual-ux com manual_fallback) [ ] verify-gate.sh --print lista o bloco sem erro 64 [ ] kb-dominios.py sai 0 (KB Domains de ls sdd/kb/ ou nenhum) [ ] Linha CONTEXTO de domínio preenchida (contexto/<slug>.md · sha · data, ou nenhum com motivo) [ ] Passo 11 rodou: linha Governança final (N.A. — …, GOVERNANCA_REVIEW_…, dispensada — …) e sem marcador de governança [ ] Passo 12 rodou: linha Segurança (N.A. — … ou aplicados · recusados · adiados); aplicados viraram AT no gate [ ] Passo 13 rodou: linha Desempenho (N.A. — … ou volume · aplicadas · recusadas · adiadas · fichas para o Design) [ ] Passo 14 rodou: linhas Revisão NBC, Revisão RTC e Revisão IRPF com valor final (N.A. — …, relatório com as contas, ou dispensada) e sem marcador delas [ ] Resposta fechada com o resumo de etapa (fragments/RESUMO_ETAPA.md) ``` ## Por que cada regra existe - **A segurança roda em todo Define, nesta sessão e sem trava** — a pergunta "quem pode ver esta linha?" custa um AT aqui e uma migração depois do build; como é alerta e o catálogo escolhe os itens, um revisor fresco e uma trava a mais no gate custariam mais do que acham. - **O desempenho pergunta só o volume e não trava** — o tamanho da tabela decide quase tudo, e desempenho degrada, não vaza: uma pergunta e um aviso custam menos que um gate parado por chave sem índice numa tabela de 50 linhas. - **As revisões NBC, RTC e IRPF disparam pelo alarme e travam o Design** — regra contábil ou tributária errada na spec vira código certo para a regra errada; o alarme evita gastar um revisor onde não há termo do assunto, e o teto de 2 evita gastar sem fim. - **O aceite é um comando com exit** — prosa ("o desconto deve funcionar") cada um lê do seu jeito; um comando dá a mesma resposta para quem construiu, para quem revisa e para a release. - **EARS, com o padrão indesejado (If–Then)** — a gramática fixa obriga a nomear o gatilho, e o If–Then obriga a nomear a falha antes de construir, quando decidir o que fazer com ela ainda é barato. - **Adjetivo sem número é recusado** — "rápido" passa em qualquer teste e não reprova nenhum; "em menos de 2 s" pode falhar, e só o que pode falhar prova alguma coisa. - **A dúvida vira marcador no lugar exato, nunca suposição** — a suposição silenciosa vira código; o marcador faz o gate devolver 5 e segura todas as fases até alguém responder. - **Cerca de 10 ATs, no máximo** — acima disso a spec está descrevendo implementação ou juntando duas features, e o gate fica caro demais para rodar a cada mudança. - **KB Domains só de `ls sdd/kb/`, ou `nenhum`** — um domínio inventado manda o Design procurar padrões onde não há nada; o `kb-dominios.py` reprova o nome que não tem pasta. - **O mapa do domínio vem de um agente que não viu a conversa** — quem vai escrever a spec já sabe o que quer construir e lê o código procurando confirmação; o cartógrafo descreve o que o código faz hoje, com o arquivo e a linha, e a fronteira prova que ele só gravou o mapa. - **A governança roda em todo Define e trava o build** — skill avulsa ninguém é obrigado a rodar, e a lacuna esquecida só aparece depois do build, quando custa migração; N.A. registrado custa uma linha. - **A trava é gravada antes do despacho** — se a sessão parar no meio, o DEFINE já diz que a revisão não rodou, e o gate segura o build em vez de deixá-lo passar em silêncio. - **O gate composto nasce vermelho** — uma asserção que já passa antes da mudança não prova a mudança; rodá-la contra a árvore antiga mostra que ela avalia alguma coisa. ## Encerramento (obrigatório) Feche com o **resumo de etapa** (`sdd/templates/fragments/RESUMO_ETAPA.md`); o 🏃 é `/sdd-define`. Os 4 blocos na ordem: micro-kanban · Onde estamos · O que precisa de você (só se N≥1) · O que vem depois, com ⚠️ inline. **Próximo passo:** `/sdd-ux-review sdd/features/DEFINE_{FEATURE}.md` se há interface; senão `/sdd-design sdd/features/DEFINE_{FEATURE}.md` (registre no DEFINE por que o UX review foi pulado — kanban marca ➖ só com decisão registrada). ### Fluxo encadeado Ao fechar, rode `bash sdd/bin/sdd-fluxo.sh seguir <fase> <DEFINE> <próxima>` só quando a linha "Nesta skill" abaixo nomeia o `seguir` (contrato em `sdd/templates/fragments/FLUXO_ENCADEADO.md`). Exit 0: escreva a linha de transição que o script imprimiu, o recibo **Decidi sozinho** (se houver) e chame a próxima fase nesta sessão. Exit 1 com `encadeamento desligado`: só o Próximo passo acima, sem repassar a linha. Exit 1 por outro motivo: diga o motivo em 1 frase e mostre o Próximo passo. Exit 64: repasse a saída e trate como desligado. A pergunta `[auto · de rotina]` com o encadeamento ligado vira a opção recomendada e uma linha do recibo; as marcadas D1 a D5 continuam perguntadas. "Pare" desliga nesta chamada (`--parar`). Nesta skill: `seguir define sdd/features/DEFINE_{FEATURE}.md <próxima>`, com a próxima do Próximo passo acima (ux-review ou design). A governança já rodou no passo 11, a segurança no 12, o desempenho no 13 e as revisões NBC, RTC e IRPF no 14. --- Parte do SDD Open by RDD — https://github.com/robertodiasduarte/sdd-open'
+
+======================================================================
+FAIL: test_f78s2_at010_cartao_a_pedido_ate_oito (test_f78_s2_palavras_simples.AT010_NadaQuebra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<raiz>/tests/test_f78_s2_palavras_simples.py", line 491, in test_f78s2_at010_cartao_a_pedido_ate_oito
+    self.assertEqual(self.linha(linhas, "Agora"), TEXTOS[3][0])
+AssertionError: 'src/post.py: o post' != 'Deixar escolher o dia de publicar.'
+- src/post.py: o post
++ Deixar escolher o dia de publicar.
+
+
+----------------------------------------------------------------------
+Ran 33 tests in 18.167s
+
+FAILED (failures=53, errors=2)
+real 18.34
+user 8.00
+sys 8.16
