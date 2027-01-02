@@ -9,10 +9,10 @@
 | **Feature** | SDD_EVAL_REVIEW |
 | **Código** | F106 |
 | **Objetivo** | medir, num conjunto fixo de casos públicos, os modelos que podem ocupar cada papel da revisão externa, e recomendar a cadeia; a troca de modelo só acontece com o OK da pessoa |
-| **Status** | 🚢 s1 (o programa e o piloto) e s2 (os 40 casos e a recomendação do revisor) publicadas na main em 2026-12-30; s3 (auditor, desempate e leitor da folha), em 2026-12-31. Falta a s4 |
-| **Última sessão** | 2026-12-31 |
+| **Status** | 🚢 s1 (o programa e o piloto) e s2 (os 40 casos e a recomendação do revisor) publicadas na main em 2026-12-30; s3 (auditor, desempate e leitor da folha), em 2026-12-31. A s4 (roteiro de medição e os dois consertos) está construída e revisada, e falta publicar |
+| **Última sessão** | 2027-01-02 |
 | **Branch / pasta** | `sdd-eval-review` · worktree `sdd-open-f106-sdd-eval-review` |
-| **Artefatos** | `sdd/features/BRAINSTORM_SDD_EVAL_REVIEW.md` · `sdd/features/DEFINE_SDD_EVAL_REVIEW.md` · `sdd/features/DESIGN_SDD_EVAL_REVIEW.md` · `scripts/prova_revisor.py` · `tests/test_f106_prova_revisor.py` · `sdd/evals/SDD_EVAL_REVIEW/` · `sdd/reviews/LEDGER_REVISAO_SDD_EVAL_REVIEW.md` · `sdd/reports/BUILD_REPORT_SDD_EVAL_REVIEW.md` · da s2: `DEFINE_`, `DESIGN_`, `LEDGER_REVISAO_` e `BUILD_REPORT_SDD_EVAL_REVIEW_s2.md`, `tests/test_f106_s2_recomendacao.py` e `sdd/reports/evidence/SDD_EVAL_REVIEW_s2/PLACAR-medida1.md` · da s3: `DEFINE_`, `DESIGN_`, `LEDGER_REVISAO_` e `BUILD_REPORT_SDD_EVAL_REVIEW_s3.md`, `scripts/prova_conferentes.py`, `tests/test_f106_s3_conferentes.py` e os 4 `PLACAR-*.md` de `sdd/reports/evidence/SDD_EVAL_REVIEW_s3/` |
+| **Artefatos** | `sdd/features/BRAINSTORM_SDD_EVAL_REVIEW.md` · `sdd/features/DEFINE_SDD_EVAL_REVIEW.md` · `sdd/features/DESIGN_SDD_EVAL_REVIEW.md` · `scripts/prova_revisor.py` · `tests/test_f106_prova_revisor.py` · `sdd/evals/SDD_EVAL_REVIEW/` · `sdd/reviews/LEDGER_REVISAO_SDD_EVAL_REVIEW.md` · `sdd/reports/BUILD_REPORT_SDD_EVAL_REVIEW.md` · da s2: `DEFINE_`, `DESIGN_`, `LEDGER_REVISAO_` e `BUILD_REPORT_SDD_EVAL_REVIEW_s2.md`, `tests/test_f106_s2_recomendacao.py` e `sdd/reports/evidence/SDD_EVAL_REVIEW_s2/PLACAR-medida1.md` · da s3: `DEFINE_`, `DESIGN_`, `LEDGER_REVISAO_` e `BUILD_REPORT_SDD_EVAL_REVIEW_s3.md`, `scripts/prova_conferentes.py`, `tests/test_f106_s3_conferentes.py` e os 4 `PLACAR-*.md` de `sdd/reports/evidence/SDD_EVAL_REVIEW_s3/` · da s4: `DEFINE_`, `DESIGN_`, `LEDGER_REVISAO_` e `BUILD_REPORT_SDD_EVAL_REVIEW_s4.md`, `sdd/evals/SDD_EVAL_REVIEW/ROTEIRO.md` e `tests/test_f106_s4_roteiro.py` |
 | **Verify Gate** | verde em 2026-12-31, da s3 e da s2, com a main junta (`sdd/reports/evidence/SDD_EVAL_REVIEW_s3/GATE.log`) |
 
 ## Publicado
@@ -26,12 +26,12 @@
 ## Falta
 
 1. ✅ **Auditor trocado em 2026-12-31, com o OK do Roberto:** `qwen/qwen3.7-plus` (55 de 60) no lugar do `deepseek/deepseek-v4-flash` (41 de 60, com 7 achados verdadeiros derrubados). Vale no `git config` do computador dele, não no pacote. Desfazer: `git config --local sdd.auditor openrouter:deepseek/deepseek-v4-flash`.
-2. ✨ **s4, a skill com conversa guiada**, que grava a escolha só com o OK da pessoa. Vem depois da F108 (decisão do Roberto em 2026-12-31).
-3. 🐛 **Na s4, avisar quando o modelo por trás de um nome genérico muda.** O nome `claude` segue o modelo padrão da máquina: na `desempate1`, 7 respostas foram de um modelo e 53 de outro, sem aviso. O desempate da revisão em uso tem o mesmo problema: o modelo dele não está fixo.
-4. 🐛 **Na s4, prova editada à mão com valor de outro tipo** (`"teste": 123`) encerra `casos` com erro interno, sem o id (achado R1 da rodada 4 da s3).
+2. 🚢 **Publicar a s4**, com o OK do Roberto. Ela não mexe em nada que gere versão nova do pacote.
+3. ✅ **Modelo trocado no meio da medida:** feito na s4. Falta um caso: o codex não informa o modelo, e dele a troca não é percebida. O desempate da revisão em uso também segue o nome genérico `claude`.
+4. ✅ **Prova editada à mão com valor de outro tipo:** feito na s4; o programa diz o item e o campo.
 5. ✨ **Frente própria:** exigir um revisor aprovado em mudança de risco (decisão do Roberto no Brainstorm). Ainda não está na fila.
 6. 🐛 **Falso alarme da F80:** o detector de dado pessoal (`limpeza.py`) toma por CNPJ de letras uma frase comum em minúsculas. Aconteceu com uma frase do DEFINE da s2, que foi reescrita; o detector segue igual.
-7. ✨ **Preço do claude-opus-5-6 e do claude-sonnet-5-6** falta em `sdd/precos/`: o custo da sessão sai `n/d`.
+7. ✅ **Preço do claude-opus-5-6 e do claude-sonnet-5-6:** já está em `sdd/precos/`, conferido em 2026-12-31.
 8. 🐛 **Falha não explicada:** o Verify Gate da s2 falhou uma vez (plantado-12 e p57) com a máquina muito carregada, e 60 repetições passaram. O programa agora diz o motivo quando uma prova falha.
 
 Curadoria: na fila (`sdd/curadoria/fila/SDD_EVAL_REVIEW/`, `SDD_EVAL_REVIEW_s2/` e `SDD_EVAL_REVIEW_s3/`).
@@ -46,6 +46,7 @@ Curadoria: na fila (`sdd/curadoria/fila/SDD_EVAL_REVIEW/`, `SDD_EVAL_REVIEW_s2/`
 - [x] s2 publicada em 2026-12-30
 - [x] 60 achados e 60 pares provados; auditor, desempate e leitor medidos
 - [x] s3 publicada em 2026-12-31
+- [x] s4 construída: roteiro, aviso de modelo trocado e prova de outro tipo
 - [ ] s4 publicada
 
 ## Veredito
@@ -60,7 +61,7 @@ CONCERNS. **s3:** o auditor daquela data (deepseek-v4-flash) reprovou, e a regra
 - Mudar um caso muda a versão do conjunto, e notas de conjuntos diferentes não se comparam.
 - As respostas dos modelos (`sdd/evals/SDD_EVAL_REVIEW/runs/`) ficam fora do git, só no computador de quem rodou. A pasta some junto com a worktree: há cópia de todas as medidas em `~/rdd-worktrees/_respostas-f106/`.
 - Nenhum número nem material de projeto privado entra nos casos ou nos documentos.
-- Revisão externa: usar o codex (`--reviewer codex`), com o auditor deepseek-v4-flash. Se o codex falhar por cota, parar e avisar o Roberto antes de usar modelo pago.
+- Revisão externa: usar o codex (`--reviewer codex`), com o auditor `openrouter:qwen/qwen3.7-plus`, que é pago. Se o codex falhar por cota, parar e avisar o Roberto antes de usar modelo pago.
 - Medir sempre com o nome inteiro do modelo (`claude:claude-opus-5-5`), e conferir `modelo_informado` nas respostas.
 - Depois de juntar a main, rodar a suíte inteira antes do envio: em 2026-12-31 a junção, sem conflito, apagou um conserto da main.
 - Se a medida parar por falta de crédito, o mesmo comando retoma sem repetir chamada paga.
@@ -82,6 +83,7 @@ CONCERNS. **s3:** o auditor daquela data (deepseek-v4-flash) reprovou, e a regra
 - 2026-12-30 — O Roberto escolheu ficar sem revisor reserva: `sdd.revisor1 = codex` no git config do computador dele. Se o codex falhar, a revisão para.
 - 2026-12-31 — s3: regra "só com vantagem provada" e modelos de cada papel, escolha do Roberto, que aprovou o gasto e uma 4ª rodada de revisão. Desempate medido de novo com o Opus 5.5 fixo, também por escolha dele. s3 publicada na main sem versão nova do pacote (OK do Roberto).
 - 2026-12-31 — A pedido do Roberto, o conserto da saída no Windows foi publicado antes da s3 (`PROVA_SAIDA_WINDOWS`). Quebrou outro teste na main, corrigido no `38518499`.
+- 2027-01-02 — s4: roteiro curto só para quem mantém o pacote, com um OK para gastar, um para a tabela dos alunos e um para a troca no computador (escolhas do Roberto). Revisão externa autorizada até US$ 0,50; custou US$ 0,05.
 
 ---
 
@@ -90,9 +92,9 @@ CONCERNS. **s3:** o auditor daquela data (deepseek-v4-flash) reprovou, e a regra
 ```text
 Retomar a feature SDD_EVAL_REVIEW (F106, a medida dos modelos que fazem a revisão externa) no SDD Open. Responda em português.
 
-Contexto: a s1, a s2 e a s3 estão na main. O scripts/prova_revisor.py mede o revisor (40 casos), o auditor e o desempate (60 achados) e o leitor da folha (60 pares). Falta a s4, a skill com conversa guiada. O auditor do Roberto já é o qwen/qwen3.7-plus desde 2026-12-31.
+Contexto: a s1, a s2 e a s3 estão na main. A s4 (o roteiro sdd/evals/SDD_EVAL_REVIEW/ROTEIRO.md e os dois consertos no programa) está construída e revisada na branch, e falta publicar. O auditor do Roberto é o qwen/qwen3.7-plus desde 2026-12-31.
 Pasta: a worktree sdd-open-f106-sdd-eval-review · branch sdd-eval-review. Abra a sessão dentro dela.
-Leia primeiro: sdd/handoffs/HANDOFF_SDD_EVAL_REVIEW.md, sdd/features/BRAINSTORM_SDD_EVAL_REVIEW.md, sdd/reports/BUILD_REPORT_SDD_EVAL_REVIEW_s3.md, os PLACAR-*.md de sdd/reports/evidence/ e sdd/evals/SDD_EVAL_REVIEW/README.md.
+Leia primeiro: sdd/handoffs/HANDOFF_SDD_EVAL_REVIEW.md, sdd/reports/BUILD_REPORT_SDD_EVAL_REVIEW_s4.md, sdd/evals/SDD_EVAL_REVIEW/ROTEIRO.md, os PLACAR-*.md de sdd/reports/evidence/ e sdd/evals/SDD_EVAL_REVIEW/README.md.
 
 Setup:
 1. git fetch origin && git status -sb
@@ -100,17 +102,23 @@ Setup:
 3. python3 -B scripts/prova_revisor.py casos --provar (40 casos, 60 achados e 60 pares têm de passar)
 
 Tarefas:
-1. Conferir se a F108 (revisores econômicos) já foi publicada: o Roberto decidiu, em 2026-12-31, fazê-la antes da s4, e ela mexe na sdd-configurar-revisores. Leia a ficha dela antes de desenhar.
-2. /sdd-define da s4: a skill com conversa guiada, com os itens 3 e 4 de Falta.
+1. /sdd-release da s4, com o OK do Roberto.
+2. Para medir um modelo novo, seguir o ROTEIRO.md.
 
 Não faça: trocar revisor configurado, gastar, push ou Release sem o OK do Roberto; pedir a ele que julgue achado de código; pôr gabarito no pedido ao modelo; usar material de projeto privado.
-Verify Gate: bash sdd/bin/verify-gate.sh --strict sdd/features/DEFINE_SDD_EVAL_REVIEW_s3.md saiu 0 em 2026-12-31.
+Verify Gate: bash sdd/bin/verify-gate.sh sdd/features/DEFINE_SDD_EVAL_REVIEW_s4.md saiu 0 em 2027-01-02.
 No fim: /sdd-release.
 ```
 
 ---
 
 ## Histórico de slices
+
+### s4 (roteiro e consertos) — 2027-01-02
+
+- Roteiro de 9 passos para medir e escolher os modelos, com os comandos executados por teste.
+- Medida que misturou dois modelos não recomenda ninguém; prova com valor de outro tipo é acusada pelo item e pelo campo.
+- Duas rodadas de revisão do código; o detalhe está no ledger da revisão da s4.
 
 ### s3 (quem confere o revisor) — 2026-12-31
 

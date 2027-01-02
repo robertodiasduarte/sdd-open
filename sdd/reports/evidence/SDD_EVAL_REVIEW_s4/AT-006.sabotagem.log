@@ -19,7 +19,7 @@ Traceback (most recent call last):
   File "<tmp>/clone-rot/tests/test_f106_s4_roteiro.py", line 264, in test_s4_at006_revisor_com_a_leitura
     self.assertEqual(rc, rc_esperado, out)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 0 != 3 : Medida m · 3 casos × 3 passadas · conjunto bad86ca45ce2
+AssertionError: 0 != 3 : Medida m · 3 casos × 3 passadas · conjunto 8af87066cb23
 - openrouter:modelo/a: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 1.0000
 - openrouter:modelo/b: 9 chamadas a fazer · estimativa: US$ 0.0171 · pior caso de uma chamada: US$ 0.1063 · já gasto: US$ 0.0000 · teto: US$ 1.0000
 ✅ real-1: falha com o defeito e passa sem ele
@@ -50,7 +50,7 @@ RESULTADO: PRONTO
 
 
 ----------------------------------------------------------------------
-Ran 4 tests in 10.014s
+Ran 4 tests in 9.984s
 
 FAILED (failures=2)
 [exit=1]
